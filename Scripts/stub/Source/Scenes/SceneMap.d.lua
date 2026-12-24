@@ -4,7 +4,6 @@
 ---@field new                                       fun(): Source.Scenes.SceneMap.SceneMap
 ---@field companion? {actor:Engine.Actor,hero:sf.Vector2i,target:sf.Vector2i,x:number,y:number,elapsed:number,row:integer}
 ---@field tower                                     Source.XX2.Overlay
----@field xxDestination?                            { map: string, x: integer, y: integer }
 ---@field _region?                                  string
 ---@field private _gameOverRequest                  { player: Source.MapActors.Player.Player, gameMap: GameMap } | nil
 ---@field private _gameClear                        { operation: Engine.AsyncOperation, task: AsyncioTask } | nil

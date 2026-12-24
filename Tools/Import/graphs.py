@@ -5,7 +5,7 @@ signatures={
 'Add':('field:string delta:int',),'Say':('speaker:string text:string face:string','wait'),
 'MessageBox':('text:string','wait'),
 'NotifyPickup':('itemID:string text:string',),'Ask':('text:string','wait'),'Prize':('key:string',),
-'Travel':('step:int',),'Clear':('status:string',),
+'Clear':('status:string',),
 'GuardsCleared':('','fork'),'LevelAtLeast':('level:int','fork'),
 'Place':('kind:string x:int y:int',),'Rebuild':('map:string',),'Lava':('',),'ClearDragon':('',),
 'EnterTile':('x:int y:int',),'Remove':('',),'Shop':('kind:string','wait'),

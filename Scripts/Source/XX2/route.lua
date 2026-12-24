@@ -14,19 +14,13 @@ function R.Run(scene, cap, touch, dismiss)
         local branch = tonumber(target:match("_(%d)")) or 0
         target = target:match("M%d+")
         local seen = scene:getGameMap()
-        ---@type number
-        local crossings = 0
-        ---@type { x: integer, y: integer, tag: string, target: string }?
+        ---@type Source.XX2.Stair | nil
         local edge
-        for _, s in ipairs(Data.stairs[old]) do
-            if s.target == target and seen:isCellVisible(sf.Vector2i.new(s.x, s.y)) then
-                if crossings==branch or not edge then edge=s end
-                crossings = crossings + 1
-            end
-        end
-        if (old == "M5" and target == "M6") or (old == "M10" and target == "M9") then
-            for _, s in ipairs(Data.stairs[old]) do
-                if s.target==target and (s.x>7)==(branch==1) then edge=s end
+        for _, stair in ipairs(Data.stairs[old]) do
+            if stair.target == target and stair.targetSide == branch + 1
+                and seen:isCellVisible(sf.Vector2i.new(stair.x, stair.y)) then
+                edge = stair
+                break
             end
         end
         assert(edge, old .. " to " .. target)
@@ -35,29 +29,28 @@ function R.Run(scene, cap, touch, dismiss)
         local pt = p:getMapCell()
         assert(map() == target and pt.x == edge.x and pt.y == edge.y, "transfer: " .. old .. " > " .. map())
         Log.info("Stairs %s -> %s (%d,%d)", old, target, pt.x, pt.y)
-        local regions = Data.landings[target]
-        if #regions > 1 then
+        local split = tonumber(target:sub(2)) >= 6 and tonumber(target:sub(2)) <= 9
+        if split then
             local active = scene:getGameMap()
             assert(active:getHideDisconnectedRegions())
-            for i, route in ipairs(regions) do
-                local vis = active:isCellVisible(sf.Vector2i.new(route.up[1], route.up[2]))
-                assert(vis == (i == branch + 1), target .. " visibility " .. i)
+            for _, stair in ipairs(Data.stairs[target]) do
+                local vis = active:isCellVisible(sf.Vector2i.new(stair.x, stair.y))
+                assert(vis == (stair.side == branch + 1), target .. " stair " .. stair.tag)
             end
             local count = #scene.inst:getTelepointsForMap(target)
             Log.info("%s area %d only / visited points %d", target, branch, count)
             if target == "M8" then
                 local merchant = active:getActorByTag("M8_4_6_h5")
                 assert(active:isActorVisibleOnMap(merchant) == (branch == 0))
-                if count == 2 then
-                    for i, entry in ipairs(regions) do
-                        local pos = sf.Vector2u.new(entry.up[1], entry.up[2])
-                        local preview = scene:buildFloorMapPreview("M8", pos, 352, 1, false)
+                if count == 4 then
+                    for i, entry in ipairs(scene.inst:getTelepointsForMap(target)) do
+                        local preview = scene:buildFloorMapPreview("M8", entry.position, 352, 1, false)
                         preview:copyToImage():saveToFile(os.getenv("XX2_OUT") .. "/Preview" .. i .. ".png")
                     end
                 end
             end
         end
-        cap("Floor_" .. target .. (#regions > 1 and "_" .. branch or ""))
+        cap("Floor_" .. target .. (split and "_" .. branch or ""))
     end
     local function talk(tag)
         touch(scene, tag)

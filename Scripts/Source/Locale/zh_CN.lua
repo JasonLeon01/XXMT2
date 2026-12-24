@@ -216,8 +216,6 @@ return {
     ["XX_BLADE_NAME"] = "凡骨",
     ["XX_BLUE"] = "蓝宝石商人",
     ["XX_BLUE_DESC"] = "50 元两颗蓝宝石，买不买？",
-    ["XX_BRANCH1"] = "路线一",
-    ["XX_BRANCH2"] = "路线二",
     ["XX_BREATHE"] = "深呼吸",
     ["XX_CONFIG"] = "设置",
     ["XX_CRIMSON_DESC"] = "伤害×0.8，攻击不会致命，敌人所受伤害×0.3 会回复在自己身上。",

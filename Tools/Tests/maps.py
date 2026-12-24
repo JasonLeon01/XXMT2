@@ -66,8 +66,13 @@ def verify():
                 if kind in ('f38','f39'):
                     target = routes[f'm_{n}_{x+1}_{y+1}']
                     assert int(target.split('_')[0]) == n+step
-                node = bp['graph']['nodeGraph']['onCollision']['nodes'][0]
-                assert node['params']==[step]
+                direction = 'Up' if step==1 else 'Down'
+                assert bp['parent']=='Data.Blueprints.Teleportations.BP_'+direction+'stair'
+                assert not bp['attrs']['collisionEnabled'] and 'onOverlap' not in bp['graph']['nodeGraph']
+                parent=read(bp['parent'].replace('.','/')+'.json')
+                assert parent['attrs']['stairDirection']==direction
+                assert any(node['nodeFunction']=='go'+direction+'stairs'
+                           for node in parent['graph']['nodeGraph']['onOverlap']['nodes'])
                 stairs[n,i]=original['m'+target][i]
             grid[i]=kind
         groups=[]

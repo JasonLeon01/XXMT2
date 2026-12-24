@@ -49,15 +49,50 @@ local function appendUniqueTelepoint(points, position, tag)
     points[#points + 1] = { position = position:copy(), tag = tag }
 end
 
-local function normaliseTelepoints(telepoints)
-    local result = {}
-    for mapPath, points in pairs(telepoints) do
-        local bucket = {}
-        result[MapPath.Normalise(mapPath)] = bucket
-        for _, point in ipairs(points) do
-            appendUniqueTelepoint(bucket, savedVector2u(point.position), point.tag)
+-- Earlier XX2 saves kept one arrival per visible area, with "1"/"2" as
+-- the tag. A single connection between two visited floors proves both ends.
+-- When several stairs fit the same history, retain only the stored coordinates.
+local function recoverStairs(points, areas)
+    local stairs = require("Source.XX2.Catalog").stairs
+    for from, visited in pairs(areas) do
+        ---@type Source.XX2.Stair | nil
+        local only
+        for _, stair in ipairs(stairs[from] or {}) do
+            local other = areas[stair.target]
+            if stair.up and visited[stair.side] and other and other[stair.targetSide] then
+                if only then
+                    only = nil
+                    break
+                end
+                only = stair
+            end
+        end
+        if only then
+            local pos = sf.Vector2u.new(only.x, only.y)
+            appendUniqueTelepoint(points[from .. ".json"], pos, only.tag)
+            appendUniqueTelepoint(points[only.target .. ".json"], pos, "")
         end
     end
+end
+
+local function normaliseTelepoints(telepoints)
+    local result, areas = {}, {}
+    for mapPath, points in pairs(telepoints) do
+        local bucket = {}
+        local path = MapPath.Normalise(mapPath)
+        result[path] = bucket
+        for _, point in ipairs(points) do
+            local tag = point.tag
+            if (tag == "1" or tag == "2") and path:match("^M%d+%.json$") then
+                local key = MapPath.WithoutExtension(path)
+                areas[key] = areas[key] or {}
+                areas[key][tonumber(tag)] = true
+                tag = ""
+            end
+            appendUniqueTelepoint(bucket, savedVector2u(point.position), tag)
+        end
+    end
+    if next(areas) then recoverStairs(result, areas) end
     return result
 end
 

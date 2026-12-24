@@ -1,89 +1,37 @@
-INFO:Starting XXMT2
-INFO:Init preflight finished in 0.055s (shaders=false, animations=0)
-INFO:Init stage 1/1: INIT_DATA
-INFO:Loading map: M1.json
-INFO:Loaded map M1.json in 0.028s
-INFO:Loading map: M2.json
-INFO:Loaded map M2.json in 0.099s
 INFO:Stairs M1 -> M2 (5,0)
-INFO:Loading map: M3.json
-INFO:Loaded map M3.json in 0.111s
 INFO:Stairs M2 -> M3 (1,10)
-INFO:Loading map: M4.json
-INFO:Loaded map M4.json in 0.113s
 INFO:Stairs M3 -> M4 (0,0)
-INFO:Loading map: M5.json
-INFO:Loaded map M5.json in 0.118s
 INFO:Stairs M4 -> M5 (10,10)
-INFO:Saved game to ./Pilot5.json
-INFO:Loaded game from ./Pilot5.json
-INFO:Loading map: M6.json
-INFO:Loaded map M6.json in 0.113s
 INFO:Stairs M5 -> M6 (3,10)
 INFO:M6 area 0 only / visited points 1
-INFO:Loading map: M7.json
-INFO:Loaded map M7.json in 0.101s
 INFO:Stairs M6 -> M7 (3,6)
 INFO:M7 area 0 only / visited points 1
-INFO:Loading map: M8.json
-INFO:Loaded map M8.json in 0.109s
 INFO:Stairs M7 -> M8 (1,3)
 INFO:M8 area 0 only / visited points 1
-INFO:Loading map: M9.json
-INFO:Loaded map M9.json in 0.118s
 INFO:Stairs M8 -> M9 (8,10)
 INFO:M9 area 0 only / visited points 1
-INFO:Loading map: M10.json
-INFO:Loaded map M10.json in 0.112s
 INFO:Stairs M9 -> M10 (4,6)
-INFO:Saved game to ./Pilot10.json
-INFO:Loaded game from ./Pilot10.json
-INFO:Loading map: M9.json
-INFO:Loaded map M9.json in 0.114s
+INFO:Stairs M10 -> M11 (1,1)
+INFO:Stairs M11 -> M10 (1,1)
 INFO:Stairs M10 -> M9 (4,6)
-INFO:M9 area 0 only / visited points 1
-INFO:Loading map: M10.json
-INFO:Loaded map M10.json in 0.115s
+INFO:M9 area 0 only / visited points 2
 INFO:Stairs M9 -> M10 (4,6)
-INFO:Loading map: M9.json
-INFO:Loaded map M9.json in 0.109s
 INFO:Stairs M10 -> M9 (9,0)
-INFO:M9 area 1 only / visited points 2
-INFO:Loading map: M8.json
-INFO:Loaded map M8.json in 0.106s
+INFO:M9 area 1 only / visited points 3
 INFO:Stairs M9 -> M8 (10,10)
-INFO:M8 area 1 only / visited points 2
-INFO:Loading map: M7.json
-INFO:Loaded map M7.json in 0.100s
+INFO:M8 area 1 only / visited points 3
 INFO:Stairs M8 -> M7 (0,0)
-INFO:M7 area 1 only / visited points 2
-INFO:Loading map: M6.json
-INFO:Loaded map M6.json in 0.104s
+INFO:M7 area 1 only / visited points 3
 INFO:Stairs M7 -> M6 (1,1)
-INFO:M6 area 1 only / visited points 2
-INFO:Loading map: M5.json
-INFO:Loaded map M5.json in 0.114s
+INFO:M6 area 1 only / visited points 3
 INFO:Stairs M6 -> M5 (10,0)
-INFO:Loading map: M6.json
-INFO:Loaded map M6.json in 0.104s
 INFO:Stairs M5 -> M6 (10,0)
-INFO:M6 area 1 only / visited points 2
-INFO:Loading map: M7.json
-INFO:Loaded map M7.json in 0.105s
+INFO:M6 area 1 only / visited points 4
 INFO:Stairs M6 -> M7 (1,1)
-INFO:M7 area 1 only / visited points 2
-INFO:Loading map: M8.json
-INFO:Loaded map M8.json in 0.103s
+INFO:M7 area 1 only / visited points 4
 INFO:Stairs M7 -> M8 (0,0)
-INFO:M8 area 1 only / visited points 2
-INFO:Loading map: M9.json
-INFO:Loaded map M9.json in 0.115s
+INFO:M8 area 1 only / visited points 4
 INFO:Stairs M8 -> M9 (10,10)
-INFO:M9 area 1 only / visited points 2
-INFO:Loading map: M10.json
-INFO:Loaded map M10.json in 0.112s
+INFO:M9 area 1 only / visited points 4
 INFO:Stairs M9 -> M10 (9,0)
-INFO:Saved game to ./AllVisited.json
-INFO:Loaded game from ./AllVisited.json
-INFO:All 10 maps and both stair chains OK
-INFO:Game exited successfully.
+INFO:Lower tower stair chains OK

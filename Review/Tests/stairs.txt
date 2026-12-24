@@ -1,0 +1,16 @@
+macOS arm64 Release 副本，独立 XXMT2_Review 目录
+第 12、13 层之间使用实际单格移动触发三座楼梯，读档后经点位列表逐一确认飞行坐标。
+INFO:XX2 M1 -> M2.json (5,0) points 1/1
+INFO:XX2 M2 -> M1.json (5,0) points 1/1
+INFO:XX2 M12 -> M13.json (4,4) points 1/1
+INFO:XX2 M13 -> M12.json (6,4) points 2/2
+INFO:XX2 M13 -> M12.json (7,0) points 3/3
+INFO:XX2 M12 -> M13.json (4,4) points 3/3
+INFO:XX2 legacy slots retained, unique links migrated once
+INFO:XX2 individual stair points passed
+第 8 层按四个楼梯坐标分别飞行，检查区域与商店可见性，并分别存档重读。
+INFO:XX2 same-floor flight and save visibility passed
+INFO:XX2 main tower finale passed
+Debug 客户端，使用地图楼梯重叠事件检查两组分区。
+INFO:Lower tower stair chains OK
+INFO:XX2 all main floors and upper routes passed

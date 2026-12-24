@@ -20,7 +20,7 @@ function Test.Run(scene, cap, touch)
         for _, step in ipairs(Catalog.stairs[from]) do
             local pos = sf.Vector2i.new(step.x, step.y)
             if step.target == dest and map:isCellVisible(pos) then
-                if from ~= "M20" or (step.x == 7) == (side == 2) then
+                if not side or step.targetSide == side then
                     selected = step
                     break
                 end
@@ -33,9 +33,9 @@ function Test.Run(scene, cap, touch)
         local cell = scene.player:getMapCell()
         assert(cell.x == edge.x and cell.y == edge.y, edge.tag)
         if side then
-            for i, landing in ipairs(Catalog.landings[dest]) do
-                local pos = sf.Vector2i.new(landing.up[1], landing.up[2])
-                assert(scene:getGameMap():isCellVisible(pos) == (i == side), dest .. " side " .. side)
+            for _, stair in ipairs(Catalog.stairs[dest]) do
+                local pos = sf.Vector2i.new(stair.x, stair.y)
+                assert(scene:getGameMap():isCellVisible(pos) == (stair.side == side), dest .. " side " .. side)
             end
         end
         Log.info("XX2 stairs %s -> %s %d,%d", edge.tag, dest, cell.x, cell.y)
@@ -55,9 +55,13 @@ function Test.Run(scene, cap, touch)
     visit(20)
     for n = 21, 23 do
         visit(n, 1)
-        assert(#scene.inst:getTelepointsForMap("M" .. n) == 2, "points " .. n)
+        local expected = n == 23 and 2 or 3
+        assert(#scene.inst:getTelepointsForMap("M" .. n) == expected, "points " .. n)
     end
     visit(24)
+    for n = 21, 23 do
+        assert(#scene.inst:getTelepointsForMap("M" .. n) == #Catalog.stairs["M" .. n])
+    end
     visit(25)
     assert(not scene:showFloorTeleporter(), "mage blocks flight")
     assert(#scene.inst:getVisitedMapPaths() == 25)

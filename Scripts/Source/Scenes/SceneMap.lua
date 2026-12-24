@@ -126,13 +126,6 @@ function Scene:onTick(deltaTime)
     if self._gameClear ~= nil and not self:canSubmitScore() then
         self:_interruptGameClear(false)
     end
-    if self.xxDestination then
-        local nextMap = self.xxDestination
-        self.xxDestination = nil
-        self.player:setRoute({})
-        self.player:setMoveEnabled(true)
-        self:gotoMapAndPos(nextMap.map, sf.Vector2i.new(nextMap.x, nextMap.y))
-    end
     self.tower:update(deltaTime)
     self._tutorials:update()
     return MapSceneBase.onTick(self, deltaTime)
@@ -222,19 +215,11 @@ function Scene:loadMap(mapPath, initialPosition)
     local mapFile = MapSceneBase.loadMap(self, mapPath, initialPosition)
     local region = self._maps:updateRegion()
     if region ~= nil then self._region=region end
-    local key = mapFile:match("([^/]+)%.json$") or mapFile
-    local points = require("Source.XX2.Catalog").landings[key] or {}
     for _, actor in ipairs(self:getGameMap():getAllActors()) do
         local tag = actor:getMapTag()
         -- The first pilot changed only the wall texture and stored a flag.
         if tag and tag:match("_s1$") and self.inst:getVariable(tag) then
             self:replaceDoorWall(actor)
-        end
-    end
-    for index, spot in ipairs(points) do
-        local cell = sf.Vector2i.new(spot.up[1], spot.up[2])
-        if self:getGameMap():isCellVisible(cell) then
-            self.inst:recordTelepoint(mapFile, sf.Vector2u.new(cell.x, cell.y), tostring(index))
         end
     end
     Engine.publish(MotaEventKey.PlayerChanged, { owner = self.player, kind = PlayerChangeKind.Map })
@@ -402,6 +387,15 @@ function Scene:showSelectionWithContext(name, options, refActor, allowCancel, lo
 end
 
 function Scene:requestFloorStep(teleporter, step)
+    -- These landings temporarily have no opposite stair. Keep the arrival at
+    -- the same cell and let MapSession record both ends of the transfer.
+    local here = self.inst:getCurrentMapPath()
+    if here == "M24.json" and step == 1 and not self.inst:getVariable("mageDead") then
+        return self._maps:requestMapTransfer(teleporter, "M25.json", teleporter:getTeleportPosition(), true)
+    end
+    if here == "M2.json" and step == -1 and self.inst:getVariable("princess") and not self.inst:getVariable("kingDead") then
+        return self._maps:requestMapTransfer(teleporter, "M1.json", teleporter:getTeleportPosition(), true)
+    end
     return self._maps:requestFloorStep(teleporter, step)
 end
 

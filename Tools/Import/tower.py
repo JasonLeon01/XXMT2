@@ -247,7 +247,7 @@ def generate():
     for field,default in [('chargeLimit',40),('strikeEffect','g2'),('stickyHit',False),('criticalPercent',200)]:
         monsters['params'][field]=dict(type={int:'int',str:'string',bool:'bool'}[type(default)],defaultValue=default,comment='XXMT2 '+field)
         for row in monsters['members'].values():row.setdefault(field,default)
-    db={'units':{},'stairs':{},'floors':{}}
+    db={'units':{},'stairs':{}}
     for c in codes:
         if c.startswith('m'):
             vals=dict(re.findall(r'^(\w+) = (.*?);',script(c),re.M))
@@ -270,8 +270,15 @@ def generate():
             label=re.search(r'showMsgBox\("([^"]+)"',script(c))[1]
             bp('Items/BP_'+c,c,[node(*a) for a in effects[c]]+[node('NotifyPickup',c,loc('XX_ITEM_'+c,label)),node('Remove')])
     write('Data/General/Enemy.json',monsters)
-    fly=script('wfly')
-    db['landings']={}
+    # Keep the template's onOverlap graph and player check on the parent.
+    # All four Flash stair symbols use the native MOTA transfer and recording path.
+    for code,direction in [('f1','Down'),('f2','Up'),('f38','Down'),('f39','Up')]:
+        write(f'Data/Blueprints/XX2/Events/BP_Stair_{code}.json',dict(type='blueprint',
+            parent='Data.Blueprints.Teleportations.BP_'+direction+'stair',graph=Graph().graph(),
+            attrs=dict(texturePath=f'/Game/Assets/Characters/XX2/{code}.png',
+                       defaultRect=[[0,0,32,32]],collisionEnabled=False,animatable=False,
+                       stairSE='/Game/Assets/Sounds/XX2/3914.mp3')))
+    originals=read_tower()
     db['rebuild']={}
     db['spawn']={'Down':'Events/BP_Stair_f1','Up':'Events/BP_Stair_f2','Elder17':'Events/BP_M17_6_1_h7','Elder25':'Events/BP_Elder25'}
     bp('Events/BP_Elder25','h2',npc('h2',25,5,3))
@@ -294,18 +301,12 @@ def generate():
         db['rebuild'][key]=changes
     for key,cells in maps.items():
         f=int(key[1:])
-        db['landings'][key]=[]
-        for i in range(2 if f in SPLIT else 1):
-            suffix='['+str(f-1)+']'+('['+str(i)+']' if f in SPLIT else '')
-            def landing(char):
-                return [int(re.search(re.escape('m'+char+axis+suffix)+r' = (\d+);',fly)[1])-1 for axis in 'xy']
-            db['landings'][key].append({'up':landing('u'),'down':landing('d')})
         assert len(cells)==121
         name='主塔 '+str(f)+' 层'
         m=read('Tools/Import/MapBase.json');m.update(width=11,height=11,actors={'floor':[],'default':[]},layers={},mapName=loc('XX_'+key,name),layerOrder=['floor','default'],ambientLight=[255]*4,BPClassVarChanged={},bgm='/Game/Assets/Musics/'+('3680' if f==1 else '3681')+'.mp3')
         def empty():return [[None]*11 for _ in range(11)]
         for layer in m['layerOrder']:m['layers'][layer]=dict(layerName=layer,layerTileset='XX2',tiles=empty(),autoTiles=empty(),actors=[])
-        db['stairs'][key]=[];db['floors'][key]=f
+        db['stairs'][key]=[]
         for pos,c in enumerate(cells):
             x,y=pos%11,pos//11
             m['layers']['floor']['tiles'][y][x]=ground.index(c) if c in ground else 0
@@ -323,16 +324,20 @@ def generate():
                 bpname='Events/BP_DragonPath'
                 bp(bpname,c,[node('EnterTile',x,y)])
             elif path:bpname=path+'/BP_'+c
+            elif c in ('f1','f2','f38','f39'):
+                up=c in ('f2','f39')
+                side=2 if f in SPLIT and originals[key+'_1'][pos]==c else 1
+                target='M'+str(f+(1 if up else -1))
+                # Legacy saves only identified visited areas, not every staircase.
+                other=originals.get(target+'_1')
+                targetSide=2 if other and other[pos] in ('f1','f2','f38','f39') else 1
+                db['stairs'][key].append(dict(x=x,y=y,target=target,up=up,side=side,targetSide=targetSide,tag=tag))
+                bpname='Events/BP_Stair_'+c
             else:
                 bpname='Events/BP_'+tag
                 if c.startswith('h'):cmd=npc(c,f,x+1,y+1)
                 elif c=='f5':cmd=[node('EnterTile',x,y)]+dialog(c,f,x+1,y+1)+[node('Remove')]
-                else:
-                    up=c in ['f2','f39']
-                    target='M'+str(f+(1 if up else -1))
-                    db['stairs'][key].append(dict(x=x,y=y,target=target,up=up,tag=tag))
-                    bpname='Events/BP_Stair_'+c
-                    cmd=[node('Travel',1 if up else -1)]
+                else:raise ValueError(tag)
                 bp(bpname,c,cmd)
             m['actors']['default'].append(dict(bp='Data.Blueprints.XX2.'+bpname.replace('/','.'),tag=tag,position=[x,y]))
         write(f'Data/Maps/{key}.json',m)
@@ -347,7 +352,7 @@ def workbook():
             if row[0].value=='QUICK_SAVE':row[2].value='数据 {slot} 保存成功！'
             row[1].value=row[2].value
         sh.cell(1,2).value='zh_CN';sh.cell(1,3).value='zh_ZHIE'
-    words.update(zh_ZHIE='臸娥语',XX_BRANCH1='路线一',XX_BRANCH2='路线二')
+    words.update(zh_ZHIE='臸娥语')
     sh=wb.create_sheet('XX2');sh.append(['ID','zh_CN','zh_ZHIE'])
     for k,v in sorted(words.items()):
         alt=v

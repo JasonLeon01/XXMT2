@@ -145,19 +145,6 @@ function Tower.Lava()
     current._playerHUD:refresh()
     current.tower:burn(cell)
 end
-function Tower.Travel(step)
-    local current = scene()
-    local cell = owner():getMapCell()
-    local floor = assert(tonumber((assert(current.inst:getCurrentMapPath()):match("M(%d+)"))))
-    if floor + step > 25 or floor + step < 1 then
-        current.tower:notice("{XX_END}")
-        return
-    end
-    local actions = require("Source.XX2.Actions")
-    actions.Sound(3914)
-    current.xxDestination = { map = "M" .. (floor + step) .. ".json", x = cell.x, y = cell.y }
-    current.player:setMoveEnabled(false)
-end
 function Tower.Say(speaker, text, face)
     local current = scene()
     return current.tower:message(speaker, text, face)

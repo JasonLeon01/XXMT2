@@ -8,7 +8,6 @@ MessageBox={type="function",parameters={"text",text="string",},["return"]={"resu
 NotifyPickup={type="function",parameters={"itemID","text",itemID="string",text="string",},["return"]={}, ExecSplit={"default",default="nil"}},
 Ask={type="function",parameters={"text",text="string",},["return"]={"result",result={"Engine","AsyncOperation"}},Latent=true,LatentStates={"Continue","Cancel",Continue={true},Cancel={false}}},
 Prize={type="function",parameters={"key",key="string",},["return"]={}, ExecSplit={"default",default="nil"}},
-Travel={type="function",parameters={"step",step="int",},["return"]={}, ExecSplit={"default",default="nil"}},
 Clear={type="function",parameters={"status",status="string",},["return"]={}, ExecSplit={"default",default="nil"}},
 GuardsCleared={type="function",parameters={},["return"]={"result",result="int"},ExecSplit={"Yes","No",Yes={0},No={1}}},
 LevelAtLeast={type="function",parameters={"level",level="int",},["return"]={"result",result="int"},ExecSplit={"Yes","No",Yes={0},No={1}}},
