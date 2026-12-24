@@ -19,36 +19,42 @@
 
 --- Runtime variables for the current run. Map tags also index one-time events.
 ---@class Source.XX2.Progress: table<string, Source.GameInstance.RecordValue>
----@field maxtired integer
----@field hpSold? boolean
----@field princess? boolean
----@field converter? boolean
----@field princessHP integer
----@field blade? integer
----@field guard? integer
----@field drain? boolean
----@field crimson? boolean
----@field crystal? boolean
----@field pendingAwards string[]
----@field criatk       integer
----@field cridef       integer
----@field charge       integer
----@field maxcharge    integer
----@field ki           integer
----@field door         integer
----@field regen        integer
----@field seedtimes    integer
----@field addseed      integer
----@field kills        integer
----@field achievements table<string, boolean>
----@field book?        boolean
----@field equipped?    boolean
----@field shield?      boolean
----@field weak?        boolean
----@field poison?      boolean
----@field weakAtk?     integer
----@field weakDef?     integer
----@field blueSold?    boolean
+---@field gemPickaxe?        boolean
+---@field dragonDead?        boolean
+---@field dragonTransformed? boolean
+---@field swordCharm?        boolean
+---@field mageDead?          boolean
+---@field kingDead?          boolean
+---@field maxtired           integer
+---@field hpSold?            boolean
+---@field princess?          boolean
+---@field converter?         boolean
+---@field princessHP         integer
+---@field blade?             integer
+---@field guard?             integer
+---@field drain?             boolean
+---@field crimson?           boolean
+---@field crystal?           boolean
+---@field pendingAwards      string[]
+---@field criatk             integer
+---@field cridef             integer
+---@field charge             integer
+---@field maxcharge          integer
+---@field ki                 integer
+---@field door               integer
+---@field regen              integer
+---@field seedtimes          integer
+---@field addseed            integer
+---@field kills              integer
+---@field achievements       table<string, boolean>
+---@field book?              boolean
+---@field equipped?          boolean
+---@field shield?            boolean
+---@field weak?              boolean
+---@field poison?            boolean
+---@field weakAtk?           integer
+---@field weakDef?           integer
+---@field blueSold?          boolean
 
 ---@class Source.GameInstance.GameInstance: Source.MapGameInstance
 ---@field EnableShopRecord    boolean                                                                                          Defaults to true. Disabling stops new records and the shop-list shortcut without clearing saved records.

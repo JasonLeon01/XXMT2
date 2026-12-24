@@ -26,4 +26,4 @@ M25: 121 cells, 14 actors, 1 terrain component(s)
 69 stair origins and destinations verified.
 M1 return: 121 cells verified against h9.
 M25 return: 121 cells verified against m42.
-25 maps / 3025 cells / 27 initial enemy records and return boss verified against the SWF export.
+25 maps / 3025 cells / 27 initial enemy records, return boss and golden dragon verified against the SWF export.

@@ -159,7 +159,7 @@ function Scene:updatePrincess(dt)
     if not self.companion then
         local actor = assert(Data.GenActorFromClassPath("Data.Blueprints.XX2.Events.BP_Princess", "XX2_Companion"))
         actor:setMapPosition(sf.Vector2f.new(hero.x, hero.y))
-        map:spawnActor(actor, "floor")
+        map:spawnActor(actor, self.inst:getCurrentMapPath() == "M1.json" and "gledi" or "floor")
         self.companion = { actor = actor, hero = hero, target = hero, x = hero.x, y = hero.y, elapsed = 1, row = 0 }
     end
     local f = self.companion
@@ -393,7 +393,7 @@ function Scene:requestFloorStep(teleporter, step)
     if here == "M24.json" and step == 1 and not self.inst:getVariable("mageDead") then
         return self._maps:requestMapTransfer(teleporter, "M25.json", teleporter:getTeleportPosition(), true)
     end
-    if here == "M2.json" and step == -1 and self.inst:getVariable("princess") and not self.inst:getVariable("kingDead") then
+    if here == "M2.json" and step == -1 and self.inst:getVariable("mageDead") and not self.inst:getVariable("kingDead") then
         return self._maps:requestMapTransfer(teleporter, "M1.json", teleporter:getTeleportPosition(), true)
     end
     return self._maps:requestFloorStep(teleporter, step)

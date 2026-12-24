@@ -80,7 +80,8 @@ def read_tower():
          if re.match(r'^m[0-9_]+ = ',line)]
     return {screen(l.split(' ')[0]):l.split('"')[1].strip('$').split('$') for l in raw}
 SPLIT={6,7,8,9,21,22,23}
-DRAGON={f'w{i}' for i in range(6,14)}
+GOLD_PARTS={f'w{i}' for i in range(37,45)}
+DRAGON={f'w{i}' for i in range(6,14)} | GOLD_PARTS
 def join_routes():
     # Each pair occupies disjoint 4-connected components of the same physical floor.
     original=read_tower()
@@ -97,7 +98,7 @@ maps=join_routes()
 # The princess and the demon replace the first and top floors in the same save.
 returns={key:re.search(r'_root\.'+key.lower()+r' = "([^"]+)"',script(c))[1].strip('$').split('$')
          for key,c in [('M1','h9'),('M25','m42')]}
-codes=sorted(set().union(*maps.values(),*returns.values()))
+codes=sorted(set().union(*maps.values(),*returns.values(),GOLD_PARTS,{'i14','i16','m71'}))
 syms={v:int(i) for i,v in csv.reader((root/'symbolClass/symbols.csv').open(),delimiter=';')}
 source=(root/'scripts/frame_131/DoAction.as').read_text()
 def lines(s,k,face,name=None):
@@ -148,18 +149,20 @@ def dragon_elder():
     once=[node('SetFlag','dragonElder')]
     moved=once+speech(strong,'strong')+[node('Place','Elder17',6,0),node('Remove')]
     return [node('Flag','dragonElder'),dict(yes=speech(again,'again'),no=[
-        node('Flag','dragonDead'),dict(yes=once+speech(dead,'dead'),no=[
+        node('DragonReady'),dict(no=once+speech(dead,'dead'),yes=[
             node('LevelAtLeast',26),dict(yes=moved,no=speech(weak,'weak'))])])]
 def defeat(c):
     if c=='m2':return [node('SetFlag','dragonDead'),node('ClearDragon')]
+    if c=='m71':return [node('SetFlag','dragonDead'),node('ClearDragon'),node('DragonTiles','loot'),node('Prize','n31')]
     if c=='m24':return [node('SetFlag','mageDead'),node('Place','Down',5,3)]
     if c=='m42':return lines(script(c),'returnKing','m42')+[node('SetFlag','kingDead'),node('Place','Up',5,0),node('Rebuild','M25')]
     return []
 def npc(c,f,x,y):
-    if c=='h9':return [node('SetFlag','princess'),node('Rebuild','M1')]+dialog(c,f,x,y)+[node('Remove')]
+    if c=='h9':return [node('JoinPrincess')]+dialog(c,f,x,y)+[node('Remove')]
     if c=='h2' and f==25:
         once=[node('SetFlag','converter')]+dialog(c,f,x,y)+[node('Place','Elder25',4,1),node('Remove')]
-        return [node('Flag','converter'),dict(no=once,yes=dialog(c,f,x,y,True))]
+        repeat=dialog(c,f,x,y,True)
+        return [node('Flag','princess'),dict(no=repeat,yes=[node('Flag','converter'),dict(no=once,yes=repeat)])]
     if c=='h3' and f==13:
         return [node('Flag','keySeller'),dict(yes=[node('Shop','keys')],no=[node('SetFlag','keySeller')]+dialog(c,f,x,y))]
     if c=='h8' and f==16:return [node('Flag','hpSold'),dict(yes=dialog(c,f,x,y,True),no=[node('Shop','heal')])]
@@ -179,6 +182,45 @@ def npc(c,f,x,y):
         once.extend(dialog(c,f,x,y))
         return [node('Flag',flag),dict(no=once,yes=[node('Shop','door')] if f==2 else dialog(c,f,x,y,True))]
     return dialog(c,f,x,y)
+def dragon_event():
+    return script('f5').split('mapkey == "m_17_3_6"')[1].split('else if(mapkey')[0]
+
+def dragon_tiles():
+    # Original grid coordinates are one-based. Move the whole 3x3 sprite,
+    # including the battle tile, then use the death script's relative drops.
+    gold=[(code,int(x)-1,int(y)-1) for code,x,y in re.findall(r'8chgrid-(\w+)-(\d+)-(\d+)',dragon_event())]
+    loot=[(re.search(r'changeme = "(\w+)"',script('m71'))[1],2,4)]
+    for code,dx,dy in re.findall(r'chgrid\("(\w+)",idx([ +\-0-9]*),idy([ +\-0-9]*)\)',script('m71')):
+        loot.append((code,2+int(dx.replace(' ','') or '0'),4+int(dy.replace(' ','') or '0')))
+    result={}
+    for phase,items in [('gold',gold),('loot',loot)]:
+        assert len(items)==9 and {(x,y) for _,x,y in items}=={(x,y) for x in range(1,4) for y in range(2,5)}
+        result[phase]=[]
+        for code,x,y in items:
+            folder={'i':'Items','m':'Enemies','w':'Events'}[code[0]]
+            result[phase].append([x,y,f'{folder}/BP_{code}',f'M17_{x+1}_{y+1}_{code}'])
+    return result
+
+def entrance_layers(m,ground):
+    # Keep the player and switch on permanent layers. The two layouts include
+    # their own terrain and actors. Both remain visible in the editor by default.
+    import copy
+    normal,blank=m['layers']['floor'],m['layers']['default']
+    normal['layerName']='normal'
+    actors=m['actors']['default']
+    m['layerOrder']=['floor','normal','gledi','default']
+    m['layers']={name:dict(copy.deepcopy(blank),layerName=name) for name in m['layerOrder']}
+    m['layers']['normal']=normal
+    m['actors']={'floor':[dict(bp='Data.Blueprints.XX2.Events.BP_Entrance',tag='M1_Switch',position=[0,0])],
+                 'normal':actors,'gledi':[],'default':[]}
+    for i,code in enumerate(returns['M1']):
+        x,y=i%11,i//11
+        m['layers']['gledi']['tiles'][y][x]=ground.index(code) if code in ground else 0
+        if code in ground:continue
+        bpname={'f5':'Events.BP_Return','m42':'Enemies.BP_m42'}.get(code,'Items.BP_'+code)
+        m['actors']['gledi'].append(dict(bp='Data.Blueprints.XX2.'+bpname,
+            tag=f'M1_return_{x+1}_{y+1}_{code}',position=[x,y]))
+
 def generate_doors():
     # Ludork plays the active frames left to right and removes the actor at the end.
     # Frame 7 of each Flash door is the empty frame that switches the tile to f3.
@@ -262,6 +304,7 @@ def generate():
             bp('Enemies/BP_'+c,c,after,'Source.MapActors.Enemy',event='onDefeat' if after else 'onCollision',ID=c)
         elif c.startswith('i'):
             effects={'i1':[('Give','KEY_Y',1)],'i2':[('Give','KEY_B',1)],'i3':[('Give','KEY_R',1)],'i4':[('Add','ATK',2)],'i5':[('Add','DEF',2)],'i6':[('Add','maxcharge',-1)],'i7':[('Add','HP',150)],'i8':[('Add','HP',400)],'i9':[('Clear','weak')],'i10':[('Clear','poison')],'i11':[('Add','GOLD',200)],'i18':[('Add','LEVEL',1),('Add','HP',400),('Add','ATK',5),('Add','DEF',5)],'i24':[('Add','EXP',5)],'i35':[('Add','ATK',5),('Add','criatk',6),('SetFlag','book'),('Prize','n26')],'i41':[('Add','regen',2)]}
+            effects.update(i14=[('SetFlag','gemPickaxe'),('Prize','n13')],i16=[('SetFlag','swordCharm'),('Prize','n4')])
             effects.update(i12=[('Give','KEY_Y',1),('Give','KEY_B',1),('Give','KEY_R',1)],i42=[('Add','maxtired',2)])
             for book,flag in [('i30','shield'),('i31','crystal'),('i36','drain'),('i37','crimson')]:
                 guard=book in ('i30','i31')
@@ -280,23 +323,33 @@ def generate():
                        stairSE='/Game/Assets/Sounds/XX2/3914.mp3')))
     originals=read_tower()
     db['rebuild']={}
+    db['dragon']=dragon_tiles()
+    for code in sorted(GOLD_PARTS):bp('Events/BP_'+code,code,[])
+    switch=Graph()
+    toggle='GlobalFunctions.GameMap.SetLayerVisible'
+    switch.chain([node('Flag','mageDead'),dict(
+        yes=[node(toggle,'normal',False),node(toggle,'gledi',True)],
+        no=[node(toggle,'gledi',False),node(toggle,'normal',True)])])
+    write('Data/Blueprints/XX2/Events/BP_Entrance.json',dict(type='blueprint',parent='Engine.Actor',
+        attrs=dict(collisionEnabled=False,animatable=False),graph=switch.graph('onCreate')))
     db['spawn']={'Down':'Events/BP_Stair_f1','Up':'Events/BP_Stair_f2','Elder17':'Events/BP_M17_6_1_h7','Elder25':'Events/BP_Elder25'}
     bp('Events/BP_Elder25','h2',npc('h2',25,5,3))
     bp('Events/BP_Exit','f7',[node('MessageBox',loc('XX_END','主塔已完成。魔法阵通往魔塔，本次复刻到此为止。'))])
     s=script('f5').split('else if(_root.triggerEvent("mapevent",1))')[1].split('else if(mapkey')[0]
     bp('Events/BP_Return','f5',[node('EnterTile',5,9)]+lines(s,'returnStart','m42')+[node('Remove')])
     for key,cells in returns.items():
+        if key=='M1':continue
         assert len(cells)==121
         changes=dict(remove=[],tiles=[],add=[])
         # Persist only the story changes. Reuse the same map ID and visited floor.
         for i,(before,after) in enumerate(zip(maps[key],cells)):
             x,y=i%11,i//11
-            if before==after and (key=='M25' or before in ground):continue
+            if before==after:continue
             if before not in ground:changes['remove'].append(f'{key}_{x+1}_{y+1}_{before}')
             if before in ground or after in ground:changes['tiles'].append([x,y,ground.index(after) if after in ground else 0])
             if after not in ground:
                 if after=='f1':continue # spawned when the mage died
-                dest={'h2':'Events/BP_Elder25','f5':'Events/BP_Return','f7':'Events/BP_Exit','d5':'Doors/BP_d5','m42':'Enemies/BP_m42'}.get(after,'Items/BP_'+after)
+                dest={'h2':'Events/BP_Elder25','f7':'Events/BP_Exit','d5':'Doors/BP_d5'}[after]
                 changes['add'].append([x,y,dest,f'{key}_return_{x+1}_{y+1}_{after}'])
         db['rebuild'][key]=changes
     for key,cells in maps.items():
@@ -320,9 +373,11 @@ def generate():
                 bpname='Events/BP_Lava'
                 bp(bpname,c,[node('Lava')])
             elif c=='f5' and f==17:
-                # The dragon transformation requires an item from a different tower.
                 bpname='Events/BP_DragonPath'
-                bp(bpname,c,[node('EnterTile',x,y)])
+                message=lines(dragon_event(),'goldDragon','m2')
+                transform=[node('Clear','gemPickaxe'),node('SetFlag','dragonTransformed')]+message+[node('DragonTiles','gold')]
+                bp(bpname,c,[node('EnterTile',x,y),node('Flag','gemPickaxe'),dict(no=[],yes=[
+                    node('DragonReady'),dict(no=[],yes=transform)])])
             elif path:bpname=path+'/BP_'+c
             elif c in ('f1','f2','f38','f39'):
                 up=c in ('f2','f39')
@@ -340,6 +395,7 @@ def generate():
                 else:raise ValueError(tag)
                 bp(bpname,c,cmd)
             m['actors']['default'].append(dict(bp='Data.Blueprints.XX2.'+bpname.replace('/','.'),tag=tag,position=[x,y]))
+        if key=='M1':entrance_layers(m,ground)
         write(f'Data/Maps/{key}.json',m)
     write('Data/Maps/_info.json',dict(order=list(maps)))
     P('Scripts/Source/Configs/RegionDict.lua').write_text('return { Mota = '+lua(list(maps))+' }\n')

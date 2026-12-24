@@ -19,22 +19,10 @@
       "onCollision": {
         "nodes": [
           {
-            "nodeFunction": "GlobalFunctions.Tower.SetFlag",
-            "params": [
-              "princess"
-            ],
+            "nodeFunction": "GlobalFunctions.Tower.JoinPrincess",
+            "params": [],
             "pos": [
               0,
-              0
-            ]
-          },
-          {
-            "nodeFunction": "GlobalFunctions.Tower.Rebuild",
-            "params": [
-              "M1"
-            ],
-            "pos": [
-              480,
               0
             ]
           },
@@ -46,7 +34,7 @@
               "hero"
             ],
             "pos": [
-              960,
+              480,
               0
             ]
           },
@@ -58,7 +46,7 @@
               "h9"
             ],
             "pos": [
-              1440,
+              960,
               0
             ]
           },
@@ -70,7 +58,7 @@
               "hero"
             ],
             "pos": [
-              1920,
+              1440,
               0
             ]
           },
@@ -82,7 +70,7 @@
               "h9"
             ],
             "pos": [
-              2400,
+              1920,
               0
             ]
           },
@@ -92,7 +80,7 @@
               "n14"
             ],
             "pos": [
-              2880,
+              2400,
               0
             ]
           },
@@ -102,7 +90,7 @@
               "{XX_m_25_6_10_4}"
             ],
             "pos": [
-              3360,
+              2880,
               0
             ]
           },
@@ -110,7 +98,7 @@
             "nodeFunction": "GlobalFunctions.Tower.Remove",
             "params": [],
             "pos": [
-              3840,
+              3360,
               0
             ]
           }
@@ -164,13 +152,6 @@
             "leftOutPin": 0,
             "rightInPin": 0,
             "linkType": "Exec"
-          },
-          {
-            "left": 7,
-            "right": 8,
-            "leftOutPin": 0,
-            "rightInPin": 0,
-            "linkType": "Exec"
           }
         ]
       }
@@ -197,11 +178,7 @@
       "    if not Runtime.Step() then",
       "        return",
       "    end",
-      "    Tower.SetFlag(\"princess\")",
-      "    if not Runtime.Step() then",
-      "        return",
-      "    end",
-      "    Tower.Rebuild(\"M1\")",
+      "    Tower.JoinPrincess()",
       "    if not Runtime.Step() then",
       "        return",
       "    end",

@@ -171,6 +171,15 @@ end
 function GameInstance:restoreFromData(data)
     MapGameInstance.restoreFromData(self, data)
     local v = self:getVariables()
+    -- Pre-layer saves carry a full M1 replacement. The authored layer uses
+    -- those same actor tags, so keep the destruction history and dynamic stair.
+    local added = self._cachedAddedActors["M1.json"]
+    if v.mageDead and added then
+        for i = #added, 1, -1 do
+            if added[i].tag:match("^M1_return_") then table.remove(added, i) end
+        end
+        self:getTerrainDestructions("M1.json").floor = nil
+    end
     v.maxtired = v.maxtired or 20
     self:getPlayer().xx = v
     self._cachedNewItem = normaliseObtainedItems(data.obtainedItems)

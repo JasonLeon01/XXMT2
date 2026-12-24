@@ -41,46 +41,10 @@
             ]
           },
           {
-            "nodeFunction": "GlobalFunctions.Tower.Flag",
-            "params": [
-              "dragonDead"
-            ],
+            "nodeFunction": "GlobalFunctions.Tower.DragonReady",
+            "params": [],
             "pos": [
               480,
-              320
-            ]
-          },
-          {
-            "nodeFunction": "GlobalFunctions.Tower.SetFlag",
-            "params": [
-              "dragonElder"
-            ],
-            "pos": [
-              960,
-              320
-            ]
-          },
-          {
-            "nodeFunction": "GlobalFunctions.Tower.Say",
-            "params": [
-              "{XX_dragon_dead_0_Name}",
-              "{XX_dragon_dead_0}",
-              "h7"
-            ],
-            "pos": [
-              1440,
-              320
-            ]
-          },
-          {
-            "nodeFunction": "GlobalFunctions.Tower.Say",
-            "params": [
-              "{XX_dragon_dead_1_Name}",
-              "{XX_dragon_dead_1}",
-              "h7"
-            ],
-            "pos": [
-              1920,
               320
             ]
           },
@@ -91,7 +55,7 @@
             ],
             "pos": [
               960,
-              640
+              320
             ]
           },
           {
@@ -101,7 +65,7 @@
             ],
             "pos": [
               1440,
-              640
+              320
             ]
           },
           {
@@ -113,7 +77,7 @@
             ],
             "pos": [
               1920,
-              640
+              320
             ]
           },
           {
@@ -125,7 +89,7 @@
             ],
             "pos": [
               2400,
-              640
+              320
             ]
           },
           {
@@ -137,7 +101,7 @@
             ],
             "pos": [
               2880,
-              640
+              320
             ]
           },
           {
@@ -149,7 +113,7 @@
             ],
             "pos": [
               3360,
-              640
+              320
             ]
           },
           {
@@ -157,7 +121,7 @@
             "params": [],
             "pos": [
               3840,
-              640
+              320
             ]
           },
           {
@@ -169,7 +133,7 @@
             ],
             "pos": [
               1440,
-              960
+              640
             ]
           },
           {
@@ -181,7 +145,7 @@
             ],
             "pos": [
               1920,
-              960
+              640
             ]
           },
           {
@@ -193,7 +157,41 @@
             ],
             "pos": [
               2400,
-              960
+              640
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.SetFlag",
+            "params": [
+              "dragonElder"
+            ],
+            "pos": [
+              960,
+              640
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_dragon_dead_0_Name}",
+              "{XX_dragon_dead_0}",
+              "h7"
+            ],
+            "pos": [
+              1440,
+              640
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_dragon_dead_1_Name}",
+              "{XX_dragon_dead_1}",
+              "h7"
+            ],
+            "pos": [
+              1920,
+              640
             ]
           }
         ],
@@ -234,9 +232,9 @@
             "linkType": "Exec"
           },
           {
-            "left": 2,
+            "left": 5,
             "right": 6,
-            "leftOutPin": 1,
+            "leftOutPin": 0,
             "rightInPin": 0,
             "linkType": "Exec"
           },
@@ -262,9 +260,9 @@
             "linkType": "Exec"
           },
           {
-            "left": 9,
+            "left": 3,
             "right": 10,
-            "leftOutPin": 0,
+            "leftOutPin": 1,
             "rightInPin": 0,
             "linkType": "Exec"
           },
@@ -283,7 +281,7 @@
             "linkType": "Exec"
           },
           {
-            "left": 6,
+            "left": 2,
             "right": 13,
             "leftOutPin": 1,
             "rightInPin": 0,
@@ -338,24 +336,8 @@
       "        if not Runtime.Step() then",
       "            return",
       "        end",
-      "        local result3 = Tower.Flag(\"dragonDead\")",
+      "        local result3 = Tower.DragonReady()",
       "        if result3 == 0 then",
-      "            if not Runtime.Step() then",
-      "                return",
-      "            end",
-      "            Tower.SetFlag(\"dragonElder\")",
-      "            if not Runtime.Step() then",
-      "                return",
-      "            end",
-      "            Runtime.Watch(Tower.Say(\"{XX_dragon_dead_0_Name}\", \"{XX_dragon_dead_0}\", \"h7\"), function(state)",
-      "                if state == true then",
-      "                    if not Runtime.Step() then",
-      "                        return",
-      "                    end",
-      "                    Runtime.Watch(Tower.Say(\"{XX_dragon_dead_1_Name}\", \"{XX_dragon_dead_1}\", \"h7\"), function() end)",
-      "                end",
-      "            end)",
-      "        elseif result3 == 1 then",
       "            if not Runtime.Step() then",
       "                return",
       "            end",
@@ -414,6 +396,22 @@
       "                    end",
       "                end)",
       "            end",
+      "        elseif result3 == 1 then",
+      "            if not Runtime.Step() then",
+      "                return",
+      "            end",
+      "            Tower.SetFlag(\"dragonElder\")",
+      "            if not Runtime.Step() then",
+      "                return",
+      "            end",
+      "            Runtime.Watch(Tower.Say(\"{XX_dragon_dead_0_Name}\", \"{XX_dragon_dead_0}\", \"h7\"), function(state)",
+      "                if state == true then",
+      "                    if not Runtime.Step() then",
+      "                        return",
+      "                    end",
+      "                    Runtime.Watch(Tower.Say(\"{XX_dragon_dead_1_Name}\", \"{XX_dragon_dead_1}\", \"h7\"), function() end)",
+      "                end",
+      "            end)",
       "        end",
       "    end",
       "end",

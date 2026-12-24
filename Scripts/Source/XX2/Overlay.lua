@@ -6,11 +6,23 @@ local Locale = require("Source.Locale.Core")
 local Actions = require("Source.XX2.Actions")
 ---@class Source.XX2.Overlay: Internal.UIBase.UiController
 local Controller = {}
+local TowerFlight = require("Source.Configs.TowerFlight")
 local Skills = require("Source.XX2.Skills")
 local K = sf.Keyboard.Key
 local Input = Engine.Input
 local pages = {
-    "Npc", "Self", "Tip", "Door", "Blade", "Guard", "Trophy", "Help", "Choice", "Transfer", "Combat", "Death",
+    "Npc",
+    "Self",
+    "Tip",
+    "Door",
+    "Blade",
+    "Guard",
+    "Trophy",
+    "Help",
+    "Choice",
+    "Transfer",
+    "Combat",
+    "Death",
 }
 local function loc(key)
     return Locale.GetContent("XX_" .. key)
@@ -269,7 +281,7 @@ function Controller:open(mode, back)
     local v = self.model.inst:getVariables()
     local p = self.model.player
     if mode == "Transfer" then
-        if not v.converter then
+        if not v.converter or not v.princess then
             Actions.Sound(3919)
             return
         end
@@ -332,14 +344,13 @@ function Controller:open(mode, back)
             if v.shield or v.crystal then rows[#rows+1]=loc("H") end
         end
         if v.converter then
-            rows[#rows + 1] = gamepad and loc("TRANSFER_PAD") or touch and loc("TRANSFER_TOUCH")
-                or loc("TRANSFER")
+            rows[#rows + 1] = gamepad and loc("TRANSFER_PAD") or touch and loc("TRANSFER_TOUCH") or loc("TRANSFER")
         end
         for i = 0, 13 do
             self:setText("HelpLine" .. i, rows[i + 1] or "")
         end
         local keys = gamepad and { "X", "Y", "LB", "RB" } or { "D", "F", "V", "T" }
-        local flight = p:hasItem("Teleport")
+        local flight = p:hasItem("Teleport") and TowerFlight.CanDepart(self.model.inst)
         local available = { p:hasItem("EnemyBook"), flight, flight and #self.model.inst:getShops() > 0, v.door > 0 }
         local i = 0
         for label in loc("SHORTCUTS"):gmatch("[^|]+") do

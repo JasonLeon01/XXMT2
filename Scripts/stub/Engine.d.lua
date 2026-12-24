@@ -1371,8 +1371,9 @@ function Actor:addChild(child) end
 function Actor:removeChild(child) end
 ---@return boolean visible
 function Actor:getVisible() end
---- Whether this Actor and every parent are visible. Hidden Actors keep
---- updating, but do not render or participate in map interactions.
+--- Check this Actor and each ancestor, including their map layers.
+--- An Actor's own visibility flag does not pause updates. Hiding its
+--- map layer suspends map updates as well as drawing and interaction.
 ---@return boolean
 function Actor:isVisibleInHierarchy() end
 ---@param visible          boolean

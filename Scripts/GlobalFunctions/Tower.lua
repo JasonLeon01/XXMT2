@@ -82,8 +82,14 @@ function Tower.Place(kind, x, y)
     current:recordAddedActor(actor)
     current:clearFloorMapPreviewCache()
 end
--- The two rewritten floors use ordinary saved terrain and actor changes, so the
--- teleporter, saves and live maps all resolve the same physical floor.
+function Tower.JoinPrincess()
+    local v = state()
+    v.princess = true
+    v.princessHP = 500
+    scene()._playerHUD:refresh()
+end
+
+-- The top floor changes off-screen after the king is defeated.
 function Tower.Rebuild(map)
     local catalog = require("Source.XX2.Catalog")
     local current = scene()
@@ -91,7 +97,10 @@ function Tower.Rebuild(map)
     local change = catalog.rebuild[map]
     local path = map .. ".json"
     for _, tag in ipairs(change.remove) do
-        inst:recordDestroyedActorTag(path, tag)
+        -- Returning immediately after the mage must not remove the princess.
+        if tag ~= "M25_6_10_h9" or inst:getVariable("princess") then
+            inst:recordDestroyedActorTag(path, tag)
+        end
     end
     for _, tile in ipairs(change.tiles) do
         inst:recordTerrainDestruction(path, "floor", sf.Vector2i.new(tile[1], tile[2]), tile[3])
@@ -99,18 +108,47 @@ function Tower.Rebuild(map)
     for _, item in ipairs(change.add) do
         inst:recordAddedActor(path, newActor(item[3], item[4], item[1], item[2]), "default")
     end
-    if map == "M1" then state().princessHP = 500 end
     current:clearFloorMapPreviewCache()
 end
-function Tower.ClearDragon()
+function Tower.DragonReady()
+    local v = state()
+    if v.dragonTransformed or v.dragonDead then return 1 end
+    local map = scene():getGameMap()
+    for _, dragon in ipairs(map:getActorsAt(2, 4)) do
+        if dragon:getMapTag() == "M17_3_5_m2" and not dragon:isDestroyed() then return 0 end
+    end
+    return 1
+end
+
+local function clearDragonTiles(transform)
     local current = scene()
+    local remove = transform and "M17_3_5_m2" or "M17_3_6_f5"
     for _, actor in ipairs(current:getGameMap():getAllActors()) do
         local tag = actor:getMapTag() or ""
-        if tag:match("^M17_%d+_%d+_w%d+$") or tag == "M17_3_6_f5" then
+        if tag:match("^M17_[234]_[345]_w%d+$") or tag == remove then
             current:recordDestroyedActor(actor)
             actor:destroy()
         end
     end
+    current:clearFloorMapPreviewCache()
+end
+function Tower.ClearDragon()
+    clearDragonTiles(false)
+end
+
+function Tower.DragonTiles(phase)
+    local catalog = require("Source.XX2.Catalog")
+    local current = scene()
+    local map = current:getGameMap()
+    if phase == "gold" then clearDragonTiles(true) end
+    map:beginActorBatch()
+    for _, entry in ipairs(catalog.dragon[phase]) do
+        local actor = newActor(entry[3], entry[4], entry[1], entry[2])
+        map:spawnActor(actor, "default", false)
+        current:recordAddedActor(actor)
+    end
+    map:endActorBatch()
+    map:initialiseActorsAndComponents()
     current:clearFloorMapPreviewCache()
 end
 function Tower.Clear(status)

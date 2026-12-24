@@ -21,10 +21,20 @@
           {
             "nodeFunction": "GlobalFunctions.Tower.Flag",
             "params": [
-              "converter"
+              "princess"
             ],
             "pos": [
               0,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Flag",
+            "params": [
+              "converter"
+            ],
+            "pos": [
+              480,
               0
             ]
           },
@@ -36,7 +46,7 @@
               "h2"
             ],
             "pos": [
-              480,
+              960,
               0
             ]
           },
@@ -46,7 +56,7 @@
               "converter"
             ],
             "pos": [
-              480,
+              960,
               320
             ]
           },
@@ -58,7 +68,7 @@
               "h2"
             ],
             "pos": [
-              960,
+              1440,
               320
             ]
           },
@@ -70,7 +80,7 @@
               "hero"
             ],
             "pos": [
-              1440,
+              1920,
               320
             ]
           },
@@ -82,7 +92,7 @@
               "h2"
             ],
             "pos": [
-              1920,
+              2400,
               320
             ]
           },
@@ -94,7 +104,7 @@
               "h2"
             ],
             "pos": [
-              2400,
+              2880,
               320
             ]
           },
@@ -106,7 +116,7 @@
               "hero"
             ],
             "pos": [
-              2880,
+              3360,
               320
             ]
           },
@@ -118,7 +128,7 @@
               "h2"
             ],
             "pos": [
-              3360,
+              3840,
               320
             ]
           },
@@ -130,7 +140,7 @@
               "h9"
             ],
             "pos": [
-              3840,
+              4320,
               320
             ]
           },
@@ -142,7 +152,7 @@
               "h2"
             ],
             "pos": [
-              4320,
+              4800,
               320
             ]
           },
@@ -154,7 +164,7 @@
               "h9"
             ],
             "pos": [
-              4800,
+              5280,
               320
             ]
           },
@@ -166,7 +176,7 @@
               "h2"
             ],
             "pos": [
-              5280,
+              5760,
               320
             ]
           },
@@ -178,7 +188,7 @@
               "hero"
             ],
             "pos": [
-              5760,
+              6240,
               320
             ]
           },
@@ -190,7 +200,7 @@
               "h2"
             ],
             "pos": [
-              6240,
+              6720,
               320
             ]
           },
@@ -200,7 +210,7 @@
               "n17"
             ],
             "pos": [
-              6720,
+              7200,
               320
             ]
           },
@@ -210,7 +220,7 @@
               "{XX_m_25_5_3_12}"
             ],
             "pos": [
-              7200,
+              7680,
               320
             ]
           },
@@ -222,7 +232,7 @@
               1
             ],
             "pos": [
-              7680,
+              8160,
               320
             ]
           },
@@ -230,7 +240,19 @@
             "nodeFunction": "GlobalFunctions.Tower.Remove",
             "params": [],
             "pos": [
-              8160,
+              8640,
+              320
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_m_25_5_3_Again_0_Name}",
+              "{XX_m_25_5_3_Again_0}",
+              "h2"
+            ],
+            "pos": [
+              480,
               320
             ]
           }
@@ -244,16 +266,16 @@
             "linkType": "Exec"
           },
           {
-            "left": 0,
+            "left": 1,
             "right": 2,
-            "leftOutPin": 1,
+            "leftOutPin": 0,
             "rightInPin": 0,
             "linkType": "Exec"
           },
           {
-            "left": 2,
+            "left": 1,
             "right": 3,
-            "leftOutPin": 0,
+            "leftOutPin": 1,
             "rightInPin": 0,
             "linkType": "Exec"
           },
@@ -361,6 +383,20 @@
             "leftOutPin": 0,
             "rightInPin": 0,
             "linkType": "Exec"
+          },
+          {
+            "left": 18,
+            "right": 19,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 0,
+            "right": 20,
+            "leftOutPin": 1,
+            "rightInPin": 0,
+            "linkType": "Exec"
           }
         ]
       }
@@ -387,120 +423,131 @@
       "    if not Runtime.Step() then",
       "        return",
       "    end",
-      "    local result2 = Tower.Flag(\"converter\")",
+      "    local result2 = Tower.Flag(\"princess\")",
       "    if result2 == 0 then",
       "        if not Runtime.Step() then",
       "            return",
       "        end",
-      "        Runtime.Watch(Tower.Say(\"{XX_m_25_5_3_Again_0_Name}\", \"{XX_m_25_5_3_Again_0}\", \"h2\"), function() end)",
+      "        local result3 = Tower.Flag(\"converter\")",
+      "        if result3 == 0 then",
+      "            if not Runtime.Step() then",
+      "                return",
+      "            end",
+      "            Runtime.Watch(Tower.Say(\"{XX_m_25_5_3_Again_0_Name}\", \"{XX_m_25_5_3_Again_0}\", \"h2\"), function() end)",
+      "        elseif result3 == 1 then",
+      "            if not Runtime.Step() then",
+      "                return",
+      "            end",
+      "            Tower.SetFlag(\"converter\")",
+      "            if not Runtime.Step() then",
+      "                return",
+      "            end",
+      "            Runtime.Watch(Tower.Say(\"{XX_m_25_5_3_0_Name}\", \"{XX_m_25_5_3_0}\", \"h2\"), function(state)",
+      "                if state == true then",
+      "                    if not Runtime.Step() then",
+      "                        return",
+      "                    end",
+      "                    Runtime.Watch(Tower.Say(\"{XX_m_25_5_3_1_Name}\", \"{XX_m_25_5_3_1}\", \"hero\"), function(state)",
+      "                        if state == true then",
+      "                            if not Runtime.Step() then",
+      "                                return",
+      "                            end",
+      "                            Runtime.Watch(Tower.Say(\"{XX_m_25_5_3_2_Name}\", \"{XX_m_25_5_3_2}\", \"h2\"), function(state)",
+      "                                if state == true then",
+      "                                    if not Runtime.Step() then",
+      "                                        return",
+      "                                    end",
+      "                                    Runtime.Watch(Tower.Say(\"{XX_m_25_5_3_3_Name}\", \"{XX_m_25_5_3_3}\", \"h2\"), function(state)",
+      "                                        if state == true then",
+      "                                            if not Runtime.Step() then",
+      "                                                return",
+      "                                            end",
+      "                                            Runtime.Watch(Tower.Say(\"{XX_m_25_5_3_4_Name}\", \"{XX_m_25_5_3_4}\", \"hero\"), function(state)",
+      "                                                if state == true then",
+      "                                                    if not Runtime.Step() then",
+      "                                                        return",
+      "                                                    end",
+      "                                                    Runtime.Watch(Tower.Say(\"{XX_m_25_5_3_5_Name}\", \"{XX_m_25_5_3_5}\", \"h2\"), function(state)",
+      "                                                        if state == true then",
+      "                                                            if not Runtime.Step() then",
+      "                                                                return",
+      "                                                            end",
+      "                                                            Runtime.Watch(Tower.Say(\"{XX_m_25_5_3_6_Name}\", \"{XX_m_25_5_3_6}\", \"h9\"), function(state)",
+      "                                                                if state == true then",
+      "                                                                    if not Runtime.Step() then",
+      "                                                                        return",
+      "                                                                    end",
+      "                                                                    Runtime.Watch(Tower.Say(\"{XX_m_25_5_3_7_Name}\", \"{XX_m_25_5_3_7}\", \"h2\"), function(state)",
+      "                                                                        if state == true then",
+      "                                                                            if not Runtime.Step() then",
+      "                                                                                return",
+      "                                                                            end",
+      "                                                                            Runtime.Watch(Tower.Say(\"{XX_m_25_5_3_8_Name}\", \"{XX_m_25_5_3_8}\", \"h9\"), function(state)",
+      "                                                                                if state == true then",
+      "                                                                                    if not Runtime.Step() then",
+      "                                                                                        return",
+      "                                                                                    end",
+      "                                                                                    Runtime.Watch(Tower.Say(\"{XX_m_25_5_3_9_Name}\", \"{XX_m_25_5_3_9}\", \"h2\"), function(state)",
+      "                                                                                        if state == true then",
+      "                                                                                            if not Runtime.Step() then",
+      "                                                                                                return",
+      "                                                                                            end",
+      "                                                                                            Runtime.Watch(Tower.Say(\"{XX_m_25_5_3_10_Name}\", \"{XX_m_25_5_3_10}\", \"hero\"), function(state)",
+      "                                                                                                if state == true then",
+      "                                                                                                    if not Runtime.Step() then",
+      "                                                                                                        return",
+      "                                                                                                    end",
+      "                                                                                                    Runtime.Watch(Tower.Say(\"{XX_m_25_5_3_11_Name}\", \"{XX_m_25_5_3_11}\", \"h2\"), function(state)",
+      "                                                                                                        if state == true then",
+      "                                                                                                            if not Runtime.Step() then",
+      "                                                                                                                return",
+      "                                                                                                            end",
+      "                                                                                                            Tower.Prize(\"n17\")",
+      "                                                                                                            if not Runtime.Step() then",
+      "                                                                                                                return",
+      "                                                                                                            end",
+      "                                                                                                            Runtime.Watch(Tower.MessageBox(\"{XX_m_25_5_3_12}\"), function(state)",
+      "                                                                                                                if state == true then",
+      "                                                                                                                    if not Runtime.Step() then",
+      "                                                                                                                        return",
+      "                                                                                                                    end",
+      "                                                                                                                    Tower.Place(\"Elder25\", 4, 1)",
+      "                                                                                                                    if not Runtime.Step() then",
+      "                                                                                                                        return",
+      "                                                                                                                    end",
+      "                                                                                                                    Tower.Remove()",
+      "                                                                                                                end",
+      "                                                                                                            end)",
+      "                                                                                                        end",
+      "                                                                                                    end)",
+      "                                                                                                end",
+      "                                                                                            end)",
+      "                                                                                        end",
+      "                                                                                    end)",
+      "                                                                                end",
+      "                                                                            end)",
+      "                                                                        end",
+      "                                                                    end)",
+      "                                                                end",
+      "                                                            end)",
+      "                                                        end",
+      "                                                    end)",
+      "                                                end",
+      "                                            end)",
+      "                                        end",
+      "                                    end)",
+      "                                end",
+      "                            end)",
+      "                        end",
+      "                    end)",
+      "                end",
+      "            end)",
+      "        end",
       "    elseif result2 == 1 then",
       "        if not Runtime.Step() then",
       "            return",
       "        end",
-      "        Tower.SetFlag(\"converter\")",
-      "        if not Runtime.Step() then",
-      "            return",
-      "        end",
-      "        Runtime.Watch(Tower.Say(\"{XX_m_25_5_3_0_Name}\", \"{XX_m_25_5_3_0}\", \"h2\"), function(state)",
-      "            if state == true then",
-      "                if not Runtime.Step() then",
-      "                    return",
-      "                end",
-      "                Runtime.Watch(Tower.Say(\"{XX_m_25_5_3_1_Name}\", \"{XX_m_25_5_3_1}\", \"hero\"), function(state)",
-      "                    if state == true then",
-      "                        if not Runtime.Step() then",
-      "                            return",
-      "                        end",
-      "                        Runtime.Watch(Tower.Say(\"{XX_m_25_5_3_2_Name}\", \"{XX_m_25_5_3_2}\", \"h2\"), function(state)",
-      "                            if state == true then",
-      "                                if not Runtime.Step() then",
-      "                                    return",
-      "                                end",
-      "                                Runtime.Watch(Tower.Say(\"{XX_m_25_5_3_3_Name}\", \"{XX_m_25_5_3_3}\", \"h2\"), function(state)",
-      "                                    if state == true then",
-      "                                        if not Runtime.Step() then",
-      "                                            return",
-      "                                        end",
-      "                                        Runtime.Watch(Tower.Say(\"{XX_m_25_5_3_4_Name}\", \"{XX_m_25_5_3_4}\", \"hero\"), function(state)",
-      "                                            if state == true then",
-      "                                                if not Runtime.Step() then",
-      "                                                    return",
-      "                                                end",
-      "                                                Runtime.Watch(Tower.Say(\"{XX_m_25_5_3_5_Name}\", \"{XX_m_25_5_3_5}\", \"h2\"), function(state)",
-      "                                                    if state == true then",
-      "                                                        if not Runtime.Step() then",
-      "                                                            return",
-      "                                                        end",
-      "                                                        Runtime.Watch(Tower.Say(\"{XX_m_25_5_3_6_Name}\", \"{XX_m_25_5_3_6}\", \"h9\"), function(state)",
-      "                                                            if state == true then",
-      "                                                                if not Runtime.Step() then",
-      "                                                                    return",
-      "                                                                end",
-      "                                                                Runtime.Watch(Tower.Say(\"{XX_m_25_5_3_7_Name}\", \"{XX_m_25_5_3_7}\", \"h2\"), function(state)",
-      "                                                                    if state == true then",
-      "                                                                        if not Runtime.Step() then",
-      "                                                                            return",
-      "                                                                        end",
-      "                                                                        Runtime.Watch(Tower.Say(\"{XX_m_25_5_3_8_Name}\", \"{XX_m_25_5_3_8}\", \"h9\"), function(state)",
-      "                                                                            if state == true then",
-      "                                                                                if not Runtime.Step() then",
-      "                                                                                    return",
-      "                                                                                end",
-      "                                                                                Runtime.Watch(Tower.Say(\"{XX_m_25_5_3_9_Name}\", \"{XX_m_25_5_3_9}\", \"h2\"), function(state)",
-      "                                                                                    if state == true then",
-      "                                                                                        if not Runtime.Step() then",
-      "                                                                                            return",
-      "                                                                                        end",
-      "                                                                                        Runtime.Watch(Tower.Say(\"{XX_m_25_5_3_10_Name}\", \"{XX_m_25_5_3_10}\", \"hero\"), function(state)",
-      "                                                                                            if state == true then",
-      "                                                                                                if not Runtime.Step() then",
-      "                                                                                                    return",
-      "                                                                                                end",
-      "                                                                                                Runtime.Watch(Tower.Say(\"{XX_m_25_5_3_11_Name}\", \"{XX_m_25_5_3_11}\", \"h2\"), function(state)",
-      "                                                                                                    if state == true then",
-      "                                                                                                        if not Runtime.Step() then",
-      "                                                                                                            return",
-      "                                                                                                        end",
-      "                                                                                                        Tower.Prize(\"n17\")",
-      "                                                                                                        if not Runtime.Step() then",
-      "                                                                                                            return",
-      "                                                                                                        end",
-      "                                                                                                        Runtime.Watch(Tower.MessageBox(\"{XX_m_25_5_3_12}\"), function(state)",
-      "                                                                                                            if state == true then",
-      "                                                                                                                if not Runtime.Step() then",
-      "                                                                                                                    return",
-      "                                                                                                                end",
-      "                                                                                                                Tower.Place(\"Elder25\", 4, 1)",
-      "                                                                                                                if not Runtime.Step() then",
-      "                                                                                                                    return",
-      "                                                                                                                end",
-      "                                                                                                                Tower.Remove()",
-      "                                                                                                            end",
-      "                                                                                                        end)",
-      "                                                                                                    end",
-      "                                                                                                end)",
-      "                                                                                            end",
-      "                                                                                        end)",
-      "                                                                                    end",
-      "                                                                                end)",
-      "                                                                            end",
-      "                                                                        end)",
-      "                                                                    end",
-      "                                                                end)",
-      "                                                            end",
-      "                                                        end)",
-      "                                                    end",
-      "                                                end)",
-      "                                            end",
-      "                                        end)",
-      "                                    end",
-      "                                end)",
-      "                            end",
-      "                        end)",
-      "                    end",
-      "                end)",
-      "            end",
-      "        end)",
+      "        Runtime.Watch(Tower.Say(\"{XX_m_25_5_3_Again_0_Name}\", \"{XX_m_25_5_3_Again_0}\", \"h2\"), function() end)",
       "    end",
       "end",
       "",

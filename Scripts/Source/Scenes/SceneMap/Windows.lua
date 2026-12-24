@@ -8,6 +8,7 @@ local LazyWindow = require("Internal.UIBase.LazyWindow")
 local GameSystem = require("Source.System")
 local GameInstance = require("Source.GameInstance")
 local Save = require("Source.Save")
+local TowerFlight = require("Source.Configs.TowerFlight")
 local WindowSaveSlot = require("Source.Windows.WindowSaveLoad.Slot")
 local SaveLoadCloseReason = require("Enums.SaveLoadCloseReason")
 
@@ -540,11 +541,8 @@ function Windows:showEnemyBook()
 end
 
 function Windows:showFloorTeleporter()
-    local inst = self._scene.inst
-    local here = inst:getCurrentMapPath()
-    if here == "M25.json" and not inst:getVariable("mageDead")
-        or here == "M1.json" and inst:getVariable("princess") and not inst:getVariable("kingDead") then
-        require("Source.XX2.Actions").Sound(3919)
+    if not TowerFlight.CanDepart(self._scene:getGameInstance()) then
+        GameSystem.PlaySE(GameSystem.GetBuzzerSE())
         return false
     end
     if (not self:canOpenMenu() and not self:canOpenItemOverlay()) or not self._scene:getPlayer():hasItem(Item.Teleport) then
@@ -566,6 +564,10 @@ function Windows:showFloorTeleporter()
 end
 
 function Windows:showShopRecords()
+    if not TowerFlight.CanDepart(self._scene:getGameInstance()) then
+        GameSystem.PlaySE(GameSystem.GetBuzzerSE())
+        return false
+    end
     if not GameInstance.EnableShopRecord or self._remoteShopActor ~= nil
         or (not self:canOpenMenu() and not self:canOpenItemOverlay())
         or not self._scene:getPlayer():hasItem(Item.Teleport) then
@@ -593,7 +595,9 @@ end
 
 function Windows:onShopRecordConfirm(mapPath, tag)
     if not GameInstance.EnableShopRecord or self._remoteShopActor ~= nil
-        or not self._scene:getPlayer():hasItem(Item.Teleport) then
+        or not self._scene:getPlayer():hasItem(Item.Teleport) or not TowerFlight.CanDepart(
+            self._scene:getGameInstance()
+        ) then
         GameSystem.PlaySE(GameSystem.GetBuzzerSE())
         return
     end
@@ -622,17 +626,15 @@ function Windows:onShopRecordConfirm(mapPath, tag)
             return
         end
         self:onShopRecordsClose()
-        Engine.Actor.BlueprintEvent(
-            actor,
-            Engine.Actor,
-            "onCollision",
-            { other = { self._scene:getPlayer() } },
-            function ()
-                if self._remoteShopActor == actor then
-                    releaseRemoteShop(self)
-                end
+        if not TowerFlight.CanDepart(self._scene:getGameInstance()) then
+            releaseRemoteShop(self)
+            return
+        end
+        Engine.Actor.BlueprintEvent(actor, Engine.Actor, "onCollision", { other = { self._scene:getPlayer() } }, function ()
+            if self._remoteShopActor == actor then
+                releaseRemoteShop(self)
             end
-        )
+        end)
     end)
 end
 
@@ -766,6 +768,10 @@ function Windows:onFloorTeleporterClose()
 end
 
 function Windows:onFloorTeleporterConfirm(mapKey, telepoint)
+    if not TowerFlight.CanDepart(self._scene:getGameInstance()) then
+        self:onFloorTeleporterClose()
+        return
+    end
     local targetMap = self._scene:resolveRegionMapPath(mapKey)
     local targetPosition = sf.Vector2i.new(telepoint.x, telepoint.y)
     ---@cast targetPosition sf.Vector2i

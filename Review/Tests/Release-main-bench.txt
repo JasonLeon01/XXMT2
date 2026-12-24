@@ -1,14 +1,13 @@
-INFO:XX2 comparison passed 1568 cases
-INFO:XX2 timing 20 x graph n=200 median=3.7254 p95=4.1454 p99=4.4878 max=4.5287 ms
-INFO:XX2 timing 20 x Lua n=200 median=0.1483 p95=0.1843 p99=0.2507 max=0.3418 ms
-INFO:XX2 timing idle n=120 median=18.6733 p95=18.7103 p99=18.7253 max=18.7526 ms
-INFO:XX2 timing idle scene n=120 median=1.0279 p95=1.2395 p99=1.3057 max=1.3732 ms
+INFO:XX2 comparison passed 1624 cases
+INFO:XX2 timing 20 x graph n=200 median=3.6332 p95=3.9932 p99=4.3474 max=4.4916 ms
+INFO:XX2 timing 20 x Lua n=200 median=0.1449 p95=0.1952 p99=0.2439 max=0.5627 ms
+INFO:XX2 timing idle n=120 median=18.6723 p95=18.6978 p99=18.7181 max=18.7287 ms
+INFO:XX2 timing idle scene n=120 median=0.9062 p95=0.9972 p99=1.0363 max=1.0623 ms
 INFO:XX2 idle forecast calls=0
-INFO:XX2 timing refresh n=120 median=18.0147 p95=18.2825 p99=18.3222 max=18.3347 ms
-INFO:XX2 timing refresh scene n=120 median=7.3600 p95=9.2118 p99=11.8131 max=11.8898 ms
+INFO:XX2 timing refresh n=120 median=17.9399 p95=18.3216 p99=18.3483 max=18.3525 ms
+INFO:XX2 timing refresh scene n=120 median=7.3177 p95=8.8517 p99=11.3697 max=11.7140 ms
 INFO:XX2 refresh forecast calls=2400
-INFO:XX2 timing EnemyBook n=60 median=18.6721 p95=18.7068 p99=18.7753 max=18.7753 ms
-INFO:XX2 timing EnemyBook scene n=60 median=0.9436 p95=1.0693 p99=1.0883 max=1.0883 ms
+INFO:XX2 timing EnemyBook n=60 median=18.6676 p95=18.6988 p99=18.7224 max=18.7224 ms
+INFO:XX2 timing EnemyBook scene n=60 median=0.9343 p95=1.0428 p99=1.1955 max=1.1955 ms
 INFO:XX2 EnemyBook forecast calls=0
 INFO:XX2 benchmark passed
-INFO:Game exited successfully.

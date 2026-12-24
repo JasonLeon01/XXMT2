@@ -27,10 +27,21 @@ def verify():
     for n in range(1,26):
         data = read(f'Data/Maps/M{n}.json')
         assert data['width'] == data['height'] == 11
-        grid = [tilemap[t] for row in data['layers']['floor']['tiles'] for t in row]
+        terrain,objects=('normal','normal') if n==1 else ('floor','default')
+        if n==1:
+            assert data['layerOrder']==['floor','normal','gledi','default']
+            assert all(layer.get('visible', True) for layer in data['layers'].values())
+            switch,=data['actors']['floor']
+            control=read(switch['bp'].replace('.','/')+'.json')
+            assert not control['attrs'].get('texturePath') and not control['attrs']['collisionEnabled']
+            nodes=control['graph']['nodeGraph']['onCreate']['nodes']
+            assert nodes[0]['params']==['mageDead']
+            assert [node['params'] for node in nodes[1:] if node['nodeFunction']=='GlobalFunctions.GameMap.SetLayerVisible']==[
+                ['normal',False],['gledi',True],['gledi',False],['normal',True]]
+        grid = [tilemap[t] for row in data['layers'][terrain]['tiles'] for t in row]
         moves = {i for i,x in enumerate(grid) if x[0]!='w'}
         occupied = set()
-        for actor in data['actors']['default']:
+        for actor in data['actors'][objects]:
             x,y = actor['position']
             i = x+y*11
             assert i in moves and i not in occupied
@@ -110,11 +121,14 @@ def verify():
         key=f'M{n}.json'
         saved=read(f'Review/Saves/Save_{slot}.json')
         initial=read('Data/Maps/'+key)
-        grid=[tilemap[t] for row in initial['layers']['floor']['tiles'] for t in row]
-        for edit in saved['destroyedTerrain'][key]['floor']:
-            x,y=edit['position']
-            grid[x+y*11]=tilemap[edit['tileID']]
-        for actor in initial['actors']['default']+saved['addedActors'][key]:
+        layer='gledi' if n==1 else 'floor'
+        grid=[tilemap[t] for row in initial['layers'][layer]['tiles'] for t in row]
+        actors=initial['actors']['gledi'] if n==1 else initial['actors']['default']+saved['addedActors'][key]
+        if n==25:
+            for edit in saved['destroyedTerrain'][key]['floor']:
+                x,y=edit['position']
+                grid[x+y*11]=tilemap[edit['tileID']]
+        for actor in actors:
             if actor['tag'] in saved['destroyedActors'][key]:continue
             x,y=actor['position']
             bp=read(actor['bp'].replace('.','/')+'.json')
@@ -122,11 +136,11 @@ def verify():
         assert grid==expected,[(n,i,a,b) for i,(a,b) in enumerate(zip(grid,expected)) if a!=b]
         print(f'M{n} return: 121 cells verified against {source}.')
     assert len(enemies)==27
-    for enemy in sorted(enemies | {'m42'}):
+    for enemy in sorted(enemies | {'m42','m71'}):
         src=next(ref.glob('DefineSprite_*_'+enemy+'/frame_1/DoAction.as')).read_text()
         stats=read('Data/General/Enemy.json')['members'][enemy]
         for field,key in zip(('MAXHP','ATK','DEF','EXP','GOLD','chargeLimit'),('myhp','myatk','mydef','myexp','mygold','maxcharge')):
             assert stats[field]==int(re.search(r'^'+key+r' = (\d+);',src,re.M)[1]),(enemy,field)
-    print('25 maps / 3025 cells / 27 initial enemy records and return boss verified against the SWF export.')
+    print('25 maps / 3025 cells / 27 initial enemy records, return boss and golden dragon verified against the SWF export.')
 if __name__=='__main__':
     verify()

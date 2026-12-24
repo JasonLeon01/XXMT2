@@ -28,9 +28,169 @@
               0,
               0
             ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Flag",
+            "params": [
+              "gemPickaxe"
+            ],
+            "pos": [
+              480,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.DragonReady",
+            "params": [],
+            "pos": [
+              960,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Clear",
+            "params": [
+              "gemPickaxe"
+            ],
+            "pos": [
+              1440,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.SetFlag",
+            "params": [
+              "dragonTransformed"
+            ],
+            "pos": [
+              1920,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_goldDragon_0_Name}",
+              "{XX_goldDragon_0}",
+              "h9"
+            ],
+            "pos": [
+              2400,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_goldDragon_1_Name}",
+              "{XX_goldDragon_1}",
+              "hero"
+            ],
+            "pos": [
+              2880,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_goldDragon_2_Name}",
+              "{XX_goldDragon_2}",
+              "hero"
+            ],
+            "pos": [
+              3360,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_goldDragon_3_Name}",
+              "{XX_goldDragon_3}",
+              "m2"
+            ],
+            "pos": [
+              3840,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.DragonTiles",
+            "params": [
+              "gold"
+            ],
+            "pos": [
+              4320,
+              0
+            ]
           }
         ],
-        "links": []
+        "links": [
+          {
+            "left": 0,
+            "right": 1,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 1,
+            "right": 2,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 2,
+            "right": 3,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 3,
+            "right": 4,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 4,
+            "right": 5,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 5,
+            "right": 6,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 6,
+            "right": 7,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 7,
+            "right": 8,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 8,
+            "right": 9,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          }
+        ]
       }
     },
     "startNodes": {
@@ -56,6 +216,56 @@
       "        return",
       "    end",
       "    Tower.EnterTile(2, 5)",
+      "    if not Runtime.Step() then",
+      "        return",
+      "    end",
+      "    if Tower.Flag(\"gemPickaxe\") == 0 then",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if Tower.DragonReady() == 0 then",
+      "            if not Runtime.Step() then",
+      "                return",
+      "            end",
+      "            Tower.Clear(\"gemPickaxe\")",
+      "            if not Runtime.Step() then",
+      "                return",
+      "            end",
+      "            Tower.SetFlag(\"dragonTransformed\")",
+      "            if not Runtime.Step() then",
+      "                return",
+      "            end",
+      "            Runtime.Watch(Tower.Say(\"{XX_goldDragon_0_Name}\", \"{XX_goldDragon_0}\", \"h9\"), function(state)",
+      "                if state == true then",
+      "                    if not Runtime.Step() then",
+      "                        return",
+      "                    end",
+      "                    Runtime.Watch(Tower.Say(\"{XX_goldDragon_1_Name}\", \"{XX_goldDragon_1}\", \"hero\"), function(state)",
+      "                        if state == true then",
+      "                            if not Runtime.Step() then",
+      "                                return",
+      "                            end",
+      "                            Runtime.Watch(Tower.Say(\"{XX_goldDragon_2_Name}\", \"{XX_goldDragon_2}\", \"hero\"), function(state)",
+      "                                if state == true then",
+      "                                    if not Runtime.Step() then",
+      "                                        return",
+      "                                    end",
+      "                                    Runtime.Watch(Tower.Say(\"{XX_goldDragon_3_Name}\", \"{XX_goldDragon_3}\", \"m2\"), function(state)",
+      "                                        if state == true then",
+      "                                            if not Runtime.Step() then",
+      "                                                return",
+      "                                            end",
+      "                                            Tower.DragonTiles(\"gold\")",
+      "                                        end",
+      "                                    end)",
+      "                                end",
+      "                            end)",
+      "                        end",
+      "                    end)",
+      "                end",
+      "            end)",
+      "        end",
+      "    end",
       "end",
       "",
       "return Runtime.DefineClass(BP_DragonPath, metadata)",

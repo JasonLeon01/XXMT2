@@ -805,6 +805,23 @@
       "strikeEffect": "g38",
       "stickyHit": false,
       "criticalPercent": 200
+    },
+    "m71": {
+      "name": "{XX_MON_m71}",
+      "desc": "{XX_SPEC_m71}",
+      "MAXHP": 3000,
+      "ATK": 1530,
+      "DEF": 1240,
+      "EXP": 180,
+      "GOLD": 200,
+      "drops": {},
+      "special": {},
+      "animationKey": "",
+      "particleKey": "",
+      "chargeLimit": 110,
+      "strikeEffect": "g19",
+      "stickyHit": false,
+      "criticalPercent": 200
     }
   }
 }

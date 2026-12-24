@@ -1,0 +1,15 @@
+macOS arm64 · 游戏内测试使用 XXMT2_Review 独立目录。
+Tools/Tests/run.sh TestLayers TestDragon TestStory TestUpper TestStairs TestFeedback
+INFO:XX2 native layer toggles, gate, overlap, terrain and visibility passed
+INFO:XX2 retreat after damage and victory-only settlement passed
+INFO:XX2 shop and flight locks, mage switch and legacy saves passed
+INFO:XX2 golden dragon branch passed
+INFO:XX2 main tower finale passed
+INFO:XX2 upper tower events passed
+INFO:XX2 individual stair points passed
+INFO:XX2 pickup and battle transitions passed
+第 1 层普通图层隐藏后铁门暂停开门，恢复后继续。单独隐藏的老人仍保持隐藏。
+普通图层恢复后预览与初始预览逐像素一致。格勒第图层的本层与远程预览相同。
+489 号存档使用实际 i14 蓝图，在独立测试场景中提供宝石锄头。攻击和防御已调整。
+勇者未持有锄头时恶龙保持原状，携带后触发四段对话并变身。读档、撤退、胜利和拾取后重读均已检查。
+39ea8c8857d458f81104b4f1a68cb5a405e0bc1c5fe09ceac3274f7b04dd8c12  Review/Saves/Save_489.json

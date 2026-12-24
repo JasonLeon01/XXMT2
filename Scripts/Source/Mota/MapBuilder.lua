@@ -64,6 +64,9 @@ function SceneMapBuilder:buildFloorMapPreview(
     local mapPath = self:resolveMapPath(mapKey, currentMap)
     local isCurrentMap = currentMap ~= nil and mapPath == self:resolveMapPath(currentMap, nil)
     local visibilityRevision = isCurrentMap and activeMap ~= nil and activeMap:getVisibilityRevision() or 0
+    if not isCurrentMap and mapPath == "M1.json" and inst:getVariable("mageDead") then
+        visibilityRevision = -1
+    end
     local cached = self._floorMapPreviews[mapPath]
     if cached ~= nil and cached.visibilityRevision ~= visibilityRevision then
         self._floorMapPreviews[mapPath] = nil
@@ -94,6 +97,13 @@ function SceneMapBuilder:buildFloorMapPreview(
             local copiedTerrain = tilemap ~= nil
             tilemap = tilemap
                 or MapBuilder.GenerateTilemap(mapData.layers, mapData.layerOrder, mapData.width, mapData.height)
+            -- Remote previews never execute onCreate. Use the same saved phase
+            -- as BP_Entrance and keep live map previews on their exact switch state.
+            if not copiedTerrain and mapPath == "M1.json" then
+                local king = inst:getVariable("mageDead") == true
+                assert(tilemap:getLayer("normal")):setVisible(not king)
+                assert(tilemap:getLayer("gledi")):setVisible(king)
+            end
             local content = FloorMapPreview.new(tilemap, mapData, {
                 addedActors = inst:getAddedActors(mapPath),
                 actorPositions = inst:getActorPositions(mapPath),

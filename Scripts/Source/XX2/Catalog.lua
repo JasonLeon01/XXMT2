@@ -1,5 +1,5 @@
 -- Source tables from mting.swf. Rebuild via Tools/Import/tower.py.
-return {["units"]={["m1"]=true,["m11"]=true,["m12"]=true,["m14"]=true,["m16"]=true,["m17"]=true,["m19"]=true,["m2"]=true,["m24"]=true,["m25"]=true,["m26"]=true,["m27"]=true,["m29"]=true,["m30"]=true,["m32"]=true,["m33"]=true,["m34"]=true,["m35"]=true,["m42"]=true,["m43"]=true,["m44"]=true,["m45"]=true,["m49"]=true,["m5"]=true,["m56"]=true,["m6"]=true,["m66"]=true,["m9"]=true},
+return {["units"]={["m1"]=true,["m11"]=true,["m12"]=true,["m14"]=true,["m16"]=true,["m17"]=true,["m19"]=true,["m2"]=true,["m24"]=true,["m25"]=true,["m26"]=true,["m27"]=true,["m29"]=true,["m30"]=true,["m32"]=true,["m33"]=true,["m34"]=true,["m35"]=true,["m42"]=true,["m43"]=true,["m44"]=true,["m45"]=true,["m49"]=true,["m5"]=true,["m56"]=true,["m6"]=true,["m66"]=true,["m71"]=true,["m9"]=true},
 ["stairs"]={["M1"]={{["x"]=5,["y"]=0,["target"]="M2",["up"]=true,["side"]=1,["targetSide"]=1,["tag"]="M1_6_1_f2"}},
 ["M2"]={{["x"]=5,["y"]=0,["target"]="M1",["up"]=false,["side"]=1,["targetSide"]=1,["tag"]="M2_6_1_f1"},{["x"]=1,["y"]=10,["target"]="M3",["up"]=true,["side"]=1,["targetSide"]=1,["tag"]="M2_2_11_f2"}},
 ["M3"]={{["x"]=0,["y"]=0,["target"]="M4",["up"]=true,["side"]=1,["targetSide"]=1,["tag"]="M3_1_1_f2"},{["x"]=1,["y"]=10,["target"]="M2",["up"]=false,["side"]=1,["targetSide"]=1,["tag"]="M3_2_11_f1"}},
@@ -25,10 +25,9 @@ return {["units"]={["m1"]=true,["m11"]=true,["m12"]=true,["m14"]=true,["m16"]=tr
 ["M23"]={{["x"]=2,["y"]=5,["target"]="M22",["up"]=false,["side"]=1,["targetSide"]=1,["tag"]="M23_3_6_f38"},{["x"]=5,["y"]=7,["target"]="M24",["up"]=true,["side"]=1,["targetSide"]=1,["tag"]="M23_6_8_f2"},{["x"]=7,["y"]=7,["target"]="M22",["up"]=false,["side"]=2,["targetSide"]=2,["tag"]="M23_8_8_f38"}},
 ["M24"]={{["x"]=5,["y"]=3,["target"]="M25",["up"]=true,["side"]=1,["targetSide"]=1,["tag"]="M24_6_4_f2"},{["x"]=5,["y"]=7,["target"]="M23",["up"]=false,["side"]=1,["targetSide"]=1,["tag"]="M24_6_8_f38"}},
 ["M25"]={}},
-["rebuild"]={["M1"]={["remove"]={"M1_6_1_f2","M1_3_2_i7","M1_4_2_m32","M1_5_2_f5","M1_8_2_h2","M1_6_7_d4","M1_6_10_f5"},
-["tiles"]={{4,0,4},{5,0,0},{7,0,9},{2,1,9},{3,1,9},{4,1,9},{5,1,0},{6,1,9},{7,1,4},{8,1,9},{2,2,9},{3,2,9},{4,2,0},{7,2,9},{8,2,9},{9,2,9},{4,3,0},{6,3,0},{7,3,9},{9,3,9},{0,4,9},{2,4,4},{3,5,9},{6,5,4},{10,5,4},{2,6,9},{3,6,9},{5,6,0},{8,6,4},{1,7,4},{3,7,9},{3,8,9},{4,8,0},{2,10,4},{5,10,0}},
-["add"]={{4,2,"Items/BP_i7","M1_return_5_3_i7"},{4,3,"Items/BP_i7","M1_return_5_4_i7"},{6,3,"Items/BP_i5","M1_return_7_4_i5"},{4,8,"Items/BP_i4","M1_return_5_9_i4"},{5,9,"Events/BP_Return","M1_return_6_10_f5"},{5,10,"Enemies/BP_m42","M1_return_6_11_m42"}}},
-["M25"]={["remove"]={"M25_5_2_i4","M25_7_2_i5","M25_4_4_i8","M25_8_4_i8","M25_4_5_i7","M25_8_5_i7","M25_4_6_i24","M25_8_6_i24","M25_6_7_m24","M25_6_10_h9"},
+["rebuild"]={["M25"]={["remove"]={"M25_5_2_i4","M25_7_2_i5","M25_4_4_i8","M25_8_4_i8","M25_4_5_i7","M25_8_5_i7","M25_4_6_i24","M25_8_6_i24","M25_6_7_m24","M25_6_10_h9"},
 ["tiles"]={{5,0,0},{4,1,0},{5,1,0},{6,1,0},{4,2,0},{3,3,0},{5,3,0},{7,3,0},{3,4,0},{7,4,0},{3,5,0},{7,5,0},{5,6,0},{5,9,0}},
 ["add"]={{5,0,"Events/BP_Exit","M25_return_6_1_f7"},{5,1,"Doors/BP_d5","M25_return_6_2_d5"},{4,2,"Events/BP_Elder25","M25_return_5_3_h2"}}}},
+["dragon"]={["gold"]={{2,4,"Enemies/BP_m71","M17_3_5_m71"},{1,4,"Events/BP_w43","M17_2_5_w43"},{3,4,"Events/BP_w44","M17_4_5_w44"},{1,3,"Events/BP_w40","M17_2_4_w40"},{2,3,"Events/BP_w41","M17_3_4_w41"},{3,3,"Events/BP_w42","M17_4_4_w42"},{1,2,"Events/BP_w37","M17_2_3_w37"},{2,2,"Events/BP_w38","M17_3_3_w38"},{3,2,"Events/BP_w39","M17_4_3_w39"}},
+["loot"]={{2,4,"Items/BP_i11","M17_3_5_i11"},{3,4,"Items/BP_i11","M17_4_5_i11"},{1,4,"Items/BP_i11","M17_2_5_i11"},{2,3,"Items/BP_i16","M17_3_4_i16"},{3,3,"Items/BP_i11","M17_4_4_i11"},{1,3,"Items/BP_i11","M17_2_4_i11"},{2,2,"Items/BP_i11","M17_3_3_i11"},{3,2,"Items/BP_i11","M17_4_3_i11"},{1,2,"Items/BP_i11","M17_2_3_i11"}}},
 ["spawn"]={["Down"]="Events/BP_Stair_f1",["Up"]="Events/BP_Stair_f2",["Elder17"]="Events/BP_M17_6_1_h7",["Elder25"]="Events/BP_Elder25"}}

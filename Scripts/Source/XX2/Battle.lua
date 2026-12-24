@@ -58,6 +58,8 @@ function Battle:init(view, actor)
     self.tired = 0
     self.charge = self.v.charge
     self.ki = self.v.ki
+    self.seedtimes = self.v.seedtimes
+    self.awards = {}
     self.energy = 0
     self.combo = 0
     self.action = 0
@@ -124,10 +126,15 @@ function Battle:roll()
         + self.unit.atk + self.unit.defense
         + self.energy * 3 + self.unit.limit
         + a.EXP + a.GOLD
-        + self.v.addseed + self.v.seedtimes
+        + self.v.addseed + self.seedtimes
         + self.v.kills
-    self.v.seedtimes = (self.v.seedtimes + 1) % 1000
+    self.seedtimes = (self.seedtimes + 1) % 1000
     return assert(assert(Seeds[s % #Seeds + 1])[s % 100 + 1]) % 100
+end
+function Battle:queueAward(key)
+    if not self.v.achievements[key] and not table.contains(self.awards, key) then
+        self.awards[#self.awards + 1] = key
+    end
 end
 function Battle:gain(amount)
     self.charge = self.charge + amount
@@ -139,7 +146,7 @@ function Battle:gain(amount)
         self.ki = self.ki + 1
         self.charge = self.charge - self.v.maxcharge
     end
-    if self.ki==5 and self.charge==self.v.maxcharge then self.view:award("n35") end
+    if self.ki==5 and self.charge==self.v.maxcharge then self:queueAward("n35") end
 end
 function Battle:command(action)
     if self.ki<=0 or self.life<=0 or self.state~="playing" then return end
@@ -190,7 +197,7 @@ function Battle:strike()
                         self.atk = self.atk + round(lv * 1.5)
                         self.def = self.def - lv
                     end
-                    if u.magic then self.view:award("n32") end
+                    if u.magic then self:queueAward("n32") end
                 elseif slot == 2 then
                     damage = round(damage * 1.3)
                     self:gain(round(self.energy / 2))
@@ -252,7 +259,7 @@ function Battle:strike()
     self.life = result.lifeAfter
     self.fatigue = result.fatigueAfter
     if u.sticky and not left and not miss and damage==0 then self.fatigue=self.fatigue+1 end
-    if self.fatigue>80 then self.view:award("n33") end
+    if self.fatigue>80 then self:queueAward("n33") end
     if left and self.freeze then
         self.combo = 0
         self.freeze = false
@@ -329,9 +336,14 @@ function Battle:tick(dt)
 end
 function Battle:finish(won)
     if self.state=="done" then return end
+    if won and self.state ~= "win" then return end
     self.state = "done"
-    self.p:setAttr("HP", won and self.life or math.min(self.life, self.p.attributes.HP))
     if won then
+        self.p:setAttr("HP", self.life)
+        self.v.seedtimes = self.seedtimes
+        for _, key in ipairs(self.awards) do
+            self.view:award(key)
+        end
         self.v.ki = self.ki
         self.v.charge = self.charge
         if self.life<200 then self.view:award("g2") end

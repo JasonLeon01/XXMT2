@@ -8,6 +8,7 @@ signatures={
 'Clear':('status:string',),
 'GuardsCleared':('','fork'),'LevelAtLeast':('level:int','fork'),
 'Place':('kind:string x:int y:int',),'Rebuild':('map:string',),'Lava':('',),'ClearDragon':('',),
+'JoinPrincess':('',),'DragonReady':('','fork'),'DragonTiles':('phase:string',),
 'EnterTile':('x:int y:int',),'Remove':('',),'Shop':('kind:string','wait'),
 'Field':('key:string','int'),'Store':('key:string value:int',),
 'Less':('a:int b:int','bool'),'Pick':('test:bool yes:int no:int','int'),

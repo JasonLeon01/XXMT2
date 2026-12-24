@@ -25,9 +25,11 @@
 
 先选中手册中的怪物再确认，即可查看详情。黄金色羽根需要在第 5 层修复。使用随意门时先朝向可改造的墙，确认后再消耗黄钥匙开门。第 12 层可取得镜膜盾，第 23 层的另一条路线可取得结晶盾。装备后战斗中按 X 或 LB 使用。公主加入后，顶层老人识别能量转换器，按 G、手柄右摇杆或点击公主头像打开。标题的「白银之间」保留入口，本期未开放。
 
-战斗胜利后，金币和经验栏显示 0.3 秒，随后自动结算并返回地图。同一局内每种地图道具仅在首次拾取时弹窗。重复拾取仍会播放音效并应用道具效果。
+战斗胜利后，金币和经验栏显示 0.3 秒，随后自动结算并返回地图。撤退会保留战前的 HP、状态、气息格和充能进度，也不会提交战斗期间的成就。同一局内每种地图道具仅在首次拾取时弹窗。重复拾取仍会播放音效并应用道具效果。
 
 成就解锁使用原作 103 帧动画与两段音效。战斗、对白及其他窗口关闭后，待播成就依次显示。[查看动画](Review/Images/Achievement.mp4)
+
+第 25 层的暗黑魔法师和返回第 1 层后出现的格勒第都能封锁传送器与快捷商店。击败对应首领后，两项功能同时恢复。
 
 ## 主塔终点
 
@@ -36,12 +38,13 @@
 ## 工程组织
 
 - `Reference/xxmt2` 与 `Reference/xxmt2_output` 保存用户提供的 SWF 和解包资料。运行时不依赖 Flash，打包时不带参考目录。
-- `Data/Maps/M1.json` 至 `M25.json` 是实际楼层。第 6～9 层和第 21～23 层各一张图，Ludork 用 `hideDisconnectedRegions` 按地形分隔显示。楼梯继承 Ludork 的 `BP_Upstair` 和 `BP_Downstair` 蓝图，每次通行时按楼层和坐标记录两端的传送点。救援和魔王战后的两次改图使用原图上的持久化地形与 Actor 记录。
+- `Data/Maps/M1.json` 至 `M25.json` 是实际楼层。第 6～9 层和第 21～23 层各一张图，Ludork 用 `hideDisconnectedRegions` 按地形分隔显示。楼梯继承 Ludork 的 `BP_Upstair` 和 `BP_Downstair` 蓝图，每次通行时按楼层和坐标记录两端的传送点。第 1 层使用 `normal` 和 `gledi` 两个剧情图层。常驻的无纹理 Actor `BP_Entrance` 在 `onCreate` 中读取 `mageDead`，用 Ludork 的 `SetLayerVisible` 节点切换。第 25 层的后续变化使用持久化地形与 Actor 记录。
+- 第 17 层恶龙下方的触发点由 `BP_DragonPath` 管理。取得宝石锄头的道具蓝图是 `BP_i14`，条件成立后消耗一次，黄金龙击败事件负责掉落与成就。
 - `Data/General/Enemy.json` 管理属性、经验、金币和攻击表现。普通敌人继承 `Source.MapActors.Enemy`，胜利后统一结算。独有事件可使用 `onDefeat`。
 - `Data/Blueprints/XX2` 管理入口、对白、物品、门和商店事件。两份 `Data/CommonFunctions/XX2*.json` 计算预估与单次交锋。窗口控制、输入和战斗动画计时在项目 Lua 侧。
 - 黄门、蓝门和铁门直接继承模板的 `BP_Door_Y`、`BP_Door_B`、`BP_Door_General`，复用模板的门脚本。守卫门由条件节点调用 `DoorBase.openDoor`，随意门改造墙壁后生成同一份黄门蓝图。
 - `Data/UI` 保存界面。`Data/Locale/Locale.xlsx` 管理运行时文案。默认简体中文，设置内的「臸娥语」模拟 XXMT1 的特定动态文本错码。原图上的繁体字保留。
-- 原始模板来自 Ludork `a2ff3d7b`，并同步了 `8a4ed084` 的区域显示与传送预览修复。参考目录和用户编辑器设置应保留。
+- 原始模板来自 Ludork `a2ff3d7b`，已同步 `8a4ed084` 的区域显示与传送预览修复和 `d6f26ad1` 的运行时图层显隐。参考目录和用户编辑器设置应保留。
 
 ## 构建与复测
 
@@ -64,7 +67,7 @@ Tools/Tests/run.sh
 Tools/package-macos.sh
 ```
 
-实机测试用 `XXMT2_Review` 独立存档目录，默认把记录写入 `Intermediate/XXMT2Tests`。可单独运行 `Tools/Tests/run.sh TestStairs TestUnlock TestMain TestStory TestUpper`、`Tools/Tests/run.sh TestDoors`、`Tools/Tests/run.sh bench` 或 `Tools/Tests/run.sh play TestSaves`。打包脚本创建临时副本，剔除测试入口、手写 Lua 对照和测试路径，使用本机临时签名。
+实机测试用 `XXMT2_Review` 独立存档目录，默认把记录写入 `Intermediate/XXMT2Tests`。可单独运行 `Tools/Tests/run.sh TestLayers TestDragon TestStairs TestUnlock TestMain TestStory TestUpper`、`Tools/Tests/run.sh TestDoors`、`Tools/Tests/run.sh bench` 或 `Tools/Tests/run.sh play TestSaves`。打包脚本创建临时副本，剔除测试入口、手写 Lua 对照和测试路径，使用本机临时签名。
 
 `Tools/Import` 中的 Python 脚本用于从参考资料重新生成初始编辑资源，依赖 Pillow、openpyxl 和 opencc-python-reimplemented。它们会重建同名地图、蓝图、界面和语言表，日常构建无需运行。新增标题图片字用 `swift Tools/Import/TitleInk.swift` 从随附的马善政字体子集生成，许可见 `Assets/Fonts/MaShanZheng-OFL.txt`。
 
