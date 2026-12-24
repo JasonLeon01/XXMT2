@@ -9,9 +9,9 @@
 ---@field ChargeTrack Engine.SolidRect
 ---@field Defense     Engine.PlainText
 ---@field Floor       Engine.PlainText
----@field Gates       Engine.PlainText
 ---@field Gold        Engine.PlainText
 ---@field Health      Engine.PlainText
+---@field HelpButton  Engine.Button
 ---@field Ki1         Engine.Image
 ---@field Ki2         Engine.Image
 ---@field Ki3         Engine.Image
@@ -20,6 +20,7 @@
 ---@field Left        Engine.Image
 ---@field Lv          Engine.PlainText
 ---@field Medal       Engine.PlainText
+---@field MenuButton  Engine.Button
 ---@field PartyEmpty  Engine.Image
 ---@field Red         Engine.PlainText
 ---@field Right       Engine.Image

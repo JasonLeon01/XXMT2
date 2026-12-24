@@ -51,8 +51,8 @@ function Windows:init(scene, saveGroup)
             function ()
                 return self._scene:getGameInstance()
             end,
-            function (reason)
-                self:onSaveLoadClose(reason)
+            function (reason, savedSlot)
+                self:onSaveLoadClose(reason, savedSlot)
             end,
             function (inst)
                 self._scene:applyLoadedGame(inst)
@@ -104,7 +104,7 @@ function Windows:showSaveLoad(mode)
     self._scene:blockMapInput(2)
 end
 
-function Windows:onSaveLoadClose(_reason)
+function Windows:onSaveLoadClose(_reason, _savedSlot)
     self._scene:blockMapInput(1)
 end
 

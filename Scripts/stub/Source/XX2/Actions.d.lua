@@ -14,7 +14,11 @@ function Actions.Step() end
 ---@param id integer
 function Actions.Sound(id) end
 
----@return boolean
-function Actions.Click() end
+---@generic T: Internal.UIBase.UiController
+---@param owner  T
+---@param name   string
+---@param click  fun(owner: T)
+---@param hover? fun(owner: T)
+function Actions.BindButton(owner, name, click, hover) end
 
 return Actions

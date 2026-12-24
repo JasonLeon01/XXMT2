@@ -110,7 +110,11 @@ def dialog(c,f,x,y,repeat=False):
             if 'Facebook' in v:v='我能打开哔哩哔哩的个人空间。想去看看时，再和我说话吧！'
             if '分享' in v:v='往后的冒险中还有我的同伴，记得去找他们聊聊。'
         key='XX_'+k+suffix+'_'+str(len(out))
-        out.append(node('Say',loc(key+'_Name','勇者' if who=='0' else (npc[1] if npc and who!='9' else '')),loc(key,v),'hero' if who=='0' else ('m32' if c=='f5' else c)))
+        # The talkbox hands type 9 to showMsgBox and removes the speaker panel.
+        if who=='9':
+            out.append(node('MessageBox',loc(key,v)))
+            continue
+        out.append(node('Say',loc(key+'_Name','勇者' if who=='0' else (npc[1] if npc else '')),loc(key,v),'hero' if who=='0' else ('m32' if c=='f5' else c)))
     assert out,(k,s)
     return out
 def npc(c,f,x,y):
@@ -247,6 +251,7 @@ def workbook():
     wb=load_workbook('Tools/Import/Base.xlsx')
     for sh in wb:
         for row in sh:
+            if row[0].value=='QUICK_SAVE':row[2].value='数据 {slot} 保存成功！'
             row[1].value=row[2].value
         sh.cell(1,2).value='zh_CN';sh.cell(1,3).value='zh_ZHIE'
     words.update(zh_ZHIE='臸娥语',XX_END='本次体验到第 10 层为止。',XX_BRANCH1='路线一',XX_BRANCH2='路线二')

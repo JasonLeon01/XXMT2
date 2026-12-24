@@ -8,7 +8,7 @@ local Actions = require("Source.XX2.Actions")
 local Controller = {}
 local K = sf.Keyboard.Key
 local Input = Engine.Input
-local pages = { "Npc", "Self", "Tip", "Blade", "Guard", "Trophy", "Help", "Choice", "Combat", "Death" }
+local pages = { "Npc", "Self", "Tip", "Door", "Blade", "Guard", "Trophy", "Help", "Choice", "Combat", "Death" }
 local function loc(key)
     return Locale.GetContent("XX_" .. key)
 end
@@ -36,14 +36,52 @@ local function wrap(text, width)
     end
     return lines
 end
+local shortcuts = { "Book", "Flight", "Shop", "Door" }
+local pad = Engine.JoystickButton
+local shortcutKeys = { pad.getX, pad.getY, pad.getLB, pad.getRB }
+local function padShortcut()
+    for i, key in ipairs(shortcutKeys) do
+        if Input.isAnyJoystickButtonTriggered(key(), true) then return shortcuts[i] end
+    end
+end
 function Controller:bind()
     self.c = self.ui.controls
+    local function bind(name, command)
+        Actions.BindButton(self, name, function (owner) owner:input(command) end)
+    end
+    for _, control in ipairs({ "Continue", "BladeApply", "BladeEnter", "GuardApply", "GuardEnter" }) do
+        bind(control, "Confirm")
+    end
+    for _, control in ipairs({ "HelpClose", "HelpBody", "TrophyClose", "BladeQuit", "GuardQuit" }) do
+        bind(control, "Cancel")
+    end
+    for _, control in ipairs({ "Previous", "Next", "Retreat", "Critical", "SwordSkill", "Breathe" }) do
+        bind(control, control)
+    end
+    for i, shortcut in ipairs(shortcuts) do
+        bind("ShortcutButton" .. (i - 1), shortcut)
+    end
+    for control, yes in pairs({ DoorUse = true, DoorCancel = false, ConfirmYes = true, ConfirmNo = false }) do
+        Actions.BindButton(
+            self, control,
+            function (owner)
+                owner:input(yes and "Yes" or "No")
+            end,
+            function (owner)
+                if owner.yes ~= yes then
+                    owner.yes = yes
+                    owner:choiceLabels()
+                end
+            end
+        )
+    end
     self:display(nil)
 end
 function Controller:display(mode)
     for _, name in ipairs(pages) do
         self.c[name]:setVisible(name == mode)
     end
+    self.c.Continue:setVisible(mode == "Npc" or mode == "Self" or mode == "Tip" or mode == "Death")
     self.mode = mode
 end
 function Controller:begin(mode, back)
@@ -71,6 +109,8 @@ function Controller:message(name, text, face)
     self:setText(prefix .. "Name", tr(name))
     self:setProperty(prefix .. "Face", "texture", "/Game/Assets/Characters/XX2/" .. face .. ".png")
     self.c[prefix .. "Face"]:setTextureRect(sf.IntRect.new(0, 0, 32, 32))
+    self.portraitTime = 0
+    self.portraitInterval = (face == "h11" and 5 or 4) / 26
     local content = tr(text):gsub("@charge", tostring(self.model.inst:getVariable("maxcharge")))
     self.lines = wrap(content, 32)
     self.line = 1
@@ -82,6 +122,10 @@ function Controller:refreshMessage()
         self:setText(self.mode .. "Line" .. j, self.lines[self.line + j] or "")
     end
 end
+function Controller:showTip(text)
+    self:begin("Tip")
+    self:setText("TipLabel", text)
+end
 function Controller:notice(text, itemID)
     Actions.Sound(157)
     self.model._playerHUD:refresh()
@@ -90,8 +134,14 @@ function Controller:notice(text, itemID)
         if inst:getCachedNewItem(itemID) then return end
         inst:setCachedNewItem(itemID)
     end
-    self:begin("Tip")
-    self:setText("TipLabel", tr(text))
+    self:showTip(tr(text))
+    if not itemID then
+        self.op = Engine.AsyncOperation.new()
+        return self.op
+    end
+end
+function Controller:saved(slot)
+    self:showTip((Locale.GetContent("QUICK_SAVE"):gsub("{slot}", tostring(slot))))
 end
 function Controller:ask(text, action)
     self:begin("Choice", action)
@@ -102,8 +152,14 @@ function Controller:ask(text, action)
     return self.op
 end
 function Controller:choiceLabels()
+    if self.mode == "Door" then
+        self.c.DoorFrame:setVisible(self.yes)
+        self.c.DoorNo:setVisible(not self.yes)
+        return
+    end
     self:setText("Yes", (self.yes and "▶ " or "") .. loc("YES"))
     self:setText("No", (not self.yes and "▶ " or "") .. loc("NO"))
+    self.view:reflow()
 end
 local function awardKey(i)
     if i<=6 then return "g"..(i-1) end
@@ -159,16 +215,19 @@ function Controller:open(mode, back)
     if mode == "Door" then
         local cell = p:getMapCell()
         local x, y = cell.x + (p.faceX or 0), cell.y + (p.faceY or -1)
-        if v.door > 0 and x >= 0 and x < 11 and y >= 0 and y < 11 then
+        if x >= 0 and x < 11 and y >= 0 and y < 11 then
             for _, a in ipairs(self.model:getGameMap():getActorsAt(x, y)) do
                 local tag = a:getMapTag()
                 if tag and tag:match("_s1$") and not a:isDestroyed() then
-                    self:ask(loc("USE"), function (ok)
-                        if ok and self.model:replaceDoorWall(a) then
+                    self:begin("Door", function (ok)
+                        if ok and v.door > 0 and self.model:replaceDoorWall(a) then
                             v.door = v.door - 1
                             self.model._playerHUD:refresh()
                         end
                     end)
+                    self.yes = true
+                    self:setText("DoorCount", tostring(v.door))
+                    self:choiceLabels()
                     return
                 end
             end
@@ -181,16 +240,33 @@ function Controller:open(mode, back)
         self.index = 1
         self:renderMedal()
     elseif mode == "Help" then
+        local device = Input.getInputHintDevice()
+        local gamepad = device == Engine.InputHintDevice.Gamepad
+        local touch = device == Engine.InputHintDevice.Touch or LUDORK_MOBILE and not gamepad
         local rows = {}
-        for line in loc("HELP"):gmatch("[^|]+") do
+        for line in loc(gamepad and "HELP_PAD" or touch and "HELP_TOUCH" or "HELP"):gmatch("[^|]+") do
             rows[#rows + 1] = line
         end
-        if p:hasItem("Teleport") then rows[#rows+1]=loc("FLY") end
-        if v.book then rows[#rows+1]=loc("W") end
-        if v.shield then rows[#rows+1]=loc("H") end
-        for i = 0, 15 do
+        if not gamepad and not touch then
+            if p:hasItem("Teleport") then rows[#rows+1]=loc("FLY") end
+            if v.book then rows[#rows+1]=loc("W") end
+            if v.shield then rows[#rows+1]=loc("H") end
+        end
+        for i = 0, 13 do
             self:setText("HelpLine" .. i, rows[i + 1] or "")
         end
+        local keys = gamepad and { "X", "Y", "LB", "RB" } or { "D", "F", "V", "T" }
+        local flight = p:hasItem("Teleport")
+        local available = { p:hasItem("EnemyBook"), flight, flight and #self.model.inst:getShops() > 0, v.door > 0 }
+        local i = 0
+        for label in loc("SHORTCUTS"):gmatch("[^|]+") do
+            local enabled = available[i + 1]
+            self.c["ShortcutButton" .. i]:setActive(enabled)
+            self.c["Shortcut" .. i]:setColour(enabled and sf.Color.new(255, 243, 83) or sf.Color.new(164, 164, 164))
+            self:setText("Shortcut" .. i, touch and label or keys[i + 1] .. "  " .. label)
+            i = i + 1
+        end
+        self.view:reflow()
     else
         local learned = mode == "Blade" and v.book == true
         self.c[mode .. "Icon"]:setVisible(learned == true)
@@ -224,49 +300,39 @@ function Controller:battle(actor, onResolved)
     self:begin("Combat", onResolved)
     self.fight = Battle.new(self, actor)
 end
-function Controller:input()
+function Controller:shortcut(action)
+    if action == "Book" then
+        self.model:showEnemyBook()
+    elseif action == "Flight" then
+        self.model:showFloorTeleporter()
+    elseif action == "Shop" then
+        self.model:showShopRecords()
+    elseif action == "Door" then
+        self:open("Door")
+    end
+end
+function Controller:input(command)
     local m = self.mode
     if not m then
-        if self.model._windows:canOpenMenu() then
-            if Input.isAnyJoystickButtonTriggered(Engine.JoystickButton.getX(), true) then
-                self.model:showEnemyBook()
-                return true
-            end
-            if Input.isAnyJoystickButtonTriggered(Engine.JoystickButton.getY(), true) then
-                self.model:showFloorTeleporter()
-                return true
-            end
-            if Input.isAnyJoystickButtonTriggered(Engine.JoystickButton.getRB(), true) then
-                self:open("Door")
-                return true
-            end
-            if Input.isAnyJoystickButtonTriggered(Engine.JoystickButton.getLB(), true) then
-                self.model:showShopRecords()
-                return true
-            end
-            local pos = Input.getMousePosition()
-            if pos.x >= 466 and pos.y >= 388 and pos.y < 416 and Actions.Click() then
-                self:open("Help")
-                return true
-            end
-            if pos.x >= 32 and pos.x < 74 and pos.y >= 32 and pos.y < 74 and Actions.Click() then
-                self.model:openMenu()
-                return true
-            end
+        if command or not self.model._windows:canOpenMenu() then return false end
+        if Input.isAnyJoystickButtonTriggered(pad.getView(), true) then
+            self:open("Help")
+            return true
         end
-        return false
+        local shortcut = padShortcut()
+        if not shortcut then return false end
+        self:shortcut(shortcut)
+        return true
     end
-    local click = Actions.Click()
-    local pos = Input.getMousePosition()
-    local ok = Actions.Confirm()
-    local cancel = Actions.Back()
+    local ok = command == "Confirm" or Actions.Confirm()
+    local cancel = command == "Cancel" or Actions.Back()
     if self.delay>0 then return true end
     if m == "Combat" or m == "Death" then
-        assert(self.fight):input(ok, cancel, click, pos)
+        assert(self.fight):input(ok, cancel, command)
         return true
     end
     if m == "Self" or m == "Npc" then
-        if ok or click then
+        if ok then
             if self.line + 4 <= #self.lines then
                 self.line = self.line + 4
                 self:refreshMessage()
@@ -274,35 +340,35 @@ function Controller:input()
                 self:finish(true)
             end
         end
-    elseif m == "Choice" then
-        if Actions.Step() ~= 0 then
+    elseif m == "Choice" or m == "Door" then
+        if command == "Yes" or command == "No" then
+            self.yes = command == "Yes"
+            ok = true
+        elseif Actions.Step() ~= 0 then
             self.yes = not self.yes
             self:choiceLabels()
         end
-        if click then
-            click = pos.x >= 217 and pos.x <= 519 and pos.y >= 207 and pos.y < 261
-            self.yes = pos.x < 368
+        if m == "Door" and ok and self.yes and self.model.inst:getVariable("door") <= 0 then
+            Actions.Sound(3919)
+            return true
         end
-        if ok or click or cancel then self:finish(self.yes and not cancel) end
+        if ok or cancel then self:finish(self.yes and not cancel) end
     elseif m == "Trophy" then
-        local diff = Actions.Step()
-        if click and pos.y>194 then diff=pos.x<369 and -1 or 1 end
+        local diff = command == "Previous" and -1 or command == "Next" and 1 or Actions.Step()
         if diff ~= 0 then
             self.index = math.max(1, math.min(45, self.index + diff))
             self:renderMedal()
             Actions.Sound(3917)
-        elseif cancel or ok or click or pressed(K.P) then
+        elseif cancel or ok or pressed(K.P) then
             self:finish()
         end
     elseif m == "Blade" or m == "Guard" then
         if cancel or pressed(m == "Blade" and K.W or K.H) then
             self:finish()
-        elseif ok or (click and pos.x >= 210 and pos.x <= 533 and pos.y >= 128 and pos.y <= 291) then
+        elseif ok then
             local v = self.model.inst:getVariables()
             local p = self.model.player
-            if click and pos.x >= 450 and pos.y >= 158 then
-                self:finish()
-            elseif m == "Blade" and v.book and p.attributes.HP > 50 and p.attributes.LEVEL >= 1 then
+            if m == "Blade" and v.book and p.attributes.HP > 50 and p.attributes.LEVEL >= 1 then
                 if not v.equipped then
                     p:addAttr("HP", -50)
                     v.equipped = true
@@ -312,13 +378,41 @@ function Controller:input()
                 Actions.Sound(3919)
             end
         end
-    elseif ok or click or cancel or (m == "Help" and pressed(K.L)) then
+    elseif m == "Help" then
+        local shortcut = command or padShortcut()
+        if not shortcut then
+            if pressed(K.D) then
+                shortcut = "Book"
+            elseif pressed(K.F) then
+                shortcut = "Flight"
+            elseif pressed(K.V) then
+                shortcut = "Shop"
+            elseif pressed(K.T) then
+                shortcut = "Door"
+            end
+        end
+        if ok or cancel or pressed(K.L) or Input.isAnyJoystickButtonTriggered(pad.getView(), true) then
+            self:finish()
+        elseif shortcut then
+            self:finish()
+            self:shortcut(shortcut)
+        end
+    elseif ok or cancel then
         self:finish()
     end
     return true
 end
 function Controller:update(dt)
     if self.delay then self.delay=self.delay-dt end
+    if self.mode == "Npc" then
+        -- The two poses are at opposite ends of each four-cell NPC strip.
+        local interval = self.portraitInterval
+        local prev = self.portraitTime
+        self.portraitTime = (prev + dt) % (2 * interval)
+        if (prev < interval) ~= (self.portraitTime < interval) then
+            self.c.NpcFace:setTextureRect(sf.IntRect.new(self.portraitTime < interval and 0 or 96, 0, 32, 32))
+        end
+    end
     self.check = (self.check or 0) + dt
     if self.check >= 0.5 then
         self.check = 0

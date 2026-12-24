@@ -4,6 +4,7 @@ SetFlag={type="function",parameters={"key",key="string",},["return"]={}, ExecSpl
 Give={type="function",parameters={"item","count",item="string",count="int",},["return"]={}, ExecSplit={"default",default="nil"}},
 Add={type="function",parameters={"field","delta",field="string",delta="int",},["return"]={}, ExecSplit={"default",default="nil"}},
 Say={type="function",parameters={"speaker","text","face",speaker="string",text="string",face="string",},["return"]={"result",result={"Engine","AsyncOperation"}},Latent=true,LatentStates={"Continue","Cancel",Continue={true},Cancel={false}}},
+MessageBox={type="function",parameters={"text",text="string",},["return"]={"result",result={"Engine","AsyncOperation"}},Latent=true,LatentStates={"Continue","Cancel",Continue={true},Cancel={false}}},
 NotifyPickup={type="function",parameters={"itemID","text",itemID="string",text="string",},["return"]={}, ExecSplit={"default",default="nil"}},
 Ask={type="function",parameters={"text",text="string",},["return"]={"result",result={"Engine","AsyncOperation"}},Latent=true,LatentStates={"Continue","Cancel",Continue={true},Cancel={false}}},
 Prize={type="function",parameters={"key",key="string",},["return"]={}, ExecSplit={"default",default="nil"}},

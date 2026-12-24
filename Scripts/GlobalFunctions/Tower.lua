@@ -105,6 +105,9 @@ function Tower.Say(speaker, text, face)
     local current = scene()
     return current.tower:message(speaker, text, face)
 end
+function Tower.MessageBox(text)
+    return scene().tower:notice(text)
+end
 function Tower.Ask(text)
     return scene().tower:ask(text)
 end

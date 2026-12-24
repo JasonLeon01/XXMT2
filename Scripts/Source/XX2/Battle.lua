@@ -291,28 +291,19 @@ function Battle:returnTitle()
     local Title = require("Source.Scenes.SceneTitle")
     Core.SceneManager.setScene(Title.new())
 end
-function Battle:input(ok, cancel, click, pos)
+function Battle:input(ok, cancel, command)
     if self.state == "win" then return end
     if self.state == "death" then
-        if ok or click then self:returnTitle() end
+        if ok then self:returnTitle() end
     elseif self.life > 0 and self.hp > 0 then
         local k = sf.Keyboard.Key
-        if cancel or pressed(k.Q) or (click and pos.x < 275 and pos.y > 245) then
+        if cancel or pressed(k.Q) or command == "Retreat" then
             self:finish(false)
-            return
-        end
-        if pressed(k.C) or button(Engine.JoystickButton.getX()) or (click and pos.y >= 186
-                and pos.y < 226 and pos.x >= 485
-                and pos.x < 514) then
+        elseif pressed(k.C) or button(Engine.JoystickButton.getX()) or command == "Critical" then
             self:command(1)
-        end
-        if pressed(k.Z) or button(Engine.JoystickButton.getY()) or (click and pos.y >= 186
-                and pos.y < 226 and pos.x >= 514
-                and pos.x < 539) then
+        elseif pressed(k.Z) or button(Engine.JoystickButton.getY()) or command == "SwordSkill" then
             self:command(2)
-        end
-        if pressed(k.V) or button(Engine.JoystickButton.getRB()) or (click and pos.y >= 186
-                and pos.y < 226 and pos.x >= 539) then
+        elseif pressed(k.V) or button(Engine.JoystickButton.getRB()) or command == "Breathe" then
             self:command(3)
         end
     end

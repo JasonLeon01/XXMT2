@@ -92,7 +92,7 @@ function Play.Run(scene, cap, _touch, dismiss)
                 assert(not t.fight and not t.mode, issue(i, cmd))
             elseif kind == "s1" then
                 t:open("Door")
-                assert(t.mode == "Choice", issue(i, cmd))
+                assert(t.mode == "Door", issue(i, cmd))
                 t:finish(true)
                 local v = assert(direction[steps:sub(-1)])
                 p:MapMove(sf.Vector2i.new(v[1], v[2]))

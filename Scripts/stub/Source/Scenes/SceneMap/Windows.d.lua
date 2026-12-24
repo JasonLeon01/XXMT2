@@ -189,7 +189,8 @@ function Windows:onFloorTeleporterConfirm(mapKey, telepoint) end
 
 ---@private
 ---@param reason Enums.SaveLoadCloseReason
-function Windows:onSaveLoadClose(reason) end
+---@param savedSlot? integer
+function Windows:onSaveLoadClose(reason, savedSlot) end
 
 ---@private
 function Windows:onConfigClose() end

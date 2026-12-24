@@ -480,6 +480,11 @@ local function updateQuickSave(windows, save)
         if status == "pending" then
             return
         end
+        -- Movement can start a conversation while the asynchronous write finishes.
+        if status ~= "failed" and not save.loadAfterCommit
+            and (windows._scene:isDialogueBlocking() or windows:isBlocking()) then
+            return
+        end
         Save.AcknowledgeAutoSave(save.request)
         if status == "failed" then
             windows._quickSave = nil
@@ -491,9 +496,7 @@ local function updateQuickSave(windows, save)
         GameSystem.PlaySE(GameSystem.GetSaveSE())
         if not save.loadAfterCommit then
             windows._quickSave = nil
-            local locale = require("Source.Locale.Core")
-            windows._scene.tower.medalTime = 1.8
-            windows._scene._playerHUD:setMedal((locale.GetContent("QUICK_SAVE"):gsub("{slot}", tostring(slot))))
+            windows._scene.tower:saved(slot)
             return
         end
     else
@@ -774,18 +777,22 @@ function Windows:showSaveLoad(mode)
     SaveWindows.showSaveLoad(self, mode)
 end
 
-function Windows:onSaveLoadClose(reason)
+function Windows:onSaveLoadClose(reason, savedSlot)
+    local function afterClose()
+        if savedSlot then self._scene.tower:saved(savedSlot) end
+    end
     local menu = self._windowMenu:peek()
     if menu ~= nil and menu:getVisible() then
         if reason == SaveLoadCloseReason.CANCEL then
             menu:onSaveLoadClose()
             return
         end
-        menu:close()
+        menu:close(afterClose)
         return
     end
     restoreMovement(self, self._saveLoadMovement, WINDOW_CLOSE_INPUT_BLOCK_FRAMES)
     self._saveLoadMovement = nil
+    afterClose()
 end
 
 function Windows:onConfigClose()

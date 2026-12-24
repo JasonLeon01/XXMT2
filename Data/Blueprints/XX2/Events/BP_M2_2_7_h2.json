@@ -144,11 +144,9 @@
             ]
           },
           {
-            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "nodeFunction": "GlobalFunctions.Tower.MessageBox",
             "params": [
-              "{XX_m_2_2_7_7_Name}",
-              "{XX_m_2_2_7_7}",
-              "h2"
+              "{XX_m_2_2_7_7}"
             ],
             "pos": [
               4800,
@@ -312,7 +310,7 @@
       "                                                                if not Runtime.Step() then",
       "                                                                    return",
       "                                                                end",
-      "                                                                Runtime.Watch(Tower.Say(\"{XX_m_2_2_7_7_Name}\", \"{XX_m_2_2_7_7}\", \"h2\"), function() end)",
+      "                                                                Runtime.Watch(Tower.MessageBox(\"{XX_m_2_2_7_7}\"), function() end)",
       "                                                            end",
       "                                                        end)",
       "                                                    end",

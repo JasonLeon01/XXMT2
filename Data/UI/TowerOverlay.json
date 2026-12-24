@@ -869,6 +869,294 @@
         }
       },
       {
+        "name": "Door",
+        "controlId": "Engine.Canvas",
+        "properties": {
+          "size": [
+            195,
+            99
+          ]
+        },
+        "editor": {},
+        "children": [
+          {
+            "name": "DoorStone",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/XX2/Stone.png",
+              "drawAs": "Tile"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 1,
+                "top": 1,
+                "right": 193,
+                "bottom": 97
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "DoorFrame",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/XX2/Door.png",
+              "textureRect": [
+                0,
+                0,
+                195,
+                99
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 0,
+                "top": 0,
+                "right": 195,
+                "bottom": 99
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "DoorNo",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/XX2/DoorNo.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 0,
+                "top": 0,
+                "right": 195,
+                "bottom": 99
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "DoorDigitBG",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/XX2/Door.png",
+              "textureRect": [
+                147,
+                10,
+                13,
+                17
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 115,
+                "top": 10,
+                "right": 13,
+                "bottom": 17
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "DoorCount",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "text": "",
+              "characterSize": 15,
+              "colour": [
+                255,
+                255,
+                255,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 116,
+                "top": 7,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": true,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "DoorUse",
+            "controlId": "Engine.Button",
+            "properties": {
+              "texture": "/Game/Assets/System/XX2/Hit.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 0,
+                "top": 32,
+                "right": 195,
+                "bottom": 33
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 10
+            }
+          },
+          {
+            "name": "DoorCancel",
+            "controlId": "Engine.Button",
+            "properties": {
+              "texture": "/Game/Assets/System/XX2/Hit.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 0,
+                "top": 65,
+                "right": 195,
+                "bottom": 34
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 10
+            }
+          }
+        ],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 292,
+            "top": 265,
+            "right": 195,
+            "bottom": 99
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 0
+        }
+      },
+      {
         "name": "Blade",
         "controlId": "Engine.Canvas",
         "properties": {
@@ -1191,6 +1479,105 @@
               ],
               "autoSize": true,
               "zOrder": 0
+            }
+          },
+          {
+            "name": "BladeApply",
+            "controlId": "Engine.Button",
+            "properties": {
+              "texture": "/Game/Assets/System/XX2/Hit.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 0,
+                "top": 0,
+                "right": 238,
+                "bottom": 163
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 10
+            }
+          },
+          {
+            "name": "BladeEnter",
+            "controlId": "Engine.Button",
+            "properties": {
+              "texture": "/Game/Assets/System/XX2/Hit.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 238,
+                "top": 0,
+                "right": 85,
+                "bottom": 32
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 10
+            }
+          },
+          {
+            "name": "BladeQuit",
+            "controlId": "Engine.Button",
+            "properties": {
+              "texture": "/Game/Assets/System/XX2/Hit.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 238,
+                "top": 32,
+                "right": 85,
+                "bottom": 131
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 10
             }
           },
           {
@@ -1705,6 +2092,105 @@
             }
           },
           {
+            "name": "GuardApply",
+            "controlId": "Engine.Button",
+            "properties": {
+              "texture": "/Game/Assets/System/XX2/Hit.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 0,
+                "top": 0,
+                "right": 238,
+                "bottom": 163
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 10
+            }
+          },
+          {
+            "name": "GuardEnter",
+            "controlId": "Engine.Button",
+            "properties": {
+              "texture": "/Game/Assets/System/XX2/Hit.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 238,
+                "top": 0,
+                "right": 85,
+                "bottom": 32
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 10
+            }
+          },
+          {
+            "name": "GuardQuit",
+            "controlId": "Engine.Button",
+            "properties": {
+              "texture": "/Game/Assets/System/XX2/Hit.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 238,
+                "top": 32,
+                "right": 85,
+                "bottom": 131
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 10
+            }
+          },
+          {
             "name": "GuardDesc0",
             "controlId": "Engine.PlainText",
             "properties": {
@@ -2205,6 +2691,105 @@
               ],
               "autoSize": true,
               "zOrder": 0
+            }
+          },
+          {
+            "name": "TrophyClose",
+            "controlId": "Engine.Button",
+            "properties": {
+              "texture": "/Game/Assets/System/XX2/Hit.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 0,
+                "top": 0,
+                "right": 259,
+                "bottom": 38
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 10
+            }
+          },
+          {
+            "name": "Previous",
+            "controlId": "Engine.Button",
+            "properties": {
+              "texture": "/Game/Assets/System/XX2/Hit.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 0,
+                "top": 38,
+                "right": 129,
+                "bottom": 93
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 10
+            }
+          },
+          {
+            "name": "Next",
+            "controlId": "Engine.Button",
+            "properties": {
+              "texture": "/Game/Assets/System/XX2/Hit.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 129,
+                "top": 38,
+                "right": 130,
+                "bottom": 93
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 10
             }
           }
         ],
@@ -2914,15 +3499,49 @@
             }
           },
           {
-            "name": "HelpLine14",
+            "name": "ShortcutBG0",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/XX2/Stone.png",
+              "drawAs": "Tile"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 10,
+                "top": 293,
+                "right": 80,
+                "bottom": 30
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "Shortcut0",
             "controlId": "Engine.PlainText",
             "properties": {
               "text": "",
-              "characterSize": 15,
+              "characterSize": 14,
               "colour": [
                 255,
-                255,
-                255,
+                243,
+                83,
                 255
               ]
             },
@@ -2940,13 +3559,13 @@
                 ]
               },
               "offsets": {
-                "left": 18,
-                "top": 292,
+                "left": 50,
+                "top": 298,
                 "right": 0,
                 "bottom": 0
               },
               "alignment": [
-                0,
+                0.5,
                 0
               ],
               "autoSize": true,
@@ -2954,15 +3573,82 @@
             }
           },
           {
-            "name": "HelpLine15",
+            "name": "ShortcutButton0",
+            "controlId": "Engine.Button",
+            "properties": {
+              "texture": "/Game/Assets/System/XX2/Hit.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 10,
+                "top": 291,
+                "right": 80,
+                "bottom": 33
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 10
+            }
+          },
+          {
+            "name": "ShortcutBG1",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/XX2/Stone.png",
+              "drawAs": "Tile"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 94,
+                "top": 293,
+                "right": 80,
+                "bottom": 30
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "Shortcut1",
             "controlId": "Engine.PlainText",
             "properties": {
               "text": "",
-              "characterSize": 15,
+              "characterSize": 14,
               "colour": [
                 255,
-                255,
-                255,
+                243,
+                83,
                 255
               ]
             },
@@ -2980,17 +3666,330 @@
                 ]
               },
               "offsets": {
-                "left": 18,
-                "top": 312,
+                "left": 134,
+                "top": 298,
                 "right": 0,
                 "bottom": 0
+              },
+              "alignment": [
+                0.5,
+                0
+              ],
+              "autoSize": true,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "ShortcutButton1",
+            "controlId": "Engine.Button",
+            "properties": {
+              "texture": "/Game/Assets/System/XX2/Hit.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 94,
+                "top": 291,
+                "right": 80,
+                "bottom": 33
               },
               "alignment": [
                 0,
                 0
               ],
+              "autoSize": false,
+              "zOrder": 10
+            }
+          },
+          {
+            "name": "ShortcutBG2",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/XX2/Stone.png",
+              "drawAs": "Tile"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 178,
+                "top": 293,
+                "right": 80,
+                "bottom": 30
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "Shortcut2",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "text": "",
+              "characterSize": 14,
+              "colour": [
+                255,
+                243,
+                83,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 218,
+                "top": 298,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                0.5,
+                0
+              ],
               "autoSize": true,
               "zOrder": 0
+            }
+          },
+          {
+            "name": "ShortcutButton2",
+            "controlId": "Engine.Button",
+            "properties": {
+              "texture": "/Game/Assets/System/XX2/Hit.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 178,
+                "top": 291,
+                "right": 80,
+                "bottom": 33
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 10
+            }
+          },
+          {
+            "name": "ShortcutBG3",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/XX2/Stone.png",
+              "drawAs": "Tile"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 262,
+                "top": 293,
+                "right": 80,
+                "bottom": 30
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "Shortcut3",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "text": "",
+              "characterSize": 14,
+              "colour": [
+                255,
+                243,
+                83,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 302,
+                "top": 298,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                0.5,
+                0
+              ],
+              "autoSize": true,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "ShortcutButton3",
+            "controlId": "Engine.Button",
+            "properties": {
+              "texture": "/Game/Assets/System/XX2/Hit.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 262,
+                "top": 291,
+                "right": 80,
+                "bottom": 33
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 10
+            }
+          },
+          {
+            "name": "HelpClose",
+            "controlId": "Engine.Button",
+            "properties": {
+              "texture": "/Game/Assets/System/XX2/Hit.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 0,
+                "top": 324,
+                "right": 352,
+                "bottom": 28
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 10
+            }
+          },
+          {
+            "name": "HelpBody",
+            "controlId": "Engine.Button",
+            "properties": {
+              "texture": "/Game/Assets/System/XX2/Hit.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 0,
+                "top": 0,
+                "right": 352,
+                "bottom": 291
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 10
             }
           }
         ],
@@ -3224,6 +4223,72 @@
               ],
               "autoSize": true,
               "zOrder": 0
+            }
+          },
+          {
+            "name": "ConfirmYes",
+            "controlId": "Engine.Button",
+            "properties": {
+              "texture": "/Game/Assets/System/XX2/Hit.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 0,
+                "top": 48,
+                "right": 151,
+                "bottom": 54
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 10
+            }
+          },
+          {
+            "name": "ConfirmNo",
+            "controlId": "Engine.Button",
+            "properties": {
+              "texture": "/Game/Assets/System/XX2/Hit.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 151,
+                "top": 48,
+                "right": 151,
+                "bottom": 54
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 10
             }
           }
         ],
@@ -5031,6 +6096,138 @@
               "autoSize": false,
               "zOrder": 0
             }
+          },
+          {
+            "name": "Retreat",
+            "controlId": "Engine.Button",
+            "properties": {
+              "texture": "/Game/Assets/System/XX2/Hit.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 0,
+                "top": 153,
+                "right": 100,
+                "bottom": 42
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 10
+            }
+          },
+          {
+            "name": "Critical",
+            "controlId": "Engine.Button",
+            "properties": {
+              "texture": "/Game/Assets/System/XX2/Hit.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 308,
+                "top": 81,
+                "right": 33,
+                "bottom": 47
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 10
+            }
+          },
+          {
+            "name": "SwordSkill",
+            "controlId": "Engine.Button",
+            "properties": {
+              "texture": "/Game/Assets/System/XX2/Hit.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 341,
+                "top": 81,
+                "right": 22,
+                "bottom": 47
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 10
+            }
+          },
+          {
+            "name": "Breathe",
+            "controlId": "Engine.Button",
+            "properties": {
+              "texture": "/Game/Assets/System/XX2/Hit.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 363,
+                "top": 81,
+                "right": 24,
+                "bottom": 47
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 10
+            }
           }
         ],
         "slot": {
@@ -5168,6 +6365,39 @@
           ],
           "autoSize": false,
           "zOrder": 0
+        }
+      },
+      {
+        "name": "Continue",
+        "controlId": "Engine.Button",
+        "properties": {
+          "texture": "/Game/Assets/System/XX2/Hit.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 570,
+            "bottom": 460
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 10
         }
       }
     ]

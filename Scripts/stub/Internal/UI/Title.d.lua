@@ -3,6 +3,7 @@
 
 ---@class Internal.UIBase.GeneratedControls.Title
 ---@field Backdrop    Engine.Image
+---@field Continue    Engine.Button
 ---@field Focus1      Engine.Image
 ---@field Focus4      Engine.Image
 ---@field Footer      Engine.Image
@@ -14,6 +15,10 @@
 ---@field Option3     Engine.Image
 ---@field Option4     Engine.Image
 ---@field Root        Engine.Canvas
+---@field Select1     Engine.Button
+---@field Select2     Engine.Button
+---@field Select3     Engine.Button
+---@field Select4     Engine.Button
 ---@field Story       Engine.Image
 ---@field Unavailable Engine.PlainText
 

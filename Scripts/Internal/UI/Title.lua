@@ -11,6 +11,7 @@ function View:init(instance)
     UiView.init(self, instance)
     local controls = {
         Backdrop = assert(self.instance:requireControl("Backdrop")),
+        Continue = assert(self.instance:requireControl("Continue")),
         Focus1 = assert(self.instance:requireControl("Focus1")),
         Focus4 = assert(self.instance:requireControl("Focus4")),
         Footer = assert(self.instance:requireControl("Footer")),
@@ -22,6 +23,10 @@ function View:init(instance)
         Option3 = assert(self.instance:requireControl("Option3")),
         Option4 = assert(self.instance:requireControl("Option4")),
         Root = assert(self.instance:requireControl("Root")),
+        Select1 = assert(self.instance:requireControl("Select1")),
+        Select2 = assert(self.instance:requireControl("Select2")),
+        Select3 = assert(self.instance:requireControl("Select3")),
+        Select4 = assert(self.instance:requireControl("Select4")),
         Story = assert(self.instance:requireControl("Story")),
         Unavailable = assert(self.instance:requireControl("Unavailable")),
     }

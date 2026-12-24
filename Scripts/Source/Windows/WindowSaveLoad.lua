@@ -244,6 +244,7 @@ function Controller:_handleSave(slotNumber)
         return
     end
     self._saveWrite = Save.BeginSaveSlot(slotNumber, instance, GameSystem.GetSavedScreenImage())
+    self._saveSlot = slotNumber
     setInputActive(self, false)
 end
 
@@ -312,6 +313,7 @@ function Controller:onTick(_)
     end
     self._saveWrite = nil
     if status == "failed" then
+        self._saveSlot = nil
         GameSystem.PlaySE(GameSystem.GetBuzzerSE())
         setInputActive(self, true)
         return
@@ -331,9 +333,11 @@ end
 ---@param reason   Enums.SaveLoadCloseReason
 ---@param onHidden function | nil
 function Controller:_closeWithReason(reason, onHidden)
+    local savedSlot = self._saveSlot
+    self._saveSlot = nil
     self:close(function ()
         if self._onCloseCallback ~= nil then
-            self._onCloseCallback(reason)
+            self._onCloseCallback(reason, savedSlot)
         end
         if onHidden ~= nil then
             onHidden()
@@ -348,6 +352,7 @@ function Controller:dispose()
     end
     self._loadRead = nil
     self._saveWrite = nil
+    self._saveSlot = nil
     self._transition:hideImmediate()
     self._getSaveSource = nil
     self._onCloseCallback = nil

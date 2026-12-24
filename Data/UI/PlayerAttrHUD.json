@@ -930,46 +930,6 @@
         }
       },
       {
-        "name": "Gates",
-        "controlId": "Engine.PlainText",
-        "properties": {
-          "text": "",
-          "characterSize": 17,
-          "colour": [
-            255,
-            255,
-            255,
-            255
-          ]
-        },
-        "editor": {},
-        "children": [],
-        "slot": {
-          "anchors": {
-            "min": [
-              0,
-              0
-            ],
-            "max": [
-              0,
-              0
-            ]
-          },
-          "offsets": {
-            "left": 539,
-            "top": 424,
-            "right": 0,
-            "bottom": 0
-          },
-          "alignment": [
-            1,
-            0
-          ],
-          "autoSize": true,
-          "zOrder": 0
-        }
-      },
-      {
         "name": "Medal",
         "controlId": "Engine.PlainText",
         "properties": {
@@ -1007,6 +967,72 @@
           ],
           "autoSize": true,
           "zOrder": 0
+        }
+      },
+      {
+        "name": "MenuButton",
+        "controlId": "Engine.Button",
+        "properties": {
+          "texture": "/Game/Assets/System/XX2/Hit.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 32,
+            "top": 32,
+            "right": 44,
+            "bottom": 44
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 10
+        }
+      },
+      {
+        "name": "HelpButton",
+        "controlId": "Engine.Button",
+        "properties": {
+          "texture": "/Game/Assets/System/XX2/Hit.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 466,
+            "top": 384,
+            "right": 104,
+            "bottom": 32
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 10
         }
       }
     ]

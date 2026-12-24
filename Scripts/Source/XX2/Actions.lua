@@ -21,7 +21,23 @@ end
 function Actions.Sound(id)
     GlobalCore.AudioManager.playSound("/Game/Assets/Sounds/XX2/" .. id .. ".mp3")
 end
-function Actions.Click()
-    return Input.isMouseButtonTriggered(sf.Mouse.Button.Left, true) or Input.isTouchTap(true)
+-- Ludork resolves the authored button bounds, touch capture and release.
+-- Directional input stays on the same selection as pointer input.
+function Actions.BindButton(owner, name, click, hover)
+    local button = owner:requireControl(name)
+    ---@cast button Engine.Button
+    button:setCanReceiveFocus(false)
+    button:addClickCallback(owner:bindCallback(function (controller, _, event)
+            if event.button == nil or event.button == sf.Mouse.Button.Left then
+                click(controller)
+            end
+        end))
+    if hover then
+        local track = owner:bindCallback(function (controller)
+            if Input.isMouseInputMode() and Input.isMouseMoved() then hover(controller) end
+        end)
+        button:addHoverCallback(track)
+        button:addMouseMovedCallback(track)
+    end
 end
 return Actions

@@ -1,0 +1,22 @@
+macOS arm64 Release 副本，独立 XXMT2_Review 目录
+Tools/Tests/run.sh TestPointer TestDetails TestKeys
+鼠标和键盘通过引擎输入事件注入。触摸使用无鼠标按键的原生按钮回调。
+INFO:XX2 2.0x load bounds 302.0 726.0 256.0 64.0
+INFO:XX2 1.0x load bounds 151.0 363.0 128.0 32.0
+INFO:XX2 1.5x load bounds 226.5 544.5 192.0 48.0
+INFO:XX2 native title buttons passed
+INFO:XX2 native button checks passed
+INFO:XX2 Gift 取得随意门X3
+INFO:XX2 QuickSave 数据 27 保存成功！
+INFO:XX2 ManualSave 数据 28 保存成功！
+INFO:XX2 MenuSave 数据 29 保存成功！
+INFO:XX2 Feather 修理好黄金色羽根，按 F 就可启动能力。
+INFO:XX2 portrait and short messages passed
+INFO:XX2 injected shortcuts passed
+老人头像 A → B → A，截图中的头像区域第 1 次和第 3 次一致，第 2 次不同。
+手柄使用 Lua 模拟输入，未连接硬件。
+Simulated pad: title navigation, A select and B back passed
+Simulated pad: map X/Y/LB/RB, View, choices and controller/touch help passed
+Simulated pad: battle X/Y/RB/B passed
+开门专项回归使用 Debug 客户端。
+INFO:XX2 animated doors passed

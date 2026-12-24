@@ -198,6 +198,39 @@
         }
       },
       {
+        "name": "Select1",
+        "controlId": "Engine.Button",
+        "properties": {
+          "texture": "/Game/Assets/System/XX2/Hit.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 11,
+            "top": 363,
+            "right": 128,
+            "bottom": 32
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 10
+        }
+      },
+      {
         "name": "Option2",
         "controlId": "Engine.Image",
         "properties": {
@@ -262,6 +295,39 @@
           ],
           "autoSize": false,
           "zOrder": 0
+        }
+      },
+      {
+        "name": "Select2",
+        "controlId": "Engine.Button",
+        "properties": {
+          "texture": "/Game/Assets/System/XX2/Hit.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 151,
+            "top": 363,
+            "right": 128,
+            "bottom": 32
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 10
         }
       },
       {
@@ -332,6 +398,39 @@
         }
       },
       {
+        "name": "Select3",
+        "controlId": "Engine.Button",
+        "properties": {
+          "texture": "/Game/Assets/System/XX2/Hit.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 291,
+            "top": 363,
+            "right": 128,
+            "bottom": 32
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 10
+        }
+      },
+      {
         "name": "Option4",
         "controlId": "Engine.Image",
         "properties": {
@@ -395,6 +494,39 @@
           ],
           "autoSize": false,
           "zOrder": 0
+        }
+      },
+      {
+        "name": "Select4",
+        "controlId": "Engine.Button",
+        "properties": {
+          "texture": "/Game/Assets/System/XX2/Hit.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 431,
+            "top": 363,
+            "right": 128,
+            "bottom": 32
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 10
         }
       },
       {
@@ -468,6 +600,39 @@
           ],
           "autoSize": false,
           "zOrder": 0
+        }
+      },
+      {
+        "name": "Continue",
+        "controlId": "Engine.Button",
+        "properties": {
+          "texture": "/Game/Assets/System/XX2/Hit.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 570,
+            "bottom": 460
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 10
         }
       }
     ]

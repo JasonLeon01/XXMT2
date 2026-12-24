@@ -36,10 +36,15 @@ def skin(name,x,y,w,h,children,skin=None):
     return panel(name,x,y,w,h,prefix+children)
 def actor(name,c,x,y):
     return pic(name,'/Game/Assets/Characters/XX2/'+c+'.png',x,y,32,32,[0,0,32,32])
+def hit(name,x,y,w,h):
+    button=ui(name,'Button',x,y,w,h,texture='/Game/Assets/System/XX2/Hit.png')
+    button['slot']['zOrder']=10
+    return button
 for key,id in [('TitleSkin',60),('TitleBase',36),('Prologue',120),('HUD',150)]:asset(key,root/f'frames/{id}.png')
 for key,id,n in [('Talk','talkbox',1),('Msg','msgbox',1),('Sword','wsword',1),('Shield','wshield',1),('Award','wachievement',1),('Fight','battlewin',7),('Victory','battlewin',18),('Dead','wgameover',60),('Panel',4145,1),('Command','wcommandlist',1),('Door','wop_door',1)]:
     asset(key,spr(id,n))
 asset('Stone',root/'images/79.png')
+asset('DoorNo',spr('wop_door',2))
 for n in range(1,46):asset('Achievement'+str(n),spr(3658,n))
 for n in range(1,6):asset('Lamp'+str(n),root/'frames'/f'{132+n}.png')
 # Original three-panel title leaves the first and last labels in their own layers.
@@ -52,7 +57,8 @@ for i,x in enumerate([11,151,291,431],1):
         asset('Hover'+str(i),src/'2_over.png')
         t.extend([pic('Option'+str(i),'Normal'+str(i),x,363,128,32),pic('Focus'+str(i),'Hover'+str(i),x,363,128,32)])
     else:t.extend([stone('Option'+str(i),x,363,128,32),pic('Label'+str(i),'LoadInk' if i==2 else 'SettingsInk',x,363,128,32)])
-t += [text('Unavailable',285,319,17,gold,0.5),pic('Story','Prologue',0,0,570,460)]
+    t.append(hit('Select'+str(i),x,363,128,32))
+t += [text('Unavailable',285,319,17,gold,0.5),pic('Story','Prologue',0,0,570,460),hit('Continue',0,0,570,460)]
 view('Title',t)
 # Frame 150 is the static Flash skin. Leave the map viewport completely open.
 hud=[pic('Top','HUD',0,0,570,32,[0,0,570,32]),pic('Left','HUD',0,32,192,352,[0,32,192,352]),pic('Right','HUD',544,32,26,352,[544,32,26,352]),
@@ -65,24 +71,40 @@ for i,(field,y) in enumerate(zip(['Yellow','Blue','Red','Gold'],[265,297,329,361
     hud.append(text(field,148,y,21,white,1))
 for i in range(5):
     hud.append(pic('Ki'+str(i+1),'Lamp'+str(i+1),85+i*12,199,12,15,[85,199,12,15]))
-hud.extend([text('Gates',539,424,17,white,1),text('Medal',286,426,16,gold,0.5)])
+hud.extend([text('Medal',286,426,16,gold,0.5),hit('MenuButton',32,32,44,44),hit('HelpButton',466,384,104,32)])
 view('PlayerAttrHUD',hud)
 layers=[]
 for prefix,y in [('Npc',64),('Self',224)]:
     layers.append(skin(prefix,256,y,259,131,[actor(prefix+'Face','hero',12,12),text(prefix+'Name',53,15,16,gold)]+
         [text(prefix+'Line'+str(j),12,48+18*j,14) for j in range(4)],'Talk'))
 layers += [skin('Tip',147,189,419,35,[text('TipLabel',9,6,15)],'Msg')]
+# The exported wop_door frames include the default 0. Cover it with the
+# same area of the adjacent stone tile so the actual inventory can be drawn.
+layers.append(skin('Door',292,265,195,99,[
+    pic('DoorNo','DoorNo',0,0,195,99),
+    pic('DoorDigitBG','Door',115,10,13,17,[147,10,13,17]),
+    text('DoorCount',116,7,15),hit('DoorUse',0,32,195,33),hit('DoorCancel',0,65,195,34)
+], 'Door'))
 for k,skinName in [('Blade','Sword'),('Guard','Shield')]:
     # Keep the right-hand command labels but draw only the skills the player has learned.
     layers.append(skin(k,210,128,323,163,[pic(k+'Keys',skinName,239,4,81,50,[239,4,81,50]),
         pic(k+'Icon',skinName,8,8,38,38,[8,8,38,38]),text(k+'Equipped',9,6,12,gold),
         text(k+'Name',54,10,17,gold),text(k+'Need',54,31,13),
-        text(k+'Cost',12,54,14)]+[text(k+'Desc'+str(j),12,79+18*j,14) for j in range(4)]))
+        text(k+'Cost',12,54,14),hit(k+'Apply',0,0,238,163),hit(k+'Enter',238,0,85,32),
+        hit(k+'Quit',238,32,85,131)]+[text(k+'Desc'+str(j),12,79+18*j,14) for j in range(4)]))
 layers.append(skin('Trophy',240,160,259,131,[pic('MedalIcon','Achievement1',103,4,50,50),
     text('Number',9,10,13),text('Count',9,30,12),text('AwardTitle',129,55,16,gold,0.5),
-    text('AwardDesc',129,80,13,white,0.5),text('AwardDesc2',129,101,13,white,0.5)],'Award'))
-layers.append(skin('Help',192,32,352,352,[pic('HelpArt','Command',0,0,352,352)]+[text('HelpLine'+str(i),18,12+i*20,15) for i in range(16)]))
-layers.append(skin('Choice',217,159,302,102,[text('ChoiceText',151,16,16,white,.5),text('Yes',79,58,17,gold,.5),text('No',222,58,17,white,.5)]))
+    text('AwardDesc',129,80,13,white,0.5),text('AwardDesc2',129,101,13,white,0.5),
+    hit('TrophyClose',0,0,259,38),hit('Previous',0,38,129,93),hit('Next',129,38,130,93)],'Award'))
+helpItems=[pic('HelpArt','Command',0,0,352,352)]+[text('HelpLine'+str(i),18,12+i*20,15) for i in range(14)]
+for i in range(4):
+    x=10+84*i
+    helpItems.extend([stone('ShortcutBG'+str(i),x,293,80,30),text('Shortcut'+str(i),x+40,298,14,gold,.5),
+                      hit('ShortcutButton'+str(i),x,291,80,33)])
+helpItems.extend([hit('HelpClose',0,324,352,28),hit('HelpBody',0,0,352,291)])
+layers.append(skin('Help',192,32,352,352,helpItems))
+layers.append(skin('Choice',217,159,302,102,[text('ChoiceText',151,16,16,white,.5),text('Yes',79,58,17,gold,.5),text('No',222,58,17,white,.5),
+    hit('ConfirmYes',0,48,151,54),hit('ConfirmNo',151,48,151,54)]))
 battle=[stone('Solo',180,127,88,64),actor('EnemyArt','m32',34,34),text('MonsterTitle',34,7,15,white,.5),
     rect('MonsterEnergy',48,141,58,4,[255,147,22,255]),rect('HeroEnergy',319,146,58,3,[255,196,41,255]),
     text('HitLeft',47,72,19,red,.5),text('HitRight',340,72,19,red,.5),text('Actions',190,161,13,gold,.5)]
@@ -129,7 +151,9 @@ P('Scripts/Source/XX2/Effects.lua').write_text('return '+lua(fx).replace('},[','
 for i,code in enumerate([3585,3596,3602]):
     asset('OK'+str(i),spr(code,4 if code==3602 else 5))
     battle.append(pic('Ability'+str(i),'OK'+str(i),319+22*i,94,22,22))
-combat['children'][2:]=battle
+combat['children'][2:]=battle+[hit('Retreat',0,153,100,42),hit('Critical',308,81,33,47),
+    hit('SwordSkill',341,81,22,47),hit('Breathe',363,81,24,47)]
+layers.append(hit('Continue',0,0,570,460))
 view('TowerOverlay',layers)
 data=(root/'scripts/frame_7/DoAction.as').read_text()
 seeds=re.findall(r'seed\[\d+\] = new Array\(([\d, ]+)\)',data)

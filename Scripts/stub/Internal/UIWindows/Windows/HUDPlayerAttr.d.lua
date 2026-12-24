@@ -22,6 +22,8 @@ function Window.new(inst, openMenuCallback, shortcutCallbacks) end
 ---@return Source.Windows.PlayerAttrHUD
 function Window.FromView(ui, inst, openMenuCallback, shortcutCallbacks) end
 
+function Window:bind() end
+
 ---@return Source.MapActors.Player.Player
 function Window:getPlayer() end
 
@@ -31,7 +33,7 @@ function Window:refresh() end
 ---@param inst Source.GameInstance.GameInstance
 function Window:setInstance(inst) end
 
---- Update the shared message line for achievements and save confirmations.
+--- Update the achievement line.
 ---@param label string
 function Window:setMedal(label) end
 

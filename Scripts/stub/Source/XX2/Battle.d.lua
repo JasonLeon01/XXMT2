@@ -69,10 +69,9 @@ function Battle:finish(won) end
 
 function Battle:returnTitle() end
 
----@param ok     boolean
----@param cancel boolean
----@param click  boolean
----@param pos    sf.Vector2i
-function Battle:input(ok, cancel, click, pos) end
+---@param ok       boolean
+---@param cancel   boolean
+---@param command? string
+function Battle:input(ok, cancel, command) end
 
 return Battle

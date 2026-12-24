@@ -22,6 +22,7 @@
 ---@field _loadPath       string
 ---@field _openReady      boolean
 ---@field _saveWrite      Engine.SaveWriteRequest | nil
+---@field _saveSlot       integer | nil
 local Controller = {}
 
 ---@brief Construct the save/load UI coordinator and child windows.
@@ -32,7 +33,7 @@ local Controller = {}
 --- - @param onLoaded Callback invoked after a successful load with the loaded GameInstance and its confirmation sound, if any.
 ---@param loadOnly      boolean | nil
 ---@param getSaveSource function | nil
----@param onClose       fun(reason: Enums.SaveLoadCloseReason) | nil
+---@param onClose       fun(reason: Enums.SaveLoadCloseReason, savedSlot?: integer) | nil
 ---@param onLoaded      fun(instance: Source.GameInstance.GameInstance, cue: sf.Sound | nil) | nil
 function Controller:init(loadOnly, getSaveSource, onClose, onLoaded) end
 

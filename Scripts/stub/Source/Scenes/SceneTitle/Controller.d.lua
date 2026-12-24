@@ -11,8 +11,6 @@
 ---@field last          integer
 ---@field frame         integer?
 ---@field story         boolean
----@field mouseX?       integer
----@field mouseY?       integer
 ---@field new           fun(model: Source.Scenes.SceneTitle): Source.Scenes.SceneTitle.Controller
 local SceneTitleController = {}
 
@@ -22,6 +20,11 @@ function SceneTitleController:refresh() end
 
 ---@param dt number
 function SceneTitleController:advance(dt) end
+
+---@param index integer
+function SceneTitleController:select(index) end
+
+function SceneTitleController:confirm() end
 
 function SceneTitleController:handleInput() end
 

@@ -20,7 +20,8 @@ function Windows:canOpenMenu() end
 function Windows:afterRender() end
 
 ---@param reason Enums.SaveLoadCloseReason
-function Windows:onSaveLoadClose(reason) end
+---@param savedSlot? integer
+function Windows:onSaveLoadClose(reason, savedSlot) end
 
 --- Discard scene-local feedback and requests that have not yet captured a frame.
 function Windows:cancelPendingRequests() end

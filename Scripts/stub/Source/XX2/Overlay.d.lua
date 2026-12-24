@@ -2,23 +2,25 @@
 
 --- Modal pages share the authored TowerOverlay view and return to the calling scene or menu.
 ---@class Source.XX2.Overlay: Internal.UIBase.UiController
----@field root      Engine.Canvas
----@field model     Source.Scenes.SceneMap.SceneMap
----@field ui        Internal.UI.TowerOverlay
----@field c         Internal.UIBase.GeneratedControls.TowerOverlay
----@field new       fun(model: Source.Scenes.SceneMap.SceneMap): Source.XX2.Overlay
----@field mode      string | nil
----@field back      (fun(result: boolean)) | (fun()) | nil
----@field restore   boolean
----@field delay     number | nil
----@field op        Engine.AsyncOperation | nil
----@field lines     string[]
----@field line      integer
----@field yes       boolean
----@field medalTime number | nil
----@field index     integer
----@field fight     Source.XX2.Battle | nil
----@field check     number | nil
+---@field root             Engine.Canvas
+---@field model            Source.Scenes.SceneMap.SceneMap
+---@field ui               Internal.UI.TowerOverlay
+---@field c                Internal.UIBase.GeneratedControls.TowerOverlay
+---@field new              fun(model: Source.Scenes.SceneMap.SceneMap): Source.XX2.Overlay
+---@field mode             string | nil
+---@field back             (fun(result: boolean)) | (fun()) | nil
+---@field restore          boolean
+---@field delay            number | nil
+---@field op               Engine.AsyncOperation | nil
+---@field lines            string[]
+---@field line             integer
+---@field portraitTime     number
+---@field portraitInterval number
+---@field yes              boolean
+---@field medalTime        number | nil
+---@field index            integer
+---@field fight            Source.XX2.Battle | nil
+---@field check            number | nil
 local Controller = {}
 
 function Controller:bind() end
@@ -41,9 +43,16 @@ function Controller:message(name, text, face) end
 
 function Controller:refreshMessage() end
 
+---@param text string
+function Controller:showTip(text) end
+
 ---@param text    string
 ---@param itemID? string Stable first-acquisition key. Non-pickup messages omit it.
+---@return Engine.AsyncOperation | nil
 function Controller:notice(text, itemID) end
+
+---@param slot integer
+function Controller:saved(slot) end
 
 ---@param text    string
 ---@param action? fun(result: boolean)
@@ -70,8 +79,12 @@ function Controller:shop(actor, kind) end
 ---@param onResolved fun(won: boolean)
 function Controller:battle(actor, onResolved) end
 
+---@param action string
+function Controller:shortcut(action) end
+
+---@param command? string
 ---@return boolean
-function Controller:input() end
+function Controller:input(command) end
 
 ---@param dt number
 function Controller:update(dt) end

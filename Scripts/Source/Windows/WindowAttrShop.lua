@@ -124,6 +124,9 @@ function Controller:refreshPriceText()
         self._priceTextValue = Engine.ApplyStringMappingFormat(LOC("SHOP_ATTR_PRICE"), {
             gold = math.trunc(tonumber(priceValue) or 0),
         })
+        if self._xxShop == "DOOR" then
+            self._priceTextValue = self._priceTextValue .. "    " .. string.format(LOC("XX_DOOR_COUNT"), self._player.xx.door)
+        end
     end
     self:setText("Price", self._priceTextValue)
     self.view:reflow()

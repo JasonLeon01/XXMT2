@@ -1,6 +1,7 @@
 local Engine = require("Engine")
 local Ui = require("Internal.UIBase.Ui")
 local View = require("Internal.UI.PlayerAttrHUD")
+local Actions = require("Source.XX2.Actions")
 local Locale = require("Source.Locale.Core")
 local EventKey = require("Enums.EventKey")
 local MotaEventKey = require("Enums.MotaEventKey")
@@ -12,7 +13,15 @@ local Controller = {
 function Controller:init(inst, openMenuCallback, shortcutCallbacks)
     self._inst = inst
     self._openMenuCallback = openMenuCallback
-    self._shortcutCallbacks = shortcutCallbacks
+    self._shortcutCallbacks = shortcutCallbacks or {}
+end
+function Controller:bind()
+    Actions.BindButton(self, "MenuButton", function (owner)
+        if owner._openMenuCallback then owner._openMenuCallback() end
+    end)
+    Actions.BindButton(self, "HelpButton", function (owner)
+        if owner._shortcutCallbacks.help then owner._shortcutCallbacks.help() end
+    end)
 end
 function Controller:setInstance(inst)
     self._inst = inst
@@ -43,7 +52,6 @@ function Controller:refresh()
     self:setText("Yellow", tostring(player:getItemCount("KEY_Y")))
     self:setText("Blue", tostring(player:getItemCount("KEY_B")))
     self:setText("Red", tostring(player:getItemCount("KEY_R")))
-    self:setText("Gates", v.door > 0 and string.format(Locale.GetContent("XX_DOOR_COUNT"), v.door) or "")
     local current = self._inst:getCurrentMapPath()
     if current then self:setText("Floor",MapDisplayName.GetCached(current,current)) end
     for i = 1, 5 do
@@ -53,5 +61,6 @@ function Controller:refresh()
 end
 function Controller:setMedal(label)
     self:setText("Medal", label)
+    self.view:reflow()
 end
 return Ui.DefineWindow(View, Controller, Engine.Canvas)

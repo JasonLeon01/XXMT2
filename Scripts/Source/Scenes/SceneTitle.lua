@@ -34,6 +34,9 @@ function Scene:onEnter()
     Transition.requestTransition("/Game/Assets/Transitions/Flat.png")
     if os.getenv("XX2_TEST") and not reviewStarted then
         reviewStarted = true
+        local engine = require("Engine")
+        engine.Input.setUseInjectedMouseOnly(true)
+        engine.Input.injectEvent(engine.InjectedInputEvent.new({ type = engine.InjectedInputEvent.FOCUS_GAINED }))
         asyncio.create_required_task(function ()
             asyncio.sleep(2.4)
             local function capture(key)
@@ -41,7 +44,9 @@ function Scene:onEnter()
                 img:saveToFile(os.getenv("XX2_OUT") .. "/" .. key .. ".png")
             end
             capture("Title")
-            if os.getenv("XX2_TEST") == "TestKeys" then
+            if os.getenv("XX2_TEST") == "TestPointer" then
+                require("Source.XX2.TestPointer").Title(self, capture)
+            elseif os.getenv("XX2_TEST") == "TestKeys" then
                 local keys = require("Source.XX2.TestKeys")
                 keys.Send("Enter")
                 asyncio.sleep(2.2)

@@ -57,6 +57,11 @@ function Scene:_createMapServices()
             enemyBook = bindSceneShortcut(sceneRef, Scene.showEnemyBook),
             floorTeleporter = bindSceneShortcut(sceneRef, Scene.showFloorTeleporter),
             shopRecords = bindSceneShortcut(sceneRef, Scene.showShopRecords),
+            help = bindSceneShortcut(sceneRef, function (scene)
+                if not scene._windows:canOpenMenu() then return false end
+                scene.tower:open("Help")
+                return true
+            end),
         }
     )
     self._regionTitleUI = RegionTitleController.new(Display.getGameSize())
