@@ -1,6 +1,6 @@
 ---@meta
 
----@alias Source.Windows.PlayerAttrHUD.ShortcutKey "enemyBook" | "floorTeleporter" | "shopRecords" | "help"
+---@alias Source.Windows.PlayerAttrHUD.ShortcutKey "enemyBook" | "floorTeleporter" | "shopRecords" | "help" | "transfer"
 
 ---@class Source.Windows.PlayerAttrHUD.ShortcutDefinition
 ---@field action Source.Windows.PlayerAttrHUD.ShortcutKey

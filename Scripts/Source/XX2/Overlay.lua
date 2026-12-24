@@ -6,9 +6,12 @@ local Locale = require("Source.Locale.Core")
 local Actions = require("Source.XX2.Actions")
 ---@class Source.XX2.Overlay: Internal.UIBase.UiController
 local Controller = {}
+local Skills = require("Source.XX2.Skills")
 local K = sf.Keyboard.Key
 local Input = Engine.Input
-local pages = { "Npc", "Self", "Tip", "Door", "Blade", "Guard", "Trophy", "Help", "Choice", "Combat", "Death" }
+local pages = {
+    "Npc", "Self", "Tip", "Door", "Blade", "Guard", "Trophy", "Help", "Choice", "Transfer", "Combat", "Death",
+}
 local function loc(key)
     return Locale.GetContent("XX_" .. key)
 end
@@ -47,6 +50,7 @@ end
 function Controller:bind()
     self.c = self.ui.controls
     self.c.Unlock:setVisible(false)
+    self.c.Lava:setVisible(false)
     local function bind(name, command)
         Actions.BindButton(self, name, function (owner) owner:input(command) end)
     end
@@ -56,9 +60,18 @@ function Controller:bind()
     for _, control in ipairs({ "HelpClose", "HelpBody", "TrophyClose", "BladeQuit", "GuardQuit" }) do
         bind(control, "Cancel")
     end
-    for _, control in ipairs({ "Previous", "Next", "Retreat", "Critical", "SwordSkill", "Breathe" }) do
+    for _, control in ipairs({ "Previous", "Next", "Retreat", "Critical", "SwordSkill", "ShieldSkill", "Breathe" }) do
         bind(control, control)
     end
+    for _, mode in ipairs({ "Blade", "Guard" }) do
+        for i in ipairs(Skills.books(mode)) do
+            bind(mode .. "Slot" .. (i - 1), "Skill" .. i)
+        end
+    end
+    bind("TransferConfirm", "Confirm")
+    bind("TransferQuit", "Cancel")
+    bind("AddLife", "Previous")
+    bind("LessLife", "Next")
     for i, shortcut in ipairs(shortcuts) do
         bind("ShortcutButton" .. (i - 1), shortcut)
     end
@@ -104,7 +117,7 @@ function Controller:finish(result)
     if op then op:complete(result~=false) end
 end
 function Controller:message(name, text, face)
-    local prefix = face == "hero" and "Self" or "Npc"
+    local prefix = (face == "hero" or face == "h9") and "Self" or "Npc"
     self:begin(prefix)
     self.op = Engine.AsyncOperation.new()
     self:setText(prefix .. "Name", tr(name))
@@ -113,6 +126,9 @@ function Controller:message(name, text, face)
     self.portraitTime = 0
     self.portraitInterval = (face == "h11" and 5 or 4) / 26
     local content = tr(text):gsub("@charge", tostring(self.model.inst:getVariable("maxcharge")))
+    content = content:gsub("@(%a+)", function (field)
+        return tostring(self.model.inst:getVariable(field))
+    end)
     self.lines = wrap(content, 32)
     self.line = 1
     self:refreshMessage()
@@ -193,13 +209,19 @@ function Controller:updateUnlock(dt)
         self.c.Unlock:setVisible(false)
     end
     local queue = inst:getVariables().pendingAwards
-    if not self.unlock then
-        if not queue or #queue == 0 or self.mode or self.model._windows:isBlocking()
-            or self.model:isDialogueBlocking() or self.model._maps:isTransferInProgress() then return end
+    if self.unlock then
+        local covered = self.mode ~= nil or self.model._windows:isBlocking()
+        self.c.Unlock:setVisible(not covered)
+        if covered then return end
+    else
+        if not queue or #queue == 0 or self.mode or self.model._windows:isBlocking() or self.model:isDialogueBlocking()
+            or self.model._maps:isTransferInProgress() then
+            return
+        end
         -- Flash uses pending_achievement.pop(). Preserve the in-flight entry in saves.
         local slot = #queue
-        local key = queue[slot]
-        local icon = assert(tonumber(key:sub(2))) + (key:sub(1,1) == "g" and 1 or 7)
+        local key = assert(queue[slot])
+        local icon = assert(tonumber(key:sub(2))) + (key:sub(1, 1) == "g" and 1 or 7)
         self.unlock = { frame = 0, elapsed = 0, slot = slot, key = key }
         self:setProperty("UnlockBadge", "texture", "/Game/Assets/System/XX2/Achievement" .. icon .. ".png")
         self:setText("UnlockName", "「" .. achievement(key, false) .. "」")
@@ -247,7 +269,13 @@ function Controller:open(mode, back)
     local v = self.model.inst:getVariables()
     local p = self.model.player
     if mode == "Transfer" then
-        Actions.Sound(3919)
+        if not v.converter then
+            Actions.Sound(3919)
+            return
+        end
+        self:begin(mode, back)
+        self.amount = 0
+        self:transfer(0, false)
         return
     end
     if mode == "Music" then
@@ -269,7 +297,7 @@ function Controller:open(mode, back)
         if x >= 0 and x < 11 and y >= 0 and y < 11 then
             for _, a in ipairs(self.model:getGameMap():getActorsAt(x, y)) do
                 local tag = a:getMapTag()
-                if tag and tag:match("_s1$") and not a:isDestroyed() then
+                if tag and tag:match("_s[12]$") and not a:isDestroyed() then
                     self:begin("Door", function (ok)
                         if ok and v.door > 0 and self.model:replaceDoorWall(a) then
                             v.door = v.door - 1
@@ -300,8 +328,12 @@ function Controller:open(mode, back)
         end
         if not gamepad and not touch then
             if p:hasItem("Teleport") then rows[#rows+1]=loc("FLY") end
-            if v.book then rows[#rows+1]=loc("W") end
-            if v.shield then rows[#rows+1]=loc("H") end
+            if v.book or v.drain or v.crimson then rows[#rows+1]=loc("W") end
+            if v.shield or v.crystal then rows[#rows+1]=loc("H") end
+        end
+        if v.converter then
+            rows[#rows + 1] = gamepad and loc("TRANSFER_PAD") or touch and loc("TRANSFER_TOUCH")
+                or loc("TRANSFER")
         end
         for i = 0, 13 do
             self:setText("HelpLine" .. i, rows[i + 1] or "")
@@ -319,17 +351,95 @@ function Controller:open(mode, back)
         end
         self.view:reflow()
     else
-        local learned = mode == "Blade" and v.book == true
-        self.c[mode .. "Icon"]:setVisible(learned == true)
-        self:setText(mode .. "Equipped", learned and v.equipped and loc("EQUIPPED") or "")
-        self:setText(mode .. "Name", learned and loc("BLADE_NAME") or "")
-        self:setText(mode .. "Need", learned and loc("NEED") or "")
-        self:setText(mode .. "Cost", learned and loc("COST") or "")
-        local lv = p.attributes.LEVEL
-        local lines = wrap(learned and string.format(loc("BLADE_DESC"), lv, math.floor(lv * 1.5 + 0.5), lv) or "", 40)
-        for j = 0, 3 do
-            self:setText(mode .. "Desc" .. j, lines[j + 1] or "")
+        self.skill = Skills.equipped(v, mode) or Skills.next(v, mode, 0, 1)
+        self:renderSkill()
+    end
+end
+function Controller:renderSkill()
+    local v = self.model.inst:getVariables()
+    local m = assert(self.mode)
+    local equipped = Skills.equipped(v, m)
+    local entry = Skills.books(m)[self.skill]
+    self:setText(m .. "Name", entry and loc(entry.key .. "_NAME") or loc("EMPTY"))
+    self:setText(m .. "Need", entry and string.format(loc("SKILL_LEVEL"), entry.level) or "")
+    self:setText(m .. "Cost", entry and string.format(loc("SKILL_COST"), entry.ki, entry.fatigue) or "")
+    local lv = self.model.player.attributes.LEVEL
+    local content = entry and loc(entry.key .. "_DESC") or ""
+    if entry and entry.key=="BLADE" then content=string.format(content,lv,math.floor(lv*1.5+.5),lv) end
+    local lines = wrap(content, 42)
+    for j = 0, 3 do
+        self:setText(m .. "Desc" .. j, lines[j + 1] or "")
+    end
+    for i, book in ipairs(Skills.books(m)) do
+        self.c[m .. "Icon" .. (i - 1)]:setVisible(v[book.flag] == true)
+        self.c[m .. "Slot" .. (i - 1)]:setActive(v[book.flag] == true)
+    end
+    self.c[m .. "Cursor"]:setVisible(entry ~= nil)
+    self.c[m .. "Equipped"]:setVisible(equipped ~= nil)
+    self.view:reflow()
+    self.c[m .. "Cursor"]:setPosition(sf.Vector2f.new(9 + (self.skill - 1) * 40, 9))
+    self.c[m .. "Equipped"]:setPosition(sf.Vector2f.new(12 + ((equipped or 1) - 1) * 40, 13))
+end
+function Controller:chooseSkill(command, ok)
+    local v = self.model.inst:getVariables()
+    local m = assert(self.mode)
+    local step = Actions.Step()
+    local selected = command and tonumber(command:match("^Skill(%d+)$"))
+    if step~=0 then selected=Skills.next(v,m,self.skill,step) end
+    if selected and selected ~= self.skill then
+        self.skill = selected
+        self:renderSkill()
+        Actions.Sound(3917)
+        return
+    end
+    if not ok and not (selected and step==0) then return end
+    local entry = Skills.books(m)[self.skill]
+    local p = self.model.player
+    if not entry or not v[entry.flag] or p.attributes.HP <= 50 or p.attributes.LEVEL < entry.level then
+        Actions.Sound(3919)
+        return
+    end
+    if Skills.equipped(v, m) ~= self.skill then
+        p:addAttr("HP", -50)
+        if m == "Blade" then
+            v.blade, v.equipped = self.skill, true
+        else
+            v.guard = self.skill
         end
+    end
+    self:finish()
+end
+function Controller:transfer(step, confirm)
+    local p = self.model.player
+    local v = p.xx
+    if confirm then
+        if self.amount <= 0 or 2 * self.amount >= p.attributes.HP then
+            Actions.Sound(3919)
+            return
+        end
+        p:addAttr("HP", -2 * self.amount)
+        v.princessHP = v.princessHP + self.amount
+        self.amount = 0
+        self.model._playerHUD:refresh()
+        Actions.Sound(3915)
+    elseif step ~= 0 then
+        self.amount = math.max(0, math.min((p.attributes.HP - 1) // 100 * 50, self.amount - step * 50))
+        Actions.Sound(3917)
+    end
+    self:setText("PrincessAmount", "+" .. self.amount)
+    self:setText("HeroAmount", "-" .. (self.amount * 2))
+    self:setText("TransferValue", tostring(v.princessHP))
+    self.view:reflow()
+end
+function Controller:burn(cell)
+    self.lavaTime = 0
+    self.c.Lava:setTextureRect(sf.IntRect.new(0, 0, 44, 44))
+    self.c.Lava:setPosition(sf.Vector2f.new(192 + cell.x * 32 - 6, 32 + cell.y * 32 - 6))
+    self.c.Lava:setVisible(true)
+    if self.model.player.attributes.HP <= 0 then
+        self:begin("Death")
+        self.delay = 0.2
+        Actions.Sound(3848)
     end
 end
 function Controller:shop(actor, kind)
@@ -339,6 +449,8 @@ function Controller:shop(actor, kind)
         xp = { { LEVEL = 1, ATK = 1, DEF = 2 }, { 70, 20, 20 }, 0, "EXP" },
         door = { { HP = 1 }, 30, 0, "GOLD" },
         blue = { { DEF = 4 }, 50, 0, "GOLD" },
+        keys = { { ATK = 1, DEF = 1 }, { 20, 80 }, 0, "GOLD" },
+        heal = { { HP = 800 }, 50, 0, "GOLD" },
     }
     if kind=="door" then self.model._playerHUD:refresh() end
     local item = offers[kind]
@@ -370,6 +482,10 @@ function Controller:input(command)
             self:open("Help")
             return true
         end
+        if Input.isAnyJoystickButtonTriggered(pad.getRS(), true) then
+            self:open("Transfer")
+            return true
+        end
         local shortcut = padShortcut()
         if not shortcut then return false end
         self:shortcut(shortcut)
@@ -378,6 +494,10 @@ function Controller:input(command)
     local ok = command == "Confirm" or Actions.Confirm()
     local cancel = command == "Cancel" or Actions.Back()
     if self.delay>0 then return true end
+    if m == "Death" and not self.fight then
+        if ok then Core.SceneManager.setScene(require("Source.Scenes.SceneTitle").new()) end
+        return true
+    end
     if m == "Combat" or m == "Death" then
         assert(self.fight):input(ok, cancel, command)
         return true
@@ -416,18 +536,15 @@ function Controller:input(command)
     elseif m == "Blade" or m == "Guard" then
         if cancel or pressed(m == "Blade" and K.W or K.H) then
             self:finish()
-        elseif ok then
-            local v = self.model.inst:getVariables()
-            local p = self.model.player
-            if m == "Blade" and v.book and p.attributes.HP > 50 and p.attributes.LEVEL >= 1 then
-                if not v.equipped then
-                    p:addAttr("HP", -50)
-                    v.equipped = true
-                end
-                self:finish()
-            else
-                Actions.Sound(3919)
-            end
+        else
+            self:chooseSkill(command, ok)
+        end
+    elseif m == "Transfer" then
+        if cancel or pressed(K.G) then
+            self:finish()
+        else
+            local diff = command == "Previous" and -1 or command == "Next" and 1 or Actions.Step()
+            if diff~=0 or ok then self:transfer(diff,ok) end
         end
     elseif m == "Help" then
         local shortcut = command or padShortcut()
@@ -477,6 +594,16 @@ function Controller:update(dt)
         if p.xx.kills>1200 then self:award("n36") end
     end
     self:updateUnlock(dt)
-    if self.mode=="Combat" or self.mode=="Death" then assert(self.fight):tick(dt) end
+    if self.lavaTime then
+        self.lavaTime = self.lavaTime + dt
+        local i = math.floor(self.lavaTime * 26)
+        if i < 13 then
+            self.c.Lava:setTextureRect(sf.IntRect.new(i * 44, 0, 44, 44))
+        else
+            self.c.Lava:setVisible(false)
+            self.lavaTime = nil
+        end
+    end
+    if self.fight then self.fight:tick(dt) end
 end
 return Ui.Define(View, Controller)

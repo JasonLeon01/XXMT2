@@ -173,7 +173,7 @@ function Controller:confirmItem()
         return
     end
     GameSystem.PlaySE(GameSystem.GetConfigValue("Audio", "shopSE"))
-    if self._xxShop == "BLUE" then
+    if self._xxShop == "BLUE" or self._xxShop == "HEAL" then
         self:close(true)
         return
     end
@@ -236,6 +236,9 @@ end
 
 function Controller:formatPurchaseText(abilityKey, delta, price, moneyDisplayName)
     if self._xxShop=="DOOR" then return LOC("XX_DOOR_OFFER") end
+    if self._xxShop == "KEYS" then
+        return tostring(price) .. " " .. moneyDisplayName .. "   " .. LOC(abilityKey == "ATK" and "XX_YKEY" or "XX_BKEY")
+    end
     if self._xxShop == "XP" and abilityKey == "LEVEL" then
         return tostring(price) .. " "
             .. LOC("EXP") .. "  "
@@ -385,6 +388,12 @@ function Controller:purchaseAttribute(key)
             ---@cast scene Source.Scenes.SceneMap.SceneMap
             scene.tower:award("n20")
         end
+    elseif self._xxShop == "KEYS" then
+        self._player:addItem(key == "ATK" and "KEY_Y" or "KEY_B", 1)
+    elseif self._xxShop == "HEAL" then
+        if v.hpSold then return false end
+        changedAttributes.HP = self._player:getAttr("HP", true) + self._abilities.HP
+        v.hpSold = true
     elseif self._xxShop == "BLUE" and v.blueSold then
         return false
     else

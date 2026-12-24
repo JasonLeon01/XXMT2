@@ -16,6 +16,10 @@ function Controller:init(inst, openMenuCallback, shortcutCallbacks)
     self._shortcutCallbacks = shortcutCallbacks or {}
 end
 function Controller:bind()
+    Actions.BindButton(self, "TransferButton", function (owner)
+        local fn=owner._shortcutCallbacks.transfer
+        if fn then fn() end
+    end)
     Actions.BindButton(self, "MenuButton", function (owner)
         if owner._openMenuCallback then owner._openMenuCallback() end
     end)
@@ -37,6 +41,9 @@ function Controller:refresh()
     if not self._inst then return end
     local player = self:getPlayer()
     local v = self._inst:getVariables()
+    self.ui.controls.Princess:setVisible(v.princess==true)
+    self:setText("PartyHP",v.princess and tostring(v.princessHP or 500) or "")
+    self:setText("PartyDEF",v.princess and "100" or "")
     local a = player.attributes
     self:setText("Lv", tostring(a.LEVEL))
     self:setText("Health", tostring(a.HP))

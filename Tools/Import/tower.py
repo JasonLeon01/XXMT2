@@ -61,13 +61,13 @@ class Graph:
             prev=i;out=0;x+=1
     def graph(self,event='onCollision'):
         return dict(nodeGraph={event:dict(nodes=self.nodes,links=self.links)},startNodes={event:0 if self.nodes else None})
-def bp(name,c,cmds,parent='Source.MapActors.ConditionalActor.ConditionalActor',**extras):
+def bp(name,c,cmds,parent='Source.MapActors.ConditionalActor.ConditionalActor',event='onCollision',**extras):
     g=Graph();g.chain(cmds)
     tex=f'/Game/Assets/Characters/XX2/{c}.png'
     attrs=dict(texturePath=tex,defaultRect=[[0,0,32,32]],collisionEnabled=True,animatable=False,**extras)
-    if c.startswith(('m','h')):
+    if c.startswith(('m','h')) or c in DRAGON or c in ('f4','f7'):
         attrs.update(animatable=True)
-    write('Data/Blueprints/XX2/'+name+'.json',dict(type='blueprint',parent=parent,attrs=attrs,graph=g.graph()))
+    write('Data/Blueprints/XX2/'+name+'.json',dict(type='blueprint',parent=parent,attrs=attrs,graph=g.graph(event)))
 words={}
 def loc(k,v):
     if k in words:assert words[k]==v,(k,v)
@@ -76,60 +76,106 @@ def loc(k,v):
 def screen(c,x=0,y=0):
     return 'M'+c[1:].replace('_','_')
 def read_tower():
-    raw=(root/'scripts/frame_90/DoAction.as').read_text().splitlines()[:14]
+    raw=[line for line in (root/'scripts/frame_90/DoAction.as').read_text().splitlines()
+         if re.match(r'^m[0-9_]+ = ',line)]
     return {screen(l.split(' ')[0]):l.split('"')[1].strip('$').split('$') for l in raw}
+SPLIT={6,7,8,9,21,22,23}
+DRAGON={f'w{i}' for i in range(6,14)}
 def join_routes():
     # Each pair occupies disjoint 4-connected components of the same physical floor.
     original=read_tower()
-    for f in range(6,10):
+    for f in sorted(SPLIT):
         a,b=(original.pop(f'M{f}_{branch}') for branch in (0,1))
         for i,x in enumerate(a):
             if x.startswith('w'):continue
             for j in [i,i+1,i-1,i+11,i-11]:
                 if 0<=j<121 and abs(j%11-i%11)<=1:
                     assert b[j].startswith('w'), (f,i,j)
-        original[f'M{f}']=[second if first=='w1' else first for first,second in zip(a,b)]
-    return {f'M{f}':original[f'M{f}'] for f in range(1,11)}
+        original[f'M{f}']=[second if first==('w1' if f<10 else 'w35') else first for first,second in zip(a,b)]
+    return {f'M{f}':original[f'M{f}'] for f in range(1,26)}
 maps=join_routes()
-codes=sorted(set().union(*maps.values()))
+# The princess and the demon replace the first and top floors in the same save.
+returns={key:re.search(r'_root\.'+key.lower()+r' = "([^"]+)"',script(c))[1].strip('$').split('$')
+         for key,c in [('M1','h9'),('M25','m42')]}
+codes=sorted(set().union(*maps.values(),*returns.values()))
 syms={v:int(i) for i,v in csv.reader((root/'symbolClass/symbols.csv').open(),delimiter=';')}
 source=(root/'scripts/frame_131/DoAction.as').read_text()
+def lines(s,k,face,name=None):
+    out=[]
+    match=re.search(r'msg.name\[2\] = "([^"]+)"',s)
+    name=name or (match[1] if match else '')
+    for raw in re.findall(r'msg.msg(?:.push\(|\[0\] = )(.*?)(?:\))?;\s*$',s,re.M):
+        if raw.startswith('"8getAchievement-nachieve-'):
+            out.append(node('Prize','n'+re.search(r'nachieve-(\d+)',raw)[1]))
+            continue
+        if raw.startswith('"8'):continue
+        raw=re.sub(r'" \+ _root\.(?:machar\.)?(maxcharge|maxtired|criatk|cridef)(?: \+ "|$)',lambda m:'@'+m[1]+('"' if not m[0].endswith('"') else ''),raw)
+        text=json.loads(raw)
+        who=text[0];v=text[1:].replace('@maxcharge','@charge')
+        if face=='h11':
+            if 'Facebook' in v:v='我能打开哔哩哔哩的个人空间。想去看看时，再和我说话吧！'
+            if '分享' in v:v='往后的冒险中还有我的同伴，记得去找他们聊聊。'
+        if k.startswith('m_11_10_11'):
+            v=v.replace('按了 D 后再按一次 D','按 D 打开心镜，选中怪物再确认').replace('再确认 。','再确认。')
+        key='XX_'+k+'_'+str(sum(cmd[0] in ('Say','MessageBox') for cmd in out))
+        if who=='9':
+            out.append(node('MessageBox',loc(key,v)))
+            continue
+        speaker,portrait={'0':('勇者','hero'),'1':('公主','h9')}.get(who,(name,face))
+        out.append(node('Say',loc(key+'_Name',speaker),loc(key,v),portrait))
+    assert out,(k,s)
+    return out
 def dialog(c,f,x,y,repeat=False):
     k=f'm_{f}_{x}_{y}'
     s=script(c)
     if c=='h11':s=s.split('if(mapkey == "m_3")')[1].split('else if(mapkey')[0]
-    else:s=s.split('mapkey == "'+k+'"')[1].split('else if(mapkey')[0]
-    npc=re.search(r'msg.name\[2\] = "([^"]+)"',s)
-    suffix='_Again' if repeat else ''
-    s=s.split('\n      else\n')[-1 if repeat else 0].split('else if(_root.triggerEvent')[0]
-    out=[]
-    for text in re.findall(r'msg.msg(?:.push\(|\[0\] = )"(.*)"\)?;',s):
-        if text[0]=='8':continue
-        who=text[0];v=text[1:].replace('\\n','\n').replace('" + _root.machar.maxcharge + "','@charge')
-        if c=='h11':
-            if 'Facebook' in v:v='我能打开哔哩哔哩的个人空间。想去看看时，再和我说话吧！'
-            if '分享' in v:v='往后的冒险中还有我的同伴，记得去找他们聊聊。'
-        key='XX_'+k+suffix+'_'+str(len(out))
-        # The talkbox hands type 9 to showMsgBox and removes the speaker panel.
-        if who=='9':
-            out.append(node('MessageBox',loc(key,v)))
-            continue
-        out.append(node('Say',loc(key+'_Name','勇者' if who=='0' else (npc[1] if npc else '')),loc(key,v),'hero' if who=='0' else ('m32' if c=='f5' else c)))
-    assert out,(k,s)
-    return out
+    elif c!='h9':s=s.split('mapkey == "'+k+'"')[1].split('else if(mapkey')[0]
+    n=re.search(r'msg.name\[2\] = "([^"]+)"',s)
+    if c=='h2' and f==25:
+        # The other identifications require objects from the later towers.
+        s=s.split('if(_root.balleffect')[0]
+        s=s.split('else if(_root.checkEvent')[0] if not repeat else s.rsplit('\n      else\n',1)[-1]
+    else:
+        s=s.split('\n      else\n')[-1 if repeat else 0].split('else if(_root.triggerEvent')[0]
+    return lines(s,k+('_Again' if repeat else ''),'m32' if c=='f5' else c,n[1] if n else None)
+
+def dragon_elder():
+    s=script('h7').split('mapkey == "m_17_6_1"')[1].split('else if(mapkey')[0]
+    def speech(source,mode):return lines(source,'dragon_'+mode,'h7','老人')
+    branch,again=s.split('\n      else\n')
+    dead,more=branch.split('else if(_root.machar.mylv')
+    strong,weak=more.split('\n         else\n')
+    once=[node('SetFlag','dragonElder')]
+    moved=once+speech(strong,'strong')+[node('Place','Elder17',6,0),node('Remove')]
+    return [node('Flag','dragonElder'),dict(yes=speech(again,'again'),no=[
+        node('Flag','dragonDead'),dict(yes=once+speech(dead,'dead'),no=[
+            node('LevelAtLeast',26),dict(yes=moved,no=speech(weak,'weak'))])])]
+def defeat(c):
+    if c=='m2':return [node('SetFlag','dragonDead'),node('ClearDragon')]
+    if c=='m24':return [node('SetFlag','mageDead'),node('Place','Down',5,3)]
+    if c=='m42':return lines(script(c),'returnKing','m42')+[node('SetFlag','kingDead'),node('Place','Up',5,0),node('Rebuild','M25')]
+    return []
 def npc(c,f,x,y):
+    if c=='h9':return [node('SetFlag','princess'),node('Rebuild','M1')]+dialog(c,f,x,y)+[node('Remove')]
+    if c=='h2' and f==25:
+        once=[node('SetFlag','converter')]+dialog(c,f,x,y)+[node('Place','Elder25',4,1),node('Remove')]
+        return [node('Flag','converter'),dict(no=once,yes=dialog(c,f,x,y,True))]
+    if c=='h3' and f==13:
+        return [node('Flag','keySeller'),dict(yes=[node('Shop','keys')],no=[node('SetFlag','keySeller')]+dialog(c,f,x,y))]
+    if c=='h8' and f==16:return [node('Flag','hpSold'),dict(yes=dialog(c,f,x,y,True),no=[node('Shop','heal')])]
+    if c=='h7' and f==17:return dragon_elder()
     if c=='h5':return [node('Shop','xp')]
     if c=='h6':return [node('Shop','gold')]
     if c=='h8' and f==6:return [node('Flag','blueSold'),dict(yes=dialog(c,f,x,y,True),no=[node('Shop','blue')])]
     if c=='h11':
         share=[node('Ask',loc('XX_WEB','打开哔哩哔哩个人空间？')),node('Engine.OpenWebView','https://space.bilibili.com/8183775'),node('GlobalFunctions.Utils.IF',False),node('Prize','n24')]
-        if f==10:return share
+        if f!=3:return share
         return [node('Flag','facebook'),dict(no=[node('SetFlag','facebook')]+dialog(c,f,x,y),yes=share)]
-    if c=='h2' and f in [1,2,5]:
+    if c=='h2' and f in [1,2,5,11]:
         flag='elder'+str(f)
         once=[node('SetFlag',flag)]
         if f==2:once.append(node('Add','door',3))
-        if f==5:once.extend([node('Give','Teleport',1),node('Prize','n18')])
+        if f==5:once.append(node('Give','Teleport',1))
         once.extend(dialog(c,f,x,y))
         return [node('Flag',flag),dict(no=once,yes=[node('Shop','door')] if f==2 else dialog(c,f,x,y,True))]
     return dialog(c,f,x,y)
@@ -159,7 +205,7 @@ def generate_doors():
             door['graph']=graph.graph()
         write('Data/Blueprints/XX2/Doors/BP_'+code+'.json',door)
     # Before the player uses the portable door, s1 is just a collidable wall.
-    bp('Doors/BP_s1','s1',[])
+    for c in ['s1','s2']:bp('Doors/BP_'+c,c,[])
 
 def generate():
     patch('Data/Configs/System.json',gameSize=[570,460],titleBackgroundFile='/Game/Assets/System/XX2/Opening/7.png',startMap='M1.json',startPos=[5,10],title=loc('XX_TITLE','新新魔塔2'))
@@ -173,17 +219,28 @@ def generate():
     write('Data/General/Player.json',p)
     atlas([spr(4140,k+i) for k in [1,12,23,34] for i in [0,2,0,7]],4,'Assets/Characters/XX2/hero.png')
     p=read('Data/Blueprints/Players/BP_Bravor.json');p['attrs']=dict(ID='Bravor',texturePath='/Game/Assets/Characters/XX2/hero.png',speed=160,direction=3);p.pop('compiledContent',None);write('Data/Blueprints/Players/BP_Bravor.json',p)
+    # Sprite 4128 follows the hero, but never changes collision or save records.
+    atlas([spr(4128,k+i) for k in [1,12,23,34] for i in [0,2,0,7]],4,'Assets/Characters/XX2/princess.png')
+    write('Data/Blueprints/XX2/Events/BP_Princess.json',dict(type='blueprint',
+        parent='Source.MapActors.ConditionalActor.ConditionalActor',attrs=dict(
+            texturePath='/Game/Assets/Characters/XX2/princess.png',defaultRect=[[0,0,32,32]],
+            collisionEnabled=False,animatable=False),graph=Graph().graph()))
     generate_doors()
     for c in codes:
         if c.startswith('d'):continue
         dst='Assets/Characters/XX2/'+c+'.png'
-        if c.startswith(('h','m')):
+        if c in DRAGON or c in ['f4','f7']:
+            frameset=syms[c] if c in DRAGON else syms[c]-1
+            paths=sorted(spr(c if c in DRAGON else frameset).parent.glob('*.png'),key=lambda p:int(p.stem))
+            atlas([paths[i*len(paths)//4] for i in range(4)],4,dst)
+        elif c.startswith(('h','m')):
             nested=syms[c]-1
             paths=sorted(spr(nested).parent.glob('*.png')) if nested in sprites else []
             if not paths or Image.open(paths[0]).size!=(32,32):paths=[spr(c)]
             atlas([paths[i*len(paths)//4] for i in range(4)],4,dst)
         else:shutil.copyfile(spr(c),dst)
-    ground=['f3','f6']+[c for c in codes if c.startswith('w')]
+    ground=['f3','f6','w1','w2','w3','w30','w31','w32','w33','w34','w35']
+    assert set(ground[2:]) | DRAGON == {c for c in codes if c.startswith('w')}
     atlas([spr(c) for c in ground],len(ground),'Assets/Tilesets/XX2.png')
     write('Data/Tilesets/XX2.json',dict(type='tileset',name='XX2',dir4=[[True]*4 for c in ground],passable=[not c.startswith('w') for c in ground],fileName='/Game/Assets/Tilesets/XX2.png',materials={},surfaceProperties={},materialParameters={}))
     monsters=read('Data/General/Enemy.json')
@@ -198,22 +255,48 @@ def generate():
             name=json.loads(vals['myname']);spec=json.loads(vals.get('special','""'))
             info=dict(hp=num('myhp'),atk=num('myatk'),defense=num('mydef'),gold=num('mygold'),xp=num('myexp'),hits=num('mytimes'),limit=num('maxcharge'),magic='魔法' in spec,fx=vals.get('myatktype','"g2"').strip('"'))
             db['units'][c]=True
-            d=dict(name=loc('XX_MON_'+c,name),desc=loc('XX_SPEC_'+c,spec),MAXHP=info['hp'],ATK=info['atk'],DEF=info['defense'],EXP=info['xp'],GOLD=info['gold'],drops={},special={'MultiHit':2} if info['hits']>1 else ({'Magic':True} if info['magic'] else {}),animationKey='',particleKey='')
-            d.update(chargeLimit=info['limit'],strikeEffect=info['fx'],stickyHit=c=='m14',criticalPercent=250 if c=='m29' else 200)
+            d=dict(name=loc('XX_MON_'+c,name),desc=loc('XX_SPEC_'+c,spec),MAXHP=info['hp'],ATK=info['atk'],DEF=info['defense'],EXP=info['xp'],GOLD=info['gold'],drops={},special={'MultiHit':info['hits']} if info['hits']>1 else ({'Magic':True} if info['magic'] else {}),animationKey='',particleKey='')
+            d.update(chargeLimit=info['limit'],strikeEffect=info['fx'],stickyHit=c in ('m14','m56'),criticalPercent=250 if c in ('m29','m30') else 200)
             monsters['members'][c]=d
-            bp('Enemies/BP_'+c,c,[],'Source.MapActors.Enemy',ID=c)
+            after=defeat(c)
+            bp('Enemies/BP_'+c,c,after,'Source.MapActors.Enemy',event='onDefeat' if after else 'onCollision',ID=c)
         elif c.startswith('i'):
             effects={'i1':[('Give','KEY_Y',1)],'i2':[('Give','KEY_B',1)],'i3':[('Give','KEY_R',1)],'i4':[('Add','ATK',2)],'i5':[('Add','DEF',2)],'i6':[('Add','maxcharge',-1)],'i7':[('Add','HP',150)],'i8':[('Add','HP',400)],'i9':[('Clear','weak')],'i10':[('Clear','poison')],'i11':[('Add','GOLD',200)],'i18':[('Add','LEVEL',1),('Add','HP',400),('Add','ATK',5),('Add','DEF',5)],'i24':[('Add','EXP',5)],'i35':[('Add','ATK',5),('Add','criatk',6),('SetFlag','book'),('Prize','n26')],'i41':[('Add','regen',2)]}
+            effects.update(i12=[('Give','KEY_Y',1),('Give','KEY_B',1),('Give','KEY_R',1)],i42=[('Add','maxtired',2)])
+            for book,flag in [('i30','shield'),('i31','crystal'),('i36','drain'),('i37','crimson')]:
+                guard=book in ('i30','i31')
+                effects[book]=[('Add','DEF' if guard else 'ATK',5),('Add','cridef' if guard else 'criatk',-6 if guard else 6),
+                               ('SetFlag',flag),('Prize','n27' if guard else 'n26')]
             label=re.search(r'showMsgBox\("([^"]+)"',script(c))[1]
             bp('Items/BP_'+c,c,[node(*a) for a in effects[c]]+[node('NotifyPickup',c,loc('XX_ITEM_'+c,label)),node('Remove')])
     write('Data/General/Enemy.json',monsters)
     fly=script('wfly')
     db['landings']={}
+    db['rebuild']={}
+    db['spawn']={'Down':'Events/BP_Stair_f1','Up':'Events/BP_Stair_f2','Elder17':'Events/BP_M17_6_1_h7','Elder25':'Events/BP_Elder25'}
+    bp('Events/BP_Elder25','h2',npc('h2',25,5,3))
+    bp('Events/BP_Exit','f7',[node('MessageBox',loc('XX_END','主塔已完成。魔法阵通往魔塔，本次复刻到此为止。'))])
+    s=script('f5').split('else if(_root.triggerEvent("mapevent",1))')[1].split('else if(mapkey')[0]
+    bp('Events/BP_Return','f5',[node('EnterTile',5,9)]+lines(s,'returnStart','m42')+[node('Remove')])
+    for key,cells in returns.items():
+        assert len(cells)==121
+        changes=dict(remove=[],tiles=[],add=[])
+        # Persist only the story changes. Reuse the same map ID and visited floor.
+        for i,(before,after) in enumerate(zip(maps[key],cells)):
+            x,y=i%11,i//11
+            if before==after and (key=='M25' or before in ground):continue
+            if before not in ground:changes['remove'].append(f'{key}_{x+1}_{y+1}_{before}')
+            if before in ground or after in ground:changes['tiles'].append([x,y,ground.index(after) if after in ground else 0])
+            if after not in ground:
+                if after=='f1':continue # spawned when the mage died
+                dest={'h2':'Events/BP_Elder25','f5':'Events/BP_Return','f7':'Events/BP_Exit','d5':'Doors/BP_d5','m42':'Enemies/BP_m42'}.get(after,'Items/BP_'+after)
+                changes['add'].append([x,y,dest,f'{key}_return_{x+1}_{y+1}_{after}'])
+        db['rebuild'][key]=changes
     for key,cells in maps.items():
         f=int(key[1:])
         db['landings'][key]=[]
-        for i in range(2 if 6<=f<=9 else 1):
-            suffix='['+str(f-1)+']'+('['+str(i)+']' if 6<=f<=9 else '')
+        for i in range(2 if f in SPLIT else 1):
+            suffix='['+str(f-1)+']'+('['+str(i)+']' if f in SPLIT else '')
             def landing(char):
                 return [int(re.search(re.escape('m'+char+axis+suffix)+r' = (\d+);',fly)[1])-1 for axis in 'xy']
             db['landings'][key].append({'up':landing('u'),'down':landing('d')})
@@ -229,7 +312,17 @@ def generate():
             if c in ground:continue
             tag=f'{key}_{x+1}_{y+1}_{c}'
             path={'i':'Items','m':'Enemies','d':'Doors','s':'Doors'}.get(c[0])
-            if path:bpname=path+'/BP_'+c
+            if c in DRAGON:
+                bpname='Events/BP_'+c
+                bp(bpname,c,[])
+            elif c=='f4':
+                bpname='Events/BP_Lava'
+                bp(bpname,c,[node('Lava')])
+            elif c=='f5' and f==17:
+                # The dragon transformation requires an item from a different tower.
+                bpname='Events/BP_DragonPath'
+                bp(bpname,c,[node('EnterTile',x,y)])
+            elif path:bpname=path+'/BP_'+c
             else:
                 bpname='Events/BP_'+tag
                 if c.startswith('h'):cmd=npc(c,f,x+1,y+1)
@@ -254,7 +347,7 @@ def workbook():
             if row[0].value=='QUICK_SAVE':row[2].value='数据 {slot} 保存成功！'
             row[1].value=row[2].value
         sh.cell(1,2).value='zh_CN';sh.cell(1,3).value='zh_ZHIE'
-    words.update(zh_ZHIE='臸娥语',XX_END='本次体验到第 10 层为止。',XX_BRANCH1='路线一',XX_BRANCH2='路线二')
+    words.update(zh_ZHIE='臸娥语',XX_BRANCH1='路线一',XX_BRANCH2='路线二')
     sh=wb.create_sheet('XX2');sh.append(['ID','zh_CN','zh_ZHIE'])
     for k,v in sorted(words.items()):
         alt=v

@@ -1,4 +1,4 @@
-"""Export the two effect layers around Flash's dynamic title and medal.
+"""Separate static Flash art from live gameplay controls.
 Run from project root with the path to ffdec.jar. The input SWF stays intact.
 """
 import struct, subprocess, sys, tempfile, shutil
@@ -9,21 +9,22 @@ from swf import body, data, main, sprites, frames, u
 def tag(kind, payload):
     return struct.pack('<HI', (kind << 6) | 63, len(payload)) + payload
 
-def isolate(depths, path):
+def isolate(sprite, depths, path):
     # Preserve the ShowFrame tags and every transform of the selected objects.
     stream = bytearray(body[:(5+4*(body[0]>>3)+7)//8+4])
     for kind, payload in main:
-        if kind == 39 and u(payload) == 2976:
-            payload = payload[:4] + b''.join(tag(k,d) for k,d in sprites[2976]
+        if kind == 39 and u(payload) == sprite:
+            payload = payload[:4] + b''.join(tag(k,d) for k,d in sprites[sprite]
                 if k in (0,1) or k==26 and u(d,1) in depths or k==28 and u(d) in depths)
         stream.extend(tag(kind,payload))
     path.write_bytes(b'FWS'+data[3:4]+struct.pack('<I', len(stream)+8)+stream)
 
 def export(jar, out):
-    for name, depths in [('Back',{1,3,4}),('Front',{7,8})]:
+    for name, sprite, depths in [('Back',2976,{1,3,4}),('Front',2976,{7,8}),
+                                ('Battle',3645,set(range(300))-{123,129,135,140})]:
         swf = out/(name+'.swf')
-        isolate(depths, swf)
-        subprocess.run(['java','-Djava.awt.headless=true','-jar',jar,'-selectid','2976',
+        isolate(sprite, depths, swf)
+        subprocess.run(['java','-Djava.awt.headless=true','-jar',jar,'-selectid',str(sprite),
             '-export','sprite',str(out/name),str(swf)],check=True)
 
 def pack(out):
@@ -31,6 +32,7 @@ def pack(out):
     dst = Path('Assets/System/XX2')
     # Bounds from each exported DefineSprite, in twips relative to (368,208).
     # The last empty frame is a real part of the playback cycle.
+    shutil.copyfile(out/'Battle/DefineSprite_3645_battlewin/7.png',dst/'Fight.png')
     layers = {}
     for name, count, cols, x, y in [('Back',103,10,-2268,-973),('Front',39,6,-4115,-3235)]:
         path = out / name / 'DefineSprite_2976_gachievement'

@@ -10,17 +10,21 @@ def read(path):
 def verify():
     ref = Path('Reference/xxmt2_output/scripts')
     original = {}
-    for line in (ref/'frame_90/DoAction.as').read_text().splitlines()[:14]:
+    for line in (ref/'frame_90/DoAction.as').read_text().splitlines():
+        if not re.match(r'^m[0-9_]+ = ',line):continue
         key, data = line.split(' = ')
         original[key] = data.strip('";$').split('$')
         assert len(original[key]) == 121
     assert read('Data/Configs/Gameplay.json')['hideDisconnectedRegions']['value']
-    assert read('Data/Maps/_info.json')['order'] == [f'M{i}' for i in range(1,11)]
-    tilemap = ['f3','f6','w1','w2','w3','w30','w31','w32','w33','w34']
+    assert read('Data/Maps/_info.json')['order'] == [f'M{i}' for i in range(1,26)]
+    tilemap = ['f3','f6','w1','w2','w3','w30','w31','w32','w33','w34','w35']
     passable = read('Data/Tilesets/XX2.json')['passable']
-    assert passable == [True,True]+[False]*8
+    assert passable == [True,True]+[False]*9
     enemies = set()
-    for n in range(1,11):
+    stairs = {}
+    raw = (ref/'frame_131/DoAction.as').read_text()
+    routes = dict(re.findall(r'floor_version\.(m_\d+_\d+_\d+) = "(\d+_\d+)"',raw))
+    for n in range(1,26):
         data = read(f'Data/Maps/M{n}.json')
         assert data['width'] == data['height'] == 11
         grid = [tilemap[t] for row in data['layers']['floor']['tiles'] for t in row]
@@ -52,9 +56,19 @@ def verify():
                 assert bp['attrs']['gateSE'].endswith('/109.mp3')
             if kind[0]=='m':
                 assert bp['parent']=='Source.MapActors.Enemy'
-                assert not bp['graph']['nodeGraph']['onCollision']['nodes']
+                assert not bp['graph']['nodeGraph'].get('onCollision',{}).get('nodes')
+                if kind in ('m2','m24','m42'): assert bp['graph']['nodeGraph']['onDefeat']['nodes']
                 assert bp['attrs']['ID']==kind
                 enemies.add(kind)
+            if kind in ('f1','f2','f38','f39'):
+                step = 1 if kind in ('f2','f39') else -1
+                target = str(n+step)
+                if kind in ('f38','f39'):
+                    target = routes[f'm_{n}_{x+1}_{y+1}']
+                    assert int(target.split('_')[0]) == n+step
+                node = bp['graph']['nodeGraph']['onCollision']['nodes'][0]
+                assert node['params']==[step]
+                stairs[n,i]=original['m'+target][i]
             grid[i]=kind
         groups=[]
         while moves:
@@ -68,7 +82,7 @@ def verify():
                         moves.remove(j)
                         queue.append(j)
             groups.append(group)
-        if 6<=n<=9:
+        if n in {6,7,8,9,21,22,23}:
             assert len(groups)==2
             for side in range(2):
                 src=original[f'm{n}_{side}']
@@ -80,12 +94,34 @@ def verify():
         else:
             assert grid==original[f'm{n}']
         print(f'M{n}: 121 cells, {len(occupied)} actors, {len(groups)} terrain component(s)')
-    assert len(enemies)==19
-    for enemy in sorted(enemies):
+    for (floor,cell),destination in stairs.items():
+        # The mage creates the downward stair after combat.
+        if (floor,cell)==(24,38):assert destination=='f3'
+        else:assert destination in ('f1','f2','f38','f39'),(floor,cell,destination)
+    print(f'{len(stairs)} stair origins and destinations verified.')
+    for n,slot,source in [(1,494,'h9'),(25,496,'m42')]:
+        ss=next(ref.glob(f'DefineSprite_*_{source}/frame_1/DoAction.as')).read_text()
+        expected=re.search(r'_root\.m'+str(n)+r' = "([^"]+)"',ss)[1].strip('$').split('$')
+        key=f'M{n}.json'
+        saved=read(f'Review/Saves/Save_{slot}.json')
+        initial=read('Data/Maps/'+key)
+        grid=[tilemap[t] for row in initial['layers']['floor']['tiles'] for t in row]
+        for edit in saved['destroyedTerrain'][key]['floor']:
+            x,y=edit['position']
+            grid[x+y*11]=tilemap[edit['tileID']]
+        for actor in initial['actors']['default']+saved['addedActors'][key]:
+            if actor['tag'] in saved['destroyedActors'][key]:continue
+            x,y=actor['position']
+            bp=read(actor['bp'].replace('.','/')+'.json')
+            grid[x+y*11]=Path(bp['attrs']['texturePath']).stem
+        assert grid==expected,[(n,i,a,b) for i,(a,b) in enumerate(zip(grid,expected)) if a!=b]
+        print(f'M{n} return: 121 cells verified against {source}.')
+    assert len(enemies)==27
+    for enemy in sorted(enemies | {'m42'}):
         src=next(ref.glob('DefineSprite_*_'+enemy+'/frame_1/DoAction.as')).read_text()
         stats=read('Data/General/Enemy.json')['members'][enemy]
         for field,key in zip(('MAXHP','ATK','DEF','EXP','GOLD','chargeLimit'),('myhp','myatk','mydef','myexp','mygold','maxcharge')):
             assert stats[field]==int(re.search(r'^'+key+r' = (\d+);',src,re.M)[1]),(enemy,field)
-    print('10 maps / 1210 cells / 19 enemy records verified against the SWF export.')
+    print('25 maps / 3025 cells / 27 initial enemy records and return boss verified against the SWF export.')
 if __name__=='__main__':
     verify()

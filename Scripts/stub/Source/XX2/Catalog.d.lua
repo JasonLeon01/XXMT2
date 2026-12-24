@@ -16,5 +16,7 @@
 ---@field stairs   table<string, Source.XX2.Stair[]>
 ---@field floors   table<string, integer>
 ---@field landings table<string, Source.XX2.Landing[]>
+---@field spawn table<string, string>
+---@field rebuild table<string, {remove:string[],tiles:[integer,integer,integer][],add:[integer,integer,string,string][]}>
 local Catalog = {}
 return Catalog

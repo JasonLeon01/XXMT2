@@ -4,6 +4,7 @@ local Engine = require("Engine")
 local Core = require("GlobalCore")
 local Locale = require("Source.Locale.Core")
 local Ability = require("Source.Gameplay.MotaBattleAbility")
+local Skills = require("Source.XX2.Skills")
 local Effects = require("Source.XX2.Effects")
 local Actions = require("Source.XX2.Actions")
 local Seeds = require("Source.XX2.Seeds")
@@ -21,7 +22,8 @@ local function showFrame(effect, frame)
         local sound = cfg.sounds[tostring(i)]
         if sound then Actions.Sound(sound) end
     end
-    effect.sprite:setTextureRect(sf.IntRect.new((frame - 1) * cfg.w, 0, cfg.w, cfg.h))
+    local i = frame - 1
+    effect.sprite:setTextureRect(sf.IntRect.new(i % cfg.cols * cfg.w, i // cfg.cols * cfg.h, cfg.w, cfg.h))
     effect.frame = frame
 end
 local function round(value)
@@ -47,6 +49,9 @@ function Battle:init(view, actor)
     self.atk = self.p.attributes.ATK - (self.v.weakAtk or 0)
     self.def = self.p.attributes.DEF - (self.v.weakDef or 0)
     self.life = self.p.attributes.HP
+    self.unit.atk = Ability.Snapshot(id, self.p, actor).mat
+    self.shield = false
+    self.freeze = false
     self.turn = 0
     self.total = 0
     self.fatigue = 0
@@ -63,12 +68,21 @@ function Battle:init(view, actor)
         self.c["Fx" .. name]:setVisible(false)
     end
     self.c.Win:setVisible(false)
+    self.c.Solo:setVisible(not self.v.princess)
+    view:setText("BattlePartyHP", self.v.princess and tostring(self.v.princessHP) or "")
+    view:setText("BattlePartyDEF", self.v.princess and "100" or "")
     view:setText("MonsterTitle", Locale.ApplyStringLocaleFormat(actor.attributes.name))
     view:setProperty("EnemyArt", "texture", "/Game/Assets/Characters/XX2/" .. id .. ".png")
     self.c.EnemyArt:setTextureRect(sf.IntRect.new(0, 0, 32, 32))
     view:setText("HitLeft", "")
     view:setText("HitRight", "")
     self:refresh()
+    view.view:reflow()
+end
+local function commandState(controls, index, visible, available, queued)
+    controls["Action" .. index]:setVisible(visible and not available and not queued)
+    controls["Ready" .. index]:setVisible(visible and available and not queued)
+    controls["OK" .. index]:setVisible(visible and queued)
 end
 function Battle:refresh()
     for i, num in ipairs({ self.hp, self.unit.atk, self.unit.defense, self.tired }) do
@@ -84,13 +98,19 @@ function Battle:refresh()
     for i = 1, 5 do
         self.c["Fire" .. i]:setVisible(self.ki >= i)
     end
-    self.c.Ability0:setVisible(self.ki > 0 and self.action == 0)
-    self.c.Ability1:setVisible(self.v.equipped == true and self.ki > 0 and self.action == 0 and self.fatigue < 20)
-    self.c.Ability2:setVisible(self.ki > 0 and self.fatigue > 0)
+    local blade = assert(Skills.Blade[self.v.blade or 1])
+    local guard = self.v.guard and Skills.Guard[self.v.guard]
+    local ready = self.fatigue < self.v.maxtired
+    commandState(self.c, 0, true, self.ki > 0 and self.action == 0, self.action == 1)
+    commandState(
+        self.c, 1, self.v.equipped == true, self.ki >= blade.ki and self.action == 0 and ready, self.action == 2
+    )
+    commandState(self.c, 3, guard ~= nil, guard ~= nil and self.ki >= guard.ki and ready, self.shield)
+    self.c.Ready2:setVisible(self.ki > 0 and self.fatigue > 0)
     self.view:setText(
         "Actions",
-        self.action == 1 and Locale.GetContent("XX_CRIT") or self.action == 2 and Locale.GetContent("XX_BLADE_NAME")
-            or ""
+        self.action == 1 and Locale.GetContent("XX_CRIT") or self.action == 2 and Locale.GetContent("XX_" .. blade.key
+                        .. "_NAME") or self.shield and guard and Locale.GetContent("XX_" .. guard.key .. "_NAME") or ""
     )
 end
 
@@ -123,11 +143,15 @@ function Battle:gain(amount)
 end
 function Battle:command(action)
     if self.ki<=0 or self.life<=0 or self.state~="playing" then return end
-    if action == 3 then
+    if action == 4 then
+        local guard = self.v.guard and Skills.Guard[self.v.guard]
+        if not guard or self.shield or self.ki<guard.ki or self.fatigue>=self.v.maxtired then return end
+        self.shield = true
+    elseif action == 3 then
         if self.fatigue==0 then return end
         self.ki = self.ki - 1
         self.fatigue = math.max(0, self.fatigue - self.v.regen)
-    elseif self.action == 0 and (action == 1 or (self.v.equipped and self.fatigue < 20)) then
+    elseif self.action == 0 and (action == 1 or (self.v.equipped and self.fatigue < self.v.maxtired)) then
         self.action = action
     else
         return
@@ -158,15 +182,26 @@ function Battle:strike()
         if self.atk > u.defense then
             if self.ki > 0 and self.action == 2 then
                 local lv = self.p.attributes.LEVEL
-                damage = round(damage * 1.5)
-                if damage > lv and self.def > round(lv * 1.5) then
-                    self.atk = self.atk + round(lv * 1.5)
-                    self.def = self.def - lv
+                local slot = self.v.blade or 1
+                local sword = assert(Skills.Blade[slot])
+                if slot == 1 then
+                    damage = round(damage * 1.5)
+                    if damage > lv and self.def > round(lv * 1.5) then
+                        self.atk = self.atk + round(lv * 1.5)
+                        self.def = self.def - lv
+                    end
+                    if u.magic then self.view:award("n32") end
+                elseif slot == 2 then
+                    damage = round(damage * 1.3)
+                    self:gain(round(self.energy / 2))
+                    self.energy = 0
+                else
+                    damage = math.min(self.hp - 1, round(damage * .8))
+                    self.life = self.life + round(damage * .3)
                 end
-                if u.magic then self.view:award("n32") end
-                self.ki = self.ki - 1
-                self.fatigue = self.fatigue + 10
-                fx = "gsw1"
+                self.ki = self.ki - sword.ki
+                self.fatigue = self.fatigue + sword.fatigue
+                fx = "gsw" .. slot
                 self.action = 0
             elseif self.ki > 0 and self.action == 1 then
                 damage = damage * 2
@@ -178,7 +213,7 @@ function Battle:strike()
                 self:gain(round(u.defense / self.atk * 10))
             end
         end
-        self.energy = math.min(u.limit, self.energy + round(damage / 3))
+        if fx~="gsw2" then self.energy = math.min(u.limit, self.energy + round(damage / 3)) end
     else
         if self.energy == u.limit and damage > 0 then
             critical = true
@@ -188,7 +223,20 @@ function Battle:strike()
         else
             self.energy = math.min(u.limit, self.energy + round(self.def / u.atk * 10))
         end
-        self:gain(round(damage / 10))
+        if self.shield and self.v.guard then
+            local slot = self.v.guard
+            local guard = assert(Skills.Guard[slot])
+            if self.ki >= guard.ki then
+                damage = math.ceil(damage / (slot == 1 and 2.5 or 1.5))
+                self.shield = false
+                self.freeze = slot == 2
+                self.ki = self.ki - guard.ki
+                self.fatigue = self.fatigue + guard.fatigue
+                fx = "gsh" .. slot
+                critical = false
+            end
+        end
+        if self.id~="m24" then self:gain(round(damage / 10)) end
     end
     -- Each multi-hit counter is resolved separately, including its own roll.
     local result = Ability.Evaluate("Exchange", {
@@ -205,7 +253,15 @@ function Battle:strike()
     self.fatigue = result.fatigueAfter
     if u.sticky and not left and not miss and damage==0 then self.fatigue=self.fatigue+1 end
     if self.fatigue>80 then self.view:award("n33") end
-    self.combo = left and u.hits or (self.combo - 1)
+    if left and self.freeze then
+        self.combo = 0
+        self.freeze = false
+    elseif left and self.id == "m56" then
+        -- Original getTimes() calls srand(2) + 1.
+        self.combo = self:roll() % 2 + 1
+    else
+        self.combo = left and u.hits or (self.combo - 1)
+    end
     self.total = self.total + damage
     self.turn = self.turn + 1
     if damage==0 and not miss then fx="gcanthit" end
@@ -274,7 +330,7 @@ end
 function Battle:finish(won)
     if self.state=="done" then return end
     self.state = "done"
-    self.p:setAttr("HP", math.min(self.life, self.p.attributes.HP))
+    self.p:setAttr("HP", won and self.life or math.min(self.life, self.p.attributes.HP))
     if won then
         self.v.ki = self.ki
         self.v.charge = self.charge
@@ -303,6 +359,8 @@ function Battle:input(ok, cancel, command)
             self:command(1)
         elseif pressed(k.Z) or button(Engine.JoystickButton.getY()) or command == "SwordSkill" then
             self:command(2)
+        elseif pressed(k.X) or button(Engine.JoystickButton.getLB()) or command == "ShieldSkill" then
+            self:command(4)
         elseif pressed(k.V) or button(Engine.JoystickButton.getRB()) or command == "Breathe" then
             self:command(3)
         end

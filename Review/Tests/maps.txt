@@ -8,4 +8,22 @@ M7: 121 cells, 34 actors, 2 terrain component(s)
 M8: 121 cells, 36 actors, 2 terrain component(s)
 M9: 121 cells, 37 actors, 2 terrain component(s)
 M10: 121 cells, 34 actors, 1 terrain component(s)
-10 maps / 1210 cells / 19 enemy records verified against the SWF export.
+M11: 121 cells, 39 actors, 1 terrain component(s)
+M12: 121 cells, 35 actors, 2 terrain component(s)
+M13: 121 cells, 44 actors, 1 terrain component(s)
+M14: 121 cells, 37 actors, 1 terrain component(s)
+M15: 121 cells, 34 actors, 1 terrain component(s)
+M16: 121 cells, 35 actors, 1 terrain component(s)
+M17: 121 cells, 49 actors, 1 terrain component(s)
+M18: 121 cells, 34 actors, 1 terrain component(s)
+M19: 121 cells, 29 actors, 1 terrain component(s)
+M20: 121 cells, 34 actors, 1 terrain component(s)
+M21: 121 cells, 24 actors, 2 terrain component(s)
+M22: 121 cells, 24 actors, 2 terrain component(s)
+M23: 121 cells, 15 actors, 2 terrain component(s)
+M24: 121 cells, 15 actors, 1 terrain component(s)
+M25: 121 cells, 14 actors, 1 terrain component(s)
+69 stair origins and destinations verified.
+M1 return: 121 cells verified against h9.
+M25 return: 121 cells verified against m42.
+25 maps / 3025 cells / 27 initial enemy records and return boss verified against the SWF export.

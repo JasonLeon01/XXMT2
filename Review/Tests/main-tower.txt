@@ -1,0 +1,59 @@
+主塔专项验证 · macOS arm64
+从 500 号旧存档接续，用实际楼梯事件验证地图切换和遮挡。
+INFO:XX2 stairs M10_2_2_f2 -> M11 1,1
+INFO:XX2 stairs M11_3_8_f2 -> M12 2,7
+INFO:XX2 stairs M12_5_5_f2 -> M13 4,4
+INFO:XX2 stairs M13_5_11_f2 -> M14 4,10
+INFO:XX2 stairs M14_6_1_f2 -> M15 5,0
+INFO:XX2 stairs M15_1_3_f2 -> M16 0,2
+INFO:XX2 stairs M16_2_9_f2 -> M17 1,8
+INFO:XX2 stairs M17_8_3_f2 -> M18 7,2
+INFO:XX2 stairs M18_1_4_f2 -> M19 0,3
+INFO:XX2 stairs M19_1_11_f2 -> M20 0,10
+INFO:XX2 stairs M20_8_7_f39 -> M21 7,6
+INFO:XX2 stairs M21_2_4_f39 -> M22 1,3
+INFO:XX2 stairs M22_8_8_f39 -> M23 7,7
+INFO:XX2 stairs M23_8_8_f38 -> M22 7,7
+INFO:XX2 stairs M22_2_4_f38 -> M21 1,3
+INFO:XX2 stairs M21_8_7_f1 -> M20 7,6
+INFO:XX2 stairs M20_4_2_f39 -> M21 3,1
+INFO:XX2 stairs M21_10_10_f39 -> M22 9,9
+INFO:XX2 stairs M22_3_6_f39 -> M23 2,5
+INFO:XX2 stairs M23_6_8_f2 -> M24 5,7
+INFO:XX2 stairs M24_6_4_f2 -> M25 5,3
+INFO:XX2 all main floors and upper routes passed
+定点场景使用测试属性，单独验证商店、道具、装备、密道、救援和剧情改图。
+INFO:XX2 upper tower events passed
+INFO:XX2 lava HP 1970 pos 5,8
+INFO:XX2 main tower finale passed
+INFO:XX2 slash / pause / counter / normal after critical OK
+INFO:XX2 pickup and battle transitions passed
+INFO:XX2 g2 frame 12 Flash
+INFO:XX2 g2 frame 27 Rays
+INFO:XX2 g2 frame 60 Medal
+INFO:XX2 g2 frame 97 Fade
+INFO:XX2 n26 frame 52 Sword
+INFO:XX2 n18 frame 55 Flight
+INFO:XX2 n26 frame 44 Restore
+INFO:XX2 achievement timeline passed
+INFO:XX2 review slot 490 M11.json
+INFO:XX2 review slot 491 M17.json
+INFO:XX2 review slot 492 M23.json
+INFO:XX2 review slot 493 M25.json
+INFO:XX2 review slot 494 M1.json
+INFO:XX2 review slot 496 M25.json
+INFO:XX2 main tower review saves passed
+下列文件为隔离测试存档，供主塔剧情及分支验收。
+46127ea8df0424063bb19593fa51b62b6f09ca14bd0bf837ba625d943ba6ed43  Review/Saves/Save_490.json
+cbd123e7f7cca59ea2d578ff2229fc1e2d626ad81aa3b4bb448661b4ce7c9c16  Review/Saves/Save_491.json
+e09b4f9c5ccd7806a1295d8ccb6e873cb67b5c512797afa584de44b6c34e9eee  Review/Saves/Save_492.json
+97b4358e2278b0f2821fc98380ddd41c69d9b6f2b41caf3175a5749ca6688456  Review/Saves/Save_493.json
+bea5e70a8c5059264ef6afb82253121b002aa803ce2851627c207176031a792f  Review/Saves/Save_494.json
+6ebe0101378ee663ed6108034e8eb1ac8ba439b0c8b294008f566974faf25d6f  Review/Saves/Save_496.json
+INFO:XX2 load 491 M17.json (1,8)
+INFO:XX2 load 492 M23.json (2,5)
+INFO:XX2 load 493 M25.json (5,3)
+INFO:XX2 load 494 M1.json (5,0)
+INFO:XX2 load 496 M25.json (5,3)
+INFO:XX2 load 490 M11.json (9,9)
+INFO:XX2 review checkpoints and elder activation passed

@@ -22,7 +22,20 @@
 ---@field check            number | nil
 ---@field unlockOwner Source.GameInstance.GameInstance | nil
 ---@field unlock {frame: integer, elapsed: number, slot: integer, key: string} | nil
+---@field skill integer
+---@field amount integer
+---@field lavaTime number | nil
 local Controller = {}
+function Controller:renderSkill() end
+---@param command? string
+---@param ok boolean
+function Controller:chooseSkill(command,ok) end
+---@param step integer
+---@param confirm boolean
+function Controller:transfer(step,confirm) end
+---@param cell sf.Vector2i
+function Controller:burn(cell) end
+
 ---@param dt number
 function Controller:updateUnlock(dt) end
 

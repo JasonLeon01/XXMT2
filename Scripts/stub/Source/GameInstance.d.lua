@@ -19,6 +19,17 @@
 
 --- Runtime variables for the current run. Map tags also index one-time events.
 ---@class Source.XX2.Progress: table<string, Source.GameInstance.RecordValue>
+---@field maxtired integer
+---@field hpSold? boolean
+---@field princess? boolean
+---@field converter? boolean
+---@field princessHP integer
+---@field blade? integer
+---@field guard? integer
+---@field drain? boolean
+---@field crimson? boolean
+---@field crystal? boolean
+---@field pendingAwards string[]
 ---@field criatk       integer
 ---@field cridef       integer
 ---@field charge       integer

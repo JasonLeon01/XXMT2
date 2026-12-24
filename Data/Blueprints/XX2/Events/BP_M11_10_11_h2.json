@@ -1,0 +1,408 @@
+{
+  "type": "blueprint",
+  "parent": "Source.MapActors.ConditionalActor.ConditionalActor",
+  "attrs": {
+    "texturePath": "/Game/Assets/Characters/XX2/h2.png",
+    "defaultRect": [
+      [
+        0,
+        0,
+        32,
+        32
+      ]
+    ],
+    "collisionEnabled": true,
+    "animatable": true
+  },
+  "graph": {
+    "nodeGraph": {
+      "onCollision": {
+        "nodes": [
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Flag",
+            "params": [
+              "elder11"
+            ],
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_m_11_10_11_Again_0_Name}",
+              "{XX_m_11_10_11_Again_0}",
+              "h2"
+            ],
+            "pos": [
+              480,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_m_11_10_11_Again_1_Name}",
+              "{XX_m_11_10_11_Again_1}",
+              "hero"
+            ],
+            "pos": [
+              960,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.SetFlag",
+            "params": [
+              "elder11"
+            ],
+            "pos": [
+              480,
+              320
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_m_11_10_11_0_Name}",
+              "{XX_m_11_10_11_0}",
+              "h2"
+            ],
+            "pos": [
+              960,
+              320
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_m_11_10_11_1_Name}",
+              "{XX_m_11_10_11_1}",
+              "hero"
+            ],
+            "pos": [
+              1440,
+              320
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_m_11_10_11_2_Name}",
+              "{XX_m_11_10_11_2}",
+              "h2"
+            ],
+            "pos": [
+              1920,
+              320
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_m_11_10_11_3_Name}",
+              "{XX_m_11_10_11_3}",
+              "hero"
+            ],
+            "pos": [
+              2400,
+              320
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_m_11_10_11_4_Name}",
+              "{XX_m_11_10_11_4}",
+              "h2"
+            ],
+            "pos": [
+              2880,
+              320
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_m_11_10_11_5_Name}",
+              "{XX_m_11_10_11_5}",
+              "h2"
+            ],
+            "pos": [
+              3360,
+              320
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_m_11_10_11_6_Name}",
+              "{XX_m_11_10_11_6}",
+              "h2"
+            ],
+            "pos": [
+              3840,
+              320
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_m_11_10_11_7_Name}",
+              "{XX_m_11_10_11_7}",
+              "hero"
+            ],
+            "pos": [
+              4320,
+              320
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Prize",
+            "params": [
+              "n19"
+            ],
+            "pos": [
+              4800,
+              320
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.MessageBox",
+            "params": [
+              "{XX_m_11_10_11_8}"
+            ],
+            "pos": [
+              5280,
+              320
+            ]
+          }
+        ],
+        "links": [
+          {
+            "left": 0,
+            "right": 1,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 1,
+            "right": 2,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 0,
+            "right": 3,
+            "leftOutPin": 1,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 3,
+            "right": 4,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 4,
+            "right": 5,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 5,
+            "right": 6,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 6,
+            "right": 7,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 7,
+            "right": 8,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 8,
+            "right": 9,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 9,
+            "right": 10,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 10,
+            "right": 11,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 11,
+            "right": 12,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 12,
+            "right": 13,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          }
+        ]
+      }
+    },
+    "startNodes": {
+      "onCollision": 0
+    }
+  },
+  "compiledContent": {
+    "lua": [
+      "-- AUTO-GENERATED by Ludork Blueprint Compiler. DO NOT EDIT.",
+      "",
+      "local Runtime, metadata = ...",
+      "local Tower = require(\"GlobalFunctions.Tower\")",
+      "",
+      "local BP_M11_10_11_h2 = {",
+      "    animatable = true,",
+      "    collisionEnabled = true,",
+      "    defaultRect = {{0, 0, 32, 32}},",
+      "    texturePath = \"/Game/Assets/Characters/XX2/h2.png\",",
+      "}",
+      "",
+      "function BP_M11_10_11_h2:onCollision(other)",
+      "    if not Runtime.Step() then",
+      "        return",
+      "    end",
+      "    local result2 = Tower.Flag(\"elder11\")",
+      "    if result2 == 0 then",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        Runtime.Watch(Tower.Say(\"{XX_m_11_10_11_Again_0_Name}\", \"{XX_m_11_10_11_Again_0}\", \"h2\"), function(state)",
+      "            if state == true then",
+      "                if not Runtime.Step() then",
+      "                    return",
+      "                end",
+      "                Runtime.Watch(Tower.Say(\"{XX_m_11_10_11_Again_1_Name}\", \"{XX_m_11_10_11_Again_1}\", \"hero\"), function() end)",
+      "            end",
+      "        end)",
+      "    elseif result2 == 1 then",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        Tower.SetFlag(\"elder11\")",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        Runtime.Watch(Tower.Say(\"{XX_m_11_10_11_0_Name}\", \"{XX_m_11_10_11_0}\", \"h2\"), function(state)",
+      "            if state == true then",
+      "                if not Runtime.Step() then",
+      "                    return",
+      "                end",
+      "                Runtime.Watch(Tower.Say(\"{XX_m_11_10_11_1_Name}\", \"{XX_m_11_10_11_1}\", \"hero\"), function(state)",
+      "                    if state == true then",
+      "                        if not Runtime.Step() then",
+      "                            return",
+      "                        end",
+      "                        Runtime.Watch(Tower.Say(\"{XX_m_11_10_11_2_Name}\", \"{XX_m_11_10_11_2}\", \"h2\"), function(state)",
+      "                            if state == true then",
+      "                                if not Runtime.Step() then",
+      "                                    return",
+      "                                end",
+      "                                Runtime.Watch(Tower.Say(\"{XX_m_11_10_11_3_Name}\", \"{XX_m_11_10_11_3}\", \"hero\"), function(state)",
+      "                                    if state == true then",
+      "                                        if not Runtime.Step() then",
+      "                                            return",
+      "                                        end",
+      "                                        Runtime.Watch(Tower.Say(\"{XX_m_11_10_11_4_Name}\", \"{XX_m_11_10_11_4}\", \"h2\"), function(state)",
+      "                                            if state == true then",
+      "                                                if not Runtime.Step() then",
+      "                                                    return",
+      "                                                end",
+      "                                                Runtime.Watch(Tower.Say(\"{XX_m_11_10_11_5_Name}\", \"{XX_m_11_10_11_5}\", \"h2\"), function(state)",
+      "                                                    if state == true then",
+      "                                                        if not Runtime.Step() then",
+      "                                                            return",
+      "                                                        end",
+      "                                                        Runtime.Watch(Tower.Say(\"{XX_m_11_10_11_6_Name}\", \"{XX_m_11_10_11_6}\", \"h2\"), function(state)",
+      "                                                            if state == true then",
+      "                                                                if not Runtime.Step() then",
+      "                                                                    return",
+      "                                                                end",
+      "                                                                Runtime.Watch(Tower.Say(\"{XX_m_11_10_11_7_Name}\", \"{XX_m_11_10_11_7}\", \"hero\"), function(state)",
+      "                                                                    if state == true then",
+      "                                                                        if not Runtime.Step() then",
+      "                                                                            return",
+      "                                                                        end",
+      "                                                                        Tower.Prize(\"n19\")",
+      "                                                                        if not Runtime.Step() then",
+      "                                                                            return",
+      "                                                                        end",
+      "                                                                        Runtime.Watch(Tower.MessageBox(\"{XX_m_11_10_11_8}\"), function() end)",
+      "                                                                    end",
+      "                                                                end)",
+      "                                                            end",
+      "                                                        end)",
+      "                                                    end",
+      "                                                end)",
+      "                                            end",
+      "                                        end)",
+      "                                    end",
+      "                                end)",
+      "                            end",
+      "                        end)",
+      "                    end",
+      "                end)",
+      "            end",
+      "        end)",
+      "    end",
+      "end",
+      "",
+      "return Runtime.DefineClass(BP_M11_10_11_h2, metadata)",
+      ""
+    ],
+    "meta": [
+      "-- AUTO-GENERATED by Ludork Blueprint Compiler. DO NOT EDIT.",
+      "",
+      "local _METADATA = {",
+      "    BP_M11_10_11_h2 = {",
+      "        moduleReturn = true,",
+      "        bases = {{\"Source.MapActors.ConditionalActor\", \"ConditionalActor\"}},",
+      "        attrs = {},",
+      "        onCollision = {",
+      "            type = \"event\",",
+      "            parameters = {\"other\", other = { list = {\"Engine\", \"Actor\"} }},",
+      "            [\"return\"] = {},",
+      "            ExecSplit = { \"default\", default = \"nil\" },",
+      "        },",
+      "    },",
+      "}",
+      "",
+      "return _METADATA",
+      ""
+    ]
+  }
+}

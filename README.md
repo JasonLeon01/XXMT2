@@ -1,4 +1,4 @@
-# 新新魔塔2 · 主塔 1～10 层
+# 新新魔塔2 · 主塔 1～25 层
 
 本地单机试玩工程采用 Ludork MOTA C++ Source 模板。用编辑器打开 `Main.proj`，或在本机直接打开 [macOS 客户端](dist/XXMT2-0.1.0.app)。[试玩说明与验证记录](Review/README.md) 包含存档位置、路线和蓝图性能测试。
 
@@ -15,20 +15,26 @@
 | 切换音乐 | S | 从设置进入 |
 | 查看成就、剑技、防御术 | P、W、H | 从菜单进入 |
 | 心镜、传送器、随意门、快捷商店 | D、F、T、V | X、Y、RB、LB |
-| 会心、剑技、深呼吸、撤退 | C、Z、V、Q | X、Y、RB、B |
+| 会心、剑技、防御术、深呼吸、撤退 | C、Z、X、V、Q | X、Y、LB、RB、B |
 
-鼠标和触摸都可直接选择标题选项。点击地图左上角的勇者头像打开菜单，点击右下角的 Press L 查看当前设备的操作说明。指令表下方可直接选择心镜、楼层传送器、快捷商店和随意门。战斗中可点右侧三个技能图标或左下角的撤退。
+鼠标和触摸都可直接选择标题选项。点击地图左上角的勇者头像打开菜单，点击右下角的 Press L 查看当前设备的操作说明。指令表下方可直接选择心镜、楼层传送器、快捷商店和随意门。战斗中可点右侧技能图标或左下角的撤退。
 
 普通存档和快速存档成功后会显示短消息。确认后继续游戏。随意门数量在商店和使用确认框中显示。
 
-先选中手册中的怪物再确认，即可查看详情。黄金色羽根需要在第 5 层修复。使用随意门时先朝向可改造的墙，确认后再消耗黄钥匙开门。G 对应的体力转换器与 X 对应的防御术需满足二代解锁条件。标题的「白银之间」保留入口，本期未开放。
+先选中手册中的怪物再确认，即可查看详情。黄金色羽根需要在第 5 层修复。使用随意门时先朝向可改造的墙，确认后再消耗黄钥匙开门。第 12 层可取得镜膜盾，第 23 层的另一条路线可取得结晶盾。装备后战斗中按 X 或 LB 使用。公主加入后，顶层老人识别能量转换器，按 G、手柄右摇杆或点击公主头像打开。标题的「白银之间」保留入口，本期未开放。
 
 战斗胜利后，金币和经验栏显示 0.3 秒，随后自动结算并返回地图。同一局内每种地图道具仅在首次拾取时弹窗。重复拾取仍会播放音效并应用道具效果。
+
+成就解锁使用原作 103 帧动画与两段音效。战斗、对白及其他窗口关闭后，待播成就依次显示。[查看动画](Review/Images/Achievement.mp4)
+
+## 主塔终点
+
+第 25 层击败暗黑魔法师后会出现下楼梯。穿过熔岩救出公主，返回第 1 层击败魔王，再到第 25 层找老人。老人让路后打开守卫门，抵达通往魔塔的魔法阵。当前范围到这里为止。旧版第 10 层存档可以继续使用。
 
 ## 工程组织
 
 - `Reference/xxmt2` 与 `Reference/xxmt2_output` 保存用户提供的 SWF 和解包资料。运行时不依赖 Flash，打包时不带参考目录。
-- `Data/Maps/M1.json` 至 `M10.json` 是实际楼层。第 6～9 层各一张图，Ludork 用 `hideDisconnectedRegions` 按地形分隔显示。传送器按已访区域列落点。
+- `Data/Maps/M1.json` 至 `M25.json` 是实际楼层。第 6～9 层和第 21～23 层各一张图，Ludork 用 `hideDisconnectedRegions` 按地形分隔显示。传送器按已访区域列落点。救援和魔王战后的两次改图使用原图上的持久化地形与 Actor 记录。
 - `Data/General/Enemy.json` 管理属性、经验、金币和攻击表现。普通敌人继承 `Source.MapActors.Enemy`，胜利后统一结算。独有事件可使用 `onDefeat`。
 - `Data/Blueprints/XX2` 管理入口、对白、物品、门和商店事件。两份 `Data/CommonFunctions/XX2*.json` 计算预估与单次交锋。窗口控制、输入和战斗动画计时在项目 Lua 侧。
 - 黄门、蓝门和铁门直接继承模板的 `BP_Door_Y`、`BP_Door_B`、`BP_Door_General`，复用模板的门脚本。守卫门由条件节点调用 `DoorBase.openDoor`，随意门改造墙壁后生成同一份黄门蓝图。
@@ -56,6 +62,8 @@ Tools/Tests/run.sh
 Tools/package-macos.sh
 ```
 
-实机测试用 `XXMT2_Review` 独立存档目录，默认把记录写入 `Intermediate/XXMT2Tests`。可单独运行 `Tools/Tests/run.sh TestDoors`、`Tools/Tests/run.sh bench` 或 `Tools/Tests/run.sh play TestSaves`。打包脚本创建临时副本，剔除测试入口、手写 Lua 对照和测试路径，使用本机临时签名。
+实机测试用 `XXMT2_Review` 独立存档目录，默认把记录写入 `Intermediate/XXMT2Tests`。可单独运行 `Tools/Tests/run.sh TestUnlock TestMain TestStory TestUpper`、`Tools/Tests/run.sh TestDoors`、`Tools/Tests/run.sh bench` 或 `Tools/Tests/run.sh play TestSaves`。打包脚本创建临时副本，剔除测试入口、手写 Lua 对照和测试路径，使用本机临时签名。
 
 `Tools/Import` 中的 Python 脚本用于从参考资料重新生成初始编辑资源，依赖 Pillow、openpyxl 和 opencc-python-reimplemented。它们会重建同名地图、蓝图、界面和语言表，日常构建无需运行。新增标题图片字用 `swift Tools/Import/TitleInk.swift` 从随附的马善政字体子集生成，许可见 `Assets/Fonts/MaShanZheng-OFL.txt`。
+
+生成主塔数据时依次运行 `tower.py`、`graphs.py`、`interface.py`，再用 Ludork 导出项目。需要从原 SWF 重建成就光效和无按钮战斗背景时，先从项目根目录执行 `python3 Tools/Import/achievement.py /path/to/ffdec.jar`。该脚本只在临时副本中分离显示层。

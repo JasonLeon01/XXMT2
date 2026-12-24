@@ -6,13 +6,17 @@ OUT="${XX2_OUT:-$PWD/Intermediate/XXMT2Tests}"
 mkdir -p "$OUT"
 export XX2_OUT="$OUT"
 if [ "$#" -eq 0 ]; then
-    set -- smoke TestKeys TestUnlock TestPointer TestDetails TestDoors TestFeedback story systems route TestRegions play TestSaves bench
+    set -- smoke TestKeys TestUnlock TestMain TestStory TestUpper TestPointer TestDetails TestDoors TestFeedback story systems route TestRegions play TestSaves bench
 fi
 for mode in "$@"; do
     case "$mode" in
         smoke) check='XX2 smoke OK' ;;
         TestKeys) check='XX2 injected shortcuts passed' ;;
         TestDetails) check='XX2 portrait and short messages passed' ;;
+        TestCheckpoints) check='XX2 main tower review saves passed' ;;
+        TestMain) check='XX2 all main floors and upper routes passed' ;;
+        TestStory) check='XX2 main tower finale passed' ;;
+        TestUpper) check='XX2 upper tower events passed' ;;
         TestUnlock) check='XX2 achievement timeline passed' ;;
         TestPointer) check='XX2 native button checks passed' ;;
         TestDoors) check='XX2 animated doors passed' ;;
@@ -20,7 +24,7 @@ for mode in "$@"; do
         story) check='XX2 play through M2 OK' ;;
         systems) check='XX2 systems passed' ;;
         TestRegions) check='XX2 same-floor flight and save visibility passed' ;;
-        route) check='All 10 maps and both stair chains OK' ;;
+        route) check='Lower tower stair chains OK' ;;
         play) check='XX2 natural main route complete' ;;
         TestSaves) check='XX2 review saves with thumbnails verified' ;;
         bench) check='XX2 benchmark passed' ;;

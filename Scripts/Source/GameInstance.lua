@@ -19,6 +19,7 @@ function GameInstance:init(skipDefaultPlayer)
         local v = self:getVariables()
         v.criatk, v.cridef, v.charge, v.maxcharge, v.ki, v.door, v.regen = 10, 40, 0, 40, 0, 0, 5
         v.seedtimes, v.addseed, v.kills = 0, math.random(0, 999), 0
+        v.maxtired = 20
         v.achievements = {}
         local player = self:getPlayer()
         player.xx = v
@@ -134,7 +135,9 @@ end
 
 function GameInstance:restoreFromData(data)
     MapGameInstance.restoreFromData(self, data)
-    self:getPlayer().xx = self:getVariables()
+    local v = self:getVariables()
+    v.maxtired = v.maxtired or 20
+    self:getPlayer().xx = v
     self._cachedNewItem = normaliseObtainedItems(data.obtainedItems)
     -- Earlier pilot saves recorded consumed map actors but no pickup flags.
     for _, tags in pairs(data.destroyedActors) do

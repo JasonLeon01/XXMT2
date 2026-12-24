@@ -540,6 +540,13 @@ function Windows:showEnemyBook()
 end
 
 function Windows:showFloorTeleporter()
+    local inst = self._scene.inst
+    local here = inst:getCurrentMapPath()
+    if here == "M25.json" and not inst:getVariable("mageDead")
+        or here == "M1.json" and inst:getVariable("princess") and not inst:getVariable("kingDead") then
+        require("Source.XX2.Actions").Sound(3919)
+        return false
+    end
     if (not self:canOpenMenu() and not self:canOpenItemOverlay()) or not self._scene:getPlayer():hasItem(Item.Teleport) then
         return false
     end

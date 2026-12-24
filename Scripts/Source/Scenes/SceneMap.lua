@@ -57,6 +57,11 @@ function Scene:_createMapServices()
             enemyBook = bindSceneShortcut(sceneRef, Scene.showEnemyBook),
             floorTeleporter = bindSceneShortcut(sceneRef, Scene.showFloorTeleporter),
             shopRecords = bindSceneShortcut(sceneRef, Scene.showShopRecords),
+            transfer = bindSceneShortcut(sceneRef, function (scene)
+                if not scene._windows:canOpenMenu() then return false end
+                scene.tower:open("Transfer")
+                return true
+            end),
             help = bindSceneShortcut(sceneRef, function (scene)
                 if not scene._windows:canOpenMenu() then return false end
                 scene.tower:open("Help")
@@ -145,9 +150,39 @@ function Scene:_tickMap(deltaTime)
     self._mapClickMoveBlockedUntilLateTick = self:_isMapClickMoveBlocked()
     self:_updateVirtualJoystickMovement(not self._mapClickMoveBlockedUntilLateTick)
     MapSceneBase._tickMap(self, deltaTime)
+    self:updatePrincess(deltaTime)
     self._regionTitleUI:update(deltaTime)
     if self._windows:canOpenMenu() and Scene.IsMenuOpenTriggered() then
         self:openMenu()
+    end
+end
+
+-- The princess walks to the hero's previous cell. Spawn on the floor layer
+-- so the player always draws in front, including after stairs and flight.
+function Scene:updatePrincess(dt)
+    if not self.inst:getVariable("princess") then return end
+    local map = self:getGameMap()
+    local hero = self.player:getStepOriginCell()
+    if not self.companion then
+        local actor = assert(Data.GenActorFromClassPath("Data.Blueprints.XX2.Events.BP_Princess", "XX2_Companion"))
+        actor:setMapPosition(sf.Vector2f.new(hero.x, hero.y))
+        map:spawnActor(actor, "floor")
+        self.companion = { actor = actor, hero = hero, target = hero, x = hero.x, y = hero.y, elapsed = 1, row = 0 }
+    end
+    local f = self.companion
+    if f.hero ~= hero then
+        local dx, dy = f.hero.x - f.target.x, f.hero.y - f.target.y
+        f.row = dx < 0 and 1 or dx > 0 and 2 or dy < 0 and 3 or 0
+        f.x, f.y = f.target.x, f.target.y
+        f.target, f.hero, f.elapsed = f.hero, hero, 0
+    end
+    if f.elapsed < .4 then
+        f.elapsed = f.elapsed + dt
+        local a = math.min(1, f.elapsed * 5)
+        f.actor:setMapPosition(sf.Vector2f.new(f.x + (f.target.x - f.x) * a, f.y + (f.target.y - f.y) * a))
+        map:updateActorOccupancy(f.actor)
+        local phase = f.elapsed < .1 and 1 or f.elapsed < .2 and 3 or 0
+        f.actor:setTextureRect(sf.IntRect.new(phase * 32, f.row * 32, 32, 32))
     end
 end
 
@@ -183,6 +218,7 @@ function Scene:replaceDoorWall(wall)
 end
 
 function Scene:loadMap(mapPath, initialPosition)
+    self.companion = nil
     local mapFile = MapSceneBase.loadMap(self, mapPath, initialPosition)
     local region = self._maps:updateRegion()
     if region ~= nil then self._region=region end

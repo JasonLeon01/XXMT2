@@ -4,6 +4,7 @@
 ---@class Source.XX2.Effect
 ---@field w      integer
 ---@field h      integer
+---@field cols integer
 ---@field count  integer
 ---@field crit   integer                      First frame of the critical hit sequence.
 ---@field normalStop integer First frame skipped on the normal attack branch.

@@ -41,10 +41,18 @@ def hit(name,x,y,w,h):
     button['slot']['zOrder']=10
     return button
 for key,id in [('TitleSkin',60),('TitleBase',36),('Prologue',120),('HUD',150)]:asset(key,root/f'frames/{id}.png')
-for key,id,n in [('Talk','talkbox',1),('Msg','msgbox',1),('Sword','wsword',1),('Shield','wshield',1),('Award','wachievement',1),('Fight','battlewin',7),('Victory','battlewin',18),('Dead','wgameover',60),('Panel',4145,1),('Command','wcommandlist',1),('Door','wop_door',1)]:
+for key,id,n in [('Talk','talkbox',1),('Msg','msgbox',1),('Sword','wsword',1),('Shield','wshield',1),('Award','wachievement',1),('Victory','battlewin',18),('Dead','wgameover',60),('Panel',4145,1),('Command','wcommandlist',1),('Door','wop_door',1)]:
     asset(key,spr(id,n))
 asset('Stone',root/'images/79.png')
 asset('DoorNo',spr('wop_door',2))
+asset('Transfer',spr('wregenerate'))
+asset('Party',spr(4154))
+asset('SelectSkill',spr(3678))
+asset('Equipped',spr(3933))
+fire=[spr('gfire',n) for n in range(1,14)]
+sheet=Image.new('RGBA',(44*13,44))
+for i,frame in enumerate(fire):sheet.paste(Image.open(frame),(i*44,0))
+sheet.save(D/'Lava.png')
 for n in range(1,46):asset('Achievement'+str(n),spr(3658,n))
 for n in range(1,6):asset('Lamp'+str(n),root/'frames'/f'{132+n}.png')
 # Original three-panel title leaves the first and last labels in their own layers.
@@ -72,6 +80,7 @@ for i,(field,y) in enumerate(zip(['Yellow','Blue','Red','Gold'],[265,297,329,361
 for i in range(5):
     hud.append(pic('Ki'+str(i+1),'Lamp'+str(i+1),85+i*12,199,12,15,[85,199,12,15]))
 hud.extend([hit('MenuButton',32,32,44,44),hit('HelpButton',466,384,104,32)])
+hud.append(panel('Princess',4,418,223,43,[pic('PartyArt','Party',0,0,223,43),text('PartyHP',88,2),text('PartyDEF',88,23),hit('TransferButton',0,0,223,43)]))
 view('PlayerAttrHUD',hud)
 layers=[]
 for prefix,y in [('Npc',64),('Self',224)]:
@@ -86,12 +95,21 @@ layers.append(skin('Door',292,265,195,99,[
     text('DoorCount',116,7,15),hit('DoorUse',0,32,195,33),hit('DoorCancel',0,65,195,34)
 ], 'Door'))
 for k,skinName in [('Blade','Sword'),('Guard','Shield')]:
-    # Keep the right-hand command labels but draw only the skills the player has learned.
-    layers.append(skin(k,210,128,323,163,[pic(k+'Keys',skinName,239,4,81,50,[239,4,81,50]),
-        pic(k+'Icon',skinName,8,8,38,38,[8,8,38,38]),text(k+'Equipped',9,6,12,gold),
-        text(k+'Name',54,10,17,gold),text(k+'Need',54,31,13),
-        text(k+'Cost',12,54,14),hit(k+'Apply',0,0,238,163),hit(k+'Enter',238,0,85,32),
-        hit(k+'Quit',238,32,85,131)]+[text(k+'Desc'+str(j),12,79+18*j,14) for j in range(4)]))
+    items=[pic(k+'Keys',skinName,239,4,81,50,[239,4,81,50]),
+        text(k+'Name',12,50,16,gold),text(k+'Need',98,50,14),text(k+'Cost',12,73,14),
+        hit(k+'Apply',0,48,238,115),hit(k+'Enter',238,0,85,32),hit(k+'Quit',238,32,85,131)]
+    for i in range(3 if k=='Blade' else 2):
+        x=12+i*40
+        book='i'+str((35 if k=='Blade' else 30)+i)
+        items.extend([actor(k+'Icon'+str(i),book,x-2,10),hit(k+'Slot'+str(i),x-4,4,40,44)])
+    items += [pic(k+'Cursor','SelectSkill',9,9,35,35),pic(k+'Equipped','Equipped',12,13,10,10)]
+    items += [text(k+'Desc'+str(j),12,95+15*j,13) for j in range(4)]
+    layers.append(skin(k,210,128,323,163,items))
+layers.append(skin('Transfer',240,176,259,131,[
+    text('PrincessAmount',42,78,14,green,.5),text('HeroAmount',220,78,14,red,.5),
+    text('TransferValue',130,71,14,gold,.5),hit('AddLife',0,32,129,64),hit('LessLife',129,32,130,64),
+    hit('TransferQuit',0,96,129,35),hit('TransferConfirm',129,96,130,35)],'Transfer'))
+layers.append(pic('Lava','Lava',0,0,44,44,[0,0,44,44]))
 layers.append(skin('Trophy',240,160,259,131,[pic('MedalIcon','Achievement1',103,4,50,50),
     text('Number',9,10,13),text('Count',9,30,12),text('AwardTitle',129,55,16,gold,0.5),
     text('AwardDesc',129,80,13,white,0.5),text('AwardDesc2',129,101,13,white,0.5),
@@ -105,11 +123,11 @@ helpItems.extend([hit('HelpClose',0,324,352,28),hit('HelpBody',0,0,352,291)])
 layers.append(skin('Help',192,32,352,352,helpItems))
 layers.append(skin('Choice',217,159,302,102,[text('ChoiceText',151,16,16,white,.5),text('Yes',79,58,17,gold,.5),text('No',222,58,17,white,.5),
     hit('ConfirmYes',0,48,151,54),hit('ConfirmNo',151,48,151,54)]))
-battle=[stone('Solo',180,127,88,64),actor('EnemyArt','m32',34,34),text('MonsterTitle',34,7,15,white,.5),
+battle=[stone('Solo',180,127,88,64),text('BattlePartyHP',183,147,13,white,1),text('BattlePartyDEF',183,169,13,white,1),actor('EnemyArt','m32',34,34),text('MonsterTitle',12,7,15),
     rect('MonsterEnergy',48,141,58,4,[255,147,22,255]),rect('HeroEnergy',319,146,58,3,[255,196,41,255]),
-    text('HitLeft',47,72,19,red,.5),text('HitRight',340,72,19,red,.5),text('Actions',190,161,13,gold,.5)]
+    text('HitLeft',47,72,19,red,.5),text('HitRight',340,72,19,red,.5),text('Actions',105,161,13,gold)]
 for i in range(5):battle.append(pic('Fire'+str(i+1),'Lamp1',317+i*12,131,12,14,[85,199,12,14]))
-for field,x in [('M',144),('P',211)]:
+for field,x in [('M',164),('P',211)]:
     for i in range(4):battle.append(text(field+str(i),x,40+i*25,15,white,1 if field=='M' else 0))
 # The automatic reward strip has no manual Enter prompt or retreat action.
 battle.append(panel('Win',0,0,387,229,[
@@ -127,13 +145,14 @@ layers.append(combat)
 layers.append(panel('Death',0,0,570,460,[rect('Shade',0,0,570,460,[0,0,0,175]),pic('Over','Dead',210,170,327,149)]))
 # Reference sprites provide the hit, critical, skill and miss frame sequences.
 fx={}
-for c in sorted({json.loads(dict(re.findall(r'^(\w+) = (.*?);',script(m),re.M))['myatktype']) for m in codes if m.startswith('m')}|{'g3','gsw1','miss','gcanthit'}):
+for c in sorted({json.loads(dict(re.findall(r'^(\w+) = (.*?);',script(m),re.M))['myatktype']) for m in codes if m.startswith('m')}|{'g3','gsw1','gsw2','gsw3','gsh1','gsh2','miss','gcanthit'}):
     w,h=Image.open(spr(c)).size
     count=len(list(spr(c).parent.glob('*.png')))
-    sheet=Image.new('RGBA',(w*count,h))
-    for i in range(count):sheet.paste(Image.open(spr(c,i+1)),(w*i,0))
+    cols=min(count,4096//w)
+    sheet=Image.new('RGBA',(w*cols,h*math.ceil(count/cols)))
+    for i in range(count):sheet.paste(Image.open(spr(c,i+1)),(w*(i%cols),h*(i//cols)))
     sheet.save(D/(c+'.png'))
-    cfg=dict(w=w,h=h,count=count,crit=count+1,sounds={})
+    cfg=dict(w=w,h=h,cols=cols,count=count,crit=count+1,sounds={})
     for n,k,d in frames(sprites[syms[c]]):
         if k==43 and d.startswith(b'cri'):cfg['crit']=n
         if k==15 and (root/f'sounds/{u(d)}.mp3').exists():
@@ -148,11 +167,19 @@ for c in sorted({json.loads(dict(re.findall(r'^(\w+) = (.*?);',script(m),re.M))[
     fx[c]=cfg
     battle.append(pic('Fx'+c,c,0,0,w,h,[0,0,w,h]))
 P('Scripts/Source/XX2/Effects.lua').write_text('return '+lua(fx).replace('},[','},\n[')+'\n')
-for i,code in enumerate([3585,3596,3602]):
-    asset('OK'+str(i),spr(code,4 if code==3602 else 5))
-    battle.append(pic('Ability'+str(i),'OK'+str(i),319+22*i,94,22,22))
-combat['children'][2:]=battle+[hit('Retreat',0,153,100,42),hit('Critical',308,81,33,47),
-    hit('SwordSkill',341,81,22,47),hit('Breathe',363,81,24,47)]
+# Flash registration points for sword, shield, critical and breath.
+for i,(name,code,cx,cy,x,y,w,h) in enumerate([
+        ('Critical',3585,370,103,358,82,29,46),('SwordSkill',3596,326,104,310,82,27,46),
+        ('Breathe',3602,371,61,356,40,31,42),('ShieldSkill',3591,346,106,337,82,21,46)]):
+    for key,frame in [('Action',1),('Ready',3),('OK',5)]:
+        if i==2 and key!='Ready':continue
+        suffix=key+str(i)
+        path=spr(code,frame)
+        asset(suffix,path)
+        sw,sh=Image.open(path).size
+        battle.append(pic(suffix,suffix,cx-sw//2,cy-sh//2,sw,sh))
+    battle.append(hit(name,x,y,w,h))
+combat['children'][2:]=battle+[hit('Retreat',0,153,100,42)]
 layers.append(hit('Continue',0,0,570,460))
 # gachievement is independent of the modal panels. Its origin is (368,208).
 unlock=read('Tools/Import/unlock.json')
@@ -160,7 +187,7 @@ def unlockLayer(name):
     info=unlock['layers'][name]
     w,h=info['w'],info['h']
     return pic('Unlock'+name,'Unlock'+name,info['x'],info['y'],w,h,[0,0,w,h])
-layers.append(panel('Unlock',0,0,570,460,[
+layers.insert(0,panel('Unlock',0,0,570,460,[
     unlockLayer('Back'),text('UnlockName',368,260,14,[255,102,0,255],.5),
     pic('UnlockBadge','Achievement1',343,183,50,50),unlockLayer('Front')]))
 P('Scripts/Source/XX2/UnlockFrames.lua').write_text('return '+lua(unlock)+'\n')

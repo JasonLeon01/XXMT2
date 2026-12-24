@@ -2,32 +2,37 @@
 ---@meta Internal.UI.PlayerAttrHUD
 
 ---@class Internal.UIBase.GeneratedControls.PlayerAttrHUD
----@field Attack      Engine.PlainText
----@field Blue        Engine.PlainText
----@field Bottom      Engine.Image
----@field Charge      Engine.SolidRect
----@field ChargeTrack Engine.SolidRect
----@field Defense     Engine.PlainText
----@field Floor       Engine.PlainText
----@field Gold        Engine.PlainText
----@field Health      Engine.PlainText
----@field HelpButton  Engine.Button
----@field Ki1         Engine.Image
----@field Ki2         Engine.Image
----@field Ki3         Engine.Image
----@field Ki4         Engine.Image
----@field Ki5         Engine.Image
----@field Left        Engine.Image
----@field Lv          Engine.PlainText
----@field MenuButton  Engine.Button
----@field PartyEmpty  Engine.Image
----@field Red         Engine.PlainText
----@field Right       Engine.Image
----@field Root        Engine.Canvas
----@field Status      Engine.PlainText
----@field Top         Engine.Image
----@field Xp          Engine.PlainText
----@field Yellow      Engine.PlainText
+---@field Attack         Engine.PlainText
+---@field Blue           Engine.PlainText
+---@field Bottom         Engine.Image
+---@field Charge         Engine.SolidRect
+---@field ChargeTrack    Engine.SolidRect
+---@field Defense        Engine.PlainText
+---@field Floor          Engine.PlainText
+---@field Gold           Engine.PlainText
+---@field Health         Engine.PlainText
+---@field HelpButton     Engine.Button
+---@field Ki1            Engine.Image
+---@field Ki2            Engine.Image
+---@field Ki3            Engine.Image
+---@field Ki4            Engine.Image
+---@field Ki5            Engine.Image
+---@field Left           Engine.Image
+---@field Lv             Engine.PlainText
+---@field MenuButton     Engine.Button
+---@field PartyArt       Engine.Image
+---@field PartyDEF       Engine.PlainText
+---@field PartyEmpty     Engine.Image
+---@field PartyHP        Engine.PlainText
+---@field Princess       Engine.Canvas
+---@field Red            Engine.PlainText
+---@field Right          Engine.Image
+---@field Root           Engine.Canvas
+---@field Status         Engine.PlainText
+---@field Top            Engine.Image
+---@field TransferButton Engine.Button
+---@field Xp             Engine.PlainText
+---@field Yellow         Engine.PlainText
 
 ---@class Internal.UIBase.GeneratedAssets.PlayerAttrHUD
 

@@ -26,6 +26,8 @@
 ---@field life     integer
 ---@field turn     integer
 ---@field total    integer
+---@field shield boolean
+---@field freeze boolean
 ---@field fatigue  integer
 ---@field tired    integer
 ---@field charge   integer

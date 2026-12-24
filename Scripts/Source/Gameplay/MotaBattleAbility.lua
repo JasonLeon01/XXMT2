@@ -44,14 +44,16 @@ end
 function MotaBattleAbility.Snapshot(unit, player, actor)
     local stats = MotaBattleAbility.Stats(unit, actor)
     local v = player.xx or {}
+    local defense = player.attributes.DEF - (v.weakDef or 0)
+    local dark = unit == "m24" and stats.atk >= defense
     return {
         hp = stats.hp,
-        mat = stats.atk,
+        mat = dark and stats.atk * 3 or stats.atk,
         mdf = stats.defense,
         hits = stats.hits,
         magic = stats.magic and 1 or 0,
         atk = player.attributes.ATK - (v.weakAtk or 0),
-        def = player.attributes.DEF - (v.weakDef or 0),
+        def = defense,
         pierce = v.criatk or 10,
         guard = v.cridef or 40,
     }

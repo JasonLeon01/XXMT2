@@ -2,6 +2,7 @@
 
 ---@class Source.Scenes.SceneMap.SceneMap: Source.Gameplay.GameplayScene
 ---@field new                                       fun(): Source.Scenes.SceneMap.SceneMap
+---@field companion? {actor:Engine.Actor,hero:sf.Vector2i,target:sf.Vector2i,x:number,y:number,elapsed:number,row:integer}
 ---@field tower                                     Source.XX2.Overlay
 ---@field xxDestination?                            { map: string, x: integer, y: integer }
 ---@field _region?                                  string
@@ -49,6 +50,9 @@ function Scene:onTick(deltaTime) end
 --- - @param deltaTime Elapsed time in seconds.
 ---@param deltaTime number
 function Scene:onLateTick(deltaTime) end
+
+---@param dt number
+function Scene:updatePrincess(dt) end
 
 ---@brief Load and generate a game map from data.
 ---
