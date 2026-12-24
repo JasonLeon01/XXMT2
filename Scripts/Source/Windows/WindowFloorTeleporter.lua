@@ -299,7 +299,15 @@ function Controller:getVisitedRegionEntries()
 end
 
 function Controller:getTelepointsForMap(mapKey)
-    return self:getGameInstance():getTelepointsForMap(mapKey)
+    local inst=self:getGameInstance()
+    if not bool(inst:getTelepointsForMap(mapKey)) then return {} end
+    local catalog=require("Source.XX2.Catalog")
+    local current=MapPath.WithoutExtension(inst:getCurrentMapPath())
+    local target=MapPath.WithoutExtension(mapKey)
+    local spots=catalog.landings[target]
+    if spots==nil then return {} end
+    local land=catalog.floors[target]>=catalog.floors[current] and spots.up or spots.down
+    return {{position=sf.Vector2u.new(land[1],land[2]),tag=""}}
 end
 
 function Controller:getTelepointEntries(mapKey, telepoints)

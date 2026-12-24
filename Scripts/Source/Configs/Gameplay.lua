@@ -49,7 +49,7 @@ end
 function GameplayConfig.Apply()
     local GameMap = require("Global.GameMap")
 
-    local rect = sf.IntRect.new(192, 32, 416, 416)
+    local rect = sf.IntRect.new(192, 32, 352, 352)
     ---@cast rect sf.IntRect
     GameMap.MapViewRect = rect
     local data = Engine.loadData("./Data/Configs/Gameplay.json")

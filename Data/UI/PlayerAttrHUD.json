@@ -1,34 +1,39 @@
 {
   "type": "uiAsset",
   "designSize": {
-    "width": 160,
-    "height": 480
+    "width": 570,
+    "height": 460
   },
   "palette": {
     "exposed": true,
-    "displayName": "Player Attribute HUD",
-    "category": "HUD"
+    "displayName": "PlayerAttrHUD",
+    "category": "Windows"
   },
   "root": {
     "name": "Root",
     "controlId": "Engine.Canvas",
     "properties": {
       "size": [
-        160,
-        480
+        570,
+        460
       ]
     },
     "editor": {},
     "children": [
       {
-        "name": "HUDContent",
-        "controlId": "Engine.Canvas",
+        "name": "Top",
+        "controlId": "Engine.Image",
         "properties": {
-          "size": [
-            144,
-            464
+          "texture": "/Game/Assets/System/XX2/HUD.png",
+          "textureRect": [
+            0,
+            0,
+            570,
+            32
           ]
         },
+        "editor": {},
+        "children": [],
         "slot": {
           "anchors": {
             "min": [
@@ -41,10 +46,10 @@
             ]
           },
           "offsets": {
-            "left": 16,
-            "top": 16,
-            "right": 144,
-            "bottom": 464
+            "left": 0,
+            "top": 0,
+            "right": 570,
+            "bottom": 32
           },
           "alignment": [
             0,
@@ -52,910 +57,957 @@
           ],
           "autoSize": false,
           "zOrder": 0
+        }
+      },
+      {
+        "name": "Left",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/XX2/HUD.png",
+          "textureRect": [
+            0,
+            32,
+            192,
+            352
+          ]
         },
         "editor": {},
-        "children": [
-          {
-            "name": "Avatar",
-            "controlId": "Engine.Button",
-            "properties": {
-              "texture": "/Game/Assets/Characters/actors/classic-cha-braver01.png",
-              "textureRect": [
-                0,
-                0,
-                32,
-                32
-              ],
-              "visible": true,
-              "hoverColour": [
-                238,
-                246,
-                255,
-                255
-              ],
-              "pressedColour": [
-                205,
-                220,
-                238,
-                255
-              ]
-            },
-            "slot": {
-              "anchors": {
-                "min": [
-                  0.0,
-                  0.0
-                ],
-                "max": [
-                  0.0,
-                  0.0
-                ]
-              },
-              "offsets": {
-                "left": 0.0,
-                "top": 0.0,
-                "right": 0.0,
-                "bottom": 0.0
-              },
-              "alignment": [
-                0.0,
-                0.0
-              ],
-              "autoSize": true,
-              "zOrder": 0
-            },
-            "editor": {},
-            "children": []
-          },
-          {
-            "name": "MapName",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "characterSize": 22,
-              "text": ""
-            },
-            "slot": {
-              "anchors": {
-                "min": [
-                  0.0,
-                  0.0
-                ],
-                "max": [
-                  0.0,
-                  0.0
-                ]
-              },
-              "offsets": {
-                "left": 32.0,
-                "top": 0.0,
-                "right": 0.0,
-                "bottom": 0.0
-              },
-              "alignment": [
-                0.0,
-                0.0
-              ],
-              "autoSize": true,
-              "zOrder": 1
-            },
-            "editor": {
-              "previewText": "Map Name"
-            },
-            "children": []
-          },
-          {
-            "name": "PlayerName",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "text": "",
-              "characterSize": 18
-            },
-            "slot": {
-              "anchors": {
-                "min": [
-                  0.0,
-                  0.0
-                ],
-                "max": [
-                  0.0,
-                  0.0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 32,
-                "right": 144,
-                "bottom": 24
-              },
-              "alignment": [
-                0.0,
-                0.0
-              ],
-              "autoSize": false,
-              "zOrder": 22
-            },
-            "editor": {
-              "previewText": "Player Name"
-            },
-            "children": []
-          },
-          {
-            "name": "Level",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "characterSize": 18,
-              "text": ""
-            },
-            "slot": {
-              "anchors": {
-                "min": [
-                  0.0,
-                  0.0
-                ],
-                "max": [
-                  0.0,
-                  0.0
-                ]
-              },
-              "offsets": {
-                "left": 0.0,
-                "top": 64.0,
-                "right": 0.0,
-                "bottom": 0.0
-              },
-              "alignment": [
-                0.0,
-                0.0
-              ],
-              "autoSize": true,
-              "zOrder": 2
-            },
-            "editor": {
-              "previewText": "Lv. 1"
-            },
-            "children": []
-          },
-          {
-            "name": "StateHost",
-            "controlId": "Engine.Canvas",
-            "properties": {
-              "size": [
-                144,
-                24
-              ]
-            },
-            "slot": {
-              "anchors": {
-                "min": [
-                  0.0,
-                  0.0
-                ],
-                "max": [
-                  1.0,
-                  0.0
-                ]
-              },
-              "offsets": {
-                "left": 0.0,
-                "top": 96.0,
-                "right": 0.0,
-                "bottom": 24.0
-              },
-              "alignment": [
-                0.0,
-                0.0
-              ],
-              "autoSize": false,
-              "zOrder": 21
-            },
-            "editor": {},
-            "children": [
-              {
-                "name": "StateItem1",
-                "controlId": "Project:Parts/PlayerAttrHUD/PlayerStateRow",
-                "properties": {},
-                "slot": {
-                  "anchors": {
-                    "min": [
-                      0.0,
-                      0.0
-                    ],
-                    "max": [
-                      0.0,
-                      0.0
-                    ]
-                  },
-                  "offsets": {
-                    "left": 0.0,
-                    "top": 0.0,
-                    "right": 128.0,
-                    "bottom": 24.0
-                  },
-                  "alignment": [
-                    0.0,
-                    0.0
-                  ],
-                  "autoSize": false,
-                  "zOrder": 0
-                },
-                "editor": {},
-                "children": []
-              }
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
             ]
           },
-          {
-            "name": "HpBar",
-            "controlId": "Engine.ProgressBar",
-            "properties": {
-              "size": [
-                144.0,
-                8.0
-              ],
-              "progress": 1.0,
-              "backgroundColor": [
-                24,
-                24,
-                24,
-                220
-              ],
-              "fillColor": [
-                0,
-                192,
-                0,
-                255
-              ]
-            },
-            "slot": {
-              "anchors": {
-                "min": [
-                  0.0,
-                  0.0
-                ],
-                "max": [
-                  1.0,
-                  0.0
-                ]
-              },
-              "offsets": {
-                "left": 0.0,
-                "top": 140.0,
-                "right": 0.0,
-                "bottom": 8.0
-              },
-              "alignment": [
-                0.0,
-                0.0
-              ],
-              "autoSize": false,
-              "zOrder": 4
-            },
-            "editor": {},
-            "children": []
+          "offsets": {
+            "left": 0,
+            "top": 32,
+            "right": 192,
+            "bottom": 352
           },
-          {
-            "name": "HpLabel",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "characterSize": 18,
-              "text": ""
-            },
-            "slot": {
-              "anchors": {
-                "min": [
-                  0.0,
-                  0.0
-                ],
-                "max": [
-                  0.0,
-                  0.0
-                ]
-              },
-              "offsets": {
-                "left": 0.0,
-                "top": 132.0,
-                "right": 0.0,
-                "bottom": 0.0
-              },
-              "alignment": [
-                0.0,
-                0.0
-              ],
-              "autoSize": true,
-              "zOrder": 6
-            },
-            "editor": {
-              "previewText": "HP"
-            },
-            "children": []
-          },
-          {
-            "name": "HpValue",
-            "controlId": "Engine.RichText",
-            "properties": {
-              "textConfig": "HUD/HP",
-              "text": ""
-            },
-            "slot": {
-              "anchors": {
-                "min": [
-                  0.0,
-                  0.0
-                ],
-                "max": [
-                  0.0,
-                  0.0
-                ]
-              },
-              "offsets": {
-                "left": 128.0,
-                "top": 138,
-                "right": 0.0,
-                "bottom": 0.0
-              },
-              "alignment": [
-                1.0,
-                0.5
-              ],
-              "autoSize": true,
-              "zOrder": 7
-            },
-            "editor": {
-              "previewText": "#default#100/#max#100#default#"
-            },
-            "children": []
-          },
-          {
-            "name": "HpPoison",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "characterSize": 8,
-              "fillColor": [
-                0,
-                192,
-                0,
-                255
-              ],
-              "text": ""
-            },
-            "slot": {
-              "anchors": {
-                "min": [
-                  0.0,
-                  0.0
-                ],
-                "max": [
-                  0.0,
-                  0.0
-                ]
-              },
-              "offsets": {
-                "left": 130.0,
-                "top": 132.0,
-                "right": 0.0,
-                "bottom": 0.0
-              },
-              "alignment": [
-                0.0,
-                0.0
-              ],
-              "autoSize": true,
-              "zOrder": 8
-            },
-            "editor": {
-              "previewText": "(2)"
-            },
-            "children": []
-          },
-          {
-            "name": "AtkLabel",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "characterSize": 18,
-              "text": ""
-            },
-            "slot": {
-              "anchors": {
-                "min": [
-                  0.0,
-                  0.0
-                ],
-                "max": [
-                  0.0,
-                  0.0
-                ]
-              },
-              "offsets": {
-                "left": 0.0,
-                "top": 160.0,
-                "right": 0.0,
-                "bottom": 0.0
-              },
-              "alignment": [
-                0.0,
-                0.0
-              ],
-              "autoSize": true,
-              "zOrder": 9
-            },
-            "editor": {
-              "previewText": "ATK"
-            },
-            "children": []
-          },
-          {
-            "name": "AtkValue",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "characterSize": 18,
-              "lineAlignment": "right",
-              "text": ""
-            },
-            "slot": {
-              "anchors": {
-                "min": [
-                  0.0,
-                  0.0
-                ],
-                "max": [
-                  0.0,
-                  0.0
-                ]
-              },
-              "offsets": {
-                "left": 128.0,
-                "top": 160.0,
-                "right": 0.0,
-                "bottom": 0.0
-              },
-              "alignment": [
-                1.0,
-                0.0
-              ],
-              "autoSize": true,
-              "zOrder": 10
-            },
-            "editor": {
-              "previewText": "999"
-            },
-            "children": []
-          },
-          {
-            "name": "AtkDebuff",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "characterSize": 8,
-              "fillColor": [
-                150,
-                0,
-                220,
-                255
-              ],
-              "text": ""
-            },
-            "slot": {
-              "anchors": {
-                "min": [
-                  0.0,
-                  0.0
-                ],
-                "max": [
-                  0.0,
-                  0.0
-                ]
-              },
-              "offsets": {
-                "left": 130.0,
-                "top": 160.0,
-                "right": 0.0,
-                "bottom": 0.0
-              },
-              "alignment": [
-                0.0,
-                0.0
-              ],
-              "autoSize": true,
-              "zOrder": 11
-            },
-            "editor": {
-              "previewText": "(-1)"
-            },
-            "children": []
-          },
-          {
-            "name": "DefLabel",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "characterSize": 18,
-              "text": ""
-            },
-            "slot": {
-              "anchors": {
-                "min": [
-                  0.0,
-                  0.0
-                ],
-                "max": [
-                  0.0,
-                  0.0
-                ]
-              },
-              "offsets": {
-                "left": 0.0,
-                "top": 192.0,
-                "right": 0.0,
-                "bottom": 0.0
-              },
-              "alignment": [
-                0.0,
-                0.0
-              ],
-              "autoSize": true,
-              "zOrder": 12
-            },
-            "editor": {
-              "previewText": "DEF"
-            },
-            "children": []
-          },
-          {
-            "name": "DefValue",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "characterSize": 18,
-              "lineAlignment": "right",
-              "text": ""
-            },
-            "slot": {
-              "anchors": {
-                "min": [
-                  0.0,
-                  0.0
-                ],
-                "max": [
-                  0.0,
-                  0.0
-                ]
-              },
-              "offsets": {
-                "left": 128.0,
-                "top": 192.0,
-                "right": 0.0,
-                "bottom": 0.0
-              },
-              "alignment": [
-                1.0,
-                0.0
-              ],
-              "autoSize": true,
-              "zOrder": 13
-            },
-            "editor": {
-              "previewText": "999"
-            },
-            "children": []
-          },
-          {
-            "name": "DefDebuff",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "characterSize": 8,
-              "fillColor": [
-                150,
-                0,
-                220,
-                255
-              ],
-              "text": ""
-            },
-            "slot": {
-              "anchors": {
-                "min": [
-                  0.0,
-                  0.0
-                ],
-                "max": [
-                  0.0,
-                  0.0
-                ]
-              },
-              "offsets": {
-                "left": 130.0,
-                "top": 192.0,
-                "right": 0.0,
-                "bottom": 0.0
-              },
-              "alignment": [
-                0.0,
-                0.0
-              ],
-              "autoSize": true,
-              "zOrder": 14
-            },
-            "editor": {
-              "previewText": "(-1)"
-            },
-            "children": []
-          },
-          {
-            "name": "ExpLabel",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "characterSize": 18,
-              "text": ""
-            },
-            "slot": {
-              "anchors": {
-                "min": [
-                  0.0,
-                  0.0
-                ],
-                "max": [
-                  0.0,
-                  0.0
-                ]
-              },
-              "offsets": {
-                "left": 0.0,
-                "top": 256.0,
-                "right": 0.0,
-                "bottom": 0.0
-              },
-              "alignment": [
-                0.0,
-                0.0
-              ],
-              "autoSize": true,
-              "zOrder": 15
-            },
-            "editor": {
-              "previewText": "EXP"
-            },
-            "children": []
-          },
-          {
-            "name": "ExpValue",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "characterSize": 18,
-              "lineAlignment": "right",
-              "text": ""
-            },
-            "slot": {
-              "anchors": {
-                "min": [
-                  0.0,
-                  0.0
-                ],
-                "max": [
-                  0.0,
-                  0.0
-                ]
-              },
-              "offsets": {
-                "left": 128.0,
-                "top": 256.0,
-                "right": 0.0,
-                "bottom": 0.0
-              },
-              "alignment": [
-                1.0,
-                0.0
-              ],
-              "autoSize": true,
-              "zOrder": 16
-            },
-            "editor": {
-              "previewText": "999"
-            },
-            "children": []
-          },
-          {
-            "name": "GoldLabel",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "characterSize": 18,
-              "text": ""
-            },
-            "slot": {
-              "anchors": {
-                "min": [
-                  0.0,
-                  0.0
-                ],
-                "max": [
-                  0.0,
-                  0.0
-                ]
-              },
-              "offsets": {
-                "left": 0.0,
-                "top": 288.0,
-                "right": 0.0,
-                "bottom": 0.0
-              },
-              "alignment": [
-                0.0,
-                0.0
-              ],
-              "autoSize": true,
-              "zOrder": 17
-            },
-            "editor": {
-              "previewText": "GOLD"
-            },
-            "children": []
-          },
-          {
-            "name": "GoldValue",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "characterSize": 18,
-              "lineAlignment": "right",
-              "text": ""
-            },
-            "slot": {
-              "anchors": {
-                "min": [
-                  0.0,
-                  0.0
-                ],
-                "max": [
-                  0.0,
-                  0.0
-                ]
-              },
-              "offsets": {
-                "left": 128.0,
-                "top": 288.0,
-                "right": 0.0,
-                "bottom": 0.0
-              },
-              "alignment": [
-                1.0,
-                0.0
-              ],
-              "autoSize": true,
-              "zOrder": 18
-            },
-            "editor": {
-              "previewText": "999"
-            },
-            "children": []
-          },
-          {
-            "name": "KeyIcon",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/Keys.png"
-            },
-            "slot": {
-              "anchors": {
-                "min": [
-                  0.0,
-                  0.0
-                ],
-                "max": [
-                  0.0,
-                  0.0
-                ]
-              },
-              "offsets": {
-                "left": 0.0,
-                "top": 352.0,
-                "right": 0.0,
-                "bottom": 0.0
-              },
-              "alignment": [
-                0.0,
-                0.0
-              ],
-              "autoSize": true,
-              "zOrder": 19
-            },
-            "editor": {},
-            "children": []
-          },
-          {
-            "name": "ItemCounts",
-            "controlId": "Engine.RichText",
-            "properties": {
-              "textConfig": "HUD/Items",
-              "text": ""
-            },
-            "slot": {
-              "anchors": {
-                "min": [
-                  0.0,
-                  0.0
-                ],
-                "max": [
-                  0.0,
-                  0.0
-                ]
-              },
-              "offsets": {
-                "left": 128.0,
-                "top": 368,
-                "right": 0.0,
-                "bottom": 0.0
-              },
-              "alignment": [
-                1.0,
-                0.5
-              ],
-              "autoSize": true,
-              "zOrder": 20
-            },
-            "editor": {
-              "previewText": "#Yellow#01#default#  #Blue#02#default#  #Red#03#default#"
-            },
-            "children": []
-          },
-          {
-            "name": "Shortcuts",
-            "controlId": "Engine.WrapBox",
-            "properties": {
-              "size": [
-                144,
-                72
-              ],
-              "count": 0,
-              "spacing": [
-                8,
-                8
-              ]
-            },
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  1,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 392,
-                "right": 0,
-                "bottom": 72
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 0
-            },
-            "editor": {},
-            "children": [
-              {
-                "name": "ShortcutButton",
-                "controlId": "Engine.Button",
-                "properties": {
-                  "texture": "/Game/Assets/System/shop.png",
-                  "hoverColour": [
-                    238,
-                    246,
-                    255,
-                    255
-                  ],
-                  "pressedColour": [
-                    205,
-                    220,
-                    238,
-                    255
-                  ]
-                },
-                "slot": {},
-                "editor": {},
-                "children": []
-              }
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 0
+        }
+      },
+      {
+        "name": "Right",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/XX2/HUD.png",
+          "textureRect": [
+            544,
+            32,
+            26,
+            352
+          ]
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
             ]
-          }
-        ]
+          },
+          "offsets": {
+            "left": 544,
+            "top": 32,
+            "right": 26,
+            "bottom": 352
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 0
+        }
+      },
+      {
+        "name": "Bottom",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/XX2/HUD.png",
+          "textureRect": [
+            0,
+            384,
+            570,
+            76
+          ]
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 384,
+            "right": 570,
+            "bottom": 76
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 0
+        }
+      },
+      {
+        "name": "PartyEmpty",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/XX2/Stone.png",
+          "drawAs": "Tile"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 416,
+            "right": 570,
+            "bottom": 44
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 0
+        }
+      },
+      {
+        "name": "Floor",
+        "controlId": "Engine.PlainText",
+        "properties": {
+          "text": "",
+          "characterSize": 17,
+          "colour": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 368,
+            "top": 4,
+            "right": 0,
+            "bottom": 0
+          },
+          "alignment": [
+            0.5,
+            0
+          ],
+          "autoSize": true,
+          "zOrder": 0
+        }
+      },
+      {
+        "name": "Status",
+        "controlId": "Engine.PlainText",
+        "properties": {
+          "text": "",
+          "characterSize": 15,
+          "colour": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 113,
+            "top": 58,
+            "right": 0,
+            "bottom": 0
+          },
+          "alignment": [
+            0.5,
+            0
+          ],
+          "autoSize": true,
+          "zOrder": 0
+        }
+      },
+      {
+        "name": "ChargeTrack",
+        "controlId": "Engine.SolidRect",
+        "properties": {
+          "size": [
+            58,
+            3
+          ],
+          "fillColor": [
+            57,
+            42,
+            15,
+            255
+          ]
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 87,
+            "top": 215,
+            "right": 58,
+            "bottom": 3
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 0
+        }
+      },
+      {
+        "name": "Charge",
+        "controlId": "Engine.SolidRect",
+        "properties": {
+          "size": [
+            58,
+            3
+          ],
+          "fillColor": [
+            255,
+            180,
+            25,
+            255
+          ]
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 87,
+            "top": 215,
+            "right": 58,
+            "bottom": 3
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 0
+        }
+      },
+      {
+        "name": "Lv",
+        "controlId": "Engine.PlainText",
+        "properties": {
+          "text": "",
+          "characterSize": 16,
+          "colour": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 148,
+            "top": 84,
+            "right": 0,
+            "bottom": 0
+          },
+          "alignment": [
+            1,
+            0
+          ],
+          "autoSize": true,
+          "zOrder": 0
+        }
+      },
+      {
+        "name": "Health",
+        "controlId": "Engine.PlainText",
+        "properties": {
+          "text": "",
+          "characterSize": 16,
+          "colour": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 148,
+            "top": 108,
+            "right": 0,
+            "bottom": 0
+          },
+          "alignment": [
+            1,
+            0
+          ],
+          "autoSize": true,
+          "zOrder": 0
+        }
+      },
+      {
+        "name": "Attack",
+        "controlId": "Engine.PlainText",
+        "properties": {
+          "text": "",
+          "characterSize": 16,
+          "colour": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 148,
+            "top": 130,
+            "right": 0,
+            "bottom": 0
+          },
+          "alignment": [
+            1,
+            0
+          ],
+          "autoSize": true,
+          "zOrder": 0
+        }
+      },
+      {
+        "name": "Defense",
+        "controlId": "Engine.PlainText",
+        "properties": {
+          "text": "",
+          "characterSize": 16,
+          "colour": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 148,
+            "top": 154,
+            "right": 0,
+            "bottom": 0
+          },
+          "alignment": [
+            1,
+            0
+          ],
+          "autoSize": true,
+          "zOrder": 0
+        }
+      },
+      {
+        "name": "Xp",
+        "controlId": "Engine.PlainText",
+        "properties": {
+          "text": "",
+          "characterSize": 16,
+          "colour": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 148,
+            "top": 177,
+            "right": 0,
+            "bottom": 0
+          },
+          "alignment": [
+            1,
+            0
+          ],
+          "autoSize": true,
+          "zOrder": 0
+        }
+      },
+      {
+        "name": "Yellow",
+        "controlId": "Engine.PlainText",
+        "properties": {
+          "text": "",
+          "characterSize": 21,
+          "colour": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 148,
+            "top": 259,
+            "right": 0,
+            "bottom": 0
+          },
+          "alignment": [
+            1,
+            0
+          ],
+          "autoSize": true,
+          "zOrder": 0
+        }
+      },
+      {
+        "name": "Blue",
+        "controlId": "Engine.PlainText",
+        "properties": {
+          "text": "",
+          "characterSize": 21,
+          "colour": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 148,
+            "top": 291,
+            "right": 0,
+            "bottom": 0
+          },
+          "alignment": [
+            1,
+            0
+          ],
+          "autoSize": true,
+          "zOrder": 0
+        }
+      },
+      {
+        "name": "Red",
+        "controlId": "Engine.PlainText",
+        "properties": {
+          "text": "",
+          "characterSize": 21,
+          "colour": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 148,
+            "top": 323,
+            "right": 0,
+            "bottom": 0
+          },
+          "alignment": [
+            1,
+            0
+          ],
+          "autoSize": true,
+          "zOrder": 0
+        }
+      },
+      {
+        "name": "Gold",
+        "controlId": "Engine.PlainText",
+        "properties": {
+          "text": "",
+          "characterSize": 21,
+          "colour": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 148,
+            "top": 355,
+            "right": 0,
+            "bottom": 0
+          },
+          "alignment": [
+            1,
+            0
+          ],
+          "autoSize": true,
+          "zOrder": 0
+        }
+      },
+      {
+        "name": "Ki1",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/XX2/Lamp1.png",
+          "textureRect": [
+            85,
+            199,
+            12,
+            15
+          ]
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 85,
+            "top": 199,
+            "right": 12,
+            "bottom": 15
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 0
+        }
+      },
+      {
+        "name": "Ki2",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/XX2/Lamp2.png",
+          "textureRect": [
+            85,
+            199,
+            12,
+            15
+          ]
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 97,
+            "top": 199,
+            "right": 12,
+            "bottom": 15
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 0
+        }
+      },
+      {
+        "name": "Ki3",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/XX2/Lamp3.png",
+          "textureRect": [
+            85,
+            199,
+            12,
+            15
+          ]
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 109,
+            "top": 199,
+            "right": 12,
+            "bottom": 15
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 0
+        }
+      },
+      {
+        "name": "Ki4",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/XX2/Lamp4.png",
+          "textureRect": [
+            85,
+            199,
+            12,
+            15
+          ]
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 121,
+            "top": 199,
+            "right": 12,
+            "bottom": 15
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 0
+        }
+      },
+      {
+        "name": "Ki5",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/XX2/Lamp5.png",
+          "textureRect": [
+            85,
+            199,
+            12,
+            15
+          ]
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 133,
+            "top": 199,
+            "right": 12,
+            "bottom": 15
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 0
+        }
+      },
+      {
+        "name": "Gates",
+        "controlId": "Engine.PlainText",
+        "properties": {
+          "text": "",
+          "characterSize": 17,
+          "colour": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 539,
+            "top": 424,
+            "right": 0,
+            "bottom": 0
+          },
+          "alignment": [
+            1,
+            0
+          ],
+          "autoSize": true,
+          "zOrder": 0
+        }
+      },
+      {
+        "name": "Medal",
+        "controlId": "Engine.PlainText",
+        "properties": {
+          "text": "",
+          "characterSize": 16,
+          "colour": [
+            255,
+            243,
+            83,
+            255
+          ]
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 286,
+            "top": 426,
+            "right": 0,
+            "bottom": 0
+          },
+          "alignment": [
+            0.5,
+            0
+          ],
+          "autoSize": true,
+          "zOrder": 0
+        }
       }
     ]
   }

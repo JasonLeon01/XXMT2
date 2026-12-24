@@ -7,7 +7,7 @@
       "module": "Source.MapActors.EnemyDamageText",
       "field": "EnemyDamageText.EnemyDamageHintLevel"
     },
-    "value": null
+    "value": 2
   },
   "enemyDefeatShatterEffectEnabled": {
     "type": "bool",
@@ -16,7 +16,7 @@
       "module": "Source.MapActors.Enemy",
       "field": "Enemy.DefeatShatterEffectEnabled"
     },
-    "value": null
+    "value": false
   },
   "hideDisconnectedRegions": {
     "type": "bool",
@@ -34,7 +34,7 @@
       "module": "Source.GameInstance",
       "field": "GameInstance.EnableShopRecord"
     },
-    "value": null
+    "value": true
   },
   "maxSaveSlots": {
     "type": "int",
@@ -43,7 +43,7 @@
       "module": "Source.Windows.WindowSaveLoad.Slot",
       "field": "Controller.MAX_SAVE_SLOTS"
     },
-    "value": null
+    "value": 500
   },
   "tutorialShrinkDuration": {
     "type": "float",

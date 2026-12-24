@@ -1,11 +1,1 @@
----@type table<string, string[]>
-local RegionDict = {
-    Mota = {
-        "Map_01",
-        "Map_02",
-        "Map_03",
-        "World_01/_world.json",
-    },
-}
-
-return RegionDict
+return { Mota = {"M1","M2","M3","M4","M5","M6_0","M6_1","M7_0","M7_1","M8_0","M8_1","M9_0","M9_1","M10"} }

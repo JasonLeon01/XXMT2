@@ -31,6 +31,23 @@ end
 ---@diagnostic disable-next-line: unused
 function Scene:onEnter()
     Transition.requestTransition("/Game/Assets/Transitions/Flat.png")
+    if os.getenv("XX2_TEST") and not _G.XX2_STARTED then
+        _G.XX2_STARTED=true
+        asyncio.create_required_task(function ()
+            asyncio.sleep(0.9)
+            local function capture(key)
+                local img=GlobalCore.Graphics.getCanvas():getTexture():copyToImage()
+                img:saveToFile(os.getenv("XX2_OUT").."/"..key..".png")
+            end
+            capture("Title")
+            self:_startMapEntry(nil)
+            asyncio.sleep(1.2)
+            capture("Start")
+            local test=require("Source.XX2.Review")
+            test.Run(SceneManager.requireScene(),capture)
+            GlobalSystem.exit()
+        end)
+    end
 end
 
 function Scene:onCreate()
@@ -39,7 +56,7 @@ function Scene:onCreate()
     uiManager:setFocusNavigationEnabled(true)
     self._ui = SceneTitleController.new(self)
     self._ui:mount(self:getUIManager(), Display.getGameSize())
-    self._windowCommand = self._ui:getCommandWindow()
+
     self._windowSaveLoad = LazyWindow.new(function ()
         local constructionClock = sf.Clock.new()
         local WindowSaveLoad = require("Source.Windows.WindowSaveLoad")
@@ -66,11 +83,6 @@ function Scene:onCreate()
         window:mount(assert(self:getUIManager()))
         return window
     end)
-    self._windowCommand:setActive(false)
-    self._ui:playAnimation("FadeIn", "CommandPanel", function ()
-        self._windowCommand:setActive(true)
-        self._windowCommand:requestKeyboardFocus()
-    end)
     self._titleBGM = nil
     local titleBGMFile = SourceSystem.GetTitleBGM()
     if bool(titleBGMFile) then
@@ -79,6 +91,10 @@ function Scene:onCreate()
             self._titleBGM:setLooping(true)
         end
     end
+end
+
+function Scene:onInput()
+    self._ui:handleInput()
 end
 
 function Scene:onQuit()
@@ -101,7 +117,7 @@ end
 
 function Scene:openLoad()
     SourceSystem.PlaySE(SourceSystem.GetDecisionSE())
-    self._windowCommand:setActive(false)
+    self._ui.active=false
     self._windowSaveLoad:get():open()
 end
 
@@ -110,8 +126,8 @@ function Scene:_onSaveLoadClose(reason)
     if reason == SaveLoadCloseReason.LOADED then
         return
     end
-    self._windowCommand:setActive(true)
-    self._windowCommand:requestKeyboardFocus()
+    self._ui.active=true
+    self._ui:refresh()
 end
 
 ---@param inst Source.GameInstance.GameInstance
@@ -141,7 +157,7 @@ function Scene:_startMapEntry(inst)
         return
     end
     self._mapEntryCue = cue
-    self._windowCommand:setActive(false)
+    self._ui.active=false
     ---@async
     local function prepareEntry()
         asyncio.sleep(0.0)
@@ -172,13 +188,13 @@ function Scene:toggleConfig()
         window:close()
     else
         self._configWindow:get():open()
-        self._windowCommand:setActive(false)
+        self._ui.active=false
     end
 end
 
 function Scene:_onConfigClose()
-    self._windowCommand:setActive(true)
-    self._windowCommand:requestKeyboardFocus()
+    self._ui.active=true
+    self._ui:refresh()
 end
 
 ---@diagnostic disable-next-line: unused

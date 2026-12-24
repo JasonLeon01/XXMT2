@@ -66,9 +66,17 @@ function Controller:_renderEntry(entry)
     local fittedName = TextLayout.fitPlainText(tostring(entry.name or ""), nameWidth, self.ui.controls["Name"])
     self:setText("Name", fittedName)
     self:setProperty("Name", "visible", true)
+    -- Flash uses the special itself as the monster summary.
+    local summary = entry.desc or ""
+    for _, detail in ipairs(entry.specialDetails or {}) do
+        if summary == detail.name or summary == detail.desc then
+            summary = ""
+            break
+        end
+    end
     local displayDescription = limitLines(
-        TextLayout.wrapPlainText(tostring(entry.desc or ""), descriptionWidth, self.ui.controls["Description"]),
-        _DESC_MAX_LINES, descriptionWidth, self.ui.controls["Description"]
+        TextLayout.wrapPlainText(summary, descriptionWidth, self.ui.controls["Description"]), _DESC_MAX_LINES,
+        descriptionWidth, self.ui.controls["Description"]
     )
     self:setText("Description", displayDescription)
     self:setProperty("Description", "visible", true)
@@ -82,31 +90,31 @@ function Controller:buildInfo(entry)
         {
             {
                 LOC("HP"),
-                entry.MAXHP or 0
+                entry.MAXHP or 0,
             },
             {
                 LOC("ATK"),
-                entry.ATK or 0
+                entry.ATK or 0,
             },
             {
                 LOC("DEF"),
-                entry.DEF or 0
-            }
+                entry.DEF or 0,
+            },
         },
         {
             {
                 LOC("EXP"),
-                entry.EXP or 0
+                entry.EXP or 0,
             },
             {
                 LOC("GOLD"),
-                entry.GOLD or 0
+                entry.GOLD or 0,
             },
             {
                 LOC("DMG"),
-                entry.damage or "???"
-            }
-        }
+                entry.damage or "???",
+            },
+        },
     }
     for _, row in ipairs(rows) do
         for _, pair in ipairs(row) do
@@ -126,7 +134,7 @@ end
 function Controller:addInfoPair(label, value)
     self._infoRows:add({
         label = label,
-        value = value
+        value = value,
     })
     self._infoRows:layout()
 end
@@ -138,7 +146,7 @@ function Controller:buildSpecials(entry)
         self._specialRows:add({
             width = contentWidth,
             name = tostring(special.name or ""),
-            description = tostring(special.desc or "")
+            description = tostring(special.desc or ""),
         })
     end
     self._specialRows:layout()

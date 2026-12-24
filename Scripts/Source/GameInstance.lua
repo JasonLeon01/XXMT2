@@ -13,6 +13,17 @@ function GameInstance:init(skipDefaultPlayer)
     self._cachedTelepoints = {}
     self._shops = {}
     self._triggeredTutorials = list()
+    if not skipDefaultPlayer then
+        local v=self:getVariables()
+        v.criatk,v.cridef,v.charge,v.maxcharge,v.ki,v.door,v.regen=10,40,0,40,0,0,5
+        v.seedtimes,v.addseed,v.kills=0,math.random(0,999),0
+        v.achievements={}
+        local player=self:getPlayer()
+        player.xx=v
+        player:addItem("KEY_Y",5)
+        player:addItem("KEY_B",1)
+        player:addItem("EnemyBook",1)
+    end
 end
 
 local function savedVector2u(position)
@@ -118,6 +129,7 @@ end
 
 function GameInstance:restoreFromData(data)
     MapGameInstance.restoreFromData(self, data)
+    self:getPlayer().xx=self:getVariables()
     self._cachedNewItem = normaliseObtainedItems(data.obtainedItems)
     self._cachedTelepoints = normaliseTelepoints(data.telepoints)
     self._shops = GameInstanceShops.Decode(data.shops)

@@ -1,0 +1,553 @@
+{
+  "type": "blueprint",
+  "parent": "Source.MapActors.ConditionalActor.ConditionalActor",
+  "attrs": {
+    "texturePath": "/Game/Assets/Characters/XX2/h11.png",
+    "defaultRect": [
+      [
+        0,
+        0,
+        32,
+        32
+      ]
+    ],
+    "collisionEnabled": true,
+    "animatable": true
+  },
+  "graph": {
+    "nodeGraph": {
+      "onCollision": {
+        "nodes": [
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Flag",
+            "params": [
+              "facebook"
+            ],
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Ask",
+            "params": [
+              "{XX_WEB}"
+            ],
+            "pos": [
+              480,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "Engine.OpenWebView",
+            "params": [
+              "https://space.bilibili.com/8183775"
+            ],
+            "pos": [
+              960,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Utils.IF",
+            "params": [
+              false
+            ],
+            "pos": [
+              1440,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Prize",
+            "params": [
+              "n24"
+            ],
+            "pos": [
+              1920,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.SetFlag",
+            "params": [
+              "facebook"
+            ],
+            "pos": [
+              480,
+              320
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_m_3_11_11_0_Name}",
+              "{XX_m_3_11_11_0}",
+              "hero"
+            ],
+            "pos": [
+              960,
+              320
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_m_3_11_11_1_Name}",
+              "{XX_m_3_11_11_1}",
+              "h11"
+            ],
+            "pos": [
+              1440,
+              320
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_m_3_11_11_2_Name}",
+              "{XX_m_3_11_11_2}",
+              "hero"
+            ],
+            "pos": [
+              1920,
+              320
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_m_3_11_11_3_Name}",
+              "{XX_m_3_11_11_3}",
+              "h11"
+            ],
+            "pos": [
+              2400,
+              320
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_m_3_11_11_4_Name}",
+              "{XX_m_3_11_11_4}",
+              "h11"
+            ],
+            "pos": [
+              2880,
+              320
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_m_3_11_11_5_Name}",
+              "{XX_m_3_11_11_5}",
+              "hero"
+            ],
+            "pos": [
+              3360,
+              320
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_m_3_11_11_6_Name}",
+              "{XX_m_3_11_11_6}",
+              "h11"
+            ],
+            "pos": [
+              3840,
+              320
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_m_3_11_11_7_Name}",
+              "{XX_m_3_11_11_7}",
+              "h11"
+            ],
+            "pos": [
+              4320,
+              320
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_m_3_11_11_8_Name}",
+              "{XX_m_3_11_11_8}",
+              "hero"
+            ],
+            "pos": [
+              4800,
+              320
+            ]
+          }
+        ],
+        "links": [
+          {
+            "left": 0,
+            "right": 1,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 1,
+            "right": 2,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 2,
+            "right": 3,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 2,
+            "right": 3,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Params"
+          },
+          {
+            "left": 3,
+            "right": 4,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 0,
+            "right": 5,
+            "leftOutPin": 1,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 5,
+            "right": 6,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 6,
+            "right": 7,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 7,
+            "right": 8,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 8,
+            "right": 9,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 9,
+            "right": 10,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 10,
+            "right": 11,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 11,
+            "right": 12,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 12,
+            "right": 13,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 13,
+            "right": 14,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          }
+        ]
+      }
+    },
+    "startNodes": {
+      "onCollision": 0
+    }
+  },
+  "compiledContent": {
+    "lua": [
+      "-- AUTO-GENERATED by Ludork Blueprint Compiler. DO NOT EDIT.",
+      "",
+      "local Runtime, metadata = ...",
+      "local Engine = require(\"Engine\")",
+      "local Tower = require(\"GlobalFunctions.Tower\")",
+      "local Utils = require(\"GlobalFunctions.Utils\")",
+      "",
+      "local BP_M3_11_11_h11 = {",
+      "    animatable = true,",
+      "    collisionEnabled = true,",
+      "    defaultRect = {{0, 0, 32, 32}},",
+      "    texturePath = \"/Game/Assets/Characters/XX2/h11.png\",",
+      "}",
+      "",
+      "do",
+      "    local flow = {}",
+      "    function flow.run_Flag_0(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.Flag_0 == nil then",
+      "            cache.Flag_0 = table.pack(Tower.Flag(\"facebook\"))",
+      "        end",
+      "        local result = cache.Flag_0",
+      "        for index = 1, result.n == 0 and 1 or result.n do",
+      "            if result[index] == 0 then",
+      "                return flow.run_Ask_1(cache, self, other)",
+      "            end",
+      "            if result[index] == 1 then",
+      "                return flow.run_SetFlag_5(cache, self, other)",
+      "            end",
+      "        end",
+      "        return table.unpack(result, 1, result.n)",
+      "    end",
+      "    function flow.run_Ask_1(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.Ask_1 == nil then",
+      "            cache.Ask_1 = table.pack(Tower.Ask(\"{XX_WEB}\"))",
+      "        end",
+      "        local result = cache.Ask_1",
+      "        return Runtime.Watch(result[1], function(state)",
+      "            if state == true then",
+      "                flow.run_OpenWebView_2(cache, self, other)",
+      "            end",
+      "        end)",
+      "    end",
+      "    function flow.read_OpenWebView_2(cache, self, other)",
+      "        if cache.OpenWebView_2 == nil then",
+      "            cache.OpenWebView_2 = table.pack(Engine.OpenWebView(\"https://space.bilibili.com/8183775\"))",
+      "        end",
+      "        return cache.OpenWebView_2",
+      "    end",
+      "    function flow.run_OpenWebView_2(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        local result = flow.read_OpenWebView_2(cache, self, other)",
+      "        return flow.run_IF_3(cache, self, other)",
+      "    end",
+      "    function flow.run_IF_3(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.IF_3 == nil then",
+      "            flow.read_OpenWebView_2(cache, self, other)",
+      "            cache.IF_3 = table.pack(Utils.IF(Runtime.Input(cache.OpenWebView_2[1], \"bool\", \"GlobalFunctions.Utils\", false)))",
+      "        end",
+      "        local result = cache.IF_3",
+      "        for index = 1, result.n == 0 and 1 or result.n do",
+      "            if result[index] == 0 then",
+      "                return flow.run_Prize_4(cache, self, other)",
+      "            end",
+      "        end",
+      "        return table.unpack(result, 1, result.n)",
+      "    end",
+      "    function flow.run_Prize_4(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.Prize_4 == nil then",
+      "            cache.Prize_4 = table.pack(Tower.Prize(\"n24\"))",
+      "        end",
+      "        local result = cache.Prize_4",
+      "        return table.unpack(result, 1, result.n)",
+      "    end",
+      "    function flow.run_SetFlag_5(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.SetFlag_5 == nil then",
+      "            cache.SetFlag_5 = table.pack(Tower.SetFlag(\"facebook\"))",
+      "        end",
+      "        local result = cache.SetFlag_5",
+      "        return flow.run_Say_6(cache, self, other)",
+      "    end",
+      "    function flow.run_Say_6(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.Say_6 == nil then",
+      "            cache.Say_6 = table.pack(Tower.Say(\"{XX_m_3_11_11_0_Name}\", \"{XX_m_3_11_11_0}\", \"hero\"))",
+      "        end",
+      "        local result = cache.Say_6",
+      "        return Runtime.Watch(result[1], function(state)",
+      "            if state == true then",
+      "                flow.run_Say_7(cache, self, other)",
+      "            end",
+      "        end)",
+      "    end",
+      "    function flow.run_Say_7(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.Say_7 == nil then",
+      "            cache.Say_7 = table.pack(Tower.Say(\"{XX_m_3_11_11_1_Name}\", \"{XX_m_3_11_11_1}\", \"h11\"))",
+      "        end",
+      "        local result = cache.Say_7",
+      "        return Runtime.Watch(result[1], function(state)",
+      "            if state == true then",
+      "                flow.run_Say_8(cache, self, other)",
+      "            end",
+      "        end)",
+      "    end",
+      "    function flow.run_Say_8(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.Say_8 == nil then",
+      "            cache.Say_8 = table.pack(Tower.Say(\"{XX_m_3_11_11_2_Name}\", \"{XX_m_3_11_11_2}\", \"hero\"))",
+      "        end",
+      "        local result = cache.Say_8",
+      "        return Runtime.Watch(result[1], function(state)",
+      "            if state == true then",
+      "                flow.run_Say_9(cache, self, other)",
+      "            end",
+      "        end)",
+      "    end",
+      "    function flow.run_Say_9(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.Say_9 == nil then",
+      "            cache.Say_9 = table.pack(Tower.Say(\"{XX_m_3_11_11_3_Name}\", \"{XX_m_3_11_11_3}\", \"h11\"))",
+      "        end",
+      "        local result = cache.Say_9",
+      "        return Runtime.Watch(result[1], function(state)",
+      "            if state == true then",
+      "                flow.run_Say_10(cache, self, other)",
+      "            end",
+      "        end)",
+      "    end",
+      "    function flow.run_Say_10(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.Say_10 == nil then",
+      "            cache.Say_10 = table.pack(Tower.Say(\"{XX_m_3_11_11_4_Name}\", \"{XX_m_3_11_11_4}\", \"h11\"))",
+      "        end",
+      "        local result = cache.Say_10",
+      "        return Runtime.Watch(result[1], function(state)",
+      "            if state == true then",
+      "                flow.run_Say_11(cache, self, other)",
+      "            end",
+      "        end)",
+      "    end",
+      "    function flow.run_Say_11(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.Say_11 == nil then",
+      "            cache.Say_11 = table.pack(Tower.Say(\"{XX_m_3_11_11_5_Name}\", \"{XX_m_3_11_11_5}\", \"hero\"))",
+      "        end",
+      "        local result = cache.Say_11",
+      "        return Runtime.Watch(result[1], function(state)",
+      "            if state == true then",
+      "                flow.run_Say_12(cache, self, other)",
+      "            end",
+      "        end)",
+      "    end",
+      "    function flow.run_Say_12(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.Say_12 == nil then",
+      "            cache.Say_12 = table.pack(Tower.Say(\"{XX_m_3_11_11_6_Name}\", \"{XX_m_3_11_11_6}\", \"h11\"))",
+      "        end",
+      "        local result = cache.Say_12",
+      "        return Runtime.Watch(result[1], function(state)",
+      "            if state == true then",
+      "                flow.run_Say_13(cache, self, other)",
+      "            end",
+      "        end)",
+      "    end",
+      "    function flow.run_Say_13(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.Say_13 == nil then",
+      "            cache.Say_13 = table.pack(Tower.Say(\"{XX_m_3_11_11_7_Name}\", \"{XX_m_3_11_11_7}\", \"h11\"))",
+      "        end",
+      "        local result = cache.Say_13",
+      "        return Runtime.Watch(result[1], function(state)",
+      "            if state == true then",
+      "                flow.run_Say_14(cache, self, other)",
+      "            end",
+      "        end)",
+      "    end",
+      "    function flow.run_Say_14(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.Say_14 == nil then",
+      "            cache.Say_14 = table.pack(Tower.Say(\"{XX_m_3_11_11_8_Name}\", \"{XX_m_3_11_11_8}\", \"hero\"))",
+      "        end",
+      "        local result = cache.Say_14",
+      "        return Runtime.Watch(result[1], function() end)",
+      "    end",
+      "    function BP_M3_11_11_h11:onCollision(other)",
+      "        return flow.run_Flag_0({}, self, other)",
+      "    end",
+      "end",
+      "",
+      "return Runtime.DefineClass(BP_M3_11_11_h11, metadata)",
+      ""
+    ],
+    "meta": [
+      "-- AUTO-GENERATED by Ludork Blueprint Compiler. DO NOT EDIT.",
+      "",
+      "local _METADATA = {",
+      "    BP_M3_11_11_h11 = {",
+      "        moduleReturn = true,",
+      "        bases = {{\"Source.MapActors.ConditionalActor\", \"ConditionalActor\"}},",
+      "        attrs = {},",
+      "        onCollision = {",
+      "            type = \"event\",",
+      "            parameters = {\"other\", other = { list = {\"Engine\", \"Actor\"} }},",
+      "            [\"return\"] = {},",
+      "            ExecSplit = { \"default\", default = \"nil\" },",
+      "        },",
+      "    },",
+      "}",
+      "",
+      "return _METADATA",
+      ""
+    ]
+  }
+}

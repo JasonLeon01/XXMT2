@@ -1,191 +1,55 @@
 local GlobalCore = require("GlobalCore")
-local BattleResultCode = require("Enums.BattleResultCode")
-local CriticalResultCode = require("Enums.CriticalResultCode")
-local Special = require("Enums.GeneralData.Special")
-local Effects = require("Source.Gameplay.Effects")
-local GameplayConstants = require("Source.Configs.GameplayConstants")
+local Data = require("Global.Data")
+local Blueprint = require("Global.Blueprint")
+local BattleCode = require("Enums.BattleResultCode")
+local CriticalCode = require("Enums.CriticalResultCode")
+local Catalog = require("Source.XX2.Catalog")
 
-local GameplayAbility = GlobalCore.GameplayAbility
-local GameplayAbilityResult = GlobalCore.GameplayAbilityResult
-local GameplayEventData = GlobalCore.GameplayEventData
-
----@class Source.Gameplay.MotaBattleAbility: GlobalCore.GameplayAbility
-local MotaBattleAbility = {}
-
-MotaBattleAbility.id = "Ability.Combat.MotaBattle"
-
-local function dispatchValue(abilitySystem, eventTag, instigator, target, payload)
-    abilitySystem:handleGameplayEvent(GameplayEventData.new(instigator, target, eventTag, payload))
-    return payload.value
-end
-
-local function resolveAttack(attacker, defender)
-    local abilitySystem = attacker:getAbilitySystemComponent()
-    return math.max(
-        0,
-        dispatchValue(abilitySystem, GameplayConstants.COMBAT_RESOLVE_ATTACK_EVENT, attacker, defender, {
-            value = attacker:getAttr("ATK"),
-            opponentAbilitySystem = defender:getAbilitySystemComponent()
-        })
-    )
-end
-
-local function resolveDefense(defender, attacker, attackerATK)
-    local abilitySystem = defender:getAbilitySystemComponent()
-    return math.max(
-        0,
-        dispatchValue(abilitySystem, GameplayConstants.COMBAT_RESOLVE_DEFENSE_EVENT, defender, attacker, {
-            value = defender:getAttr("DEF"),
-            attackerATK = attackerATK
-        })
-    )
-end
-
-local function resolveHitCount(attacker, defender)
-    return dispatchValue(attacker:getAbilitySystemComponent(), GameplayConstants.COMBAT_RESOLVE_HIT_COUNT_EVENT, attacker, defender, {
-        value = 1
-    })
-end
-
+local Ability = GlobalCore.GameplayAbility
+local Result = GlobalCore.GameplayAbilityResult
+local MotaBattleAbility = {id="Ability.Combat.MotaBattle"}
+local graphs={}
 function MotaBattleAbility:init()
-    GameplayAbility.init(self, {})
-    self.id = MotaBattleAbility.id
+    Ability.init(self,{})
+    self.id=MotaBattleAbility.id
 end
-
-local function resolveBattleRules(enemy, player, counterDamage)
-    local payload = {
-        counterDamage = counterDamage,
-        vampireHealing = 0,
-        firstStrike = false,
-        fixedDamage = 0,
-        playerAbilitySystem = player:getAbilitySystemComponent(),
-        enemyAbilitySystem = enemy:getAbilitySystemComponent()
-    }
-    enemy:getAbilitySystemComponent():handleGameplayEvent(GameplayEventData.new(
-        enemy, player, GameplayConstants.BATTLE_RULES_EVENT, payload
-    ))
-    return payload
+function MotaBattleAbility.Evaluate(name,input)
+    local fn=graphs[name]
+    if not fn then
+        fn=Data.GetCommonFunction("XX2"..name)
+        graphs[name]=fn
+    end
+    local event=GlobalCore.GameplayEventData.new(nil,nil,"XX2."..name,input)
+    Blueprint.Member(fn,name,event)
+    return event.payload
 end
-
-local function calculateCounterRounds(enemyMAXHP, attackDamage, vampireHealing)
-    if attackDamage >= enemyMAXHP then
-        return 0
-    end
-    if attackDamage <= 0 or attackDamage <= vampireHealing then
-        return nil
-    end
-    return math.max(0, math.ceil((enemyMAXHP - attackDamage) / (attackDamage - vampireHealing)))
+function MotaBattleAbility.Snapshot(unit,player)
+    local stats=Catalog.units[unit]
+    local v=player.xx or {}
+    return {hp=stats.hp,mat=stats.atk,mdf=stats.defense,hits=stats.hits,magic=stats.magic and 1 or 0,
+        atk=player.attributes.ATK-(v.weakAtk or 0),def=player.attributes.DEF-(v.weakDef or 0),
+        pierce=v.criatk or 10,guard=v.cridef or 40}
 end
-
-function MotaBattleAbility.CalculateDamagePerRound(attacker, defender)
-    local attackerATK = resolveAttack(attacker, defender)
-    local defenderDEF = resolveDefense(defender, attacker, attackerATK)
-    local payload = { attackerATK = attackerATK, defenderDEF = defenderDEF }
-    attacker:getAbilitySystemComponent():handleGameplayEvent(GameplayEventData.new(
-        attacker, defender, GameplayConstants.COMBAT_RESOLVE_DAMAGE_EVENT, payload
-    ))
-    local hitCount = resolveHitCount(attacker, defender)
-    local damage = math.max(0, payload.attackerATK - payload.defenderDEF) * hitCount
-    local incomingPayload = { value = damage }
-    defender:getAbilitySystemComponent():handleGameplayEvent(GameplayEventData.new(
-        attacker, defender, GameplayConstants.COMBAT_RESOLVE_INCOMING_DAMAGE_EVENT, incomingPayload
-    ))
-    return incomingPayload.value, {
-            attackerATK = payload.attackerATK,
-            defenderDEF = payload.defenderDEF,
-            hitCount = hitCount
-        }
+function MotaBattleAbility:calculate(abilitySystem,eventData)
+    local enemy=abilitySystem:getOwner()
+    local player=assert(eventData.target)
+    local s=MotaBattleAbility.Evaluate("Forecast",MotaBattleAbility.Snapshot(enemy.ID,player))
+    local code=s.strike==0 and BattleCode.CANNOT_DAMAGE or
+        (s.loss>=player.attributes.HP and BattleCode.LETHAL_COUNTER_DAMAGE or BattleCode.WIN)
+    local critical=s.critical==0 and Result.Success(CriticalCode.NOT_NEEDED)
+        or Result.Success(CriticalCode.VALUE,{value=s.critical})
+    return assert(Result.Success(code,{damage=s.strike>0 and s.loss or nil,critical=critical,
+        handbookDefense=s.mdf,playerAttack={attackerATK=s.atk,defenderDEF=s.mdf,hitCount=1},
+        enemyAttack={attackerATK=s.mat,defenderDEF=s.def,hitCount=s.hits}}))
 end
-
----@diagnostic disable-next-line: unused, Gameplay Ability override intentionally ignores its receiver
-function MotaBattleAbility:calculate(abilitySystem, eventData)
-    local enemy = abilitySystem:getOwner()
-    local player = assert(eventData.target, "Mota Battle requires a target")
-    local attackDamage, playerAttack = MotaBattleAbility.CalculateDamagePerRound(player, enemy)
-    local counterDamage, enemyAttack = MotaBattleAbility.CalculateDamagePerRound(enemy, player)
-    local battleRules = resolveBattleRules(enemy, player, counterDamage)
-    local counterRounds = calculateCounterRounds(enemy.attributes.MAXHP, attackDamage, battleRules.vampireHealing)
-    local firstStrikeDamage = battleRules.firstStrike and counterDamage or 0
-    local damage = counterRounds ~= nil
-        and math.max(0, counterRounds * counterDamage + firstStrikeDamage + battleRules.fixedDamage)
-        or 0
-    local code = BattleResultCode.WIN
-    if counterRounds == nil then
-        code = BattleResultCode.CANNOT_DAMAGE
-    elseif damage >= player.attributes.HP then
-        code = BattleResultCode.LETHAL_COUNTER_DAMAGE
-    end
-    local resultData = {
-        damage = damage,
-        attackDamage = attackDamage,
-        counterDamage = counterDamage,
-        counterRounds = counterRounds,
-        vampireHealing = battleRules.vampireHealing,
-        firstStrikeDamage = firstStrikeDamage,
-        fixedDamage = battleRules.fixedDamage,
-        playerAttack = playerAttack,
-        enemyAttack = enemyAttack,
-        enemy = enemy,
-        player = player,
-        committed = false
-    }
-    local playerAbilitySystem = player:getAbilitySystemComponent()
-    if damage > 0 then
-        resultData.damageEffectSpec = Effects.CreateInstantModifierSpec(
-            "Combat.CounterDamage", "HP", GlobalCore.GameplayModifier.OPERATION_ADD, -damage, eventData
-        )
-        playerAbilitySystem:validateGameplayEffectSpec(resultData.damageEffectSpec)
-    end
-    if code ~= BattleResultCode.WIN then
-        resultData.gameOverEffectSpec = Effects.CreateInstantModifierSpec(
-            "Combat.GameOver", "HP", GlobalCore.GameplayModifier.OPERATION_OVERRIDE, 0, eventData
-        )
-        playerAbilitySystem:validateGameplayEffectSpec(resultData.gameOverEffectSpec)
-    end
-    return assert(GameplayAbilityResult.Success(code, resultData))
+function MotaBattleAbility:activate(abilitySystem,eventData)
+    return self:calculate(abilitySystem,eventData)
 end
-
-function MotaBattleAbility:activate(abilitySystem, eventData)
-    local result = self:calculate(abilitySystem, eventData)
-    if eventData.payload.commit then
-        MotaBattleAbility.CommitResult(result)
-    end
-    return result
+function MotaBattleAbility.CalculateCriticalValue(enemy,player)
+    local a=MotaBattleAbility.new()
+    return a:calculate(enemy:getAbilitySystemComponent(),GlobalCore.GameplayEventData.new(nil,player)).data.critical
 end
-
-function MotaBattleAbility.CommitResult(result)
-    assert(Class.isInstance(result, GameplayAbilityResult), "Mota Battle commit requires a GameplayAbilityResult")
-    assert(not result.data.committed, "Mota Battle result was already committed")
-    if result.data.damageEffectSpec ~= nil then
-        result.data.player:getAbilitySystemComponent():applyGameplayEffectSpec(result.data.damageEffectSpec)
-    end
-    result.data.committed = true
+function MotaBattleAbility.CalculateDamagePerRound(attacker,defender)
+    return math.max(1,attacker.attributes.ATK-defender.attributes.DEF)
 end
-
-function MotaBattleAbility.CalculateCriticalValue(enemy, player)
-    local attackDamage, playerAttack = MotaBattleAbility.CalculateDamagePerRound(player, enemy)
-    local counterDamage = MotaBattleAbility.CalculateDamagePerRound(enemy, player)
-    local battleRules = resolveBattleRules(enemy, player, counterDamage)
-    if attackDamage >= enemy.attributes.MAXHP then
-        return assert(GameplayAbilityResult.Success(CriticalResultCode.NOT_NEEDED))
-    end
-    if enemy:getAbilitySystemComponent():hasMatchingGameplayTag(GameplayConstants.SPECIAL_PREFIX .. Special.Hard) then
-        return assert(GameplayAbilityResult.Success(CriticalResultCode.UNKNOWN))
-    end
-    local hitCount = math.max(1, playerAttack.hitCount)
-    local counterRounds = calculateCounterRounds(enemy.attributes.MAXHP, attackDamage, battleRules.vampireHealing)
-    if counterRounds == nil then
-        local requiredDamage = battleRules.vampireHealing + 1
-        return assert(GameplayAbilityResult.Success(CriticalResultCode.VALUE, {
-                value = math.ceil(requiredDamage / hitCount) + playerAttack.defenderDEF
-            }))
-    end
-    local requiredDamage = math.ceil(
-        (enemy.attributes.MAXHP + (counterRounds - 1) * battleRules.vampireHealing) / counterRounds
-    )
-    return assert(GameplayAbilityResult.Success(CriticalResultCode.VALUE, {
-            value = math.ceil(requiredDamage / hitCount) + playerAttack.defenderDEF
-        }))
-end
-
-return class(MotaBattleAbility, GameplayAbility)
+return class(MotaBattleAbility,Ability)

@@ -25,7 +25,7 @@ end
 
 ---@class Source.Windows.WindowMenu.Controller
 local Controller = {
-    _MENU_INDEX = { ITEM = 0, EQUIP = 1, SAVE = 2 },
+    _MENU_INDEX = { ITEM = 0, EQUIP = -1, SAVE = 4 },
     _SUB_MENU = { ITEM = "item", EQUIP = "equip", SAVE = "save", CONFIG = "config" }
 }
 
@@ -35,6 +35,7 @@ function Controller:init(player, windows, onExit)
     self._player = player
     self._windowItem = windows.item
     self._windowEquip = windows.equip
+    self._showTower = windows.showTower
     self._windowSaveLoad = windows.saveLoad
     self._configWindow = windows.config
     self._onExit = onExit
@@ -132,12 +133,15 @@ function Controller:openInventory()
     self:_syncReturnButtonSuppression()
 end
 
-function Controller:openEquipment()
-    if not switchSubMenu(self, Controller._SUB_MENU.EQUIP) then
-        return
-    end
-    self._windowEquip:get():open(WindowTransitionProfile.MENU, UiLayout.GetMenuDockPosition(self.host))
-    self:_syncReturnButtonSuppression()
+function Controller:openTower(mode)
+    if not switchSubMenu(self,"tower") then return end
+    self.host:setActive(false)
+    self.host:setVisible(false)
+    self._showTower(mode,function ()
+        self.host:setVisible(true)
+        self.host:setActive(true)
+        self.host:requestKeyboardFocus()
+    end)
 end
 
 function Controller:openSaveLoad()
@@ -203,12 +207,9 @@ function Controller.CreateCommands(owner)
                 owner:openInventory()
             end
         },
-        {
-            localeKey = "MENU_EQUIP",
-            callback = function ()
-                owner:openEquipment()
-            end
-        },
+        {localeKey="XX_BLADE",callback=function () owner:openTower("Blade") end},
+        {localeKey="XX_GUARD",callback=function () owner:openTower("Guard") end},
+        {localeKey="XX_TROPHY",callback=function () owner:openTower("Trophy") end},
         {
             localeKey = "MENU_SAVE_FILE",
             callback = function ()

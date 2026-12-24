@@ -12,17 +12,17 @@
     },
     "MAXHP": {
       "type": "int",
-      "comment": "The enemy\u0027s maximum HP.",
+      "comment": "The enemy's maximum HP.",
       "defaultValue": 0
     },
     "ATK": {
       "type": "int",
-      "comment": "The enemy\u0027s attack value.",
+      "comment": "The enemy's attack value.",
       "defaultValue": 0
     },
     "DEF": {
       "type": "int",
-      "comment": "The enemy\u0027s defence value.",
+      "comment": "The enemy's defence value.",
       "defaultValue": 0
     },
     "EXP": {
@@ -249,6 +249,263 @@
       },
       "animationKey": "",
       "particleKey": "Sparks"
+    },
+    "m1": {
+      "name": "{XX_MON_m1}",
+      "desc": "{XX_SPEC_m1}",
+      "MAXHP": 50,
+      "ATK": 18,
+      "DEF": 4,
+      "EXP": 1,
+      "GOLD": 3,
+      "drops": {},
+      "special": {
+        "Magic": true
+      },
+      "animationKey": "",
+      "particleKey": ""
+    },
+    "m11": {
+      "name": "{XX_MON_m11}",
+      "desc": "{XX_SPEC_m11}",
+      "MAXHP": 20,
+      "ATK": 50,
+      "DEF": 36,
+      "EXP": 1,
+      "GOLD": 4,
+      "drops": {},
+      "special": {},
+      "animationKey": "",
+      "particleKey": ""
+    },
+    "m12": {
+      "name": "{XX_MON_m12}",
+      "desc": "{XX_SPEC_m12}",
+      "MAXHP": 210,
+      "ATK": 120,
+      "DEF": 118,
+      "EXP": 3,
+      "GOLD": 20,
+      "drops": {},
+      "special": {},
+      "animationKey": "",
+      "particleKey": ""
+    },
+    "m14": {
+      "name": "{XX_MON_m14}",
+      "desc": "{XX_SPEC_m14}",
+      "MAXHP": 176,
+      "ATK": 98,
+      "DEF": 66,
+      "EXP": 2,
+      "GOLD": 12,
+      "drops": {},
+      "special": {},
+      "animationKey": "",
+      "particleKey": ""
+    },
+    "m16": {
+      "name": "{XX_MON_m16}",
+      "desc": "{XX_SPEC_m16}",
+      "MAXHP": 110,
+      "ATK": 90,
+      "DEF": 30,
+      "EXP": 1,
+      "GOLD": 8,
+      "drops": {},
+      "special": {},
+      "animationKey": "",
+      "particleKey": ""
+    },
+    "m17": {
+      "name": "{XX_MON_m17}",
+      "desc": "{XX_SPEC_m17}",
+      "MAXHP": 535,
+      "ATK": 305,
+      "DEF": 180,
+      "EXP": 5,
+      "GOLD": 41,
+      "drops": {},
+      "special": {},
+      "animationKey": "",
+      "particleKey": ""
+    },
+    "m19": {
+      "name": "{XX_MON_m19}",
+      "desc": "{XX_SPEC_m19}",
+      "MAXHP": 10,
+      "ATK": 70,
+      "DEF": 110,
+      "EXP": 2,
+      "GOLD": 12,
+      "drops": {},
+      "special": {},
+      "animationKey": "",
+      "particleKey": ""
+    },
+    "m25": {
+      "name": "{XX_MON_m25}",
+      "desc": "{XX_SPEC_m25}",
+      "MAXHP": 70,
+      "ATK": 80,
+      "DEF": 0,
+      "EXP": 1,
+      "GOLD": 5,
+      "drops": {},
+      "special": {},
+      "animationKey": "",
+      "particleKey": ""
+    },
+    "m27": {
+      "name": "{XX_MON_m27}",
+      "desc": "{XX_SPEC_m27}",
+      "MAXHP": 500,
+      "ATK": 330,
+      "DEF": 34,
+      "EXP": 4,
+      "GOLD": 30,
+      "drops": {},
+      "special": {},
+      "animationKey": "",
+      "particleKey": ""
+    },
+    "m29": {
+      "name": "{XX_MON_m29}",
+      "desc": "{XX_SPEC_m29}",
+      "MAXHP": 210,
+      "ATK": 91,
+      "DEF": 47,
+      "EXP": 2,
+      "GOLD": 12,
+      "drops": {},
+      "special": {},
+      "animationKey": "",
+      "particleKey": ""
+    },
+    "m32": {
+      "name": "{XX_MON_m32}",
+      "desc": "{XX_SPEC_m32}",
+      "MAXHP": 35,
+      "ATK": 19,
+      "DEF": 2,
+      "EXP": 1,
+      "GOLD": 0,
+      "drops": {},
+      "special": {},
+      "animationKey": "",
+      "particleKey": ""
+    },
+    "m33": {
+      "name": "{XX_MON_m33}",
+      "desc": "{XX_SPEC_m33}",
+      "MAXHP": 45,
+      "ATK": 23,
+      "DEF": 3,
+      "EXP": 1,
+      "GOLD": 1,
+      "drops": {},
+      "special": {},
+      "animationKey": "",
+      "particleKey": ""
+    },
+    "m34": {
+      "name": "{XX_MON_m34}",
+      "desc": "{XX_SPEC_m34}",
+      "MAXHP": 70,
+      "ATK": 45,
+      "DEF": 15,
+      "EXP": 1,
+      "GOLD": 6,
+      "drops": {},
+      "special": {},
+      "animationKey": "",
+      "particleKey": ""
+    },
+    "m35": {
+      "name": "{XX_MON_m35}",
+      "desc": "{XX_SPEC_m35}",
+      "MAXHP": 400,
+      "ATK": 149,
+      "DEF": 94,
+      "EXP": 2,
+      "GOLD": 18,
+      "drops": {},
+      "special": {},
+      "animationKey": "",
+      "particleKey": ""
+    },
+    "m43": {
+      "name": "{XX_MON_m43}",
+      "desc": "{XX_SPEC_m43}",
+      "MAXHP": 35,
+      "ATK": 30,
+      "DEF": 3,
+      "EXP": 1,
+      "GOLD": 2,
+      "drops": {},
+      "special": {},
+      "animationKey": "",
+      "particleKey": ""
+    },
+    "m44": {
+      "name": "{XX_MON_m44}",
+      "desc": "{XX_SPEC_m44}",
+      "MAXHP": 70,
+      "ATK": 61,
+      "DEF": 29,
+      "EXP": 1,
+      "GOLD": 8,
+      "drops": {},
+      "special": {
+        "MultiHit": 2
+      },
+      "animationKey": "",
+      "particleKey": ""
+    },
+    "m5": {
+      "name": "{XX_MON_m5}",
+      "desc": "{XX_SPEC_m5}",
+      "MAXHP": 160,
+      "ATK": 30,
+      "DEF": 37,
+      "EXP": 2,
+      "GOLD": 10,
+      "drops": {},
+      "special": {
+        "Magic": true
+      },
+      "animationKey": "",
+      "particleKey": ""
+    },
+    "m6": {
+      "name": "{XX_MON_m6}",
+      "desc": "{XX_SPEC_m6}",
+      "MAXHP": 330,
+      "ATK": 90,
+      "DEF": 170,
+      "EXP": 4,
+      "GOLD": 38,
+      "drops": {},
+      "special": {
+        "Magic": true
+      },
+      "animationKey": "",
+      "particleKey": ""
+    },
+    "m9": {
+      "name": "{XX_MON_m9}",
+      "desc": "{XX_SPEC_m9}",
+      "MAXHP": 180,
+      "ATK": 123,
+      "DEF": 81,
+      "EXP": 2,
+      "GOLD": 14,
+      "drops": {},
+      "special": {
+        "MultiHit": 2
+      },
+      "animationKey": "",
+      "particleKey": ""
     }
   }
 }

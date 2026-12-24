@@ -1,13 +1,13 @@
 {
   "title": {
     "type": "string",
-    "value": "LudorkSample"
+    "value": "{XX_TITLE}"
   },
   "gameSize": {
     "type": "int[2]",
     "value": [
-      640,
-      480
+      570,
+      460
     ]
   },
   "fonts": {
@@ -60,7 +60,7 @@
     "ext": [
       ".json"
     ],
-    "value": "Map_01.json"
+    "value": "M1.json"
   },
   "startPlayerBlueprint": {
     "type": "file",
@@ -78,8 +78,8 @@
   "startPos": {
     "type": "int[2]",
     "value": [
-      6,
-      12
+      5,
+      10
     ]
   },
   "type": "system"

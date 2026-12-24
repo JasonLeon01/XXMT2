@@ -1,0 +1,92 @@
+"""Generate editable Ludork UI hierarchies with original, unscaled symbol layers."""
+from tower import *
+import xml.etree.ElementTree as ET
+D=P('Assets/System/XX2')
+def asset(name,file):
+    shutil.copyfile(file,D/(name+'.png'))
+def rect(name,x,y,w,h,rgba):return ui(name,'SolidRect',x,y,w,h,size=[w,h],fillColor=rgba)
+def ui(name,kind,x,y,w,h,children=None,**props):
+    return dict(name=name,controlId='Engine.'+kind,properties=props,editor={},children=children or [],
+        slot=dict(anchors=dict(min=[0,0],max=[0,0]),offsets=dict(left=x,top=y,right=w,bottom=h),alignment=[0,0],autoSize=kind=='PlainText',zOrder=0))
+def pic(name,tex,x,y,w,h,src=None,tile=False):
+    p=dict(texture=tex if tex.startswith('/') else '/Game/Assets/System/XX2/'+tex+'.png')
+    if src:p.update(textureRect=src)
+    if tile:p.update(drawAs='Tile')
+    return ui(name,'Image',x,y,w,h,**p)
+white=[255]*4
+gold=[255,243,83,255]
+green=[117,255,162,255]
+red=[255,77,65,255]
+def text(name,x,y,size=15,colour=white,align=0):
+    t=ui(name,'PlainText',x,y,0,0,text='',characterSize=size,colour=colour)
+    t['slot']['alignment'][0]=align
+    return t
+def panel(name,x,y,w,h,kids):return ui(name,'Canvas',x,y,w,h,kids,size=[w,h])
+def view(name,children):
+    r=panel('Root',0,0,570,460,children);del r['slot']
+    write('Data/UI/'+name+'.json',dict(type='uiAsset',designSize=dict(width=570,height=460),palette=dict(exposed=True,displayName=name,category='Windows'),root=r))
+def stone(name,x,y,w,h):return pic(name,'Stone',x,y,w,h,tile=True)
+def skin(name,x,y,w,h,children,skin=None):
+    prefix=[stone(name+'Stone',1,1,w-2,h-2)]
+    if skin:prefix.append(pic(name+'Frame',skin,0,0,w,h,[0,0,w,h]))
+    else:prefix=[rect(name+'Rim',0,0,w,h,[170,0,117,255]),stone(name+'BG',3,3,w-6,h-6)]
+    return panel(name,x,y,w,h,prefix+children)
+def actor(name,c,x,y):
+    return pic(name,'/Game/Assets/Characters/XX2/'+c+'.png',x,y,32,32,[0,0,32,32])
+for key,id in [('TitleSkin',60),('TitleBase',36),('Prologue',120),('HUD',150)]:asset(key,root/f'frames/{id}.png')
+for key,id,n in [('Talk','talkbox',1),('Msg','msgbox',1),('Sword','wsword',1),('Shield','wshield',1),('Award','wachievement',1),('Fight','battlewin',7),('Victory','battlewin',18),('Dead','wgameover',60),('Panel',4145,1),('Command','wcommandlist',1),('Door','wop_door',1)]:
+    asset(key,spr(id,n))
+asset('Stone',root/'images/79.png')
+for n in range(1,46):asset('Achievement'+str(n),spr(3658,n))
+for n in range(1,6):asset('Lamp'+str(n),root/'frames'/f'{132+n}.png')
+# Original three-panel title leaves the first and last labels in their own layers.
+t=[pic('Backdrop','TitleBase',0,0,570,460),pic('Logo','TitleSkin',0,0,570,320,[0,0,570,320]),pic('Footer','TitleSkin',0,410,570,50,[0,410,570,50])]
+for i,x in enumerate([11,151,291,431],1):
+    t+=[rect('Focus'+str(i),x-2,361,132,36,gold)]
+    if i in [1,4]:t.append(pic('Option'+str(i),'TitleSkin',x,363,128,32,[45 if i==1 else 399,363,128,32]))
+    else:t.extend([stone('Option'+str(i),x,363,128,32),text('Label'+str(i),x+64,364,22,white,0.5)])
+t += [text('Unavailable',285,319,17,gold,0.5),pic('Story','Prologue',0,0,570,460)]
+view('Title',t)
+# Frame 150 is the static Flash skin. Leave the map viewport completely open.
+hud=[pic('Top','HUD',0,0,570,32,[0,0,570,32]),pic('Left','HUD',0,32,192,352,[0,32,192,352]),pic('Right','HUD',544,32,26,352,[544,32,26,352]),
+     pic('Bottom','HUD',0,384,570,76,[0,384,570,76]),stone('PartyEmpty',0,416,570,44),
+     text('Floor',368,4,17,white,0.5),text('Status',113,58,15,white,0.5),
+     rect('ChargeTrack',87,215,58,3,[57,42,15,255]),rect('Charge',87,215,58,3,[255,180,25,255])]
+for i,(field,y) in enumerate(zip(['Lv','Health','Attack','Defense','Xp'],[84,108,130,154,177])):
+    hud.append(text(field,148,y,16,white,1))
+for i,(field,y) in enumerate(zip(['Yellow','Blue','Red','Gold'],[259,291,323,355])):
+    hud.append(text(field,148,y,21,white,1))
+for i in range(5):
+    hud.append(pic('Ki'+str(i+1),'Lamp'+str(i+1),85+i*12,199,12,15,[85,199,12,15]))
+hud.extend([text('Gates',539,424,17,white,1),text('Medal',286,426,16,gold,0.5)])
+view('PlayerAttrHUD',hud)
+layers=[]
+for prefix,y in [('Npc',64),('Self',224)]:
+    layers.append(skin(prefix,256,y,259,131,[actor(prefix+'Face','hero',12,12),text(prefix+'Name',53,15,16,gold)]+
+        [text(prefix+'Line'+str(j),12,48+18*j,14) for j in range(4)],'Talk'))
+layers += [skin('Tip',147,189,419,35,[text('TipLabel',9,6,15)],'Msg')]
+for k,skinName in [('Blade','Sword'),('Guard','Shield')]:
+    # Keep the right-hand command labels but draw only the skills the player has learned.
+    layers.append(skin(k,210,128,323,163,[pic(k+'Keys',skinName,239,4,81,50,[239,4,81,50]),
+        pic(k+'Icon',skinName,8,8,38,38,[8,8,38,38]),text(k+'Equipped',9,6,12,gold),
+        text(k+'Name',54,10,17,gold),text(k+'Need',54,31,13),
+        text(k+'Cost',12,54,14)]+[text(k+'Desc'+str(j),12,79+18*j,14) for j in range(4)]))
+layers.append(skin('Trophy',240,160,259,131,[pic('MedalIcon','Achievement1',103,4,50,50),
+    text('Number',9,10,13),text('Count',9,30,12),text('AwardTitle',129,55,16,gold,0.5),
+    text('AwardDesc',129,80,13,white,0.5),text('AwardDesc2',129,101,13,white,0.5)],'Award'))
+layers.append(skin('Help',192,32,352,352,[pic('HelpArt','Command',0,0,352,352)]+[text('HelpLine'+str(i),18,12+i*20,15) for i in range(16)]))
+layers.append(skin('Choice',217,159,302,102,[text('ChoiceText',151,16,16,white,.5),text('Yes',79,58,17,gold,.5),text('No',222,58,17,white,.5)]))
+battle=[stone('Solo',180,127,88,64),actor('EnemyArt','m32',34,34),text('MonsterTitle',34,7,15,white,.5),
+    rect('MonsterEnergy',48,141,58,4,[255,147,22,255]),rect('HeroEnergy',319,146,58,3,[255,196,41,255]),
+    text('HitLeft',47,72,19,red,.5),text('HitRight',340,72,19,red,.5),text('Actions',190,161,13,gold,.5)]
+for i in range(5):battle.append(pic('Fire'+str(i+1),'Lamp1',317+i*12,131,12,14,[85,199,12,14]))
+for field,x in [('M',129),('P',213)]:
+    for i in range(4):battle.append(text(field+str(i),x,36+i*25,15,white,1 if field=='M' else 0))
+battle += [panel('Win',0,0,387,229,[stone('WinStone',2,192,383,35),pic('WinBg','Victory',0,192,387,37,[0,192,387,37]),text('GainGold',124,199,16),text('GainXP',258,199,16)])]
+layers.append(skin('Combat',175,100,387,195,battle,'Fight'))
+layers.append(panel('Death',0,0,570,460,[rect('Shade',0,0,570,460,[0,0,0,175]),pic('Over','Dead',210,170,327,149)]))
+view('TowerOverlay',layers)
+data=(root/'scripts/frame_7/DoAction.as').read_text()
+seeds=re.findall(r'seed\[\d+\] = new Array\(([\d, ]+)\)',data)
+assert seeds
+P('Scripts/Source/XX2/Seeds.lua').write_text('return {\n'+''.join('    {'+r+'},\n' for r in seeds)+'}\n')

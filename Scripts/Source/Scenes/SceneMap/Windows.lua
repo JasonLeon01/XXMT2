@@ -317,6 +317,7 @@ function Windows:init(scene)
             {
                 item = self._windowItem,
                 equip = self._windowEquip,
+                showTower=function (mode,back) self._scene.tower:open(mode,back) end,
                 saveLoad = self._windowSaveLoad,
                 config = self._configWindow,
             },

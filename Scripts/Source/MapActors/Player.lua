@@ -118,20 +118,6 @@ function Player:init(texture, tag)
     abilitySystem:setNumericAttributeConstraint("HP", constrainHP)
     abilitySystem:addAttributeChangeListener("HP", onHPChange, listenerParams)
     abilitySystem:addAttributeChangeListener("MAXHP", onMAXHPChange, listenerParams)
-    abilitySystem:addAttributeChangeListener("LEVEL", function (_old, _new, change)
-        if self._loading or change.source ~= GlobalCore.GameplayAttributeChangeSource.BASE then
-            return
-        end
-        local oldBase = change.oldBase == Class.MISSING and 0 or change.oldBase
-        local newBase = change.newBase
-        ---@cast oldBase integer
-        ---@cast newBase integer
-        local delta = newBase - oldBase
-        ---@cast delta integer
-        self:addAttr("HP", delta * LEVEL_HP_GAIN)
-        self:addAttr("ATK", delta * LEVEL_ATK_GAIN)
-        self:addAttr("DEF", delta * LEVEL_DEF_GAIN)
-    end)
     self._items = {}
     self._equips = {}
     self._equipInfo = {}
@@ -162,6 +148,7 @@ function Player:MapMove(offset)
     if not self:getMoveEnabled() then
         return false
     end
+    self.faceX,self.faceY=offset.x,offset.y
     local moved = MotaActor.MapMove(self, offset)
     if not moved then
         self:setMovementPresentation(self:isMoving(), sf.Vector2f.new(offset.x, offset.y))

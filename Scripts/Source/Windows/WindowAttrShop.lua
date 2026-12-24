@@ -96,6 +96,7 @@ function Controller:open(shopActor, shopName, shopDescription, abilities, priceR
     self._closed = false
     self:refreshAvatar(shopActor)
     self._shopNameSource = tostring(shopName or "")
+    self._xxShop = self._shopNameSource:match("^.XX_(%u+).$")
     self._descriptionSource = tostring(shopDescription or "")
     self:_refreshLocale()
     self.host:resetSelection()
@@ -169,6 +170,7 @@ function Controller:confirmItem()
         return
     end
     GameSystem.PlaySE(GameSystem.GetConfigValue("Audio", "shopSE"))
+    if self._xxShop=="BLUE" then self:close(true) return end
     self:refreshPriceText()
     self:refreshItems()
 end
@@ -227,6 +229,8 @@ function Controller:animateAvatar(deltaTime)
 end
 
 function Controller:formatPurchaseText(abilityKey, delta, price, moneyDisplayName)
+    if self._xxShop=="DOOR" then return LOC("XX_DOOR_OFFER") end
+    if self._xxShop=="XP" and abilityKey=="LEVEL" then return "70 EXP  "..LOC("XX_LEVEL_OFFER") end
     local priceValue = self:getSharedPrice()
     if priceValue ~= nil then
         return tostring(delta) .. " " .. self:getAttributeDisplayName(abilityKey)
@@ -362,7 +366,24 @@ function Controller:purchaseAttribute(key)
     end
     local abilitySystem = self._player:getAbilitySystemComponent()
     local changedAttributes = { [self._moneyName] = self._player:getAttr(self._moneyName, true) - price }
-    changedAttributes[key] = (changedAttributes[key] or self._player:getAttr(key, true)) + self._abilities[key]
+    local v=self._player.xx
+    if self._xxShop=="DOOR" then
+        v.door=v.door+1
+        if v.door>15 then
+            local core=require("GlobalCore")
+            core.SceneManager.requireScene().tower:award("n20")
+        end
+    elseif self._xxShop=="BLUE" and v.blueSold then
+        return false
+    else
+        changedAttributes[key] = (changedAttributes[key] or self._player:getAttr(key, true)) + self._abilities[key]
+        if self._xxShop=="BLUE" then v.blueSold=true end
+        if self._xxShop=="XP" and key=="LEVEL" then
+            changedAttributes.ATK=self._player:getAttr("ATK",true)+3
+            changedAttributes.DEF=self._player:getAttr("DEF",true)+3
+            changedAttributes.HP=self._player:getAttr("HP",true)+250
+        end
+    end
     abilitySystem:setNumericAttributeBases(changedAttributes)
     self:_increasePrice(abilityIndex)
     return true

@@ -61,6 +61,10 @@ function Scene:_createMapServices()
     self._regionTitleUI = RegionTitleController.new(Display.getGameSize())
     self._regionTitleUI:prepare()
     self._playerHUD:mount(assert(self:getUIManager()))
+    local Overlay=require("Source.XX2.Overlay")
+    self.tower=Overlay.new(self)
+    self.tower:mount(assert(self:getUIManager()),Display.getGameSize())
+    self.tower.root:setZOrder(5)
 end
 
 function Scene:_bindLiveDebug()
@@ -95,6 +99,7 @@ function Scene:_disposeMapServices()
     self._maps:dispose()
     self._dialogue:dispose()
     self._windows:dispose()
+    self.tower:dispose()
     self._playerHUD:dispose()
     self._regionTitleUI:dispose()
 end
@@ -110,6 +115,14 @@ function Scene:onTick(deltaTime)
     if self._gameClear ~= nil and not self:canSubmitScore() then
         self:_interruptGameClear(false)
     end
+    if self.xxDestination then
+        local nextMap=self.xxDestination
+        self.xxDestination=nil
+        self.player:setRoute({})
+        self.player:setMoveEnabled(true)
+        self:gotoMapAndPos(nextMap.map,sf.Vector2i.new(nextMap.x,nextMap.y))
+    end
+    self.tower:update(deltaTime)
     self._tutorials:update()
     return MapSceneBase.onTick(self, deltaTime)
 end
@@ -149,8 +162,15 @@ end
 function Scene:loadMap(mapPath, initialPosition)
     local mapFile = MapSceneBase.loadMap(self, mapPath, initialPosition)
     local region = self._maps:updateRegion()
-    if region ~= nil then
-        Scene.ShowRegionTitle(region)
+    if region ~= nil then self._region=region end
+    local key=mapFile:match("([^/]+)%.json$") or mapFile
+    local stairs=require("Source.XX2.Catalog").stairs[key] or {}
+    for _,actor in ipairs(self:getGameMap():getAllActors()) do
+        local tag=actor:getMapTag()
+        if tag and tag:match("_s1$") and self.inst:getVariable(tag) then self.tower:reveal(actor) end
+    end
+    for _,stair in ipairs(stairs) do
+        self.inst:recordTelepoint(mapFile,sf.Vector2i.new(stair.x,stair.y),stair.tag)
     end
     Engine.publish(MotaEventKey.PlayerChanged, { owner = self.player, kind = PlayerChangeKind.Map })
     return mapFile
@@ -214,7 +234,7 @@ function Scene:isTutorialBlocking()
 end
 
 function Scene:isDialogueBlocking()
-    return self._gameClear ~= nil or self._dialogue:isBlocking()
+    return (self.tower ~= nil and self.tower.mode ~= nil) or self._gameClear ~= nil or self._dialogue:isBlocking()
 end
 
 function Scene:canSubmitScore()
@@ -350,6 +370,15 @@ end
 
 function Scene:clearFloorMapPreviewCache()
     return self._maps:clearFloorMapPreviewCache()
+end
+
+function Scene:onInput()
+    if self.tower and self.tower:input() then return end
+    if self._windows:canOpenMenu() then
+        if Input.getKeyPressed(sf.Keyboard.Key.LBracket,true,false,false,true,false) then self:quickSave() return end
+        if Input.getKeyPressed(sf.Keyboard.Key.RBracket,true,false,false,true,false) then self:quickLoad() return end
+    end
+    MapSceneBase.onInput(self)
 end
 
 function Scene:showEnemyBook()

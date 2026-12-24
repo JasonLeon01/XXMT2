@@ -1,5 +1,4 @@
 local GlobalCore = require("GlobalCore")
-local BattleResultCode = require("Enums.BattleResultCode")
 local Special = require("Enums.GeneralData.Special")
 local Render = require("Global.Utils.Render")
 local GameSystem = require("Source.System")
@@ -21,7 +20,7 @@ local GameplayEventData = GlobalCore.GameplayEventData
 ---@class Source.Windows.WindowEnemyBook.Controller
 local Controller = {
     _MAX_SPECIAL_DISPLAYS = 3,
-    _DEFAULT_PREVIEW_FRAME_INTERVAL = 0.2
+    _DEFAULT_PREVIEW_FRAME_INTERVAL = 0.2,
 }
 
 Controller.windowOptions = {
@@ -29,7 +28,7 @@ Controller.windowOptions = {
     hidden = true,
     returnButton = true,
     list = "EnemyList",
-    scroll = "EnemyScrollBox"
+    scroll = "EnemyScrollBox",
 }
 
 local function formatSpecialDescription(descSource, specialID, value)
@@ -88,7 +87,7 @@ function Controller:refreshEnemies(gameMap)
             entry = enemyEntry,
             callback = function (_obj, _kwargs)
                 self:confirmEnemy(enemyEntry)
-            end
+            end,
         })
     end
     self._cells:layout()
@@ -112,7 +111,8 @@ function Controller:buildEntry(enemy, visual)
         .new()
         :calculate(abilitySystem, GameplayEventData.new(nil, self:getPlayer()))
     local battleData = battleResult.data
-    local special = enemy.attributes.special
+    -- Both handbook views use this copy. Item interactions belong to combat only.
+    local special = copy(enemy.attributes.special)
     local textureRect = assert(visual.rect or visual.textureRect):copy()
     local scale = visual.scale:copy()
     local nameSource = tostring(enemy.attributes.name or enemy.attributes.ID)
@@ -124,11 +124,11 @@ function Controller:buildEntry(enemy, visual)
         desc = self:formatText(descSource),
         MAXHP = enemy.attributes.MAXHP,
         ATK = battleData.enemyAttack.attackerATK,
-        DEF = battleData.playerAttack.defenderDEF,
+        DEF = battleData.handbookDefense,
         EXP = enemy.attributes.EXP,
         GOLD = enemy.attributes.GOLD,
-        damage = battleResult.code == BattleResultCode.CANNOT_DAMAGE and "???" or battleData.damage,
-        critical = MotaBattleAbility.CalculateCriticalValue(enemy, self:getPlayer()),
+        damage = battleData.damage or "???",
+        critical = battleData.critical,
         hitCount = abilitySystem:hasMatchingGameplayTag(GameplayConstants.SPECIAL_PREFIX .. Special.MultiHit)
             and battleData.enemyAttack.hitCount
             or nil,
@@ -142,7 +142,7 @@ function Controller:buildEntry(enemy, visual)
         switchInterval = visual.switchInterval or Controller._DEFAULT_PREVIEW_FRAME_INTERVAL,
         material = visual.material,
         surfaceProperties = visual.surfaceProperties,
-        materialParameters = deepcopy(visual.materialParameters)
+        materialParameters = deepcopy(visual.materialParameters),
     }
 end
 
@@ -156,8 +156,8 @@ function Controller:buildSpecialDisplays(special)
             {
                 texture = nil,
                 nameSource = "MORE_SPECIAL",
-                name = LOC("MORE_SPECIAL")
-            }
+                name = LOC("MORE_SPECIAL"),
+            },
         }
     end
     local displays = {}
@@ -168,7 +168,7 @@ function Controller:buildSpecialDisplays(special)
         displays[#displays + 1] = {
             texture = IconTexture.Load(iconPath),
             nameSource = nameSource,
-            name = self:formatName(nameSource)
+            name = self:formatName(nameSource),
         }
     end
     return displays
@@ -190,7 +190,7 @@ function Controller:buildSpecialDetails(special)
             nameSource = nameSource,
             descSource = descSource,
             name = self:formatText(nameSource),
-            desc = formatSpecialDescription(descSource, tostring(specialKey), value)
+            desc = formatSpecialDescription(descSource, tostring(specialKey), value),
         }
     end
     return details

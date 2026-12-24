@@ -1,0 +1,219 @@
+"""Import the supplied mting.swf export into Ludork authoring files. Run from project root."""
+import csv, json, re, shutil, math, os, sys
+from pathlib import Path as P
+from PIL import Image
+from openpyxl import load_workbook
+from swf import sprites,frames,u
+root=P('Reference/xxmt2_output')
+def read(p):return json.loads(P(p).read_text())
+def write(p,d):
+    p=P(p);p.parent.mkdir(exist_ok=True,parents=True)
+    if p.exists() and 'graph' in d:
+        old=read(p)
+        if {k:v for k,v in old.items() if k!='compiledContent'}==d:return
+    p.write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n')
+def patch(p,**vals):
+    d=read(p)
+    for k,v in vals.items():d[k]['value']=v
+    write(p,d)
+def luastr(x):return json.dumps(x,ensure_ascii=False)
+def lua(x):
+    if isinstance(x,dict):return '{'+','.join('['+luastr(k)+']='+lua(v) for k,v in x.items())+'}'
+    if isinstance(x,list):return '{'+','.join(map(lua,x))+'}'
+    return luastr(x)
+def script(c):
+    p=next((root/'scripts').glob('DefineSprite_*_'+c+'/frame_1/DoAction.as'),None)
+    return p.read_text() if p else ''
+def spr(c,n=1):
+    a=next((root/'sprites').glob('DefineSprite_'+(str(c) if isinstance(c,int) else '*_'+c)))
+    return a/(str(n)+'.png')
+def atlas(images,cols,dest):
+    pic=Image.new('RGBA',(cols*32,32*math.ceil(len(images)/cols)))
+    for i,f in enumerate(images):
+        t=Image.open(f).convert('RGBA')
+        pic.paste(t,(32*(i%cols),32*(i//cols)))
+    pic.save(dest)
+def meta(fn,params,ret='none'):
+    p=[x.split(':') for x in params.split()]
+    r='{}, ExecSplit={"default",default="nil"}'
+    if ret=='fork':r='{"result",result="int"},ExecSplit={"Yes","No",Yes={0},No={1}}'
+    elif ret=='wait':r='{"result",result={"Engine","AsyncOperation"}},Latent=true,LatentStates={"Continue","Cancel",Continue={true},Cancel={false}}'
+    elif ret!='none':r='{"result",result="'+ret+'"},Pure=true'
+    return fn+'={type="function",parameters={'+''.join(luastr(k)+',' for k,v in p)+''.join(k+'='+luastr(v)+',' for k,v in p)+'},["return"]='+r+'},\n'
+def node(fn,*args):return (fn,list(args))
+def link(i,j,outp=0,inp=0,kind='Exec'):
+    return dict(left=i,right=j,leftOutPin=outp,rightInPin=inp,linkType=kind)
+class Graph:
+    def __init__(self):self.nodes=[];self.links=[]
+    def add(self,cmd,x,y):
+        f,args=cmd
+        if '.' not in f:f='GlobalFunctions.Tower.'+f
+        self.nodes.append(dict(nodeFunction=f,params=args,pos=[x*480,y*320]))
+        return len(self.nodes)-1
+    def chain(self,commands,prev=None,x=0,y=0,out=0):
+        for cmd in commands:
+            if isinstance(cmd,dict):
+                self.chain(cmd['yes'],prev,x,y);self.chain(cmd['no'],prev,x,y+1,1);return
+            i=self.add(cmd,x,y)
+            if prev is not None:self.links.append(link(prev,i,out))
+            if cmd[0]=='GlobalFunctions.Utils.IF':
+                self.links.append(link(prev,i,0,0,'Params'))
+            prev=i;out=0;x+=1
+    def graph(self,event='onCollision'):
+        return dict(nodeGraph={event:dict(nodes=self.nodes,links=self.links)},startNodes={event:0 if self.nodes else None})
+def bp(name,c,cmds,parent='Source.MapActors.ConditionalActor.ConditionalActor',**extras):
+    g=Graph();g.chain(cmds)
+    tex=f'/Game/Assets/Characters/XX2/{c}.png'
+    attrs=dict(texturePath=tex,defaultRect=[[0,0,32,32]],collisionEnabled=True,animatable=False,**extras)
+    if c.startswith(('m','h')):
+        attrs.update(animatable=True)
+    write('Data/Blueprints/XX2/'+name+'.json',dict(type='blueprint',parent=parent,attrs=attrs,graph=g.graph()))
+words={}
+def loc(k,v):
+    if k in words:assert words[k]==v,(k,v)
+    words[k]=v
+    return '{'+k+'}'
+def screen(c,x=0,y=0):
+    return 'M'+c[1:].replace('_','_')
+def read_tower():
+    raw=(root/'scripts/frame_90/DoAction.as').read_text().splitlines()[:14]
+    return {screen(l.split(' ')[0]):l.split('"')[1].strip('$').split('$') for l in raw}
+maps=read_tower()
+codes=sorted(set().union(*maps.values()))
+syms={v:int(i) for i,v in csv.reader((root/'symbolClass/symbols.csv').open(),delimiter=';')}
+source=(root/'scripts/frame_131/DoAction.as').read_text()
+def dialog(c,f,x,y,repeat=False):
+    k=f'm_{f}_{x}_{y}'
+    s=script(c)
+    if c=='h11':s=s.split('if(mapkey == "m_3")')[1].split('else if(mapkey')[0]
+    else:s=s.split('mapkey == "'+k+'"')[1].split('else if(mapkey')[0]
+    npc=re.search(r'msg.name\[2\] = "([^"]+)"',s)
+    suffix='_Again' if repeat else ''
+    s=s.split('\n      else\n')[-1 if repeat else 0].split('else if(_root.triggerEvent')[0]
+    out=[]
+    for text in re.findall(r'msg.msg(?:.push\(|\[0\] = )"(.*)"\)?;',s):
+        if text[0]=='8':continue
+        who=text[0];v=text[1:].replace('\\n','\n').replace('" + _root.machar.maxcharge + "','@charge')
+        if c=='h11':
+            if 'Facebook' in v:v='我能打开哔哩哔哩的个人空间。想去看看时，再和我说话吧！'
+            if '分享' in v:v='往后的冒险中还有我的同伴，记得去找他们聊聊。'
+        key='XX_'+k+suffix+'_'+str(len(out))
+        out.append(node('Say',loc(key+'_Name','勇者' if who=='0' else (npc[1] if npc and who!='9' else '')),loc(key,v),'hero' if who=='0' else ('m32' if c=='f5' else c)))
+    assert out,(k,s)
+    return out
+def npc(c,f,x,y):
+    if c=='h5':return [node('Shop','xp')]
+    if c=='h6':return [node('Shop','gold')]
+    if c=='h8' and f==6:return [node('Flag','blueSold'),dict(yes=dialog(c,f,x,y,True),no=[node('Shop','blue')])]
+    if c=='h11':
+        share=[node('Ask',loc('XX_WEB','打开哔哩哔哩个人空间？')),node('Engine.OpenWebView','https://space.bilibili.com/8183775'),node('GlobalFunctions.Utils.IF',False),node('Prize','n24')]
+        if f==10:return share
+        return [node('Flag','facebook'),dict(no=[node('SetFlag','facebook')]+dialog(c,f,x,y),yes=share)]
+    if c=='h2' and f in [1,2,5]:
+        flag='elder'+str(f)
+        once=[node('SetFlag',flag)]
+        if f==2:once.append(node('Add','door',3))
+        if f==5:once.extend([node('Give','Teleport',1),node('Prize','n18')])
+        once.extend(dialog(c,f,x,y))
+        return [node('Flag',flag),dict(no=once,yes=[node('Shop','door')] if f==2 else dialog(c,f,x,y,True))]
+    return dialog(c,f,x,y)
+def generate():
+    patch('Data/Configs/System.json',gameSize=[570,460],startMap='M1.json',startPos=[5,10],title=loc('XX_TITLE','新新魔塔2'))
+    patch('Data/Configs/Gameplay.json',enemyDamageHintLevel=2,enemyDefeatShatterEffectEnabled=False,maxSaveSlots=500,enableShopRecord=True)
+    for i in [3680,3681]:shutil.copyfile(root/f'sounds/{i}.mp3',f'Assets/Musics/{i}.mp3')
+    sounds={'cursorSE':3917,'decisionSE':3915,'cancelSE':3128,'buzzerSE':3919,'shopSE':3918,'gateSE':3914,'stairSE':3916,'getSE':157,'equipSE':3915}
+    for i in set(sounds.values())|{3634,1655,1644,3292,3920,2785,1632,1621,4010,3848}:
+        if (root/f'sounds/{i}.mp3').exists():shutil.copyfile(root/f'sounds/{i}.mp3',f'Assets/Sounds/XX2/{i}.mp3')
+    patch('Data/Configs/Audio.json',titleBGM='',**{k:f'/Game/Assets/Sounds/XX2/{i}.mp3' for k,i in sounds.items()})
+    p=read('Data/General/Player.json');p['members']['Bravor'].update(name=loc('XX_HERO','勇者'),MAXHP=99999999,HP=900,ATK=10,DEF=10,particleKey='')
+    write('Data/General/Player.json',p)
+    atlas([spr(4140,k+i) for k in [1,12,23,34] for i in [0,2,0,7]],4,'Assets/Characters/XX2/hero.png')
+    p=read('Data/Blueprints/Players/BP_Bravor.json');p['attrs']=dict(ID='Bravor',texturePath='/Game/Assets/Characters/XX2/hero.png',speed=160,direction=3);p.pop('compiledContent',None);write('Data/Blueprints/Players/BP_Bravor.json',p)
+    for c in codes:
+        dst='Assets/Characters/XX2/'+c+'.png'
+        if c.startswith(('h','m')):
+            nested=syms[c]-1
+            paths=sorted(spr(nested).parent.glob('*.png')) if nested in sprites else []
+            if not paths or Image.open(paths[0]).size!=(32,32):paths=[spr(c)]
+            atlas([paths[i*len(paths)//4] for i in range(4)],4,dst)
+        else:shutil.copyfile(spr(c),dst)
+    ground=['f3','f6']+[c for c in codes if c.startswith('w')]
+    atlas([spr(c) for c in ground],len(ground),'Assets/Tilesets/XX2.png')
+    write('Data/Tilesets/XX2.json',dict(type='tileset',name='XX2',dir4=[[True]*4 for c in ground],passable=[not c.startswith('w') for c in ground],fileName='/Game/Assets/Tilesets/XX2.png',materials={},surfaceProperties={},materialParameters={}))
+    monsters=read('Data/General/Enemy.json')
+    db={'units':{},'stairs':{},'floors':{}}
+    for c in codes:
+        if c.startswith('m'):
+            vals=dict(re.findall(r'^(\w+) = (.*?);',script(c),re.M))
+            num=lambda k:int(vals[k])
+            name=json.loads(vals['myname']);spec=json.loads(vals.get('special','""'))
+            info=dict(hp=num('myhp'),atk=num('myatk'),defense=num('mydef'),gold=num('mygold'),xp=num('myexp'),hits=num('mytimes'),limit=num('maxcharge'),magic='魔法' in spec,fx=vals.get('myatktype','"g2"').strip('"'))
+            db['units'][c]=info
+            d=dict(name=loc('XX_MON_'+c,name),desc=loc('XX_SPEC_'+c,spec),MAXHP=info['hp'],ATK=info['atk'],DEF=info['defense'],EXP=info['xp'],GOLD=info['gold'],drops={},special={'MultiHit':2} if info['hits']>1 else ({'Magic':True} if info['magic'] else {}),animationKey='',particleKey='')
+            monsters['members'][c]=d
+            bp('Enemies/BP_'+c,c,[node('Battle',c)],'Source.MapActors.Enemy',ID=c)
+        elif c.startswith('i'):
+            effects={'i1':[('Give','KEY_Y',1)],'i2':[('Give','KEY_B',1)],'i3':[('Give','KEY_R',1)],'i4':[('Add','ATK',2)],'i5':[('Add','DEF',2)],'i6':[('Add','maxcharge',-1)],'i7':[('Add','HP',150)],'i8':[('Add','HP',400)],'i9':[('Clear','weak')],'i10':[('Clear','poison')],'i11':[('Add','GOLD',200)],'i18':[('Add','LEVEL',1),('Add','HP',400),('Add','ATK',5),('Add','DEF',5)],'i24':[('Add','EXP',5)],'i35':[('Add','ATK',5),('Add','criatk',6),('SetFlag','book'),('Prize','n26')],'i41':[('Add','regen',2)]}
+            label=re.search(r'showMsgBox\("([^"]+)"',script(c))[1]
+            bp('Items/BP_'+c,c,[node(*a) for a in effects[c]]+[node('Notice',loc('XX_ITEM_'+c,label)),node('Remove')])
+        elif c.startswith('d') or c=='s1':
+            key={'d1':'KEY_Y','d2':'KEY_B','s1':'KEY_Y','d4':'','d5':''}[c]
+            start=([node('DoorReady',c)] if c in ['s1','d5'] else [])+([node('PayKey',key)] if key else [])
+            bp('Doors/BP_'+c,c,start+[node('DoorSound'),node('Remove')])
+    write('Data/General/Enemy.json',monsters)
+    rules=dict(re.findall(r'floor_version\.(m_\d+_\d+_\d+) = "([\d_]+)";',source))
+    fly=script('wfly')
+    db['landings']={}
+    for key,cells in maps.items():
+        floor,*side=key[1:].split('_')
+        suffix='['+str(int(floor)-1)+']'+('['+side[0]+']' if side else '')
+        def landing(char):
+            return [int(re.search(re.escape('m'+char+axis+suffix)+' = (\d+);',fly)[1])-1 for axis in 'xy']
+        db['landings'][key]={'up':landing('u'),'down':landing('d')}
+        assert len(cells)==121
+        f=int(key[1:].split('_')[0]);name='主塔 '+str(f)+' 层'+((' 甲' if key.endswith('0') else ' 乙') if '_' in key else '')
+        m=read('Tools/Import/MapBase.json');m.update(width=11,height=11,actors={'floor':[],'default':[]},layers={},mapName=loc('XX_'+key,name),layerOrder=['floor','default'],ambientLight=[255]*4,BPClassVarChanged={},bgm='/Game/Assets/Musics/'+('3680' if f==1 else '3681')+'.mp3')
+        def empty():return [[None]*11 for _ in range(11)]
+        for layer in m['layerOrder']:m['layers'][layer]=dict(layerName=layer,layerTileset='XX2',tiles=empty(),autoTiles=empty(),actors=[])
+        db['stairs'][key]=[];db['floors'][key]=f
+        for pos,c in enumerate(cells):
+            x,y=pos%11,pos//11
+            m['layers']['floor']['tiles'][y][x]=ground.index(c) if c in ground else 0
+            if c in ground:continue
+            tag=f'{key}_{x+1}_{y+1}_{c}'
+            path={'i':'Items','m':'Enemies','d':'Doors','s':'Doors'}.get(c[0])
+            if path:bpname=path+'/BP_'+c
+            else:
+                bpname='Events/BP_'+tag
+                if c.startswith('h'):cmd=npc(c,f,x+1,y+1)
+                elif c=='f5':cmd=[node('EnterTile',x,y)]+dialog(c,f,x+1,y+1)+[node('Remove')]
+                else:
+                    target='M'+rules[f'm_{f}_{x+1}_{y+1}'] if c in ['f38','f39'] else 'M'+str(f+(1 if c=='f2' else -1))
+                    db['stairs'][key].append(dict(x=x,y=y,target=target,up=c in ['f2','f39'],tag=tag))
+                    cmd=[node('Travel',target,x,y)] if target in maps else [node('Notice',loc('XX_END','本次体验到第 10 层为止。'))]
+                bp(bpname,c,cmd)
+            m['actors']['default'].append(dict(bp='Data.Blueprints.XX2.'+bpname.replace('/','.'),tag=tag,position=[x,y]))
+        write(f'Data/Maps/{key}.json',m)
+    write('Data/Maps/_info.json',dict(order=list(maps)))
+    P('Scripts/Source/Configs/RegionDict.lua').write_text('return { Mota = '+lua(list(maps))+' }\n')
+    for k,i,v in re.findall(r'\b([gn]achievement(?:_desc)?)\[(\d+)\] = "([^"]*)";',source):loc('XX_'+k+'_'+i,v)
+    P('Scripts/Source/XX2/Catalog.lua').write_text('-- Source tables from mting.swf. Rebuild via Tools/Import/tower.py.\nreturn '+lua(db).replace('},[','},\n[')+'\n')
+def workbook():
+    wb=load_workbook('Tools/Import/Base.xlsx')
+    for sh in wb:
+        for row in sh:
+            row[1].value=row[2].value
+        sh.cell(1,2).value='zh_CN';sh.cell(1,3).value='zh_ZHIE'
+    sh=wb.create_sheet('XX2');sh.append(['ID','zh_CN','zh_ZHIE'])
+    for k,v in sorted(words.items()):
+        alt=v
+        if k.startswith(('XX_MON_','XX_SPEC_','XX_ITEM_','XX_STATUS_')) or re.fullmatch('XX_M[0-9_]+',k):
+            alt=cc.convert(v).encode('cp950','replace').decode('gb18030','replace')
+        sh.append((k,v or ' ',alt or ' '))
+    wb.save('Data/Locale/Locale.xlsx')
+if __name__=='__main__':
+    generate()
+    from opencc import OpenCC
+    cc = OpenCC('s2t')
+    if P('Tools/Import/words.json').exists():words.update(read('Tools/Import/words.json'))
+    workbook()
