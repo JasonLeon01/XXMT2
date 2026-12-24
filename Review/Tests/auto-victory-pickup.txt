@@ -1,0 +1,37 @@
+INFO:Starting XXMT2
+INFO:Init preflight finished in 0.064s (shaders=false, animations=0)
+INFO:Init stage 1/1: INIT_DATA
+INFO:Loading map: M1.json
+INFO:Loaded map M1.json in 0.028s
+INFO:XX2 slash / pause / counter / normal after critical OK
+INFO:Loading map: M2.json
+INFO:Loaded map M2.json in 0.107s
+INFO:Saved game to ./pickup.json
+INFO:Loaded game from ./pickup.json
+INFO:Loading map: M2.json
+INFO:Loaded map M2.json in 0.085s
+INFO:Loading map: M3.json
+INFO:Loaded map M3.json in 0.121s
+INFO:Loaded game from Review/Saves/Save_495.json
+INFO:Loading map: M5.json
+INFO:Loaded map M5.json in 0.099s
+INFO:XX2 pickup and battle transitions passed
+INFO:Game exited successfully.
+INFO:Starting XXMT2
+INFO:Init preflight finished in 0.060s (shaders=false, animations=0)
+INFO:Init stage 1/1: INIT_DATA
+INFO:Loading map: M1.json
+INFO:Loaded map M1.json in 0.026s
+INFO:Moved to 4,1
+INFO:Loading map: M2.json
+INFO:Loaded map M2.json in 0.113s
+INFO:Saved game to ./check.json
+INFO:Loaded game from ./check.json
+INFO:Loading map: M2.json
+INFO:Loaded map M2.json in 0.092s
+INFO:XX2 play through M2 OK
+INFO:Game exited successfully.
+INFO:XX2 m16 victory once, no payment on escape OK
+INFO:XX2 systems passed
+INFO:XX2 walk M10 HP=1060 ATK=55 DEF=44 EXP=34 GOLD=95 kills=98
+INFO:XX2 natural main route complete with 219 inputs

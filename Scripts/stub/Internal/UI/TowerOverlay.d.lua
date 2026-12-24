@@ -132,7 +132,9 @@
 ---@field TrophyStone   Engine.Image
 ---@field Win           Engine.Canvas
 ---@field WinBg         Engine.Image
+---@field WinCorner     Engine.Image
 ---@field WinStone      Engine.Image
+---@field WinTail       Engine.Image
 ---@field Yes           Engine.PlainText
 
 ---@class Internal.UIBase.GeneratedAssets.TowerOverlay

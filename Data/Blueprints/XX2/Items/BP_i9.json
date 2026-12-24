@@ -29,8 +29,9 @@
             ]
           },
           {
-            "nodeFunction": "GlobalFunctions.Tower.Notice",
+            "nodeFunction": "GlobalFunctions.Tower.NotifyPickup",
             "params": [
+              "i9",
               "{XX_ITEM_i9}"
             ],
             "pos": [
@@ -91,7 +92,7 @@
       "    if not Runtime.Step() then",
       "        return",
       "    end",
-      "    Tower.Notice(\"{XX_ITEM_i9}\")",
+      "    Tower.NotifyPickup(\"i9\", \"{XX_ITEM_i9}\")",
       "    if not Runtime.Step() then",
       "        return",
       "    end",

@@ -89,8 +89,19 @@ battle=[stone('Solo',180,127,88,64),actor('EnemyArt','m32',34,34),text('MonsterT
 for i in range(5):battle.append(pic('Fire'+str(i+1),'Lamp1',317+i*12,131,12,14,[85,199,12,14]))
 for field,x in [('M',144),('P',211)]:
     for i in range(4):battle.append(text(field+str(i),x,40+i*25,15,white,1 if field=='M' else 0))
-battle += [panel('Win',0,0,387,229,[stone('WinStone',2,192,383,35),pic('WinBg','Victory',0,192,387,37,[0,192,387,37]),text('GainGold',124,199,16),text('GainXP',258,199,16)])]
-layers.append(skin('Combat',175,100,387,195,battle,'Fight'))
+# The automatic reward strip has no manual Enter prompt or retreat action.
+battle.append(panel('Win',0,0,387,229,[
+    stone('WinStone',2,192,383,35),
+    pic('WinBg','Victory',0,192,387,37,[0,192,387,37]),
+    stone('WinTail',315,195,69,30),
+    stone('WinCorner',3,161,96,31),
+    text('GainGold',124,199,16),text('GainXP',258,199,16),
+]))
+# Keep the 195px fight art and allow room for the lower reward strip.
+combat=skin('Combat',175,100,387,195,battle,'Fight')
+combat['properties']['size'][1]=229
+combat['slot']['offsets']['bottom']=229
+layers.append(combat)
 layers.append(panel('Death',0,0,570,460,[rect('Shade',0,0,570,460,[0,0,0,175]),pic('Over','Dead',210,170,327,149)]))
 # Reference sprites provide the hit, critical, skill and miss frame sequences.
 fx={}
@@ -106,13 +117,19 @@ for c in sorted({json.loads(dict(re.findall(r'^(\w+) = (.*?);',script(m),re.M))[
         if k==15 and (root/f'sounds/{u(d)}.mp3').exists():
             shutil.copyfile(root/f'sounds/{u(d)}.mp3',f'Assets/Sounds/XX2/{u(d)}.mp3')
             cfg['sounds'][str(n)]=u(d)
+    # Labels identify entry points, not the end of the preceding attack.
+    # In particular g3 jumps to dis on frame 11; frame 13 is an unused spark.
+    timeline = root/'scripts'/spr(c).parent.name
+    stops = [int(f.parent.name.split('_')[-1]) for f in timeline.glob('frame_*/DoAction.as')
+             if 'gotoAndStop("dis")' in f.read_text() or 'this.removeMovieClip()' in f.read_text()]
+    cfg['normalStop'] = min(stops + [cfg['crit'], count])
     fx[c]=cfg
     battle.append(pic('Fx'+c,c,0,0,w,h,[0,0,w,h]))
 P('Scripts/Source/XX2/Effects.lua').write_text('return '+lua(fx).replace('},[','},\n[')+'\n')
 for i,code in enumerate([3585,3596,3602]):
     asset('OK'+str(i),spr(code,4 if code==3602 else 5))
     battle.append(pic('Ability'+str(i),'OK'+str(i),319+22*i,94,22,22))
-next(p for p in layers if p['name']=='Combat')['children'][2:]=battle
+combat['children'][2:]=battle
 view('TowerOverlay',layers)
 data=(root/'scripts/frame_7/DoAction.as').read_text()
 seeds=re.findall(r'seed\[\d+\] = new Array\(([\d, ]+)\)',data)

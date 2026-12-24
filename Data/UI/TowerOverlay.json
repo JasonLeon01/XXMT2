@@ -3258,7 +3258,7 @@
         "properties": {
           "size": [
             387,
-            195
+            229
           ]
         },
         "editor": {},
@@ -4253,6 +4253,74 @@
                 }
               },
               {
+                "name": "WinTail",
+                "controlId": "Engine.Image",
+                "properties": {
+                  "texture": "/Game/Assets/System/XX2/Stone.png",
+                  "drawAs": "Tile"
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 315,
+                    "top": 195,
+                    "right": 69,
+                    "bottom": 30
+                  },
+                  "alignment": [
+                    0,
+                    0
+                  ],
+                  "autoSize": false,
+                  "zOrder": 0
+                }
+              },
+              {
+                "name": "WinCorner",
+                "controlId": "Engine.Image",
+                "properties": {
+                  "texture": "/Game/Assets/System/XX2/Stone.png",
+                  "drawAs": "Tile"
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 3,
+                    "top": 161,
+                    "right": 96,
+                    "bottom": 31
+                  },
+                  "alignment": [
+                    0,
+                    0
+                  ],
+                  "autoSize": false,
+                  "zOrder": 0
+                }
+              },
+              {
                 "name": "GainGold",
                 "controlId": "Engine.PlainText",
                 "properties": {
@@ -4980,7 +5048,7 @@
             "left": 175,
             "top": 100,
             "right": 387,
-            "bottom": 195
+            "bottom": 229
           },
           "alignment": [
             0,

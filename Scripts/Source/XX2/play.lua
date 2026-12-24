@@ -43,6 +43,7 @@ function Play.Run(scene, cap, _touch, dismiss)
             cap("Walk" .. n)
         end
     end
+    local seen = {}
     snapshot()
     for i, cmd in ipairs(Path) do
         if purchase[cmd] then
@@ -87,7 +88,8 @@ function Play.Run(scene, cap, _touch, dismiss)
                     turns = turns + 1
                 end
                 assert(fight.state == "win", issue(i, cmd) .. " enemy=" .. fight.hp)
-                fight:finish(true)
+                fight:tick(.31)
+                assert(not t.fight and not t.mode, issue(i, cmd))
             elseif kind == "s1" then
                 t:open("Door")
                 assert(t.mode == "Choice", issue(i, cmd))
@@ -98,10 +100,17 @@ function Play.Run(scene, cap, _touch, dismiss)
                 untilTrue(function () return name() ~= before end, issue(i, cmd))
                 pause(.7)
                 snapshot()
+            elseif kind:sub(1, 1) == "i" then
+                assert(scene.inst:getCachedNewItem("XX2." .. kind), issue(i, cmd))
+                if seen[kind] then
+                    assert(not t.mode, issue(i, cmd))
+                else
+                    assert(t.mode == "Tip", issue(i, cmd))
+                    seen[kind] = true
+                    dismiss(scene)
+                end
             elseif t.mode then
                 dismiss(scene)
-            elseif kind:sub(1, 1) == "i" then
-                error(issue(i, cmd))
             end
             pause(0)
         end

@@ -3,7 +3,7 @@ from tower import Graph,meta,node,link,write,P
 signatures={
 'Flag':('key:string','fork'),'SetFlag':('key:string',),'Give':('item:string count:int',),
 'Add':('field:string delta:int',),'Say':('speaker:string text:string face:string','wait'),
-'Notice':('text:string',),'Ask':('text:string','wait'),'Prize':('key:string',),
+'NotifyPickup':('itemID:string text:string',),'Ask':('text:string','wait'),'Prize':('key:string',),
 'Travel':('step:int',),'Clear':('status:string',),
 'DoorReady':('code:string','fork'),'PayKey':('key:string','fork'),'DoorSound':('',),
 'EnterTile':('x:int y:int',),'Remove':('',),'Shop':('kind:string','wait'),

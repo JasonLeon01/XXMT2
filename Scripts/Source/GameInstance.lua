@@ -136,6 +136,13 @@ function GameInstance:restoreFromData(data)
     MapGameInstance.restoreFromData(self, data)
     self:getPlayer().xx = self:getVariables()
     self._cachedNewItem = normaliseObtainedItems(data.obtainedItems)
+    -- Earlier pilot saves recorded consumed map actors but no pickup flags.
+    for _, tags in pairs(data.destroyedActors) do
+        for _, tag in ipairs(tags) do
+            local code = tag:match("^M%d+_%d+_%d+_(i%d+)$")
+            if code then self:setCachedNewItem("XX2." .. code) end
+        end
+    end
     self._cachedTelepoints = normaliseTelepoints(data.telepoints)
     self._shops = GameInstanceShops.Decode(data.shops)
     self._triggeredTutorials = normaliseTriggeredTutorials(data.triggeredTutorials)

@@ -27,7 +27,7 @@ function Controller:bind() end
 function Controller:display(mode) end
 
 ---@param mode  string
----@param back? fun(result: boolean)) | (fun())
+---@param back? fun(result: boolean) ) | (fun())
 function Controller:begin(mode, back) end
 
 ---@param result? boolean
@@ -41,8 +41,9 @@ function Controller:message(name, text, face) end
 
 function Controller:refreshMessage() end
 
----@param text string
-function Controller:notice(text) end
+---@param text    string
+---@param itemID? string Stable first-acquisition key. Non-pickup messages omit it.
+function Controller:notice(text, itemID) end
 
 ---@param text    string
 ---@param action? fun(result: boolean)

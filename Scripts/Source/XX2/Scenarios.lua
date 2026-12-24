@@ -8,8 +8,8 @@ function Tests.Run(scene, capture, touch, dismiss, mode)
         pause(.25)
         capture(name)
     end
-    if mode == "TestRegions" or mode == "TestSaves" or mode == "TestKeys" or mode == "bench" or mode == "route"
-        or mode == "systems" or mode == "play" then
+    if mode == "TestFeedback" or mode == "TestRegions" or mode == "TestSaves" or mode == "TestKeys" or mode == "bench"
+        or mode == "route" or mode == "systems" or mode == "play" then
         local suite = require("Source.XX2." .. mode)
         return suite.Run(scene, capture, touch, dismiss)
     end
@@ -37,12 +37,15 @@ function Tests.Run(scene, capture, touch, dismiss, mode)
     assert(tower.fight)
     pause(1.1)
     capture("Counter")
-    while tower.fight.state == "playing" do
-        pause(.08)
+    local battle = assert(tower.fight)
+    while battle.state == "playing" do
+        pause(0)
     end
-    shot("Victory")
-    tower.fight:finish(true)
-    pause(.2)
+    assert(battle.state == "win")
+    pause(.06)
+    capture("Victory")
+    pause(.35)
+    assert(tower.fight == nil and tower.mode == nil, "victory must close without input")
     assert(p.attributes.HP == 855 and p.attributes.EXP == 1, "slime " .. p.attributes.HP .. "/" .. p.attributes.EXP)
     up()
     p:MapMove(sf.Vector2i.new(1, 0))

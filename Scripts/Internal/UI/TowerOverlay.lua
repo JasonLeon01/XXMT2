@@ -140,7 +140,9 @@ function View:init(instance)
         TrophyStone = assert(self.instance:requireControl("TrophyStone")),
         Win = assert(self.instance:requireControl("Win")),
         WinBg = assert(self.instance:requireControl("WinBg")),
+        WinCorner = assert(self.instance:requireControl("WinCorner")),
         WinStone = assert(self.instance:requireControl("WinStone")),
+        WinTail = assert(self.instance:requireControl("WinTail")),
         Yes = assert(self.instance:requireControl("Yes")),
     }
     ---@cast controls Internal.UIBase.GeneratedControls.TowerOverlay

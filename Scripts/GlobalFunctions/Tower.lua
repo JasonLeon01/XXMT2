@@ -120,8 +120,8 @@ end
 function Tower.Prize(key)
     scene().tower:award(key)
 end
-function Tower.Notice(text)
-    scene().tower:notice(text)
+function Tower.NotifyPickup(itemID, text)
+    scene().tower:notice(text, "XX2." .. itemID)
 end
 function Tower.Shop(kind)
     return scene().tower:shop(owner(), kind)

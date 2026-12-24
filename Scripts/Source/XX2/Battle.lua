@@ -10,6 +10,20 @@ local Seeds = require("Source.XX2.Seeds")
 
 ---@class Source.XX2.Battle
 local Battle = {}
+local REWARD_HOLD_SECONDS = 0.3
+local FLASH_FPS = 26
+
+---@param effect Source.XX2.StrikeEffect
+---@param frame  integer
+local function showFrame(effect, frame)
+    local cfg = effect.config
+    for i = effect.frame + 1, frame do
+        local sound = cfg.sounds[tostring(i)]
+        if sound then Actions.Sound(sound) end
+    end
+    effect.sprite:setTextureRect(sf.IntRect.new((frame - 1) * cfg.w, 0, cfg.w, cfg.h))
+    effect.frame = frame
+end
 local function round(value)
     return math.floor(value + 0.5)
 end
@@ -82,9 +96,16 @@ end
 
 function Battle:roll()
     local a = self.p.attributes
-    local s = self.turn + self.total + self.life * 3 + self.atk + self.def + self.charge * 3 + self.v.maxcharge
-        + self.ki + (self.combo == 0 and 1 or 0) + self.hp * 3 + self.unit.atk + self.unit.defense + self.energy * 3
-        + self.unit.limit + a.EXP + a.GOLD + self.v.addseed + self.v.seedtimes + self.v.kills
+    local s = self.turn + self.total
+        + self.life * 3 + self.atk
+        + self.def + self.charge * 3
+        + self.v.maxcharge + self.ki
+        + (self.combo == 0 and 1 or 0) + self.hp * 3
+        + self.unit.atk + self.unit.defense
+        + self.energy * 3 + self.unit.limit
+        + a.EXP + a.GOLD
+        + self.v.addseed + self.v.seedtimes
+        + self.v.kills
     self.v.seedtimes = (self.v.seedtimes + 1) % 1000
     return assert(assert(Seeds[s % #Seeds + 1])[s % 100 + 1]) % 100
 end
@@ -194,13 +215,15 @@ end
 function Battle:animate(name, left, critical, damage)
     local cfg = Effects[name]
     local first = critical and math.min(cfg.crit, cfg.count) or 1
-    local last = critical and cfg.count or math.min(cfg.count, cfg.crit - 1)
+    local last = (critical and cfg.count or cfg.normalStop) - 1
     local sprite = self.view:requireControl("Fx" .. name)
     ---@cast sprite Engine.Image
     sprite:setPosition(sf.Vector2f.new((left and 49 or 338) - cfg.w / 2, 49 - cfg.h / 2))
-    sprite:setVisible(true)
     self.fx = { sprite = sprite, config = cfg, first = first, last = last, frame = first - 1, time = 0, left = left }
-    self.cooldown = (last - first + 3) / 26
+    -- The same control may still point at the last normal or critical frame.
+    showFrame(self.fx, first)
+    sprite:setVisible(true)
+    self.cooldown = (last - first + 3) / FLASH_FPS
     self.view:setText(left and "HitLeft" or "HitRight", damage > 0 and tostring(damage) or "")
 end
 function Battle:tick(dt)
@@ -209,31 +232,29 @@ function Battle:tick(dt)
         if self.cooldown<=0 then self:returnTitle() end
         return
     end
+    if self.state == "win" then
+        self.cooldown = self.cooldown - dt
+        if self.cooldown <= 0 then self:finish(true) end
+        return
+    end
     if self.state~="playing" then return end
     self.cooldown = self.cooldown - dt
     local fx = self.fx
     if fx then
-        local c = fx.config
         fx.time = fx.time + dt
-        local frame = math.min(fx.last, fx.first + math.floor(fx.time * 26))
-        if frame ~= fx.frame then
-            for i = fx.frame + 1, frame do
-                local sound = c.sounds[tostring(i)]
-                if sound then Actions.Sound(sound) end
-            end
-            fx.sprite:setTextureRect(sf.IntRect.new((frame - 1) * c.w, 0, c.w, c.h))
-            fx.frame = frame
+        local frame = fx.first + math.floor(fx.time * FLASH_FPS)
+        if frame > fx.last then
+            -- The pause between turns must not hold the final texture.
+            fx.sprite:setVisible(false)
+            self.fx = nil
+            self.view:setText(fx.left and "HitLeft" or "HitRight", "")
+        else
+            if frame ~= fx.frame then showFrame(fx, frame) end
+            local hit = fx.left and self.c.HitLeft or self.c.HitRight
+            hit:setPosition(sf.Vector2f.new(fx.left and 39 or 330, 67 - 17 * math.sin(math.min(fx.time * 7, math.pi))))
         end
-        local hit = fx.left and self.c.HitLeft or self.c.HitRight
-        hit:setPosition(sf.Vector2f.new(fx.left and 39 or 330, 67 - 17 * math.sin(math.min(fx.time * 7, math.pi))))
     end
-    if self.cooldown>0 then return end
-    if fx then
-        fx.sprite:setVisible(false)
-        self.fx = nil
-        self.view:setText("HitLeft", "")
-        self.view:setText("HitRight", "")
-    end
+    if self.cooldown > 0 then return end
     if self.life <= 0 then
         self.state = "death"
         self.cooldown = 212 / 26
@@ -241,6 +262,7 @@ function Battle:tick(dt)
         Actions.Sound(3848)
     elseif self.hp <= 0 then
         self.state = "win"
+        self.cooldown = REWARD_HOLD_SECONDS
         self.c.Win:setVisible(true)
         self.view:setText("GainGold", tostring(self.actor.attributes.GOLD))
         self.view:setText("GainXP", tostring(self.actor.attributes.EXP))
@@ -270,9 +292,8 @@ function Battle:returnTitle()
     Core.SceneManager.setScene(Title.new())
 end
 function Battle:input(ok, cancel, click, pos)
-    if self.state == "win" then
-        if ok or click then self:finish(true) end
-    elseif self.state == "death" then
+    if self.state == "win" then return end
+    if self.state == "death" then
         if ok or click then self:returnTitle() end
     elseif self.life > 0 and self.hp > 0 then
         local k = sf.Keyboard.Key

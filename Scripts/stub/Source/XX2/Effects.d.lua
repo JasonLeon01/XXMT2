@@ -6,6 +6,7 @@
 ---@field h      integer
 ---@field count  integer
 ---@field crit   integer                      First frame of the critical hit sequence.
+---@field normalStop integer First frame skipped on the normal attack branch.
 ---@field sounds table<string, integer | nil> Sound IDs indexed by Flash frame number.
 
 ---@type table<string, Source.XX2.Effect>

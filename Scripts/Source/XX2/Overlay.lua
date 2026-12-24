@@ -82,11 +82,16 @@ function Controller:refreshMessage()
         self:setText(self.mode .. "Line" .. j, self.lines[self.line + j] or "")
     end
 end
-function Controller:notice(text)
+function Controller:notice(text, itemID)
     Actions.Sound(157)
+    self.model._playerHUD:refresh()
+    if itemID then
+        local inst = self.model.inst
+        if inst:getCachedNewItem(itemID) then return end
+        inst:setCachedNewItem(itemID)
+    end
     self:begin("Tip")
     self:setText("TipLabel", tr(text))
-    self.model._playerHUD:refresh()
 end
 function Controller:ask(text, action)
     self:begin("Choice", action)
