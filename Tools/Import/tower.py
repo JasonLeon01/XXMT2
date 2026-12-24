@@ -141,6 +141,9 @@ def generate():
     atlas([spr(c) for c in ground],len(ground),'Assets/Tilesets/XX2.png')
     write('Data/Tilesets/XX2.json',dict(type='tileset',name='XX2',dir4=[[True]*4 for c in ground],passable=[not c.startswith('w') for c in ground],fileName='/Game/Assets/Tilesets/XX2.png',materials={},surfaceProperties={},materialParameters={}))
     monsters=read('Data/General/Enemy.json')
+    for field,default in [('chargeLimit',40),('strikeEffect','g2'),('stickyHit',False),('criticalPercent',200)]:
+        monsters['params'][field]=dict(type={int:'int',str:'string',bool:'bool'}[type(default)],defaultValue=default,comment='XXMT2 '+field)
+        for row in monsters['members'].values():row.setdefault(field,default)
     db={'units':{},'stairs':{},'floors':{}}
     for c in codes:
         if c.startswith('m'):
@@ -148,10 +151,11 @@ def generate():
             num=lambda k:int(vals[k])
             name=json.loads(vals['myname']);spec=json.loads(vals.get('special','""'))
             info=dict(hp=num('myhp'),atk=num('myatk'),defense=num('mydef'),gold=num('mygold'),xp=num('myexp'),hits=num('mytimes'),limit=num('maxcharge'),magic='魔法' in spec,fx=vals.get('myatktype','"g2"').strip('"'))
-            db['units'][c]=info
+            db['units'][c]=True
             d=dict(name=loc('XX_MON_'+c,name),desc=loc('XX_SPEC_'+c,spec),MAXHP=info['hp'],ATK=info['atk'],DEF=info['defense'],EXP=info['xp'],GOLD=info['gold'],drops={},special={'MultiHit':2} if info['hits']>1 else ({'Magic':True} if info['magic'] else {}),animationKey='',particleKey='')
+            d.update(chargeLimit=info['limit'],strikeEffect=info['fx'],stickyHit=c=='m14',criticalPercent=250 if c=='m29' else 200)
             monsters['members'][c]=d
-            bp('Enemies/BP_'+c,c,[node('Battle',c),node('Add','GOLD',info['gold']),node('Add','EXP',info['xp']),node('Add','kills',1),node('Remove')],'Source.MapActors.Enemy',ID=c)
+            bp('Enemies/BP_'+c,c,[],'Source.MapActors.Enemy',ID=c)
         elif c.startswith('i'):
             effects={'i1':[('Give','KEY_Y',1)],'i2':[('Give','KEY_B',1)],'i3':[('Give','KEY_R',1)],'i4':[('Add','ATK',2)],'i5':[('Add','DEF',2)],'i6':[('Add','maxcharge',-1)],'i7':[('Add','HP',150)],'i8':[('Add','HP',400)],'i9':[('Clear','weak')],'i10':[('Clear','poison')],'i11':[('Add','GOLD',200)],'i18':[('Add','LEVEL',1),('Add','HP',400),('Add','ATK',5),('Add','DEF',5)],'i24':[('Add','EXP',5)],'i35':[('Add','ATK',5),('Add','criatk',6),('SetFlag','book'),('Prize','n26')],'i41':[('Add','regen',2)]}
             label=re.search(r'showMsgBox\("([^"]+)"',script(c))[1]

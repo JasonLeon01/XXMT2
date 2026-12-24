@@ -2,7 +2,6 @@
 local Engine = require("Engine")
 local GlobalCore = require("GlobalCore")
 local GlobalFunctions = require("GlobalFunctions")
-local BattleResultCode = require("Enums.BattleResultCode")
 local Special = require("Enums.GeneralData.Special")
 local State = require("Enums.GeneralData.State")
 local ConditionalActor = require("Source.MapActors.ConditionalActor")
@@ -41,11 +40,6 @@ local operationExpressions = {
     ["**"] = "current ^ value"
 }
 
----@return GlobalCore.GameplayEventData
-local function createCombatEvent(player, enemy, eventTag, payload)
-    return GameplayEventData.new(player, enemy, eventTag, payload or {})
-end
-
 ---@class Source.MapActors.Enemy
 local Enemy = {}
 
@@ -66,7 +60,6 @@ function Enemy:init(texture, rect, tag)
     self:_normaliseChildActorComp()
     local attributes = Data.CreateGeneralAttributeSet(GeneralDataKey.Enemy, self.ID)
     Battler.init(self, attributes)
-    self._battleCondition = nil
     self._defeatFinalising = false
     self._defeatFinalised = false
     local abilitySystem = self:getAbilitySystemComponent()
@@ -166,6 +159,8 @@ function Enemy:_finaliseDefeat(scene, prepared)
         return
     end
     self._defeatFinalised = true
+    local progress = scene:getGameInstance():getVariables()
+    progress.kills = progress.kills + 1
     local variableChanges = self:_evaluateAfterBattleVariableChanges(scene:getGameInstance())
     for _, key in ipairs(table.orderedStringKeys(variableChanges)) do
         scene:getGameInstance():setVariable(key, variableChanges[key])
@@ -191,36 +186,21 @@ function Enemy:onCollision(other)
     local gameMap = self:getMap()
     ---@cast gameMap GameMap | nil
     local player = Player.MeetPlayer(other, gameMap ~= nil and gameMap:getPlayer() or nil)
-    if player == nil or self._defeatFinalising
-        or (self._battleCondition ~= nil and self._battleCondition:getStatus() == Engine.AsyncOperation.PENDING) then
+    if player == nil or self._defeatFinalising then
         return
     end
     assert(gameMap ~= nil, "Enemy combat requires an owning map")
     local scene = gameMap:getScene()
     assert(Class.isInstance(scene, GameplayScene), "Enemy combat requires a GameplayScene on its owning map")
     ---@cast scene Source.Gameplay.GameplayScene
-    self._battleCondition = nil
-    local battleEvent = createCombatEvent(player, self, GameplayConstants.COMBAT_BATTLE_EVENT, { commit = false })
-    battleEvent.target = player
-    local result = assert(self:getAbilitySystemComponent():tryActivateAbility(MotaBattleAbility.id, battleEvent))
-    local won = result.code == BattleResultCode.WIN
-    local prepared = won and self:_preparePostBattle(player, scene) or nil
-    MotaBattleAbility.CommitResult(result)
-    local _, playerDuration = player:playAttackAnimationAt(scene, self:getPosition())
-    local _, enemyDuration, damageTime = self:playAttackAnimationAt(scene, player:getPosition())
-    scene:showDamageText(player, result.data.damage, damageTime)
-    local animationLength = math.max(playerDuration, enemyDuration)
-    self._battleCondition = scene:addTimer(animationLength, function ()
-        self._battleCondition = nil
-        if won then
-            self._defeatFinalising = true
-            Actor.BlueprintEvent(self, Actor, "onDefeat", {}, function ()
-                self:_finaliseDefeat(scene, prepared)
-            end)
-        else
-            player:getAbilitySystemComponent():applyGameplayEffectSpec(result.data.gameOverEffectSpec)
-            scene:requestGameOver(player, 0)
-        end
+    if scene:isDialogueBlocking() then return end
+    scene.tower:battle(self, function(won)
+        if not won or self._defeatFinalising or self:isDestroyed() then return end
+        self._defeatFinalising = true
+        local prepared = self:_preparePostBattle(player, scene)
+        Actor.BlueprintEvent(self, Actor, "onDefeat", {}, function ()
+            self:_finaliseDefeat(scene, prepared)
+        end)
     end)
 end
 

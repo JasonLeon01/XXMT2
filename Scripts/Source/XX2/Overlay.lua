@@ -193,12 +193,10 @@ function Controller:shop(actor,kind)
     local item=offers[kind]
     return mota.OpenAttrShop(actor,"{XX_"..kind:upper().."}","{XX_"..kind:upper().."_DESC}",table.unpack(item))
 end
-function Controller:battle(actor,unit)
+function Controller:battle(actor,onResolved)
     local Battle=require("Source.XX2.Battle")
-    self:begin("Combat")
-    self.op=Engine.AsyncOperation.new()
-    self.fight=Battle.new(self,actor,unit)
-    return self.op
+    self:begin("Combat",onResolved)
+    self.fight=Battle.new(self,actor)
 end
 function Controller:input()
     local m=self.mode

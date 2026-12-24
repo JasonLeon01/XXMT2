@@ -8,7 +8,6 @@ Notice={type="function",parameters={"text",text="string",},["return"]={}, ExecSp
 Ask={type="function",parameters={"text",text="string",},["return"]={"result",result={"Engine","AsyncOperation"}},Latent=true,LatentStates={"Continue","Cancel",Continue={true},Cancel={false}}},
 Prize={type="function",parameters={"key",key="string",},["return"]={}, ExecSplit={"default",default="nil"}},
 Travel={type="function",parameters={"map","x","y",map="string",x="int",y="int",},["return"]={}, ExecSplit={"default",default="nil"}},
-Battle={type="function",parameters={"unit",unit="string",},["return"]={"result",result={"Engine","AsyncOperation"}},Latent=true,LatentStates={"Continue","Cancel",Continue={true},Cancel={false}}},
 Clear={type="function",parameters={"status",status="string",},["return"]={}, ExecSplit={"default",default="nil"}},
 DoorReady={type="function",parameters={"code",code="string",},["return"]={"result",result="int"},ExecSplit={"Yes","No",Yes={0},No={1}}},
 PayKey={type="function",parameters={"key",key="string",},["return"]={"result",result="int"},ExecSplit={"Yes","No",Yes={0},No={1}}},

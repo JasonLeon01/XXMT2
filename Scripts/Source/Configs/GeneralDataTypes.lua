@@ -45,6 +45,10 @@ EnemyAttributeSet.ATTRIBUTE_NAMES = {
     "special",
     "animationKey",
     "particleKey",
+    "chargeLimit",
+    "strikeEffect",
+    "stickyHit",
+    "criticalPercent",
 }
 EnemyAttributeSet.SCHEMA = {
     name = { type = "string", default = "NEW ENEMY" },
@@ -84,6 +88,10 @@ EnemyAttributeSet.SCHEMA = {
         },
         default = "",
     },
+    chargeLimit = { type = "int", default = 40 },
+    strikeEffect = { type = "string", default = "g2" },
+    stickyHit = { type = "bool", default = false },
+    criticalPercent = { type = "int", default = 200 },
 }
 EnemyAttributeSet.init = initAttributeSet
 EnemyAttributeSet = class(EnemyAttributeSet, AttributeSet)

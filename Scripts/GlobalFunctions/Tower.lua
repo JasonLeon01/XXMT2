@@ -85,6 +85,5 @@ function Tower.Ask(text)
 end
 function Tower.Prize(key) scene().tower:award(key) end
 function Tower.Notice(text) scene().tower:notice(text) end
-function Tower.Battle(unit) return scene().tower:battle(owner(),unit) end
 function Tower.Shop(kind) return scene().tower:shop(owner(),kind) end
 return Tower

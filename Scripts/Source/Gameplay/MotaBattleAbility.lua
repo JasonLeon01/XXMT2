@@ -23,8 +23,13 @@ function MotaBattleAbility.Evaluate(name,input)
     Blueprint.Member(fn,name,event)
     return event.payload
 end
-function MotaBattleAbility.Snapshot(unit,player)
-    local stats=Catalog.units[unit]
+function MotaBattleAbility.Stats(unit,actor)
+    local a=actor and actor.attributes or SourceData.GetGeneralEnemyData(unit)
+    return {hp=a.MAXHP,atk=a.ATK,defense=a.DEF,hits=a.special.MultiHit or 1,magic=a.special.Magic==true,
+        limit=a.chargeLimit,fx=a.strikeEffect,sticky=a.stickyHit,criticalPercent=a.criticalPercent}
+end
+function MotaBattleAbility.Snapshot(unit,player,actor)
+    local stats=MotaBattleAbility.Stats(unit,actor)
     local v=player.xx or {}
     return {hp=stats.hp,mat=stats.atk,mdf=stats.defense,hits=stats.hits,magic=stats.magic and 1 or 0,
         atk=player.attributes.ATK-(v.weakAtk or 0),def=player.attributes.DEF-(v.weakDef or 0),
@@ -33,7 +38,7 @@ end
 function MotaBattleAbility:calculate(abilitySystem,eventData)
     local enemy=abilitySystem:getOwner()
     local player=assert(eventData.target)
-    local s=MotaBattleAbility.Evaluate("Forecast",MotaBattleAbility.Snapshot(enemy.ID,player))
+    local s=MotaBattleAbility.Evaluate("Forecast",MotaBattleAbility.Snapshot(enemy.ID,player,enemy))
     local code=s.strike==0 and BattleCode.CANNOT_DAMAGE or
         (s.loss>=player.attributes.HP and BattleCode.LETHAL_COUNTER_DAMAGE or BattleCode.WIN)
     local critical=s.critical==0 and Result.Success(CriticalCode.NOT_NEEDED)

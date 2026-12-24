@@ -4,7 +4,6 @@ local Engine=require("Engine")
 local Core=require("GlobalCore")
 local Locale=require("Source.Locale.Core")
 local Ability=require("Source.Gameplay.MotaBattleAbility")
-local Catalog=require("Source.XX2.Catalog")
 local Effects=require("Source.XX2.Effects")
 local Actions=require("Source.XX2.Actions")
 local Seeds=require("Source.XX2.Seeds")
@@ -13,12 +12,13 @@ local Battle={}
 local function round(value) return math.floor(value+0.5) end
 local function pressed(key) return Engine.Input.getKeyPressed(key,true) end
 
-function Battle:init(view,actor,id)
+function Battle:init(view,actor)
+    local id=actor.ID
     self.view=view
     self.scene=view.model
     self.p=view.model.player
     self.v=self.p.xx
-    self.unit=Catalog.units[id]
+    self.unit=Ability.Stats(id,actor)
     self.id=id
     self.actor=actor
     self.hp=self.unit.hp
@@ -39,7 +39,7 @@ function Battle:init(view,actor,id)
     self.c=view.c
     for name in pairs(Effects) do self.c["Fx"..name]:setVisible(false) end
     self.c.Win:setVisible(false)
-    view:setText("MonsterTitle",Locale.GetContent("XX_MON_"..id))
+    view:setText("MonsterTitle",Locale.ApplyStringLocaleFormat(actor.attributes.name))
     view:setProperty("EnemyArt","texture","/Game/Assets/Characters/XX2/"..id..".png")
     self.c.EnemyArt:setTextureRect(sf.IntRect.new(0,0,32,32))
     view:setText("HitLeft","")
@@ -95,7 +95,7 @@ end
 function Battle:strike()
     local left=self.combo==0
     local u=self.unit
-    local data=Ability.Snapshot(self.id,self.p)
+    local data=Ability.Snapshot(self.id,self.p,self.actor)
     data.atk=self.atk
     data.def=self.def
     local basic=Ability.Evaluate("Forecast",data)
@@ -131,7 +131,7 @@ function Battle:strike()
     else
         if self.energy==u.limit and damage>0 then
             critical=true
-            damage=round(damage*(self.id=="m29" and 2.5 or 2))
+            damage=round(damage*u.criticalPercent/100)
             self.energy=0
             self.tired=self.tired+1
         else
@@ -141,11 +141,11 @@ function Battle:strike()
     end
     -- Each multi-hit counter is resolved separately, including its own roll.
     local result=Ability.Evaluate("Exchange",{life=self.life,hp=self.hp,hit=left and damage or 0,
-        counter=left and 0 or damage,hits=1,fatigue=self.fatigue,sticky=self.id=="m14" and 1 or 0})
+        counter=left and 0 or damage,hits=1,fatigue=self.fatigue,sticky=u.sticky and 1 or 0})
     self.hp=result.left
     self.life=result.lifeAfter
     self.fatigue=result.fatigueAfter
-    if self.id=="m14" and not left and not miss and damage==0 then self.fatigue=self.fatigue+1 end
+    if u.sticky and not left and not miss and damage==0 then self.fatigue=self.fatigue+1 end
     if self.fatigue>80 then self.view:award("n33") end
     self.combo=left and u.hits or (self.combo-1)
     self.total=self.total+damage
@@ -204,8 +204,8 @@ function Battle:tick(dt)
     elseif self.hp<=0 then
         self.state="win"
         self.c.Win:setVisible(true)
-        self.view:setText("GainGold",tostring(self.unit.gold))
-        self.view:setText("GainXP",tostring(self.unit.xp))
+        self.view:setText("GainGold",tostring(self.actor.attributes.GOLD))
+        self.view:setText("GainXP",tostring(self.actor.attributes.EXP))
         Actions.Sound(3634)
     else
         self:strike()

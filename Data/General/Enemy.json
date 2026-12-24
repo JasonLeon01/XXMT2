@@ -67,6 +67,26 @@
       },
       "comment": "The particle effect played once at the target when the enemy attacks.",
       "defaultValue": ""
+    },
+    "chargeLimit": {
+      "type": "int",
+      "defaultValue": 40,
+      "comment": "XXMT2 chargeLimit"
+    },
+    "strikeEffect": {
+      "type": "string",
+      "defaultValue": "g2",
+      "comment": "XXMT2 strikeEffect"
+    },
+    "stickyHit": {
+      "type": "bool",
+      "defaultValue": false,
+      "comment": "XXMT2 stickyHit"
+    },
+    "criticalPercent": {
+      "type": "int",
+      "defaultValue": 200,
+      "comment": "XXMT2 criticalPercent"
     }
   },
   "members": {
@@ -84,7 +104,11 @@
         "First": ""
       },
       "animationKey": "",
-      "particleKey": "SwordSlash"
+      "particleKey": "SwordSlash",
+      "chargeLimit": 40,
+      "strikeEffect": "g2",
+      "stickyHit": false,
+      "criticalPercent": 200
     },
     "Slime": {
       "name": "{SLIME}",
@@ -99,7 +123,11 @@
         "Weaken": 2
       },
       "animationKey": "",
-      "particleKey": "Sparks"
+      "particleKey": "Sparks",
+      "chargeLimit": 40,
+      "strikeEffect": "g2",
+      "stickyHit": false,
+      "criticalPercent": 200
     },
     "Rock": {
       "name": "{ROCK}",
@@ -114,7 +142,11 @@
         "Hard": ""
       },
       "animationKey": "",
-      "particleKey": "Sparks"
+      "particleKey": "Sparks",
+      "chargeLimit": 40,
+      "strikeEffect": "g2",
+      "stickyHit": false,
+      "criticalPercent": 200
     },
     "Mage": {
       "name": "{MAGE}",
@@ -129,7 +161,11 @@
         "Magic": ""
       },
       "animationKey": "waterspread",
-      "particleKey": ""
+      "particleKey": "",
+      "chargeLimit": 40,
+      "strikeEffect": "g2",
+      "stickyHit": false,
+      "criticalPercent": 200
     },
     "Bat": {
       "name": "{BAT}",
@@ -144,7 +180,11 @@
         "Vampire": 0.1
       },
       "animationKey": "",
-      "particleKey": "Sparks"
+      "particleKey": "Sparks",
+      "chargeLimit": 40,
+      "strikeEffect": "g2",
+      "stickyHit": false,
+      "criticalPercent": 200
     },
     "Knight": {
       "name": "{KNIGHT}",
@@ -159,7 +199,11 @@
         "Compete": ""
       },
       "animationKey": "",
-      "particleKey": "Sparks"
+      "particleKey": "Sparks",
+      "chargeLimit": 40,
+      "strikeEffect": "g2",
+      "stickyHit": false,
+      "criticalPercent": 200
     },
     "Wizard": {
       "name": "{WIZARD}",
@@ -176,7 +220,11 @@
         "FixDmg": 100
       },
       "animationKey": "waterspread",
-      "particleKey": "WaterRing"
+      "particleKey": "WaterRing",
+      "chargeLimit": 40,
+      "strikeEffect": "g2",
+      "stickyHit": false,
+      "criticalPercent": 200
     },
     "WhiteKing": {
       "name": "{WHITE_KING}",
@@ -192,7 +240,11 @@
         "FixDmg": "{mHP}*0.3"
       },
       "animationKey": "watershot",
-      "particleKey": ""
+      "particleKey": "",
+      "chargeLimit": 40,
+      "strikeEffect": "g2",
+      "stickyHit": false,
+      "criticalPercent": 200
     },
     "BigWizard": {
       "name": "{BIG_WIZARD}",
@@ -208,7 +260,11 @@
         "Blockade": ""
       },
       "animationKey": "watershot",
-      "particleKey": "WaterSplash"
+      "particleKey": "WaterSplash",
+      "chargeLimit": 40,
+      "strikeEffect": "g2",
+      "stickyHit": false,
+      "criticalPercent": 200
     },
     "GreatIron": {
       "name": "{GREATIRON}",
@@ -233,7 +289,11 @@
         "Hard": ""
       },
       "animationKey": "",
-      "particleKey": "Sparks"
+      "particleKey": "Sparks",
+      "chargeLimit": 40,
+      "strikeEffect": "g2",
+      "stickyHit": false,
+      "criticalPercent": 200
     },
     "GhostSoldier": {
       "name": "{GHOST_SOLDIER}",
@@ -248,7 +308,11 @@
         "Reborn": "Data.Blueprints.Enemies.BP_Enemy_Skeleton_01"
       },
       "animationKey": "",
-      "particleKey": "Sparks"
+      "particleKey": "Sparks",
+      "chargeLimit": 40,
+      "strikeEffect": "g2",
+      "stickyHit": false,
+      "criticalPercent": 200
     },
     "m1": {
       "name": "{XX_MON_m1}",
@@ -263,7 +327,11 @@
         "Magic": true
       },
       "animationKey": "",
-      "particleKey": ""
+      "particleKey": "",
+      "chargeLimit": 35,
+      "strikeEffect": "g4",
+      "stickyHit": false,
+      "criticalPercent": 200
     },
     "m11": {
       "name": "{XX_MON_m11}",
@@ -276,7 +344,11 @@
       "drops": {},
       "special": {},
       "animationKey": "",
-      "particleKey": ""
+      "particleKey": "",
+      "chargeLimit": 33,
+      "strikeEffect": "g2",
+      "stickyHit": false,
+      "criticalPercent": 200
     },
     "m12": {
       "name": "{XX_MON_m12}",
@@ -289,7 +361,11 @@
       "drops": {},
       "special": {},
       "animationKey": "",
-      "particleKey": ""
+      "particleKey": "",
+      "chargeLimit": 36,
+      "strikeEffect": "g38",
+      "stickyHit": false,
+      "criticalPercent": 200
     },
     "m14": {
       "name": "{XX_MON_m14}",
@@ -302,7 +378,11 @@
       "drops": {},
       "special": {},
       "animationKey": "",
-      "particleKey": ""
+      "particleKey": "",
+      "chargeLimit": 31,
+      "strikeEffect": "g2",
+      "stickyHit": true,
+      "criticalPercent": 200
     },
     "m16": {
       "name": "{XX_MON_m16}",
@@ -315,7 +395,11 @@
       "drops": {},
       "special": {},
       "animationKey": "",
-      "particleKey": ""
+      "particleKey": "",
+      "chargeLimit": 28,
+      "strikeEffect": "g6",
+      "stickyHit": false,
+      "criticalPercent": 200
     },
     "m17": {
       "name": "{XX_MON_m17}",
@@ -328,7 +412,11 @@
       "drops": {},
       "special": {},
       "animationKey": "",
-      "particleKey": ""
+      "particleKey": "",
+      "chargeLimit": 30,
+      "strikeEffect": "g9",
+      "stickyHit": false,
+      "criticalPercent": 200
     },
     "m19": {
       "name": "{XX_MON_m19}",
@@ -341,7 +429,11 @@
       "drops": {},
       "special": {},
       "animationKey": "",
-      "particleKey": ""
+      "particleKey": "",
+      "chargeLimit": 35,
+      "strikeEffect": "g2",
+      "stickyHit": false,
+      "criticalPercent": 200
     },
     "m25": {
       "name": "{XX_MON_m25}",
@@ -354,7 +446,11 @@
       "drops": {},
       "special": {},
       "animationKey": "",
-      "particleKey": ""
+      "particleKey": "",
+      "chargeLimit": 40,
+      "strikeEffect": "g2",
+      "stickyHit": false,
+      "criticalPercent": 200
     },
     "m27": {
       "name": "{XX_MON_m27}",
@@ -367,7 +463,11 @@
       "drops": {},
       "special": {},
       "animationKey": "",
-      "particleKey": ""
+      "particleKey": "",
+      "chargeLimit": 50,
+      "strikeEffect": "g9",
+      "stickyHit": false,
+      "criticalPercent": 200
     },
     "m29": {
       "name": "{XX_MON_m29}",
@@ -380,7 +480,11 @@
       "drops": {},
       "special": {},
       "animationKey": "",
-      "particleKey": ""
+      "particleKey": "",
+      "chargeLimit": 31,
+      "strikeEffect": "g5",
+      "stickyHit": false,
+      "criticalPercent": 250
     },
     "m32": {
       "name": "{XX_MON_m32}",
@@ -393,7 +497,11 @@
       "drops": {},
       "special": {},
       "animationKey": "",
-      "particleKey": ""
+      "particleKey": "",
+      "chargeLimit": 25,
+      "strikeEffect": "g2",
+      "stickyHit": false,
+      "criticalPercent": 200
     },
     "m33": {
       "name": "{XX_MON_m33}",
@@ -406,7 +514,11 @@
       "drops": {},
       "special": {},
       "animationKey": "",
-      "particleKey": ""
+      "particleKey": "",
+      "chargeLimit": 25,
+      "strikeEffect": "g2",
+      "stickyHit": false,
+      "criticalPercent": 200
     },
     "m34": {
       "name": "{XX_MON_m34}",
@@ -419,7 +531,11 @@
       "drops": {},
       "special": {},
       "animationKey": "",
-      "particleKey": ""
+      "particleKey": "",
+      "chargeLimit": 29,
+      "strikeEffect": "g2",
+      "stickyHit": false,
+      "criticalPercent": 200
     },
     "m35": {
       "name": "{XX_MON_m35}",
@@ -432,7 +548,11 @@
       "drops": {},
       "special": {},
       "animationKey": "",
-      "particleKey": ""
+      "particleKey": "",
+      "chargeLimit": 25,
+      "strikeEffect": "g2",
+      "stickyHit": false,
+      "criticalPercent": 200
     },
     "m43": {
       "name": "{XX_MON_m43}",
@@ -445,7 +565,11 @@
       "drops": {},
       "special": {},
       "animationKey": "",
-      "particleKey": ""
+      "particleKey": "",
+      "chargeLimit": 27,
+      "strikeEffect": "g1",
+      "stickyHit": false,
+      "criticalPercent": 200
     },
     "m44": {
       "name": "{XX_MON_m44}",
@@ -460,7 +584,11 @@
         "MultiHit": 2
       },
       "animationKey": "",
-      "particleKey": ""
+      "particleKey": "",
+      "chargeLimit": 47,
+      "strikeEffect": "g1",
+      "stickyHit": false,
+      "criticalPercent": 200
     },
     "m5": {
       "name": "{XX_MON_m5}",
@@ -475,7 +603,11 @@
         "Magic": true
       },
       "animationKey": "",
-      "particleKey": ""
+      "particleKey": "",
+      "chargeLimit": 60,
+      "strikeEffect": "g7",
+      "stickyHit": false,
+      "criticalPercent": 200
     },
     "m6": {
       "name": "{XX_MON_m6}",
@@ -490,7 +622,11 @@
         "Magic": true
       },
       "animationKey": "",
-      "particleKey": ""
+      "particleKey": "",
+      "chargeLimit": 90,
+      "strikeEffect": "g23",
+      "stickyHit": false,
+      "criticalPercent": 200
     },
     "m9": {
       "name": "{XX_MON_m9}",
@@ -505,7 +641,11 @@
         "MultiHit": 2
       },
       "animationKey": "",
-      "particleKey": ""
+      "particleKey": "",
+      "chargeLimit": 42,
+      "strikeEffect": "g5",
+      "stickyHit": false,
+      "criticalPercent": 200
     }
   }
 }

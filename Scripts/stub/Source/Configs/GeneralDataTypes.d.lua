@@ -26,6 +26,10 @@ local ClassAttributeSet = {}
 ---@field special         table<Enums.GeneralData.Special, any>
 ---@field animationKey    Enums.Animation
 ---@field particleKey     Enums.Particle
+---@field chargeLimit     integer
+---@field strikeEffect    string
+---@field stickyHit       boolean
+---@field criticalPercent integer
 ---@type Source.Configs.GeneralDataTypes.EnemyAttributeSet & Class.ClassType<Source.Configs.GeneralDataTypes.EnemyAttributeSet>
 local EnemyAttributeSet = {}
 
