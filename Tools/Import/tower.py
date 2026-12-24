@@ -78,7 +78,19 @@ def screen(c,x=0,y=0):
 def read_tower():
     raw=(root/'scripts/frame_90/DoAction.as').read_text().splitlines()[:14]
     return {screen(l.split(' ')[0]):l.split('"')[1].strip('$').split('$') for l in raw}
-maps=read_tower()
+def join_routes():
+    # Each pair occupies disjoint 4-connected components of the same physical floor.
+    original=read_tower()
+    for f in range(6,10):
+        a,b=(original.pop(f'M{f}_{branch}') for branch in (0,1))
+        for i,x in enumerate(a):
+            if x.startswith('w'):continue
+            for j in [i,i+1,i-1,i+11,i-11]:
+                if 0<=j<121 and abs(j%11-i%11)<=1:
+                    assert b[j].startswith('w'), (f,i,j)
+        original[f'M{f}']=[second if first=='w1' else first for first,second in zip(a,b)]
+    return {f'M{f}':original[f'M{f}'] for f in range(1,11)}
+maps=join_routes()
 codes=sorted(set().union(*maps.values()))
 syms={v:int(i) for i,v in csv.reader((root/'symbolClass/symbols.csv').open(),delimiter=';')}
 source=(root/'scripts/frame_131/DoAction.as').read_text()
@@ -119,7 +131,7 @@ def npc(c,f,x,y):
     return dialog(c,f,x,y)
 def generate():
     patch('Data/Configs/System.json',gameSize=[570,460],startMap='M1.json',startPos=[5,10],title=loc('XX_TITLE','新新魔塔2'))
-    patch('Data/Configs/Gameplay.json',enemyDamageHintLevel=2,enemyDefeatShatterEffectEnabled=False,maxSaveSlots=500,enableShopRecord=True)
+    patch('Data/Configs/Gameplay.json',enemyDamageHintLevel=2,enemyDefeatShatterEffectEnabled=False,maxSaveSlots=500,enableShopRecord=True,hideDisconnectedRegions=True)
     for i in [3680,3681]:shutil.copyfile(root/f'sounds/{i}.mp3',f'Assets/Musics/{i}.mp3')
     sounds={'cursorSE':3917,'decisionSE':3915,'cancelSE':3128,'buzzerSE':3919,'shopSE':3918,'gateSE':3914,'stairSE':3916,'getSE':157,'equipSE':3915}
     for i in set(sounds.values())|{3634,1655,1644,3292,3920,2785,1632,1621,4010,3848}:
@@ -165,17 +177,18 @@ def generate():
             start=([node('DoorReady',c)] if c in ['s1','d5'] else [])+([node('PayKey',key)] if key else [])
             bp('Doors/BP_'+c,c,start+[node('DoorSound'),node('Remove')])
     write('Data/General/Enemy.json',monsters)
-    rules=dict(re.findall(r'floor_version\.(m_\d+_\d+_\d+) = "([\d_]+)";',source))
     fly=script('wfly')
     db['landings']={}
     for key,cells in maps.items():
-        floor,*side=key[1:].split('_')
-        suffix='['+str(int(floor)-1)+']'+('['+side[0]+']' if side else '')
-        def landing(char):
-            return [int(re.search(re.escape('m'+char+axis+suffix)+r' = (\d+);',fly)[1])-1 for axis in 'xy']
-        db['landings'][key]={'up':landing('u'),'down':landing('d')}
+        f=int(key[1:])
+        db['landings'][key]=[]
+        for i in range(2 if 6<=f<=9 else 1):
+            suffix='['+str(f-1)+']'+('['+str(i)+']' if 6<=f<=9 else '')
+            def landing(char):
+                return [int(re.search(re.escape('m'+char+axis+suffix)+r' = (\d+);',fly)[1])-1 for axis in 'xy']
+            db['landings'][key].append({'up':landing('u'),'down':landing('d')})
         assert len(cells)==121
-        f=int(key[1:].split('_')[0]);name='主塔 '+str(f)+' 层'+((' 甲' if key.endswith('0') else ' 乙') if '_' in key else '')
+        name='主塔 '+str(f)+' 层'
         m=read('Tools/Import/MapBase.json');m.update(width=11,height=11,actors={'floor':[],'default':[]},layers={},mapName=loc('XX_'+key,name),layerOrder=['floor','default'],ambientLight=[255]*4,BPClassVarChanged={},bgm='/Game/Assets/Musics/'+('3680' if f==1 else '3681')+'.mp3')
         def empty():return [[None]*11 for _ in range(11)]
         for layer in m['layerOrder']:m['layers'][layer]=dict(layerName=layer,layerTileset='XX2',tiles=empty(),autoTiles=empty(),actors=[])
@@ -192,9 +205,11 @@ def generate():
                 if c.startswith('h'):cmd=npc(c,f,x+1,y+1)
                 elif c=='f5':cmd=[node('EnterTile',x,y)]+dialog(c,f,x+1,y+1)+[node('Remove')]
                 else:
-                    target='M'+rules[f'm_{f}_{x+1}_{y+1}'] if c in ['f38','f39'] else 'M'+str(f+(1 if c=='f2' else -1))
-                    db['stairs'][key].append(dict(x=x,y=y,target=target,up=c in ['f2','f39'],tag=tag))
-                    cmd=[node('Travel',target,x,y)] if target in maps else [node('Notice',loc('XX_END','本次体验到第 10 层为止。'))]
+                    up=c in ['f2','f39']
+                    target='M'+str(f+(1 if up else -1))
+                    db['stairs'][key].append(dict(x=x,y=y,target=target,up=up,tag=tag))
+                    bpname='Events/BP_Stair_'+c
+                    cmd=[node('Travel',1 if up else -1)]
                 bp(bpname,c,cmd)
             m['actors']['default'].append(dict(bp='Data.Blueprints.XX2.'+bpname.replace('/','.'),tag=tag,position=[x,y]))
         write(f'Data/Maps/{key}.json',m)
@@ -208,6 +223,7 @@ def workbook():
         for row in sh:
             row[1].value=row[2].value
         sh.cell(1,2).value='zh_CN';sh.cell(1,3).value='zh_ZHIE'
+    words.update(zh_ZHIE='臸娥语',XX_END='本次体验到第 10 层为止。',XX_BRANCH1='路线一',XX_BRANCH2='路线二')
     sh=wb.create_sheet('XX2');sh.append(['ID','zh_CN','zh_ZHIE'])
     for k,v in sorted(words.items()):
         alt=v

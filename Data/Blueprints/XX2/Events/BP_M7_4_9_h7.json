@@ -2,7 +2,7 @@
   "type": "blueprint",
   "parent": "Source.MapActors.ConditionalActor.ConditionalActor",
   "attrs": {
-    "texturePath": "/Game/Assets/Characters/XX2/h8.png",
+    "texturePath": "/Game/Assets/Characters/XX2/h7.png",
     "defaultRect": [
       [
         0,
@@ -19,9 +19,11 @@
       "onCollision": {
         "nodes": [
           {
-            "nodeFunction": "GlobalFunctions.Tower.Flag",
+            "nodeFunction": "GlobalFunctions.Tower.Say",
             "params": [
-              "blueSold"
+              "{XX_m_7_4_9_0_Name}",
+              "{XX_m_7_4_9_0}",
+              "h7"
             ],
             "pos": [
               0,
@@ -31,9 +33,9 @@
           {
             "nodeFunction": "GlobalFunctions.Tower.Say",
             "params": [
-              "{XX_m_6_8_7_Again_0_Name}",
-              "{XX_m_6_8_7_Again_0}",
-              "h8"
+              "{XX_m_7_4_9_1_Name}",
+              "{XX_m_7_4_9_1}",
+              "h7"
             ],
             "pos": [
               480,
@@ -43,9 +45,9 @@
           {
             "nodeFunction": "GlobalFunctions.Tower.Say",
             "params": [
-              "{XX_m_6_8_7_Again_1_Name}",
-              "{XX_m_6_8_7_Again_1}",
-              "h8"
+              "{XX_m_7_4_9_2_Name}",
+              "{XX_m_7_4_9_2}",
+              "h7"
             ],
             "pos": [
               960,
@@ -53,13 +55,15 @@
             ]
           },
           {
-            "nodeFunction": "GlobalFunctions.Tower.Shop",
+            "nodeFunction": "GlobalFunctions.Tower.Say",
             "params": [
-              "blue"
+              "{XX_m_7_4_9_3_Name}",
+              "{XX_m_7_4_9_3}",
+              "h7"
             ],
             "pos": [
-              480,
-              320
+              1440,
+              0
             ]
           }
         ],
@@ -79,9 +83,9 @@
             "linkType": "Exec"
           },
           {
-            "left": 0,
+            "left": 2,
             "right": 3,
-            "leftOutPin": 1,
+            "leftOutPin": 0,
             "rightInPin": 0,
             "linkType": "Exec"
           }
@@ -99,46 +103,49 @@
       "local Runtime, metadata = ...",
       "local Tower = require(\"GlobalFunctions.Tower\")",
       "",
-      "local BP_M6_0_8_7_h8 = {",
+      "local BP_M7_4_9_h7 = {",
       "    animatable = true,",
       "    collisionEnabled = true,",
       "    defaultRect = {{0, 0, 32, 32}},",
-      "    texturePath = \"/Game/Assets/Characters/XX2/h8.png\",",
+      "    texturePath = \"/Game/Assets/Characters/XX2/h7.png\",",
       "}",
       "",
-      "function BP_M6_0_8_7_h8:onCollision(other)",
+      "function BP_M7_4_9_h7:onCollision(other)",
       "    if not Runtime.Step() then",
       "        return",
       "    end",
-      "    local result2 = Tower.Flag(\"blueSold\")",
-      "    if result2 == 0 then",
-      "        if not Runtime.Step() then",
-      "            return",
-      "        end",
-      "        Runtime.Watch(Tower.Say(\"{XX_m_6_8_7_Again_0_Name}\", \"{XX_m_6_8_7_Again_0}\", \"h8\"), function(state)",
-      "            if state == true then",
-      "                if not Runtime.Step() then",
-      "                    return",
-      "                end",
-      "                Runtime.Watch(Tower.Say(\"{XX_m_6_8_7_Again_1_Name}\", \"{XX_m_6_8_7_Again_1}\", \"h8\"), function() end)",
+      "    Runtime.Watch(Tower.Say(\"{XX_m_7_4_9_0_Name}\", \"{XX_m_7_4_9_0}\", \"h7\"), function(state)",
+      "        if state == true then",
+      "            if not Runtime.Step() then",
+      "                return",
       "            end",
-      "        end)",
-      "    elseif result2 == 1 then",
-      "        if not Runtime.Step() then",
-      "            return",
+      "            Runtime.Watch(Tower.Say(\"{XX_m_7_4_9_1_Name}\", \"{XX_m_7_4_9_1}\", \"h7\"), function(state)",
+      "                if state == true then",
+      "                    if not Runtime.Step() then",
+      "                        return",
+      "                    end",
+      "                    Runtime.Watch(Tower.Say(\"{XX_m_7_4_9_2_Name}\", \"{XX_m_7_4_9_2}\", \"h7\"), function(state)",
+      "                        if state == true then",
+      "                            if not Runtime.Step() then",
+      "                                return",
+      "                            end",
+      "                            Runtime.Watch(Tower.Say(\"{XX_m_7_4_9_3_Name}\", \"{XX_m_7_4_9_3}\", \"h7\"), function() end)",
+      "                        end",
+      "                    end)",
+      "                end",
+      "            end)",
       "        end",
-      "        Runtime.Watch(Tower.Shop(\"blue\"), function() end)",
-      "    end",
+      "    end)",
       "end",
       "",
-      "return Runtime.DefineClass(BP_M6_0_8_7_h8, metadata)",
+      "return Runtime.DefineClass(BP_M7_4_9_h7, metadata)",
       ""
     ],
     "meta": [
       "-- AUTO-GENERATED by Ludork Blueprint Compiler. DO NOT EDIT.",
       "",
       "local _METADATA = {",
-      "    BP_M6_0_8_7_h8 = {",
+      "    BP_M7_4_9_h7 = {",
       "        moduleReturn = true,",
       "        bases = {{\"Source.MapActors.ConditionalActor\", \"ConditionalActor\"}},",
       "        attrs = {},",

@@ -491,7 +491,9 @@ local function updateQuickSave(windows, save)
         GameSystem.PlaySE(GameSystem.GetSaveSE())
         if not save.loadAfterCommit then
             windows._quickSave = nil
-            windows._scene:showMessage("", "{QUICK_SAVE}", nil, { slot = slot })
+            local locale=require("Source.Locale.Core")
+            windows._scene.tower.medalTime=1.8
+            windows._scene._playerHUD:setMedal((locale.GetContent("QUICK_SAVE"):gsub("{slot}",tostring(slot))))
             return
         end
     else

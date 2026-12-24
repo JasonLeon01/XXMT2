@@ -624,7 +624,7 @@
         ]
       },
       {
-        "bp": "Data.Blueprints.XX2.Events.BP_M10_10_1_f38",
+        "bp": "Data.Blueprints.XX2.Events.BP_Stair_f38",
         "tag": "M10_10_1_f38",
         "position": [
           9,
@@ -640,7 +640,7 @@
         ]
       },
       {
-        "bp": "Data.Blueprints.XX2.Events.BP_M10_2_2_f2",
+        "bp": "Data.Blueprints.XX2.Events.BP_Stair_f2",
         "tag": "M10_2_2_f2",
         "position": [
           1,
@@ -744,7 +744,7 @@
         ]
       },
       {
-        "bp": "Data.Blueprints.XX2.Events.BP_M10_5_7_f38",
+        "bp": "Data.Blueprints.XX2.Events.BP_Stair_f38",
         "tag": "M10_5_7_f38",
         "position": [
           4,

@@ -164,13 +164,16 @@ function Scene:loadMap(mapPath, initialPosition)
     local region = self._maps:updateRegion()
     if region ~= nil then self._region=region end
     local key=mapFile:match("([^/]+)%.json$") or mapFile
-    local stairs=require("Source.XX2.Catalog").stairs[key] or {}
+    local points=require("Source.XX2.Catalog").landings[key] or {}
     for _,actor in ipairs(self:getGameMap():getAllActors()) do
         local tag=actor:getMapTag()
         if tag and tag:match("_s1$") and self.inst:getVariable(tag) then self.tower:reveal(actor) end
     end
-    for _,stair in ipairs(stairs) do
-        self.inst:recordTelepoint(mapFile,sf.Vector2i.new(stair.x,stair.y),stair.tag)
+    for index,spot in ipairs(points) do
+        local cell=sf.Vector2i.new(spot.up[1],spot.up[2])
+        if self:getGameMap():isCellVisible(cell) then
+            self.inst:recordTelepoint(mapFile,cell,tostring(index))
+        end
     end
     Engine.publish(MotaEventKey.PlayerChanged, { owner = self.player, kind = PlayerChangeKind.Map })
     return mapFile

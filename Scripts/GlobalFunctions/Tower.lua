@@ -70,9 +70,17 @@ function Tower.Remove()
     scene():recordDestroyedActor(owner())
     owner():destroy()
 end
-function Tower.Travel(map,x,y)
+function Tower.Travel(step)
     local current=scene()
-    current.xxDestination={map=map..".json",x=x,y=y}
+    local cell=owner():getMapCell()
+    local floor=tonumber(current.inst:getCurrentMapPath():match("M(%d+)"))
+    if floor+step>10 then
+        current.tower:notice("{XX_END}")
+        return
+    end
+    local actions=require("Source.XX2.Actions")
+    actions.Sound(3914)
+    current.xxDestination={map="M"..(floor+step)..".json",x=cell.x,y=cell.y}
     current.player:setMoveEnabled(false)
 end
 function Tower.Say(speaker,text,face)

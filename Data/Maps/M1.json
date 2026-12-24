@@ -608,7 +608,7 @@
     "floor": [],
     "default": [
       {
-        "bp": "Data.Blueprints.XX2.Events.BP_M1_6_1_f2",
+        "bp": "Data.Blueprints.XX2.Events.BP_Stair_f2",
         "tag": "M1_6_1_f2",
         "position": [
           5,

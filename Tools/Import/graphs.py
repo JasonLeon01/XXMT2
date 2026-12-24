@@ -4,7 +4,7 @@ signatures={
 'Flag':('key:string','fork'),'SetFlag':('key:string',),'Give':('item:string count:int',),
 'Add':('field:string delta:int',),'Say':('speaker:string text:string face:string','wait'),
 'Notice':('text:string',),'Ask':('text:string','wait'),'Prize':('key:string',),
-'Travel':('map:string x:int y:int',),'Clear':('status:string',),
+'Travel':('step:int',),'Clear':('status:string',),
 'DoorReady':('code:string','fork'),'PayKey':('key:string','fork'),'DoorSound':('',),
 'EnterTile':('x:int y:int',),'Remove':('',),'Shop':('kind:string','wait'),
 'Field':('key:string','int'),'Store':('key:string value:int',),

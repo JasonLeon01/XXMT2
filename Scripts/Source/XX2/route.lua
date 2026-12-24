@@ -9,15 +9,42 @@ function R.Run(scene,cap,touch,dismiss)
     local function map() return scene.inst:getCurrentMapPath():gsub(".json$","") end
     local function visit(target)
         local old=map()
+        local branch=tonumber(target:match("_(%d)")) or 0
+        target=target:match("M%d+")
+        local direction=tonumber(target:sub(2))>tonumber(old:sub(2)) and "up" or "down"
+        local side=Data.landings[target][branch+1]
+        local seen=scene:getGameMap()
+        local crossings=0
         local edge
-        for _,s in ipairs(Data.stairs[old]) do if s.target==target then edge=s end end
+        for _,s in ipairs(Data.stairs[old]) do
+            if s.target==target and seen:isCellVisible(sf.Vector2i.new(s.x,s.y)) then
+                if crossings==branch or not edge then edge=s end
+                crossings=crossings+1
+            end
+        end
+        if (old=="M5" and target=="M6") or (old=="M10" and target=="M9") then
+            for _,s in ipairs(Data.stairs[old]) do
+                if s.target==target and (s.x>7)==(branch==1) then edge=s end
+            end
+        end
         assert(edge,old.." to "..target)
         touch(scene,edge.tag)
         pause(.55)
         local pt=p:getMapCell()
         assert(map()==target and pt.x==edge.x and pt.y==edge.y,"transfer: "..old.." > "..map())
         Log.info("Stairs %s -> %s (%d,%d)",old,target,pt.x,pt.y)
-        cap("Floor_"..target)
+        local regions=Data.landings[target]
+        if #regions>1 then
+            local active=scene:getGameMap()
+            assert(active:getHideDisconnectedRegions())
+            for i,route in ipairs(regions) do
+                local vis=active:isCellVisible(sf.Vector2i.new(route.up[1],route.up[2]))
+                assert(vis==(i==branch+1),target.." visibility "..i)
+            end
+            local count=#scene.inst:getTelepointsForMap(target)
+            Log.info("%s area %d only / visited points %d",target,branch,count)
+        end
+        cap("Floor_"..target..(#regions>1 and "_"..branch or ""))
     end
     local function talk(tag)
         touch(scene,tag)
@@ -37,7 +64,7 @@ function R.Run(scene,cap,touch,dismiss)
     save("Pilot5")
     visit("M6_0")
     visit("M7_0")
-    talk("M7_0_9_6_i35")
+    talk("M7_9_6_i35")
     assert(p.attributes.ATK==15 and p.xx.criatk==16 and p.xx.book)
     t:open("Blade")
     pause(.2)
@@ -57,11 +84,11 @@ function R.Run(scene,cap,touch,dismiss)
     visit("M6_1")
     visit("M5")
     for _,key in ipairs({"M6_1","M7_1","M8_1","M9_1","M10"}) do visit(key) end
-    assert(#scene.inst:getVisitedMapPaths()==14)
+    assert(#scene.inst:getVisitedMapPaths()==10)
     save("AllVisited")
     assert(scene:showFloorTeleporter())
     pause(.65)
     cap("Fly")
-    Log.info("All 14 maps and both stair chains OK")
+    Log.info("All 10 maps and both stair chains OK")
 end
 return R

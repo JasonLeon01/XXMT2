@@ -1,7 +1,7 @@
 local Engine = require("Engine")
 
 local APP_NAME = "XXMT2"
-Engine.setAppName(APP_NAME)
+Engine.setAppName(os.getenv("XX2_TEST") and "XXMT2_Review" or APP_NAME)
 
 local GlobalCore = require("GlobalCore")
 local GlobalFunctions = require("GlobalFunctions")

@@ -1,5 +1,5 @@
 {
-  "mapName": "{XX_M6_0}",
+  "mapName": "{XX_M9}",
   "width": 11,
   "height": 11,
   "layerOrder": [
@@ -12,64 +12,25 @@
       "layerTileset": "XX2",
       "tiles": [
         [
-          2,
-          2,
-          2,
-          2,
-          2,
-          2,
-          2,
-          2,
-          2,
-          2,
-          2
-        ],
-        [
-          2,
-          2,
-          2,
-          2,
-          2,
-          2,
-          2,
-          2,
-          2,
-          2,
-          2
-        ],
-        [
-          2,
-          2,
-          2,
-          2,
-          2,
-          2,
-          2,
-          2,
-          2,
-          2,
-          2
-        ],
-        [
-          2,
+          0,
+          0,
+          0,
+          0,
           0,
           0,
           0,
           2,
-          0,
-          0,
-          0,
           0,
           0,
           2
         ],
         [
+          0,
           2,
-          0,
-          0,
-          0,
-          0,
-          0,
+          2,
+          2,
+          2,
+          2,
           0,
           2,
           2,
@@ -77,20 +38,19 @@
           2
         ],
         [
-          2,
           0,
-          2,
-          2,
-          2,
-          2,
-          2,
           2,
           0,
           0,
-          2
+          0,
+          2,
+          0,
+          2,
+          0,
+          0,
+          0
         ],
         [
-          2,
           0,
           2,
           0,
@@ -99,60 +59,100 @@
           2,
           0,
           0,
+          2,
           0,
-          2
+          0
         ],
         [
-          2,
           0,
-          2,
-          2,
-          2,
-          0,
-          2,
           2,
           0,
           0,
-          2
+          0,
+          0,
+          2,
+          0,
+          0,
+          2,
+          0
         ],
         [
-          2,
-          0,
-          0,
           0,
           2,
           0,
+          2,
+          2,
           0,
+          2,
           0,
+          2,
           0,
-          0,
-          2
+          0
         ],
         [
-          2,
-          0,
-          0,
           0,
           2,
           0,
           2,
+          0,
+          0,
           2,
+          0,
+          0,
           2,
-          2,
-          2
+          0
         ],
         [
-          2,
-          2,
-          2,
           0,
           2,
           0,
+          2,
+          2,
+          2,
+          2,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
           0,
           0,
           0,
           0,
-          2
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0
         ]
       ],
       "autoTiles": [
@@ -608,202 +608,298 @@
     "floor": [],
     "default": [
       {
-        "bp": "Data.Blueprints.XX2.Enemies.BP_m34",
-        "tag": "M6_0_3_4_m34",
+        "bp": "Data.Blueprints.XX2.Enemies.BP_m25",
+        "tag": "M9_3_1_m25",
+        "position": [
+          2,
+          0
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Enemies.BP_m44",
+        "tag": "M9_4_1_m44",
+        "position": [
+          3,
+          0
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Enemies.BP_m25",
+        "tag": "M9_5_1_m25",
+        "position": [
+          4,
+          0
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Items.BP_i24",
+        "tag": "M9_9_1_i24",
+        "position": [
+          8,
+          0
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Events.BP_Stair_f2",
+        "tag": "M9_10_1_f2",
+        "position": [
+          9,
+          0
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Doors.BP_d5",
+        "tag": "M9_10_2_d5",
+        "position": [
+          9,
+          1
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Items.BP_i9",
+        "tag": "M9_3_3_i9",
+        "position": [
+          2,
+          2
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Enemies.BP_m19",
+        "tag": "M9_4_3_m19",
+        "position": [
+          3,
+          2
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Items.BP_i11",
+        "tag": "M9_5_3_i11",
+        "position": [
+          4,
+          2
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Enemies.BP_m17",
+        "tag": "M9_9_3_m17",
+        "position": [
+          8,
+          2
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Enemies.BP_m17",
+        "tag": "M9_11_3_m17",
+        "position": [
+          10,
+          2
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Enemies.BP_m29",
+        "tag": "M9_3_4_m29",
         "position": [
           2,
           3
         ]
       },
       {
-        "bp": "Data.Blueprints.XX2.Items.BP_i7",
-        "tag": "M6_0_4_4_i7",
+        "bp": "Data.Blueprints.XX2.Enemies.BP_m14",
+        "tag": "M9_5_4_m14",
         "position": [
-          3,
+          4,
           3
         ]
       },
       {
-        "bp": "Data.Blueprints.XX2.Enemies.BP_m43",
-        "tag": "M6_0_8_4_m43",
-        "position": [
-          7,
-          3
-        ]
-      },
-      {
-        "bp": "Data.Blueprints.XX2.Enemies.BP_m34",
-        "tag": "M6_0_9_4_m34",
-        "position": [
-          8,
-          3
-        ]
-      },
-      {
-        "bp": "Data.Blueprints.XX2.Enemies.BP_m43",
-        "tag": "M6_0_10_4_m43",
+        "bp": "Data.Blueprints.XX2.Items.BP_i41",
+        "tag": "M9_10_4_i41",
         "position": [
           9,
           3
         ]
       },
       {
-        "bp": "Data.Blueprints.XX2.Enemies.BP_m34",
-        "tag": "M6_0_3_5_m34",
-        "position": [
-          2,
-          4
-        ]
-      },
-      {
-        "bp": "Data.Blueprints.XX2.Doors.BP_d1",
-        "tag": "M6_0_5_5_d1",
-        "position": [
-          4,
-          4
-        ]
-      },
-      {
-        "bp": "Data.Blueprints.XX2.Items.BP_i5",
-        "tag": "M6_0_7_5_i5",
-        "position": [
-          6,
-          4
-        ]
-      },
-      {
-        "bp": "Data.Blueprints.XX2.Doors.BP_d1",
-        "tag": "M6_0_2_7_d1",
-        "position": [
-          1,
-          6
-        ]
-      },
-      {
-        "bp": "Data.Blueprints.XX2.Events.BP_M6_0_4_7_f39",
-        "tag": "M6_0_4_7_f39",
-        "position": [
-          3,
-          6
-        ]
-      },
-      {
-        "bp": "Data.Blueprints.XX2.Events.BP_M6_0_8_7_h8",
-        "tag": "M6_0_8_7_h8",
+        "bp": "Data.Blueprints.XX2.Enemies.BP_m16",
+        "tag": "M9_8_5_m16",
         "position": [
           7,
+          4
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Items.BP_i24",
+        "tag": "M9_9_5_i24",
+        "position": [
+          8,
+          4
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Enemies.BP_m44",
+        "tag": "M9_1_6_m44",
+        "position": [
+          0,
+          5
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Enemies.BP_m16",
+        "tag": "M9_3_6_m16",
+        "position": [
+          2,
+          5
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Items.BP_i6",
+        "tag": "M9_10_6_i6",
+        "position": [
+          9,
+          5
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Enemies.BP_m34",
+        "tag": "M9_1_7_m34",
+        "position": [
+          0,
           6
         ]
       },
       {
         "bp": "Data.Blueprints.XX2.Enemies.BP_m44",
-        "tag": "M6_0_9_7_m44",
+        "tag": "M9_3_7_m44",
+        "position": [
+          2,
+          6
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Events.BP_Stair_f2",
+        "tag": "M9_5_7_f2",
+        "position": [
+          4,
+          6
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Items.BP_i7",
+        "tag": "M9_6_7_i7",
+        "position": [
+          5,
+          6
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Enemies.BP_m5",
+        "tag": "M9_8_7_m5",
+        "position": [
+          7,
+          6
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Items.BP_i4",
+        "tag": "M9_9_7_i4",
         "position": [
           8,
           6
         ]
       },
       {
-        "bp": "Data.Blueprints.XX2.Enemies.BP_m25",
-        "tag": "M6_0_2_8_m25",
+        "bp": "Data.Blueprints.XX2.Enemies.BP_m16",
+        "tag": "M9_1_8_m16",
         "position": [
-          1,
+          0,
           7
         ]
       },
       {
-        "bp": "Data.Blueprints.XX2.Items.BP_i1",
-        "tag": "M6_0_10_8_i1",
+        "bp": "Data.Blueprints.XX2.Items.BP_i5",
+        "tag": "M9_10_8_i5",
         "position": [
           9,
           7
-        ]
-      },
-      {
-        "bp": "Data.Blueprints.XX2.Enemies.BP_m11",
-        "tag": "M6_0_4_9_m11",
-        "position": [
-          3,
-          8
-        ]
-      },
-      {
-        "bp": "Data.Blueprints.XX2.Enemies.BP_m1",
-        "tag": "M6_0_6_9_m1",
-        "position": [
-          5,
-          8
-        ]
-      },
-      {
-        "bp": "Data.Blueprints.XX2.Enemies.BP_m25",
-        "tag": "M6_0_7_9_m25",
-        "position": [
-          6,
-          8
-        ]
-      },
-      {
-        "bp": "Data.Blueprints.XX2.Enemies.BP_m1",
-        "tag": "M6_0_8_9_m1",
-        "position": [
-          7,
-          8
         ]
       },
       {
         "bp": "Data.Blueprints.XX2.Items.BP_i2",
-        "tag": "M6_0_10_9_i2",
+        "tag": "M9_3_9_i2",
         "position": [
-          9,
+          2,
           8
         ]
       },
       {
-        "bp": "Data.Blueprints.XX2.Items.BP_i7",
-        "tag": "M6_0_2_10_i7",
+        "bp": "Data.Blueprints.XX2.Enemies.BP_m34",
+        "tag": "M9_8_9_m34",
         "position": [
-          1,
+          7,
+          8
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Items.BP_i5",
+        "tag": "M9_9_9_i5",
+        "position": [
+          8,
+          8
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Items.BP_i4",
+        "tag": "M9_10_10_i4",
+        "position": [
+          9,
           9
         ]
       },
       {
-        "bp": "Data.Blueprints.XX2.Events.BP_M6_0_4_11_f1",
-        "tag": "M6_0_4_11_f1",
+        "bp": "Data.Blueprints.XX2.Items.BP_i1",
+        "tag": "M9_2_11_i1",
+        "position": [
+          1,
+          10
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Enemies.BP_m44",
+        "tag": "M9_4_11_m44",
         "position": [
           3,
           10
         ]
       },
       {
-        "bp": "Data.Blueprints.XX2.Doors.BP_d1",
-        "tag": "M6_0_7_11_d1",
+        "bp": "Data.Blueprints.XX2.Enemies.BP_m34",
+        "tag": "M9_5_11_m34",
         "position": [
-          6,
+          4,
           10
         ]
       },
       {
-        "bp": "Data.Blueprints.XX2.Enemies.BP_m16",
-        "tag": "M6_0_8_11_m16",
+        "bp": "Data.Blueprints.XX2.Enemies.BP_m25",
+        "tag": "M9_6_11_m25",
         "position": [
-          7,
+          5,
           10
         ]
       },
       {
-        "bp": "Data.Blueprints.XX2.Enemies.BP_m5",
-        "tag": "M6_0_9_11_m5",
+        "bp": "Data.Blueprints.XX2.Events.BP_Stair_f38",
+        "tag": "M9_9_11_f38",
         "position": [
           8,
           10
         ]
       },
       {
-        "bp": "Data.Blueprints.XX2.Items.BP_i8",
-        "tag": "M6_0_10_11_i8",
+        "bp": "Data.Blueprints.XX2.Events.BP_Stair_f38",
+        "tag": "M9_11_11_f38",
         "position": [
-          9,
+          10,
           10
         ]
       }

@@ -632,7 +632,7 @@
         ]
       },
       {
-        "bp": "Data.Blueprints.XX2.Events.BP_M2_6_1_f1",
+        "bp": "Data.Blueprints.XX2.Events.BP_Stair_f1",
         "tag": "M2_6_1_f1",
         "position": [
           5,
@@ -848,7 +848,7 @@
         ]
       },
       {
-        "bp": "Data.Blueprints.XX2.Events.BP_M2_2_11_f2",
+        "bp": "Data.Blueprints.XX2.Events.BP_Stair_f2",
         "tag": "M2_2_11_f2",
         "position": [
           1,

@@ -63,7 +63,10 @@ function Controller:onTick(deltaTime)
 end
 
 function Controller:formatShopName(shop)
-    return MapDisplayName.GetCached(shop[1], self._currentMapPath) .. " " .. LocaleCore.ApplyStringLocaleFormat(shop[2])
+    local names={ M2_2_7_h2="XX_DOOR",M3_7_8_h6="XX_GOLD",M6_8_7_h8="XX_BLUE",M8_4_6_h5="XX_XP" }
+    local label=names[shop[2]]
+    return MapDisplayName.GetCached(shop[1], self._currentMapPath) .. " " ..
+        (label and LocaleCore.GetContent(label) or LocaleCore.ApplyStringLocaleFormat(shop[2]))
 end
 
 function Controller:refreshLocale()
