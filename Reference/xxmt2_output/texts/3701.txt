@@ -1,0 +1,3 @@
+攻擊次數
+--- RECORDSEPARATOR ---
+:

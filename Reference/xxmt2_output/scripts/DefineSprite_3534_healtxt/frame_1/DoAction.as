@@ -1,0 +1,1 @@
+heal.healTxt.text = dmg;

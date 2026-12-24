@@ -1,0 +1,10 @@
+ykey = 5;
+bkey = 1;
+rkey = 0;
+money = 0;
+wwater = 0;
+swater = 0;
+slimesilver = 0;
+slimegold = 0;
+bigslimesilver = 0;
+bigslimegold = 0;

@@ -1,0 +1,3 @@
+經驗值
+--- RECORDSEPARATOR ---
+:

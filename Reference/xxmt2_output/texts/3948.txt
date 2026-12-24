@@ -1,0 +1,11 @@
+回復
+--- RECORDSEPARATOR ---
+400
+--- RECORDSEPARATOR ---
+體力
+--- RECORDSEPARATOR ---
+(1
+--- RECORDSEPARATOR ---
+枚史萊姆金幣
+--- RECORDSEPARATOR ---
+)

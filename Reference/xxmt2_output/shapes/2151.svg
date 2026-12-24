@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns:ffdec="https://www.free-decompiler.com/flash" xmlns:xlink="http://www.w3.org/1999/xlink" ffdec:objectType="shape" height="19.0px" width="56.0px" xmlns="http://www.w3.org/2000/svg">
+  <g transform="matrix(1.0, 0.0, 0.0, 1.0, 53.65, 38.15)">
+    <pattern height="19" id="PatternID_2151_1" overflow="visible" patternTransform="matrix(1.0, 0.0, 0.0, 1.0, -53.65, -38.15)" patternUnits="userSpaceOnUse" viewBox="0 0 56 19" width="56">
+      <image height="19" style="image-rendering:optimizeSpeed; image-rendering:pixelated" width="56" xlink:href="data:image/PNG;base64,iVBORw0KGgoAAAANSUhEUgAAADgAAAATCAYAAADF7c7rAAAAPklEQVR4Xu3OsQ0AIAhEUfZ0GAelZBCslYIYKUj8L/n1nQgAAPiTT/M2DU07/18Lo9VVHX0VjmV1OQ4AwG4BPDQZVH65t+AAAAAASUVORK5CYII="/>
+    </pattern>
+    <path d="M2.35 -19.15 L-53.65 -19.15 -53.65 -38.15 2.35 -38.15 2.35 -19.15" ffdec:fill-bitmapId="2150" fill-rule="evenodd" style="fill:url(#PatternID_2151_1)"/>
+  </g>
+</svg>

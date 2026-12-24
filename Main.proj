@@ -1,0 +1,9 @@
+{
+  "Cpp": true,
+  "IncludeServer": false,
+  "RunLocalServer": false,
+  "IndividualWindow": true,
+  "version": "v1.0",
+  "packaging": {"version": "1.0.0", "dev": true},
+  "ffmpeg": false
+}

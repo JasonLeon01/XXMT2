@@ -1,0 +1,10 @@
+{
+    "name": "lava",
+    "fileName": "/Game/Assets/Autotiles/101-CF_Lava01.png",
+    "passable": false,
+    "material": "Data/Materials/Reflection.json",
+    "surfaceProperties": {
+        "lightBlock": 0.4
+    },
+    "type": "autoTile"
+}

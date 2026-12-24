@@ -1,0 +1,4 @@
+succeed = false;
+boxmatch = function()
+{
+};

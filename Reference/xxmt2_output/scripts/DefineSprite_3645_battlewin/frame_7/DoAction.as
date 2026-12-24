@@ -1,0 +1,9 @@
+_root.machar.fight();
+if(checkFullKi())
+{
+   _root.getAchievement("nachieve",35);
+}
+updateTextColor();
+tmptimes--;
+turn++;
+stop();

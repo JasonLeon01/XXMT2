@@ -1,0 +1,323 @@
+#include <LudorkGenerated/ServerConfig.hpp>
+
+#if defined(LUDORK_SERVER_AVAILABLE)
+#include "ServerHttpTransportImpl.hpp"
+
+#include <Runtime/Json.hpp>
+#include <StringUtils.hpp>
+#include <array>
+#include <charconv>
+#include <cmath>
+#include <stdexcept>
+#include <unordered_map>
+#include <utility>
+
+namespace ludork::global::server_impl {
+namespace {
+
+#if !defined(__EMSCRIPTEN__)
+constexpr std::size_t MaxBodySize = 2 * 1024 * 1024;
+
+std::size_t number(std::string_view value, int base = 10) {
+    std::size_t result = 0;
+    const auto parsed = std::from_chars(
+        value.data(), value.data() + value.size(), result, base);
+    if (value.empty() || parsed.ec != std::errc{} ||
+        parsed.ptr != value.data() + value.size()) {
+        throw std::runtime_error("Invalid HTTP number.");
+    }
+    return result;
+}
+#endif
+
+ServerErrorCode errorCode(const std::string& code) {
+    static const std::unordered_map<std::string, ServerErrorCode> codes{
+        {"InvalidArgument", ServerErrorCode::InvalidArgument},
+        {"AuthenticationFailed", ServerErrorCode::AuthenticationFailed},
+        {"Timeout", ServerErrorCode::Timeout},
+        {"ConnectionFailed", ServerErrorCode::ConnectionFailed},
+        {"InvalidResponse", ServerErrorCode::InvalidResponse},
+        {"StorageFailure", ServerErrorCode::StorageFailure},
+        {"ServerFailure", ServerErrorCode::ServerFailure},
+        {"RateLimited", ServerErrorCode::RateLimited}};
+    const auto found = codes.find(code);
+    return found == codes.end() ? ServerErrorCode::ServerFailure
+                                : found->second;
+}
+}  // namespace
+
+#if !defined(__EMSCRIPTEN__)
+ServerHttpTransportImpl::ServerHttpTransportImpl(PendingRequest& pending)
+    : pending_(pending), stream_(NetworkStreamImpl::create(pending.cancelled)) {
+    const std::lock_guard lock(pending_.mutex);
+    pending_.wakeTransport = [this] {
+        stream_->wake();
+    };
+}
+
+ServerHttpTransportImpl::~ServerHttpTransportImpl() {
+    const std::lock_guard lock(pending_.mutex);
+    pending_.wakeTransport = {};
+}
+#endif
+
+ServerHttpTransportImpl::Endpoint ServerHttpTransportImpl::parseEndpoint() {
+    const std::string url = ludork::generated::server::Url;
+    const bool secure = url.starts_with("https://");
+    if ((!url.starts_with("http://") && !secure) ||
+        url.find_first_of("?#@\\\r\n\t ") != std::string::npos) {
+        throw std::invalid_argument("Invalid server URL.");
+    }
+    const std::size_t schemeLength = secure ? 8 : 7;
+    const std::size_t slash = url.find('/', schemeLength);
+    Endpoint result;
+    result.secure = secure;
+    result.port = secure ? 443 : 80;
+    if (slash != std::string::npos && slash + 1 != url.size()) {
+        throw std::invalid_argument("The server URL must not include a path.");
+    }
+    result.authority = url.substr(schemeLength, slash - schemeLength);
+    std::string_view authority(result.authority);
+    std::string_view port;
+    if (authority.starts_with('[')) {
+        const std::size_t end = authority.find(']');
+        if (end == std::string_view::npos) {
+            throw std::invalid_argument("Invalid IPv6 server address.");
+        }
+        result.host = authority.substr(1, end - 1);
+        const auto remainder = authority.substr(end + 1);
+        if (!remainder.empty()) {
+            if (!remainder.starts_with(':')) {
+                throw std::invalid_argument("Invalid server authority.");
+            }
+            port = remainder.substr(1);
+        }
+    } else {
+        const std::size_t colon = authority.find(':');
+        result.host = authority.substr(0, colon);
+        if (colon != std::string_view::npos) {
+            port = authority.substr(colon + 1);
+        }
+    }
+    if (result.host.empty() || authority.ends_with(':')) {
+        throw std::invalid_argument("Invalid server host.");
+    }
+    if (!port.empty()) {
+        unsigned int value = 0;
+        const auto parsed =
+            std::from_chars(port.data(), port.data() + port.size(), value);
+        if (parsed.ec != std::errc{} ||
+            parsed.ptr != port.data() + port.size() || value == 0 ||
+            value > 65535) {
+            throw std::invalid_argument("Invalid server port.");
+        }
+        result.port = static_cast<unsigned short>(value);
+    }
+    return result;
+}
+
+#if !defined(__EMSCRIPTEN__)
+ServerHttpTransportImpl::Headers ServerHttpTransportImpl::parseHeaders(
+    const HttpResponseHead& head) {
+    Headers result;
+    result.status = head.status;
+    for (const auto& [name, value] : head.fields) {
+        if (name == "content-length") {
+            const auto length = number(value);
+            if (length > MaxBodySize || result.length.has_value()) {
+                throw std::runtime_error("Invalid HTTP content length.");
+            }
+            result.length = length;
+        } else if (name == "transfer-encoding") {
+            if (result.chunked ||
+                standard::asciiLowercase(value) != "chunked") {
+                throw std::runtime_error("Unsupported HTTP transfer encoding.");
+            }
+            result.chunked = true;
+        } else if (name == "content-encoding" &&
+                   standard::asciiLowercase(value) != "identity") {
+            throw std::runtime_error("Unsupported HTTP content encoding.");
+        }
+    }
+    if (result.length && result.chunked) {
+        throw std::runtime_error("Ambiguous HTTP response framing.");
+    }
+    return result;
+}
+
+std::optional<std::string> ServerHttpTransportImpl::decodeChunked(
+    std::string_view text) {
+    std::string decoded;
+    for (;;) {
+        const auto lineEnd = text.find("\r\n");
+        if (lineEnd == std::string_view::npos) {
+            return {};
+        }
+        if (lineEnd > HttpResponseHead::MaxHeaderSize) {
+            throw std::runtime_error("Invalid HTTP chunk header.");
+        }
+        auto sizeText = text.substr(0, lineEnd);
+        sizeText = sizeText.substr(0, sizeText.find(';'));
+        const auto size = number(sizeText, 16);
+        text.remove_prefix(lineEnd + 2);
+        if (size > MaxBodySize - decoded.size()) {
+            throw std::runtime_error("HTTP response is too large.");
+        }
+        if (size == 0) {
+            if (text.starts_with("\r\n") ||
+                text.find("\r\n\r\n") != std::string_view::npos) {
+                return decoded;
+            }
+            return {};
+        }
+        if (text.size() < size + 2) {
+            return {};
+        }
+        if (text.substr(size, 2) != "\r\n") {
+            throw std::runtime_error("Invalid HTTP chunk ending.");
+        }
+        decoded.append(text.substr(0, size));
+        text.remove_prefix(size + 2);
+    }
+}
+
+bool ServerHttpTransportImpl::stopped() const {
+    return pending_.cancelled.load() ||
+           PendingRequest::Clock::now() >= pending_.deadline;
+}
+
+std::optional<std::string> ServerHttpTransportImpl::receive() {
+    std::string bytes;
+    std::optional<Headers> headers;
+    std::size_t bodyStart = 0;
+    std::array<char, ReadBufferSize> buffer{};
+    while (!stopped()) {
+        std::size_t received = 0;
+        const auto status =
+            stream_->receive(buffer.data(), buffer.size(), received);
+        if (status == NetworkStreamImpl::Read::Error) {
+            return {};
+        }
+        bytes.append(buffer.data(), received);
+        if (bytes.size() > MaxBodySize + 2 * HttpResponseHead::MaxHeaderSize) {
+            throw std::runtime_error("HTTP response is too large.");
+        }
+        if (!headers) {
+            if (const auto head = HttpResponseHead::parse(bytes)) {
+                headers = parseHeaders(*head);
+                status_ = headers->status;
+                bodyStart = head->bodyStart;
+            }
+        }
+        if (headers) {
+            const auto body = std::string_view(bytes).substr(bodyStart);
+            if (headers->length && body.size() >= *headers->length) {
+                return std::string(body.substr(0, *headers->length));
+            }
+            if (headers->chunked) {
+                if (auto decoded = decodeChunked(body)) {
+                    return decoded;
+                }
+            } else if (!headers->length && body.size() > MaxBodySize) {
+                throw std::runtime_error("HTTP response is too large.");
+            }
+            if (status == NetworkStreamImpl::Read::Closed) {
+                if (!headers->chunked && !headers->length) {
+                    return std::string(body);
+                }
+                throw std::runtime_error("Incomplete HTTP response.");
+            }
+        } else if (status == NetworkStreamImpl::Read::Closed) {
+            throw std::runtime_error("Missing HTTP response headers.");
+        }
+        if (received == 0 && !stream_->wait(pending_.deadline)) {
+            return {};
+        }
+    }
+    return {};
+}
+
+Response ServerHttpTransportImpl::failure(ServerErrorCode code,
+                                          const std::string& message) const {
+    if (PendingRequest::Clock::now() >= pending_.deadline) {
+        code = ServerErrorCode::Timeout;
+    }
+    return Response{code, code == ServerErrorCode::Timeout
+                              ? "The server request timed out."
+                              : message};
+}
+
+Response ServerHttpTransportImpl::perform() {
+    const auto endpoint = parseEndpoint();
+    if (!stream_->connect(endpoint.host, endpoint.port, endpoint.secure,
+                          pending_.deadline)) {
+        return failure(ServerErrorCode::ConnectionFailed,
+                       "Could not connect to the server.");
+    }
+    const auto& request = pending_.request;
+    std::string bytes = request.method + " /api/v1" + request.path +
+                        " HTTP/1.1\r\nHost: " + endpoint.authority +
+                        "\r\nConnection: close\r\nAccept: "
+                        "application/json\r\nAccept-Encoding: identity\r\n";
+    bytes += "Content-Length: 0\r\n\r\n";
+    if (!stream_->send(bytes, pending_.deadline)) {
+        return failure(ServerErrorCode::ConnectionFailed,
+                       "Could not send the server request.");
+    }
+    try {
+        const auto body = receive();
+        if (!body) {
+            return failure(ServerErrorCode::ConnectionFailed,
+                           "Could not receive the server response.");
+        }
+        Response response = decodeResponse(pending_, status_, *body);
+        if (stopped()) {
+            return failure(ServerErrorCode::Timeout,
+                           "The server request timed out.");
+        }
+        return response;
+    } catch (const std::exception&) {
+        return failure(ServerErrorCode::InvalidResponse,
+                       "The server returned an invalid response.");
+    }
+}
+#endif
+
+Response ServerHttpTransportImpl::decodeResponse(const PendingRequest& pending,
+                                                 int status,
+                                                 const std::string& body) {
+    Response response;
+    response.body = parseJSONText(body);
+    response.roundTripMs = std::chrono::duration<double, std::milli>(
+                               PendingRequest::Clock::now() - pending.started)
+                               .count();
+    const auto* object = response.body.getIf<RuntimeData::Map>();
+    if (object == nullptr) {
+        throw std::runtime_error("Expected a JSON response object.");
+    }
+    if (status != 200) {
+        const auto code = object->find("code");
+        const auto message = object->find("message");
+        if (code == object->end() || message == object->end() ||
+            code->second.getIf<std::string>() == nullptr ||
+            message->second.getIf<std::string>() == nullptr) {
+            throw std::runtime_error("Invalid server error response.");
+        }
+        response.code = errorCode(*code->second.getIf<std::string>());
+        response.message = *message->second.getIf<std::string>();
+    } else if (pending.request.health) {
+        const auto service = object->find("service");
+        const auto project = object->find("project");
+        if (service == object->end() || project == object->end() ||
+            service->second.getIf<std::string>() == nullptr ||
+            *service->second.getIf<std::string>() != "LudorkServer" ||
+            project->second.getIf<std::string>() == nullptr ||
+            !validIdentifier(*project->second.getIf<std::string>())) {
+            throw std::runtime_error("Unexpected health response.");
+        }
+    }
+    return response;
+}
+
+}  // namespace ludork::global::server_impl
+#endif

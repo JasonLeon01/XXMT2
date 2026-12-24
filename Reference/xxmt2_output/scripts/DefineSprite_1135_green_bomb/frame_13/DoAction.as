@@ -1,0 +1,10 @@
+dPoint = {x:-16,y:-16};
+_root.battle.monpic.localToGlobal(dPoint);
+mypoint = {x:0,y:0};
+this.localToGlobal(mypoint);
+frame = 15;
+aspd = 3;
+dx = (dPoint.x - mypoint.x) / frame;
+top = 0;
+totals = mypoint.y - (dPoint.y - top);
+u = (totals + 0.5 * aspd * frame * frame) / frame;

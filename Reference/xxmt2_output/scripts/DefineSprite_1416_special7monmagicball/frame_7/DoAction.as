@@ -1,0 +1,9 @@
+_parent.removeMonBall(this);
+if(!die)
+{
+   _parent.hitMe();
+}
+else
+{
+   _parent.addCoolDown();
+}

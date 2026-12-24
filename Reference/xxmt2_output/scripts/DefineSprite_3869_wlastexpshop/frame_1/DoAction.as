@@ -1,0 +1,13 @@
+welcome = "我老了，不能再参与战斗了。但我能引导你的经验值转化为你的实质力量！";
+lvupcost = 190;
+stupcost = 40;
+lvup = 3;
+lvupaddhp = 1000;
+lvupaddat = 12;
+lvupadddf = 12;
+stupat = 4;
+stupdf = 6;
+opt1 = "升" + lvup + "等级 (" + lvupcost + " exp)";
+opt2 = "攻击+" + stupat + " (" + stupcost + " exp)";
+opt3 = "防御+" + stupdf + " (" + stupcost + " exp)";
+stop();
