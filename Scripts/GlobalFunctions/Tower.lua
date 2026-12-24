@@ -68,25 +68,16 @@ end
 function Tower.Clear(status)
     state()[status] = false
 end
-function Tower.PayKey(key)
-    local player = scene().player
-    if not player:hasItem(key) then return 1 end
-    player:removeItem(key, 1)
-    return 0
-end
-function Tower.DoorReady(code)
-    if code=="s1" then return Tower.Flag(owner():getMapTag()) end
+-- d5 opens on contact only when both cells below the gate are clear.
+function Tower.GuardsCleared()
+    local current = scene()
     local cell = owner():getMapCell()
     for _, dx in ipairs({ -1, 1 }) do
-        for _, actor in ipairs(scene():getGameMap():getActorsAt(cell.x + dx, cell.y + 1)) do
-            if actor~=scene().player and not actor:isDestroyed() then return 1 end
+        for _, actor in ipairs(current:getGameMap():getActorsAt(cell.x + dx, cell.y + 1)) do
+            if actor ~= current.player and not actor:isDestroyed() then return 1 end
         end
     end
     return 0
-end
-function Tower.DoorSound()
-    local system = require("Source.System")
-    system.PlaySE(system.GetConfigValue("Audio", "gateSE"))
 end
 function Tower.EnterTile(x, y)
     local player = scene().player

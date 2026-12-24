@@ -8,8 +8,11 @@ function Tests.Run(scene, capture, touch, dismiss, mode)
         pause(.25)
         capture(name)
     end
-    if mode == "TestFeedback" or mode == "TestRegions" or mode == "TestSaves" or mode == "TestKeys" or mode == "bench"
-        or mode == "route" or mode == "systems" or mode == "play" then
+    if mode == "TestDoors" or mode == "TestFeedback"
+        or mode == "TestRegions" or mode == "TestSaves"
+        or mode == "TestKeys" or mode == "bench"
+        or mode == "route" or mode == "systems"
+        or mode == "play" then
         local suite = require("Source.XX2." .. mode)
         return suite.Run(scene, capture, touch, dismiss)
     end

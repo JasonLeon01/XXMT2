@@ -16,6 +16,10 @@
 ---@field private _mapClickMoveBlockedUntilLateTick boolean
 local Scene = {}
 
+---@param wall Engine.Actor
+---@return boolean
+function Scene:replaceDoorWall(wall) end
+
 --- Route modal interactions before processing map shortcuts.
 function Scene:onInput() end
 

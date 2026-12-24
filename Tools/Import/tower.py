@@ -8,7 +8,7 @@ root=P('Reference/xxmt2_output')
 def read(p):return json.loads(P(p).read_text())
 def write(p,d):
     p=P(p);p.parent.mkdir(exist_ok=True,parents=True)
-    if p.exists() and 'graph' in d:
+    if p.exists() and (d.get('type')=='blueprint' or 'graph' in d):
         old=read(p)
         if {k:v for k,v in old.items() if k!='compiledContent'}==d:return
     p.write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n')
@@ -129,6 +129,34 @@ def npc(c,f,x,y):
         once.extend(dialog(c,f,x,y))
         return [node('Flag',flag),dict(no=once,yes=[node('Shop','door')] if f==2 else dialog(c,f,x,y,True))]
     return dialog(c,f,x,y)
+def generate_doors():
+    # Ludork plays the active frames left to right and removes the actor at the end.
+    # Frame 7 of each Flash door is the empty frame that switches the tile to f3.
+    parents={'d1':'Y','d2':'B','d3':'R','d4':'General'}
+    for code in sorted(c for c in codes if c.startswith('d')):
+        path='Assets/Characters/XX2/'+code+'.png'
+        atlas([spr(code,i) for i in range(1,7)],6,path)
+        gate=next(u(body) for _,kind,body in frames(sprites[syms[code]]) if kind==15)
+        sound=f'Assets/Sounds/XX2/{gate}.mp3'
+        shutil.copyfile(root/f'sounds/{gate}.mp3',sound)
+        attrs=dict(texturePath='/Game/'+path,defaultRect=[[0,0,32,32]],
+                   openInterval=1/26,gateSE='/Game/'+sound)
+        door=dict(type='blueprint',attrs=attrs)
+        if code in parents:
+            door['parent']='Data.Blueprints.Doors.BP_Door_'+parents[code]
+            attrs['scriptMixin']=True
+        else:
+            assert code=='d5'
+            door['parent']='Source.MapActors.DoorBase.DoorBase'
+            graph=Graph()
+            graph.add(node('GuardsCleared'),0,0)
+            graph.nodes.append(dict(nodeFunction='openDoor',params=['self'],pos=[480,0]))
+            graph.links.append(link(0,1))
+            door['graph']=graph.graph()
+        write('Data/Blueprints/XX2/Doors/BP_'+code+'.json',door)
+    # Before the player uses the portable door, s1 is just a collidable wall.
+    bp('Doors/BP_s1','s1',[])
+
 def generate():
     patch('Data/Configs/System.json',gameSize=[570,460],titleBackgroundFile='/Game/Assets/System/XX2/Opening/7.png',startMap='M1.json',startPos=[5,10],title=loc('XX_TITLE','新新魔塔2'))
     patch('Data/Configs/Gameplay.json',enemyDamageHintLevel=2,enemyDefeatShatterEffectEnabled=False,maxSaveSlots=500,enableShopRecord=True,hideDisconnectedRegions=True)
@@ -141,7 +169,9 @@ def generate():
     write('Data/General/Player.json',p)
     atlas([spr(4140,k+i) for k in [1,12,23,34] for i in [0,2,0,7]],4,'Assets/Characters/XX2/hero.png')
     p=read('Data/Blueprints/Players/BP_Bravor.json');p['attrs']=dict(ID='Bravor',texturePath='/Game/Assets/Characters/XX2/hero.png',speed=160,direction=3);p.pop('compiledContent',None);write('Data/Blueprints/Players/BP_Bravor.json',p)
+    generate_doors()
     for c in codes:
+        if c.startswith('d'):continue
         dst='Assets/Characters/XX2/'+c+'.png'
         if c.startswith(('h','m')):
             nested=syms[c]-1
@@ -172,10 +202,6 @@ def generate():
             effects={'i1':[('Give','KEY_Y',1)],'i2':[('Give','KEY_B',1)],'i3':[('Give','KEY_R',1)],'i4':[('Add','ATK',2)],'i5':[('Add','DEF',2)],'i6':[('Add','maxcharge',-1)],'i7':[('Add','HP',150)],'i8':[('Add','HP',400)],'i9':[('Clear','weak')],'i10':[('Clear','poison')],'i11':[('Add','GOLD',200)],'i18':[('Add','LEVEL',1),('Add','HP',400),('Add','ATK',5),('Add','DEF',5)],'i24':[('Add','EXP',5)],'i35':[('Add','ATK',5),('Add','criatk',6),('SetFlag','book'),('Prize','n26')],'i41':[('Add','regen',2)]}
             label=re.search(r'showMsgBox\("([^"]+)"',script(c))[1]
             bp('Items/BP_'+c,c,[node(*a) for a in effects[c]]+[node('NotifyPickup',c,loc('XX_ITEM_'+c,label)),node('Remove')])
-        elif c.startswith('d') or c=='s1':
-            key={'d1':'KEY_Y','d2':'KEY_B','s1':'KEY_Y','d4':'','d5':''}[c]
-            start=([node('DoorReady',c)] if c in ['s1','d5'] else [])+([node('PayKey',key)] if key else [])
-            bp('Doors/BP_'+c,c,start+[node('DoorSound'),node('Remove')])
     write('Data/General/Enemy.json',monsters)
     fly=script('wfly')
     db['landings']={}

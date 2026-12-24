@@ -5,7 +5,7 @@ signatures={
 'Add':('field:string delta:int',),'Say':('speaker:string text:string face:string','wait'),
 'NotifyPickup':('itemID:string text:string',),'Ask':('text:string','wait'),'Prize':('key:string',),
 'Travel':('step:int',),'Clear':('status:string',),
-'DoorReady':('code:string','fork'),'PayKey':('key:string','fork'),'DoorSound':('',),
+'GuardsCleared':('','fork'),
 'EnterTile':('x:int y:int',),'Remove':('',),'Shop':('kind:string','wait'),
 'Field':('key:string','int'),'Store':('key:string value:int',),
 'Less':('a:int b:int','bool'),'Pick':('test:bool yes:int no:int','int'),

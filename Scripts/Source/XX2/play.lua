@@ -112,6 +112,12 @@ function Play.Run(scene, cap, _touch, dismiss)
             elseif t.mode then
                 dismiss(scene)
             end
+            if kind == "s1" or kind:sub(1, 1) == "d" then
+                local delta = assert(direction[steps:sub(-1)])
+                local cell = p:getMapCell()
+                local target = sf.Vector2i.new(cell.x + delta[1], cell.y + delta[2])
+                untilTrue(function () return scene:getGameMap():isPassable(p, target) end, issue(i, cmd))
+            end
             pause(0)
         end
     end

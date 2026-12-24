@@ -36,7 +36,20 @@ def verify():
             bp = read(actor['bp'].replace('.','/')+'.json')
             assert bp['attrs']['texturePath'].endswith('/'+kind+'.png')
             assert bp['compiledContent']['lua'] and bp['compiledContent']['meta']
-            assert not bp['attrs'].get('scriptMixin')
+            stock={'d1':'Y','d2':'B','d3':'R','d4':'General'}
+            if kind in stock:
+                assert bp['parent']=='Data.Blueprints.Doors.BP_Door_'+stock[kind]
+                assert bp['attrs']['scriptMixin'] and 'scriptPath' not in bp['attrs']
+                assert 'graph' not in bp
+            else:
+                assert not bp['attrs'].get('scriptMixin')
+            if kind=='d5':
+                assert bp['parent']=='Source.MapActors.DoorBase.DoorBase'
+                assert bp['graph']['nodeGraph']['onCollision']['nodes'][-1]['nodeFunction']=='openDoor'
+            if kind.startswith('d'):
+                assert bp['attrs']['defaultRect']==[[0,0,32,32]]
+                assert bp['attrs']['openInterval']==1/26
+                assert bp['attrs']['gateSE'].endswith('/109.mp3')
             if kind[0]=='m':
                 assert bp['parent']=='Source.MapActors.Enemy'
                 assert not bp['graph']['nodeGraph']['onCollision']['nodes']

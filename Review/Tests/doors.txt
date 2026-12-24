@@ -1,0 +1,34 @@
+INFO:Starting XXMT2
+INFO:Init preflight finished in 0.037s (shaders=false, animations=0)
+INFO:Init stage 1/1: INIT_DATA
+INFO:Loading map: M1.json
+INFO:Loaded map M1.json in 0.030s
+INFO:XX2 M1_6_7_d4 strip offsets 0,32,64,96,128,160, key cost 0
+INFO:Loading map: M2.json
+INFO:Loaded map M2.json in 0.106s
+INFO:XX2 M2_6_7_d2 strip offsets 0,32,64,96,128,160, key cost 1
+INFO:Saved game to ./BlueOpen.json
+INFO:Loaded game from ./BlueOpen.json
+INFO:Loading map: M2.json
+INFO:Loaded map M2.json in 0.083s
+INFO:Saved game to ./WallRevealed.json
+INFO:Loaded game from ./WallRevealed.json
+INFO:Loading map: M2.json
+INFO:Loaded map M2.json in 0.087s
+INFO:XX2 M2_2_10_s1_d1 strip offsets 0,32,64,96,128,160, key cost 1
+INFO:Saved game to ./WallOpened.json
+INFO:Loaded game from ./WallOpened.json
+INFO:Loading map: M2.json
+INFO:Loaded map M2.json in 0.092s
+INFO:Loading map: M3.json
+INFO:Loaded map M3.json in 0.115s
+INFO:XX2 M3_7_9_d5 strip offsets 0,32,64,96,128,160, key cost 0
+INFO:XX2 M3_5_6_d1 strip offsets 0,32,64,96,128,160, key cost 1
+INFO:Saved game to ./YellowOpen.json
+INFO:Loaded game from ./YellowOpen.json
+INFO:Loading map: M3.json
+INFO:Loaded map M3.json in 0.101s
+INFO:XX2 animated doors passed
+INFO:Game exited successfully.
+INFO:XX2 walk M10 HP=990 ATK=55 DEF=44 EXP=34 GOLD=95 kills=98
+INFO:XX2 natural main route complete with 219 inputs

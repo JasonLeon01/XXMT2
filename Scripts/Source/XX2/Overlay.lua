@@ -162,12 +162,10 @@ function Controller:open(mode, back)
         if v.door > 0 and x >= 0 and x < 11 and y >= 0 and y < 11 then
             for _, a in ipairs(self.model:getGameMap():getActorsAt(x, y)) do
                 local tag = a:getMapTag()
-                if tag and tag:match("_s1$") and not v[tag] then
+                if tag and tag:match("_s1$") and not a:isDestroyed() then
                     self:ask(loc("USE"), function (ok)
-                        if ok then
+                        if ok and self.model:replaceDoorWall(a) then
                             v.door = v.door - 1
-                            v[tag] = true
-                            self:reveal(a)
                             self.model._playerHUD:refresh()
                         end
                     end)
@@ -206,10 +204,6 @@ function Controller:open(mode, back)
             self:setText(mode .. "Desc" .. j, lines[j + 1] or "")
         end
     end
-end
-function Controller:reveal(actor)
-    if actor:getMap()~=self.model:getGameMap() then return end
-    actor:setTexture(Core.TextureManager.load("/Game/Assets/Characters/XX2/d1.png"), true)
 end
 function Controller:shop(actor, kind)
     local mota = require("GlobalFunctions.Mota")

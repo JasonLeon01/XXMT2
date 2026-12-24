@@ -1,5 +1,6 @@
 local Engine = require("Engine")
 local GlobalCore = require("GlobalCore")
+local Data = require("Global.Data")
 local PlayerChangeKind = require("Enums.PlayerChangeKind")
 local MotaEventKey = require("Enums.MotaEventKey")
 local MapSceneBase = require("Source.Scenes.MapSceneBase")
@@ -159,6 +160,23 @@ function Scene:onLateTick(deltaTime)
     return super(Scene, self).onLateTick(deltaTime)
 end
 
+-- Replacing the wall with a real door also gives saved maps and flight
+-- previews the same class, texture and opening behaviour as placed doors.
+function Scene:replaceDoorWall(wall)
+    local map = self:getGameMap()
+    if wall:isDestroyed() or wall:getMap() ~= map then return false end
+    local tag = wall:getMapTag()
+    local layer = assert(map:getActorLayer(wall))
+    local door = assert(Data.GenActorFromClassPath("Data.Blueprints.XX2.Doors.BP_d1"))
+    door:setMapTag(tag .. "_d1")
+    door:setMapPosition(sf.Vector2f.new(wall:getMapCell():unpack()))
+    self:recordDestroyedActor(wall)
+    wall:destroy()
+    map:spawnActor(door, layer)
+    self:recordAddedActor(door)
+    return true
+end
+
 function Scene:loadMap(mapPath, initialPosition)
     local mapFile = MapSceneBase.loadMap(self, mapPath, initialPosition)
     local region = self._maps:updateRegion()
@@ -167,7 +185,10 @@ function Scene:loadMap(mapPath, initialPosition)
     local points = require("Source.XX2.Catalog").landings[key] or {}
     for _, actor in ipairs(self:getGameMap():getAllActors()) do
         local tag = actor:getMapTag()
-        if tag and tag:match("_s1$") and self.inst:getVariable(tag) then self.tower:reveal(actor) end
+        -- The first pilot changed only the wall texture and stored a flag.
+        if tag and tag:match("_s1$") and self.inst:getVariable(tag) then
+            self:replaceDoorWall(actor)
+        end
     end
     for index, spot in ipairs(points) do
         local cell = sf.Vector2i.new(spot.up[1], spot.up[2])

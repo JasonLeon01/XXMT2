@@ -62,9 +62,6 @@ function Controller:renderMedal() end
 function Controller:open(mode, back) end
 
 ---@param actor Engine.Actor
-function Controller:reveal(actor) end
-
----@param actor Engine.Actor
 ---@param kind  string
 ---@return Engine.AsyncOperation
 function Controller:shop(actor, kind) end
