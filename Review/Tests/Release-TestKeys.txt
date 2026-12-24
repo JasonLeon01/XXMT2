@@ -1,0 +1,18 @@
+INFO:Starting XXMT2
+INFO:Init preflight finished in 0.037s (shaders=false, animations=0)
+INFO:Init stage 1/1: INIT_DATA
+INFO:Loading map: M1.json
+INFO:Loaded map M1.json in 0.028s
+INFO:Save screenshot capture: 1.26 ms
+INFO:Save window construction: 42.24 ms
+INFO:Save window first open: 7.56 ms until slot selection ready
+INFO:Save preview slot 8 ready in 16.64 ms (ready)
+INFO:Save screenshot capture: 1.06 ms
+INFO:Save window repeat open: 15.15 ms until slot selection ready
+INFO:Save preview slot 8 ready in 18.60 ms (ready)
+INFO:Save screenshot capture: 1.59 ms
+INFO:Loaded game from XXMT2_Review/Save/Save_10.json
+INFO:Loading map: M1.json
+INFO:Loaded map M1.json in 0.023s
+INFO:XX2 injected shortcuts passed
+INFO:Game exited successfully.

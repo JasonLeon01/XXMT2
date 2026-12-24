@@ -15,6 +15,7 @@
 ---@field _priceRef                              GlobalFunctions.Utils.NodeReference<integer | integer[]> | nil
 ---@field _fallbackPrice                         integer
 ---@field _priceIncrement                        integer
+---@field _xxShop?                               string                                                                             XXMT2 transaction kind derived from the locale key.
 ---@field _moneyName                             string
 ---@field _closed                                boolean
 ---@field ui                                     Internal.UI.WindowAttrShop

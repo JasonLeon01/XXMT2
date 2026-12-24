@@ -1,0 +1,33 @@
+INFO:Starting XXMT2
+INFO:Init preflight finished in 0.053s (shaders=false, animations=0)
+INFO:Init stage 1/1: INIT_DATA
+INFO:Loading map: M1.json
+INFO:Loaded map M1.json in 0.027s
+INFO:Language changed to zh_ZHIE
+INFO:Language changed to zh_CN
+INFO:Save screenshot capture: 1.26 ms
+INFO:Save screenshot capture: 1.32 ms
+INFO:Save window construction: 38.07 ms
+INFO:Save window first open: 7.37 ms until slot selection ready
+INFO:Save preview slot 499 ready in 18.10 ms (ready)
+INFO:Save screenshot capture: 0.81 ms
+INFO:Loaded game from XXMT2_Review/Save/Save_9.json
+INFO:Loading map: M1.json
+INFO:Loaded map M1.json in 0.022s
+INFO:XX2 quick save roundtrip OK
+INFO:Loading map: M2.json
+INFO:Loaded map M2.json in 0.118s
+INFO:Loading map: M3.json
+INFO:Loaded map M3.json in 0.128s
+INFO:Loading map: M5.json
+INFO:Loaded map M5.json in 0.129s
+INFO:Loading map: M6.json
+INFO:Loaded map M6.json in 0.117s
+INFO:Loading map: M8.json
+INFO:Loaded map M8.json in 0.123s
+INFO:XX2 shop rules OK
+INFO:Loading map: M9.json
+INFO:Loaded map M9.json in 0.129s
+INFO:XX2 m16 victory once, no payment on escape OK
+INFO:XX2 systems passed
+INFO:Game exited successfully.

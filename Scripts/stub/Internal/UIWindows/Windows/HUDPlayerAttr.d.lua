@@ -2,7 +2,7 @@
 ---@meta Source.Windows.HUDPlayerAttr
 
 ---
---- Shows the player's avatar, current map name, level, states, HP bar with value, and stat values.
+--- Shows the current floor, status, attributes, charge, keys and notifications.
 ---@class Source.Windows.PlayerAttrHUD: Engine.Canvas, Internal.UIBase.Ui.Window
 ---@field ui Internal.UI.PlayerAttrHUD
 local Window = {}
@@ -31,8 +31,11 @@ function Window:refresh() end
 ---@param inst Source.GameInstance.GameInstance
 function Window:setInstance(inst) end
 
---- Keep the HUD clear of the screen joystick where it overlaps the shortcut column.
----@param bounds sf.FloatRect | nil Joystick base in logical game coordinates.
+--- Update the shared message line for achievements and save confirmations.
+---@param label string
+function Window:setMedal(label) end
+
+---@param bounds sf.FloatRect | nil
 function Window:setVirtualJoystickBounds(bounds) end
 
 return Window

@@ -105,6 +105,10 @@ function Window:openInventory() end
 
 function Window:openSaveLoad() end
 
+--- Restore the active menu row when the selected overlay closes.
+---@param mode string
+function Window:openTower(mode) end
+
 function Window:refreshRows() end
 
 ---@brief Set a predicate that decides whether close restores player movement.

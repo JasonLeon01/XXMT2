@@ -1,0 +1,15 @@
+XXMT2 / smoke
+INFO:XX2 smoke OK
+XXMT2 / TestKeys
+INFO:XX2 injected shortcuts passed
+XXMT2 / systems
+INFO:XX2 systems passed
+XXMT2 / route
+INFO:All 10 maps and both stair chains OK
+XXMT2 / play
+INFO:XX2 natural main route complete with 219 inputs
+XXMT2 / TestSaves
+INFO:XX2 review saves with thumbnails verified
+XXMT2 / bench
+INFO:XX2 benchmark passed
+INFO:XX2 same-floor flight and save visibility passed

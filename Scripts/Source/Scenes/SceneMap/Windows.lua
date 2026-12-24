@@ -317,7 +317,7 @@ function Windows:init(scene)
             {
                 item = self._windowItem,
                 equip = self._windowEquip,
-                showTower=function (mode,back) self._scene.tower:open(mode,back) end,
+                showTower = function (mode, back) self._scene.tower:open(mode, back) end,
                 saveLoad = self._windowSaveLoad,
                 config = self._configWindow,
             },
@@ -491,9 +491,9 @@ local function updateQuickSave(windows, save)
         GameSystem.PlaySE(GameSystem.GetSaveSE())
         if not save.loadAfterCommit then
             windows._quickSave = nil
-            local locale=require("Source.Locale.Core")
-            windows._scene.tower.medalTime=1.8
-            windows._scene._playerHUD:setMedal((locale.GetContent("QUICK_SAVE"):gsub("{slot}",tostring(slot))))
+            local locale = require("Source.Locale.Core")
+            windows._scene.tower.medalTime = 1.8
+            windows._scene._playerHUD:setMedal((locale.GetContent("QUICK_SAVE"):gsub("{slot}", tostring(slot))))
             return
         end
     else
@@ -612,11 +612,17 @@ function Windows:onShopRecordConfirm(mapPath, tag)
             return
         end
         self:onShopRecordsClose()
-        Engine.Actor.BlueprintEvent(actor, Engine.Actor, "onCollision", { other = { self._scene:getPlayer() } }, function ()
-            if self._remoteShopActor == actor then
-                releaseRemoteShop(self)
+        Engine.Actor.BlueprintEvent(
+            actor,
+            Engine.Actor,
+            "onCollision",
+            { other = { self._scene:getPlayer() } },
+            function ()
+                if self._remoteShopActor == actor then
+                    releaseRemoteShop(self)
+                end
             end
-        end)
+        )
     end)
 end
 

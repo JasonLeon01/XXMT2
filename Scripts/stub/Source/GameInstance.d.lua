@@ -17,6 +17,28 @@
 ---@field shops              Source.GameInstance.ShopRecord[]                          Ordered visited shops.
 ---@field triggeredTutorials string[]                                                  Ordered tutorial keys.
 
+--- Runtime variables for the current run. Map tags also index one-time events.
+---@class Source.XX2.Progress: table<string, Source.GameInstance.RecordValue>
+---@field criatk       integer
+---@field cridef       integer
+---@field charge       integer
+---@field maxcharge    integer
+---@field ki           integer
+---@field door         integer
+---@field regen        integer
+---@field seedtimes    integer
+---@field addseed      integer
+---@field kills        integer
+---@field achievements table<string, boolean>
+---@field book?        boolean
+---@field equipped?    boolean
+---@field shield?      boolean
+---@field weak?        boolean
+---@field poison?      boolean
+---@field weakAtk?     integer
+---@field weakDef?     integer
+---@field blueSold?    boolean
+
 ---@class Source.GameInstance.GameInstance: Source.MapGameInstance
 ---@field EnableShopRecord    boolean                                                                                          Defaults to true. Disabling stops new records and the shop-list shortcut without clearing saved records.
 ---@field _cachedNewItem      table<string, boolean>
@@ -25,6 +47,10 @@
 ---@field _triggeredTutorials list<string>
 ---@field recordTelepoint     fun(self: Source.GameInstance.GameInstance, mapPath: string, position: sf.Vector2u, tag: string)
 local GameInstance = {}
+
+--- The active player shares this dictionary with map events.
+---@return Source.XX2.Progress
+function GameInstance:getVariables() end
 
 ---@param includeScreenshot? boolean
 ---@return Source.GameInstance.SaveData

@@ -111,8 +111,7 @@ function Controller:buildEntry(enemy, visual)
         .new()
         :calculate(abilitySystem, GameplayEventData.new(nil, self:getPlayer()))
     local battleData = battleResult.data
-    -- Both handbook views use this copy. Item interactions belong to combat only.
-    local special = copy(enemy.attributes.special)
+    local special = enemy.attributes.special
     local textureRect = assert(visual.rect or visual.textureRect):copy()
     local scale = visual.scale:copy()
     local nameSource = tostring(enemy.attributes.name or enemy.attributes.ID)

@@ -1,0 +1,78 @@
+---@meta Source.XX2.Battle
+
+---@class Source.XX2.StrikeEffect
+---@field sprite Engine.Image
+---@field config Source.XX2.Effect
+---@field first  integer
+---@field last   integer
+---@field frame  integer
+---@field time   number
+---@field left   boolean
+
+--- State for one fight. The enemy owns victory rewards and removal.
+---@class Source.XX2.Battle
+---@field new      fun(view: Source.XX2.Overlay, actor: Source.MapActors.Enemy): Source.XX2.Battle
+---@field fx       Source.XX2.StrikeEffect | nil
+---@field view     Source.XX2.Overlay
+---@field scene    Source.Scenes.SceneMap.SceneMap
+---@field p        Source.MapActors.Player.Player
+---@field v        Source.XX2.Progress
+---@field unit     Source.XX2.EnemyStats
+---@field id       string
+---@field actor    Source.MapActors.Enemy
+---@field hp       integer
+---@field atk      integer
+---@field def      integer
+---@field life     integer
+---@field turn     integer
+---@field total    integer
+---@field fatigue  integer
+---@field tired    integer
+---@field charge   integer
+---@field ki       integer
+---@field energy   integer
+---@field combo    integer
+---@field action   integer
+---@field cooldown number
+---@field state    string
+---@field c        Internal.UIBase.GeneratedControls.TowerOverlay
+local Battle = {}
+
+---@param view  Source.XX2.Overlay
+---@param actor Source.MapActors.Enemy
+function Battle:init(view, actor) end
+
+function Battle:refresh() end
+
+---@return integer
+function Battle:roll() end
+
+---@param amount integer
+function Battle:gain(amount) end
+
+---@param action integer
+function Battle:command(action) end
+
+function Battle:strike() end
+
+---@param name     string
+---@param left     boolean
+---@param critical boolean
+---@param damage   integer
+function Battle:animate(name, left, critical, damage) end
+
+---@param dt number
+function Battle:tick(dt) end
+
+---@param won boolean
+function Battle:finish(won) end
+
+function Battle:returnTitle() end
+
+---@param ok     boolean
+---@param cancel boolean
+---@param click  boolean
+---@param pos    sf.Vector2i
+function Battle:input(ok, cancel, click, pos) end
+
+return Battle

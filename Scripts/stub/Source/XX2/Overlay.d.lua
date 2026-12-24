@@ -1,0 +1,81 @@
+---@meta Source.XX2.Overlay
+
+--- Modal pages share the authored TowerOverlay view and return to the calling scene or menu.
+---@class Source.XX2.Overlay: Internal.UIBase.UiController
+---@field root      Engine.Canvas
+---@field model     Source.Scenes.SceneMap.SceneMap
+---@field ui        Internal.UI.TowerOverlay
+---@field c         Internal.UIBase.GeneratedControls.TowerOverlay
+---@field new       fun(model: Source.Scenes.SceneMap.SceneMap): Source.XX2.Overlay
+---@field mode      string | nil
+---@field back      (fun(result: boolean)) | (fun()) | nil
+---@field restore   boolean
+---@field delay     number | nil
+---@field op        Engine.AsyncOperation | nil
+---@field lines     string[]
+---@field line      integer
+---@field yes       boolean
+---@field medalTime number | nil
+---@field index     integer
+---@field fight     Source.XX2.Battle | nil
+---@field check     number | nil
+local Controller = {}
+
+function Controller:bind() end
+
+---@param mode string | nil
+function Controller:display(mode) end
+
+---@param mode  string
+---@param back? fun(result: boolean)) | (fun())
+function Controller:begin(mode, back) end
+
+---@param result? boolean
+function Controller:finish(result) end
+
+---@param name string
+---@param text string
+---@param face string
+---@return Engine.AsyncOperation
+function Controller:message(name, text, face) end
+
+function Controller:refreshMessage() end
+
+---@param text string
+function Controller:notice(text) end
+
+---@param text    string
+---@param action? fun(result: boolean)
+---@return Engine.AsyncOperation
+function Controller:ask(text, action) end
+
+function Controller:choiceLabels() end
+
+---@param key string
+function Controller:award(key) end
+
+function Controller:renderMedal() end
+
+---@param mode  string
+---@param back? fun()
+function Controller:open(mode, back) end
+
+---@param actor Engine.Actor
+function Controller:reveal(actor) end
+
+---@param actor Engine.Actor
+---@param kind  string
+---@return Engine.AsyncOperation
+function Controller:shop(actor, kind) end
+
+---@param actor      Source.MapActors.Enemy
+---@param onResolved fun(won: boolean)
+function Controller:battle(actor, onResolved) end
+
+---@return boolean
+function Controller:input() end
+
+---@param dt number
+function Controller:update(dt) end
+
+return Controller

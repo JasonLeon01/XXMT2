@@ -17,6 +17,7 @@ local SceneBase = GlobalCore.SceneBase
 
 ---@class Source.Scenes.SceneTitle: GlobalCore.SceneBase
 local Scene = {}
+local reviewStarted = false
 
 ---@param inst Source.GameInstance.GameInstance | nil
 ---@return Source.Scenes.SceneMap.SceneMap
@@ -31,20 +32,30 @@ end
 ---@diagnostic disable-next-line: unused
 function Scene:onEnter()
     Transition.requestTransition("/Game/Assets/Transitions/Flat.png")
-    if os.getenv("XX2_TEST") and not _G.XX2_STARTED then
-        _G.XX2_STARTED=true
+    if os.getenv("XX2_TEST") and not reviewStarted then
+        reviewStarted = true
         asyncio.create_required_task(function ()
-            asyncio.sleep(0.9)
+            asyncio.sleep(2.4)
             local function capture(key)
-                local img=GlobalCore.Graphics.getCanvas():getTexture():copyToImage()
-                img:saveToFile(os.getenv("XX2_OUT").."/"..key..".png")
+                local img = GlobalCore.Graphics.getCanvas():getTexture():copyToImage()
+                img:saveToFile(os.getenv("XX2_OUT") .. "/" .. key .. ".png")
             end
             capture("Title")
-            self:_startMapEntry(nil)
+            if os.getenv("XX2_TEST") == "TestKeys" then
+                local keys = require("Source.XX2.TestKeys")
+                keys.Send("Enter")
+                asyncio.sleep(2.2)
+                capture("Intro")
+                keys.Send("Space")
+            else
+                self:_startMapEntry(nil)
+            end
             asyncio.sleep(1.2)
             capture("Start")
-            local test=require("Source.XX2.Review")
-            test.Run(SceneManager.requireScene(),capture)
+            local test = require("Source.XX2.Review")
+            local current = SceneManager.requireScene()
+            ---@cast current Source.Scenes.SceneMap.SceneMap
+            test.Run(current, capture)
             GlobalSystem.exit()
         end)
     end
@@ -93,6 +104,11 @@ function Scene:onCreate()
     end
 end
 
+function Scene:onTick(dt)
+    self._ui:advance(dt)
+    return super(Scene, self).onTick(dt)
+end
+
 function Scene:onInput()
     self._ui:handleInput()
 end
@@ -117,7 +133,7 @@ end
 
 function Scene:openLoad()
     SourceSystem.PlaySE(SourceSystem.GetDecisionSE())
-    self._ui.active=false
+    self._ui.active = false
     self._windowSaveLoad:get():open()
 end
 
@@ -126,7 +142,7 @@ function Scene:_onSaveLoadClose(reason)
     if reason == SaveLoadCloseReason.LOADED then
         return
     end
-    self._ui.active=true
+    self._ui.active = true
     self._ui:refresh()
 end
 
@@ -157,7 +173,7 @@ function Scene:_startMapEntry(inst)
         return
     end
     self._mapEntryCue = cue
-    self._ui.active=false
+    self._ui.active = false
     ---@async
     local function prepareEntry()
         asyncio.sleep(0.0)
@@ -188,12 +204,12 @@ function Scene:toggleConfig()
         window:close()
     else
         self._configWindow:get():open()
-        self._ui.active=false
+        self._ui.active = false
     end
 end
 
 function Scene:_onConfigClose()
-    self._ui.active=true
+    self._ui.active = true
     self._ui:refresh()
 end
 

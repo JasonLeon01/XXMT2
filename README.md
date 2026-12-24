@@ -1,0 +1,53 @@
+# 新新魔塔2 · 主塔 1～10 层
+
+本地单机试玩工程采用 Ludork MOTA C++ Source 模板。用编辑器打开 `Main.proj`，或在本机直接打开 [macOS 客户端](dist/XXMT2-0.1.0.app)。[试玩说明与验证记录](Review/README.md) 包含存档位置、路线和蓝图性能测试。
+
+## 操作
+
+| 功能 | 键鼠 | 手柄 |
+| --- | --- | --- |
+| 移动与选择 | 方向键、点击地图 | 十字键或左摇杆 |
+| 确认、继续对白 | Enter、空格、点击 | A |
+| 菜单、返回 | Esc、右键、点击头像 | 菜单键、B |
+| 存档、读档 | `[`、`]` | 从菜单进入 |
+| 快速存档、快速读档 | `{`、`}`（Shift 加方括号） | — |
+| 查看指令、切换音乐 | L 或点击 Press L、S | — |
+| 查看成就、剑技、防御术 | P、W、H | 从菜单进入 |
+| 心镜、传送器、随意门、快捷商店 | D、F、T、V | X、Y、RB、LB |
+| 会心、剑技、深呼吸、撤退 | C、Z、V、Q | X、Y、RB、B |
+
+先选中手册中的怪物再确认，即可查看详情。黄金色羽根需要在第 5 层修复。使用随意门时先朝向可改造的墙，确认后再消耗黄钥匙开门。G 对应的体力转换器与 X 对应的防御术需满足二代解锁条件。标题的「白银之间」保留入口，本期未开放。
+
+## 工程组织
+
+- `Reference/xxmt2` 与 `Reference/xxmt2_output` 保存用户提供的 SWF 和解包资料。运行时不依赖 Flash，打包时不带参考目录。
+- `Data/Maps/M1.json` 至 `M10.json` 是实际楼层。第 6～9 层各一张图，Ludork 用 `hideDisconnectedRegions` 按地形分隔显示。传送器按已访区域列落点。
+- `Data/General/Enemy.json` 管理属性、经验、金币和攻击表现。普通敌人继承 `Source.MapActors.Enemy`，胜利后统一结算。独有事件可使用 `onDefeat`。
+- `Data/Blueprints/XX2` 管理入口、对白、物品、门和商店事件。两份 `Data/CommonFunctions/XX2*.json` 计算预估与单次交锋。窗口控制、输入和动画计时在项目 Lua 侧，二代新增内容未使用 Script Mixin。
+- `Data/UI` 保存界面。`Data/Locale/Locale.xlsx` 管理运行时文案。默认简体中文，设置内的「臸娥语」模拟 XXMT1 的特定动态文本错码。原图上的繁体字保留。
+- 原始模板来自 Ludork `a2ff3d7b`，并同步了 `8a4ed084` 的区域显示与传送预览修复。参考目录和用户编辑器设置应保留。
+
+## 构建与复测
+
+在本机已初始化的 Ludork 开发环境中，从本项目根目录运行以下命令。生成的蓝图 Lua 与元数据由完整 Export 管理。
+
+```sh
+export LUDORK="$HOME/Development/Ludork"
+project="$PWD"
+tools="$LUDORK/.tools/Toolchain"
+"$tools/ludork-build" native-build "$project" Debug --tools-directory "$LUDORK/.tools"
+(cd "$LUDORK" && dotnet run --project Ludork.csproj -- --export-project "$project")
+"$tools/ludork-pack" content validate-exports "$project"
+"$tools/ludork-assets" ui-assets validate "$project"
+./bin/Debug/Main
+```
+
+```sh
+python3 Tools/Tests/maps.py
+Tools/Tests/run.sh
+Tools/package-macos.sh
+```
+
+实机测试用 `XXMT2_Review` 独立存档目录，默认把记录写入 `Intermediate/XXMT2Tests`。可单独运行 `Tools/Tests/run.sh bench` 或 `Tools/Tests/run.sh play TestSaves`。打包脚本创建临时副本，剔除测试入口、手写 Lua 对照和测试路径，使用本机临时签名。
+
+`Tools/Import` 中的 Python 脚本用于从参考资料重新生成初始编辑资源，依赖 Pillow、openpyxl 和 opencc-python-reimplemented。它们会重建同名地图、蓝图、界面和语言表，日常构建无需运行。新增标题图片字用 `swift Tools/Import/TitleInk.swift` 从随附的马善政字体子集生成，许可见 `Assets/Fonts/MaShanZheng-OFL.txt`。

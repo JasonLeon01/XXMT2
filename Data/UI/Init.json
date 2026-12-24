@@ -1,8 +1,8 @@
 {
   "type": "uiAsset",
   "designSize": {
-    "width": 640,
-    "height": 480
+    "width": 570,
+    "height": 460
   },
   "palette": {
     "exposed": true,
@@ -13,12 +13,31 @@
     {
       "name": "FadeIn",
       "target": "Splash",
-      "duration": 0.30,
-      "pivot": [0.5, 0.5],
+      "duration": 0.3,
+      "pivot": [
+        0.5,
+        0.5
+      ],
       "tracks": {
         "colour": [
-          { "time": 0.0, "value": [255, 255, 255, 0] },
-          { "time": 0.30, "value": [255, 255, 255, 255] }
+          {
+            "time": 0.0,
+            "value": [
+              255,
+              255,
+              255,
+              0
+            ]
+          },
+          {
+            "time": 0.3,
+            "value": [
+              255,
+              255,
+              255,
+              255
+            ]
+          }
         ]
       }
     },
@@ -26,11 +45,30 @@
       "name": "FadeOut",
       "target": "Splash",
       "duration": 0.25,
-      "pivot": [0.5, 0.5],
+      "pivot": [
+        0.5,
+        0.5
+      ],
       "tracks": {
         "colour": [
-          { "time": 0.0, "value": [255, 255, 255, 255] },
-          { "time": 0.25, "value": [255, 255, 255, 0] }
+          {
+            "time": 0.0,
+            "value": [
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "time": 0.25,
+            "value": [
+              255,
+              255,
+              255,
+              0
+            ]
+          }
         ]
       }
     }
@@ -40,8 +78,8 @@
     "controlId": "Engine.Canvas",
     "properties": {
       "size": [
-        640,
-        480
+        570,
+        460
       ]
     },
     "editor": {},
@@ -50,7 +88,7 @@
         "name": "Background",
         "controlId": "Engine.Image",
         "properties": {
-          "texture": "/Game/Assets/System/GrassBackground.png"
+          "texture": "/Game/Assets/System/XX2/Opening/7.png"
         },
         "slot": {
           "anchors": {
@@ -84,39 +122,39 @@
         "controlId": "Engine.ProgressBar",
         "properties": {
           "size": [
-            384.0,
-            12.0
+            359,
+            32
           ],
           "progress": 0.5,
           "backgroundColor": [
-            255,
-            255,
-            255,
+            39,
+            39,
+            39,
             255
           ],
           "fillColor": [
-            0,
             255,
-            34,
+            255,
+            255,
             255
           ]
         },
         "slot": {
           "anchors": {
             "min": [
-              0.2,
-              0.8
+              0,
+              0
             ],
             "max": [
-              0.8,
-              0.8
+              0,
+              0
             ]
           },
           "offsets": {
-            "left": 0.0,
-            "top": 0.0,
-            "right": 0.0,
-            "bottom": 12.0
+            "left": 109,
+            "top": 364,
+            "right": 359,
+            "bottom": 32
           },
           "alignment": [
             0.0,
@@ -183,11 +221,34 @@
       {
         "name": "Splash",
         "controlId": "Engine.Canvas",
-        "properties": { "size": [640, 480], "visible": false },
+        "properties": {
+          "size": [
+            640,
+            480
+          ],
+          "visible": false
+        },
         "slot": {
-          "anchors": { "min": [0, 0], "max": [1, 1] },
-          "offsets": { "left": 0, "top": 0, "right": 0, "bottom": 0 },
-          "alignment": [0, 0],
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              1,
+              1
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "alignment": [
+            0,
+            0
+          ],
           "autoSize": false,
           "zOrder": 3
         },
@@ -196,11 +257,35 @@
           {
             "name": "SplashBackground",
             "controlId": "Engine.SolidRect",
-            "properties": { "fillColor": [24, 27, 34, 255] },
+            "properties": {
+              "fillColor": [
+                24,
+                27,
+                34,
+                255
+              ]
+            },
             "slot": {
-              "anchors": { "min": [0, 0], "max": [1, 1] },
-              "offsets": { "left": 0, "top": 0, "right": 0, "bottom": 0 },
-              "alignment": [0, 0],
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  1,
+                  1
+                ]
+              },
+              "offsets": {
+                "left": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                0,
+                0
+              ],
               "autoSize": false,
               "zOrder": 0
             },
@@ -210,11 +295,30 @@
           {
             "name": "SplashImage",
             "controlId": "Engine.Image",
-            "properties": { "texture": "/Game/Assets/System/LudorkSplash.png" },
+            "properties": {
+              "texture": "/Game/Assets/System/LudorkSplash.png"
+            },
             "slot": {
-              "anchors": { "min": [0.5, 0.5], "max": [0.5, 0.5] },
-              "offsets": { "left": 0, "top": 0, "right": 640, "bottom": 480 },
-              "alignment": [0.5, 0.5],
+              "anchors": {
+                "min": [
+                  0.5,
+                  0.5
+                ],
+                "max": [
+                  0.5,
+                  0.5
+                ]
+              },
+              "offsets": {
+                "left": 0,
+                "top": 0,
+                "right": 640,
+                "bottom": 480
+              },
+              "alignment": [
+                0.5,
+                0.5
+              ],
               "autoSize": false,
               "zOrder": 1
             },

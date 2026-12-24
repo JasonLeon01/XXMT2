@@ -5,7 +5,9 @@ local GameInstanceShops = require("Source.Utils.GameInstance.Shops")
 local MapPath = require("Global.Utils.MapPath")
 
 ---@class (partial) Source.GameInstance.GameInstance
-local GameInstance = { EnableShopRecord = true }
+local GameInstance = {
+    EnableShopRecord = true,
+}
 
 function GameInstance:init(skipDefaultPlayer)
     MapGameInstance.init(self, skipDefaultPlayer)
@@ -14,15 +16,15 @@ function GameInstance:init(skipDefaultPlayer)
     self._shops = {}
     self._triggeredTutorials = list()
     if not skipDefaultPlayer then
-        local v=self:getVariables()
-        v.criatk,v.cridef,v.charge,v.maxcharge,v.ki,v.door,v.regen=10,40,0,40,0,0,5
-        v.seedtimes,v.addseed,v.kills=0,math.random(0,999),0
-        v.achievements={}
-        local player=self:getPlayer()
-        player.xx=v
-        player:addItem("KEY_Y",5)
-        player:addItem("KEY_B",1)
-        player:addItem("EnemyBook",1)
+        local v = self:getVariables()
+        v.criatk, v.cridef, v.charge, v.maxcharge, v.ki, v.door, v.regen = 10, 40, 0, 40, 0, 0, 5
+        v.seedtimes, v.addseed, v.kills = 0, math.random(0, 999), 0
+        v.achievements = {}
+        local player = self:getPlayer()
+        player.xx = v
+        player:addItem("KEY_Y", 5)
+        player:addItem("KEY_B", 1)
+        player:addItem("EnemyBook", 1)
     end
 end
 
@@ -63,7 +65,10 @@ local function serialiseTelepoints(telepoints)
     for mapPath, points in pairs(telepoints) do
         local serialisedPoints = {}
         for _, point in ipairs(points) do
-            serialisedPoints[#serialisedPoints + 1] = { position = { point.position.x, point.position.y }, tag = point.tag }
+            serialisedPoints[#serialisedPoints + 1] = {
+                position = { point.position.x, point.position.y },
+                tag = point.tag,
+            }
         end
         if bool(serialisedPoints) then
             result[mapPath] = serialisedPoints
@@ -129,7 +134,7 @@ end
 
 function GameInstance:restoreFromData(data)
     MapGameInstance.restoreFromData(self, data)
-    self:getPlayer().xx=self:getVariables()
+    self:getPlayer().xx = self:getVariables()
     self._cachedNewItem = normaliseObtainedItems(data.obtainedItems)
     self._cachedTelepoints = normaliseTelepoints(data.telepoints)
     self._shops = GameInstanceShops.Decode(data.shops)

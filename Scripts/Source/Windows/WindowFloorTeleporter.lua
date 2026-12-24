@@ -299,19 +299,24 @@ function Controller:getVisitedRegionEntries()
 end
 
 function Controller:getTelepointsForMap(mapKey)
-    local inst=self:getGameInstance()
-    local visited=inst:getTelepointsForMap(mapKey)
-    local catalog=require("Source.XX2.Catalog")
-    local current=MapPath.WithoutExtension(inst:getCurrentMapPath())
-    local target=MapPath.WithoutExtension(mapKey)
-    local spots=catalog.landings[target]
+    local inst = self:getGameInstance()
+    local visited = inst:getTelepointsForMap(mapKey)
+    local catalog = require("Source.XX2.Catalog")
+    local current = MapPath.WithoutExtension(assert(inst:getCurrentMapPath()))
+    local target = MapPath.WithoutExtension(mapKey)
+    local spots = catalog.landings[target]
     if spots==nil then return {} end
-    local points={}
-    for index,pair in ipairs(spots) do
-        for _,known in ipairs(visited) do
-            if known.position.x==pair.up[1] and known.position.y==pair.up[2] then
-                local land=catalog.floors[target]>=catalog.floors[current] and pair.up or pair.down
-                points[#points+1]={position=sf.Vector2u.new(land[1],land[2]),tag=#spots>1 and "{XX_BRANCH"..index.."}" or ""}
+    local points = {}
+    for index, pair in ipairs(spots) do
+        for _, known in ipairs(visited) do
+            if known.position.x == pair.up[1] and known.position.y == pair.up[2] then
+                local land = catalog.floors[target] >= catalog.floors[current] and pair.up or pair.down
+                points[#points + 1] = {
+                    position = sf.Vector2u.new(land[1], land[2]),
+                    tag = #spots > 1
+                        and "{XX_BRANCH" .. index
+                            .. "}" or "",
+                }
             end
         end
     end

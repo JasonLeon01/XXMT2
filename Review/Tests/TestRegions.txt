@@ -1,0 +1,22 @@
+INFO:Starting XXMT2
+INFO:Init preflight finished in 0.040s (shaders=false, animations=0)
+INFO:Init stage 1/1: INIT_DATA
+INFO:Loading map: M1.json
+INFO:Loaded map M1.json in 0.028s
+INFO:Loaded game from ./AllVisited.json
+INFO:Loading map: M10.json
+INFO:Loaded map M10.json in 0.139s
+INFO:Loading map: M8.json
+INFO:Loaded map M8.json in 0.125s
+INFO:Save screenshot capture: 0.92 ms
+INFO:Saved game to XXMT2_Review/Save/Save_498.json
+INFO:Loaded game from XXMT2_Review/Save/Save_498.json
+INFO:Loading map: M8.json
+INFO:Loaded map M8.json in 0.109s
+INFO:Save screenshot capture: 0.78 ms
+INFO:Saved game to XXMT2_Review/Save/Save_499.json
+INFO:Loaded game from XXMT2_Review/Save/Save_499.json
+INFO:Loading map: M8.json
+INFO:Loaded map M8.json in 0.106s
+INFO:XX2 same-floor flight and save visibility passed
+INFO:Game exited successfully.

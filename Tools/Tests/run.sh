@@ -1,0 +1,27 @@
+#!/bin/sh
+# Always use a separate application profile for automated runs.
+set -eu
+cd "$(dirname "$0")/../.."
+OUT="${XX2_OUT:-$PWD/Intermediate/XXMT2Tests}"
+mkdir -p "$OUT"
+export XX2_OUT="$OUT"
+if [ "$#" -eq 0 ]; then
+    set -- smoke TestKeys story systems route TestRegions play TestSaves bench
+fi
+for mode in "$@"; do
+    case "$mode" in
+        smoke) check='XX2 smoke OK' ;;
+        TestKeys) check='XX2 injected shortcuts passed' ;;
+        story) check='XX2 play through M2 OK' ;;
+        systems) check='XX2 systems passed' ;;
+        TestRegions) check='XX2 same-floor flight and save visibility passed' ;;
+        route) check='All 10 maps and both stair chains OK' ;;
+        play) check='XX2 natural main route complete' ;;
+        TestSaves) check='XX2 review saves with thumbnails verified' ;;
+        bench) check='XX2 benchmark passed' ;;
+        *) echo "Unknown test: $mode" >&2; exit 2 ;;
+    esac
+    echo "XXMT2 / $mode"
+    XX2_TEST="$mode" ./bin/Debug/Main > "$OUT/$mode.log" 2>&1 || { tail -35 "$OUT/$mode.log"; exit 1; }
+    grep -F "$check" "$OUT/$mode.log" || { tail -35 "$OUT/$mode.log"; exit 1; }
+done

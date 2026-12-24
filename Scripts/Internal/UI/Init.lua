@@ -5,7 +5,7 @@ local UiView = require("Internal.UIBase.UiView")
 local View = {}
 
 View.assetKey = "Init"
-View.designSize = sf.Vector2f.new(640, 480)
+View.designSize = sf.Vector2f.new(570, 460)
 
 function View:init(instance)
     UiView.init(self, instance)

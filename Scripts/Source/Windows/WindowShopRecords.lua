@@ -6,7 +6,6 @@ local LocaleCore = require("Source.Locale.Core")
 local MapDisplayName = require("Source.Utils.MapDisplayName")
 local SelectableTextRowController = require("Source.Windows.Shared.SelectableTextRow.Controller")
 
-
 ---@class Source.Windows.WindowShopRecords.Controller
 local Controller = {}
 
@@ -15,7 +14,7 @@ Controller.windowOptions = {
     hidden = true,
     returnButton = true,
     list = "ShopList",
-    scroll = "ShopScrollBox"
+    scroll = "ShopScrollBox",
 }
 
 function Controller:init(onConfirm, onClose)
@@ -42,7 +41,7 @@ function Controller:open(shops, currentMapPath)
     for _, shop in ipairs(self._shops) do
         self._rows:add({
             text = self:formatShopName(shop),
-            onConfirm = self:bindCallback(Controller.confirmShop)
+            onConfirm = self:bindCallback(Controller.confirmShop),
         })
     end
     self._rows:layout()
@@ -63,10 +62,10 @@ function Controller:onTick(deltaTime)
 end
 
 function Controller:formatShopName(shop)
-    local names={ M2_2_7_h2="XX_DOOR",M3_7_8_h6="XX_GOLD",M6_8_7_h8="XX_BLUE",M8_4_6_h5="XX_XP" }
-    local label=names[shop[2]]
-    return MapDisplayName.GetCached(shop[1], self._currentMapPath) .. " " ..
-        (label and LocaleCore.GetContent(label) or LocaleCore.ApplyStringLocaleFormat(shop[2]))
+    local names = { M2_2_7_h2 = "XX_DOOR", M3_7_8_h6 = "XX_GOLD", M6_8_7_h8 = "XX_BLUE", M8_4_6_h5 = "XX_XP" }
+    local label = names[shop[2]]
+    return MapDisplayName.GetCached(shop[1], self._currentMapPath) .. " "
+        .. (label and LocaleCore.GetContent(label) or LocaleCore.ApplyStringLocaleFormat(shop[2]))
 end
 
 function Controller:refreshLocale()

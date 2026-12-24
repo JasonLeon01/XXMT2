@@ -1,0 +1,11 @@
+M1: 121 cells, 7 actors, 1 terrain component(s)
+M2: 121 cells, 31 actors, 2 terrain component(s)
+M3: 121 cells, 37 actors, 1 terrain component(s)
+M4: 121 cells, 35 actors, 1 terrain component(s)
+M5: 121 cells, 37 actors, 1 terrain component(s)
+M6: 121 cells, 34 actors, 2 terrain component(s)
+M7: 121 cells, 34 actors, 2 terrain component(s)
+M8: 121 cells, 36 actors, 2 terrain component(s)
+M9: 121 cells, 37 actors, 2 terrain component(s)
+M10: 121 cells, 34 actors, 1 terrain component(s)
+10 maps / 1210 cells / 19 enemy records verified against the SWF export.

@@ -2,6 +2,9 @@
 
 ---@class Source.Scenes.SceneMap.SceneMap: Source.Gameplay.GameplayScene
 ---@field new                                       fun(): Source.Scenes.SceneMap.SceneMap
+---@field tower                                     Source.XX2.Overlay
+---@field xxDestination?                            { map: string, x: integer, y: integer }
+---@field _region?                                  string
 ---@field private _gameOverRequest                  { player: Source.MapActors.Player.Player, gameMap: GameMap } | nil
 ---@field private _gameClear                        { operation: Engine.AsyncOperation, task: AsyncioTask } | nil
 ---@field protected _maps                           Source.Mota.MapSession
@@ -12,6 +15,9 @@
 ---@field private _regionTitleUI                    Source.Scenes.SceneMap.RegionTitle.Controller
 ---@field private _mapClickMoveBlockedUntilLateTick boolean
 local Scene = {}
+
+--- Route modal interactions before processing map shortcuts.
+function Scene:onInput() end
 
 ---@return Engine.AsyncOperation
 function Scene:openPlayerName() end

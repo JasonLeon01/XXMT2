@@ -13,7 +13,7 @@ local _ABILITY_ORDER = { "LEVEL", "ATK", "DEF", "MAXHP", "HP", "EXP", "GOLD" }
 
 ---@class Source.Windows.WindowAttrShop.Controller
 local Controller = {
-    _DEFAULT_AVATAR_FRAME_INTERVAL = 0.2
+    _DEFAULT_AVATAR_FRAME_INTERVAL = 0.2,
 }
 
 Controller.windowOptions = {
@@ -21,7 +21,7 @@ Controller.windowOptions = {
     hidden = true,
     returnButton = true,
     list = "AbilityList",
-    scroll = "AbilityScrollBox"
+    scroll = "AbilityScrollBox",
 }
 
 function Controller:refresh()
@@ -66,7 +66,7 @@ end
 function Controller:_addRow(textValue, available)
     local row = self._rows:add({
         text = textValue,
-        available = available
+        available = available,
     })
     local cell = row.ui.root
     cell:addConfirmCallback(self:bindCallback(Controller.confirmItem))
@@ -122,7 +122,7 @@ function Controller:refreshPriceText()
         self._priceTextValue = ""
     else
         self._priceTextValue = Engine.ApplyStringMappingFormat(LOC("SHOP_ATTR_PRICE"), {
-            gold = math.trunc(tonumber(priceValue) or 0)
+            gold = math.trunc(tonumber(priceValue) or 0),
         })
     end
     self:setText("Price", self._priceTextValue)
@@ -170,7 +170,10 @@ function Controller:confirmItem()
         return
     end
     GameSystem.PlaySE(GameSystem.GetConfigValue("Audio", "shopSE"))
-    if self._xxShop=="BLUE" then self:close(true) return end
+    if self._xxShop == "BLUE" then
+        self:close(true)
+        return
+    end
     self:refreshPriceText()
     self:refreshItems()
 end
@@ -230,7 +233,11 @@ end
 
 function Controller:formatPurchaseText(abilityKey, delta, price, moneyDisplayName)
     if self._xxShop=="DOOR" then return LOC("XX_DOOR_OFFER") end
-    if self._xxShop=="XP" and abilityKey=="LEVEL" then return "70 EXP  "..LOC("XX_LEVEL_OFFER") end
+    if self._xxShop == "XP" and abilityKey == "LEVEL" then
+        return tostring(price) .. " "
+            .. LOC("EXP") .. "  "
+            .. LOC("XX_LEVEL_OFFER")
+    end
     local priceValue = self:getSharedPrice()
     if priceValue ~= nil then
         return tostring(delta) .. " " .. self:getAttributeDisplayName(abilityKey)
@@ -348,7 +355,7 @@ function Controller:getOffers()
             delta = self._abilities[key],
             price = price,
             available = self._player.attributes[self._moneyName] ~= nil and self._player.attributes[key] ~= nil
-                and self._player.attributes[self._moneyName] >= price
+                and self._player.attributes[self._moneyName] >= price,
         }
     end
     return result
@@ -366,22 +373,24 @@ function Controller:purchaseAttribute(key)
     end
     local abilitySystem = self._player:getAbilitySystemComponent()
     local changedAttributes = { [self._moneyName] = self._player:getAttr(self._moneyName, true) - price }
-    local v=self._player.xx
-    if self._xxShop=="DOOR" then
-        v.door=v.door+1
-        if v.door>15 then
-            local core=require("GlobalCore")
-            core.SceneManager.requireScene().tower:award("n20")
+    local v = self._player.xx
+    if self._xxShop == "DOOR" then
+        v.door = v.door + 1
+        if v.door > 15 then
+            local core = require("GlobalCore")
+            local scene = core.SceneManager.requireScene()
+            ---@cast scene Source.Scenes.SceneMap.SceneMap
+            scene.tower:award("n20")
         end
-    elseif self._xxShop=="BLUE" and v.blueSold then
+    elseif self._xxShop == "BLUE" and v.blueSold then
         return false
     else
         changedAttributes[key] = (changedAttributes[key] or self._player:getAttr(key, true)) + self._abilities[key]
         if self._xxShop=="BLUE" then v.blueSold=true end
-        if self._xxShop=="XP" and key=="LEVEL" then
-            changedAttributes.ATK=self._player:getAttr("ATK",true)+3
-            changedAttributes.DEF=self._player:getAttr("DEF",true)+3
-            changedAttributes.HP=self._player:getAttr("HP",true)+250
+        if self._xxShop == "XP" and key == "LEVEL" then
+            changedAttributes.ATK = self._player:getAttr("ATK", true) + 3
+            changedAttributes.DEF = self._player:getAttr("DEF", true) + 3
+            changedAttributes.HP = self._player:getAttr("HP", true) + 250
         end
     end
     abilitySystem:setNumericAttributeBases(changedAttributes)

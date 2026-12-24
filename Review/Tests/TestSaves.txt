@@ -1,0 +1,32 @@
+INFO:Starting XXMT2
+INFO:Init preflight finished in 0.052s (shaders=false, animations=0)
+INFO:Init stage 1/1: INIT_DATA
+INFO:Loading map: M1.json
+INFO:Loaded map M1.json in 0.027s
+INFO:Loaded game from ./WalkM5.json
+INFO:Loading map: M5.json
+INFO:Loaded map M5.json in 0.113s
+INFO:Save screenshot capture: 1.18 ms
+INFO:Saved game to XXMT2_Review/Save/Save_495.json
+INFO:Loaded game from XXMT2_Review/Save/Save_495.json
+INFO:Loaded game from ./WalkM7.json
+INFO:Loading map: M7.json
+INFO:Loaded map M7.json in 0.109s
+INFO:Save screenshot capture: 0.96 ms
+INFO:Saved game to XXMT2_Review/Save/Save_497.json
+INFO:Loaded game from XXMT2_Review/Save/Save_497.json
+INFO:Loaded game from ./WalkM10.json
+INFO:Loading map: M10.json
+INFO:Loaded map M10.json in 0.127s
+INFO:Save screenshot capture: 1.02 ms
+INFO:Saved game to XXMT2_Review/Save/Save_500.json
+INFO:Loaded game from XXMT2_Review/Save/Save_500.json
+INFO:Save screenshot capture: 1.72 ms
+INFO:Save window construction: 31.29 ms
+INFO:Save window first open: 6.82 ms until slot selection ready
+INFO:Save preview slot 499 ready in 17.75 ms (ready)
+INFO:Loaded game from XXMT2_Review/Save/Save_497.json
+INFO:Loading map: M7.json
+INFO:Loaded map M7.json in 0.099s
+INFO:XX2 review saves with thumbnails verified
+INFO:Game exited successfully.

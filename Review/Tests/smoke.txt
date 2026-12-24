@@ -1,0 +1,9 @@
+INFO:Starting XXMT2
+INFO:Init preflight finished in 0.058s (shaders=false, animations=0)
+INFO:Init stage 1/1: INIT_DATA
+INFO:Loading map: M1.json
+INFO:Loaded map M1.json in 0.028s
+INFO:Elder: 8 + 1
+INFO:Save screenshot capture: 1.29 ms
+INFO:XX2 smoke OK
+INFO:Game exited successfully.

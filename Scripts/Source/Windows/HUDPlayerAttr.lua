@@ -1,45 +1,57 @@
-local Engine=require("Engine")
-local Ui=require("Internal.UIBase.Ui")
-local View=require("Internal.UI.PlayerAttrHUD")
-local Locale=require("Source.Locale.Core")
-local EventKey=require("Enums.EventKey")
-local MotaEventKey=require("Enums.MotaEventKey")
-local MapDisplayName=require("Source.Utils.MapDisplayName")
+local Engine = require("Engine")
+local Ui = require("Internal.UIBase.Ui")
+local View = require("Internal.UI.PlayerAttrHUD")
+local Locale = require("Source.Locale.Core")
+local EventKey = require("Enums.EventKey")
+local MotaEventKey = require("Enums.MotaEventKey")
+local MapDisplayName = require("Source.Utils.MapDisplayName")
 ---@class Source.Windows.PlayerAttrHUD.Controller
-local Controller={refreshEvents={EventKey.LocaleChanged,MotaEventKey.PlayerChanged,MotaEventKey.AbilitySystemChanged}}
-function Controller:init(inst,openMenuCallback,shortcutCallbacks)
-    self._inst=inst
-    self._openMenuCallback=openMenuCallback
-    self._shortcutCallbacks=shortcutCallbacks
+local Controller = {
+    refreshEvents = { EventKey.LocaleChanged, MotaEventKey.PlayerChanged, MotaEventKey.AbilitySystemChanged },
+}
+function Controller:init(inst, openMenuCallback, shortcutCallbacks)
+    self._inst = inst
+    self._openMenuCallback = openMenuCallback
+    self._shortcutCallbacks = shortcutCallbacks
 end
 function Controller:setInstance(inst)
-    self._inst=inst
+    self._inst = inst
     self:refresh()
 end
-function Controller:getPlayer() return self._inst:getPlayer() end
-function Controller:setVirtualJoystickBounds(_bounds) end
+function Controller:getPlayer()
+    return self._inst:getPlayer()
+end
+function Controller:setVirtualJoystickBounds(bounds)
+    self._joystickBounds = bounds
+end
 function Controller:refresh()
     if not self._inst then return end
-    local player=self:getPlayer()
-    local v=self._inst:getVariables()
-    local a=player.attributes
-    self:setText("Lv",tostring(a.LEVEL))
-    self:setText("Health",tostring(a.HP))
-    self:setText("Attack",tostring(a.ATK-(v.weakAtk or 0)))
-    self:setText("Defense",tostring(a.DEF-(v.weakDef or 0)))
-    self:setText("Xp",tostring(a.EXP))
-    self:setText("Gold",tostring(a.GOLD))
-    self:setText("Status",Locale.GetContent(v.weak and "XX_STATUS_WEAK" or v.poison and "XX_STATUS_POISON" or "XX_STATUS_NORMAL"))
-    self:setText("Yellow",tostring(player:getItemCount("KEY_Y")))
-    self:setText("Blue",tostring(player:getItemCount("KEY_B")))
-    self:setText("Red",tostring(player:getItemCount("KEY_R")))
-    self:setText("Gates",v.door>0 and string.format(Locale.GetContent("XX_DOOR_COUNT"),v.door) or "")
-    local current=self._inst:getCurrentMapPath()
+    local player = self:getPlayer()
+    local v = self._inst:getVariables()
+    local a = player.attributes
+    self:setText("Lv", tostring(a.LEVEL))
+    self:setText("Health", tostring(a.HP))
+    self:setText("Attack", tostring(a.ATK - (v.weakAtk or 0)))
+    self:setText("Defense", tostring(a.DEF - (v.weakDef or 0)))
+    self:setText("Xp", tostring(a.EXP))
+    self:setText("Gold", tostring(a.GOLD))
+    self:setText(
+        "Status",
+        Locale.GetContent(v.weak and "XX_STATUS_WEAK" or v.poison and "XX_STATUS_POISON"
+                or "XX_STATUS_NORMAL")
+    )
+    self:setText("Yellow", tostring(player:getItemCount("KEY_Y")))
+    self:setText("Blue", tostring(player:getItemCount("KEY_B")))
+    self:setText("Red", tostring(player:getItemCount("KEY_R")))
+    self:setText("Gates", v.door > 0 and string.format(Locale.GetContent("XX_DOOR_COUNT"), v.door) or "")
+    local current = self._inst:getCurrentMapPath()
     if current then self:setText("Floor",MapDisplayName.GetCached(current,current)) end
-    for i=1,5 do self.ui.controls["Ki"..i]:setVisible(v.ki>=i) end
-    self.ui.controls.Charge:setScale(sf.Vector2f.new(v.charge/v.maxcharge,1))
+    for i = 1, 5 do
+        self.ui.controls["Ki" .. i]:setVisible(v.ki >= i)
+    end
+    self.ui.controls.Charge:setScale(sf.Vector2f.new(v.charge / v.maxcharge, 1))
 end
 function Controller:setMedal(label)
-    self:setText("Medal",label)
+    self:setText("Medal", label)
 end
-return Ui.DefineWindow(View,Controller,Engine.Canvas)
+return Ui.DefineWindow(View, Controller, Engine.Canvas)

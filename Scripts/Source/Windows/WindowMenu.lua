@@ -26,7 +26,7 @@ end
 ---@class Source.Windows.WindowMenu.Controller
 local Controller = {
     _MENU_INDEX = { ITEM = 0, EQUIP = -1, SAVE = 4 },
-    _SUB_MENU = { ITEM = "item", EQUIP = "equip", SAVE = "save", CONFIG = "config" }
+    _SUB_MENU = { ITEM = "item", EQUIP = "equip", SAVE = "save", CONFIG = "config" },
 }
 
 Controller.windowOptions = { hidden = true, returnButton = true, list = "MenuList", scroll = "MenuScrollBox" }
@@ -137,7 +137,7 @@ function Controller:openTower(mode)
     if not switchSubMenu(self,"tower") then return end
     self.host:setActive(false)
     self.host:setVisible(false)
-    self._showTower(mode,function ()
+    self._showTower(mode, function ()
         self.host:setVisible(true)
         self.host:setActive(true)
         self.host:requestKeyboardFocus()
@@ -205,29 +205,29 @@ function Controller.CreateCommands(owner)
             localeKey = "MENU_ITEM",
             callback = function ()
                 owner:openInventory()
-            end
+            end,
         },
-        {localeKey="XX_BLADE",callback=function () owner:openTower("Blade") end},
-        {localeKey="XX_GUARD",callback=function () owner:openTower("Guard") end},
-        {localeKey="XX_TROPHY",callback=function () owner:openTower("Trophy") end},
+        { localeKey = "XX_BLADE", callback = function () owner:openTower("Blade") end },
+        { localeKey = "XX_GUARD", callback = function () owner:openTower("Guard") end },
+        { localeKey = "XX_TROPHY", callback = function () owner:openTower("Trophy") end },
         {
             localeKey = "MENU_SAVE_FILE",
             callback = function ()
                 owner:openSaveLoad()
-            end
+            end,
         },
         {
             localeKey = "MENU_CONFIG",
             callback = function ()
                 owner:openConfig()
-            end
+            end,
         },
         {
             localeKey = "MENU_EXIT",
             callback = function ()
                 owner:exitGame()
-            end
-        }
+            end,
+        },
     }
 end
 

@@ -1,0 +1,75 @@
+INFO:Starting XXMT2
+INFO:Init preflight finished in 0.040s (shaders=false, animations=0)
+INFO:Init stage 1/1: INIT_DATA
+INFO:Loading map: M1.json
+INFO:Loaded map M1.json in 0.028s
+INFO:XX2 walk M1 HP=900 ATK=10 DEF=10 EXP=0 GOLD=0 kills=0
+INFO:Loading map: M2.json
+INFO:Loaded map M2.json in 0.105s
+INFO:XX2 walk M2 HP=1005 ATK=10 DEF=10 EXP=1 GOLD=0 kills=1
+INFO:Loading map: M3.json
+INFO:Loaded map M3.json in 0.112s
+INFO:XX2 walk M3 HP=1205 ATK=14 DEF=14 EXP=9 GOLD=7 kills=9
+INFO:Loading map: M4.json
+INFO:Loaded map M4.json in 0.120s
+INFO:XX2 walk M4 HP=674 ATK=19 DEF=16 EXP=18 GOLD=5 kills=18
+INFO:Loading map: M3.json
+INFO:Loaded map M3.json in 0.090s
+INFO:XX2 walk M3 HP=625 ATK=21 DEF=20 EXP=28 GOLD=22 kills=28
+INFO:Loading map: M4.json
+INFO:Loaded map M4.json in 0.098s
+INFO:XX2 walk M4 HP=625 ATK=24 DEF=20 EXP=28 GOLD=1 kills=28
+INFO:Loading map: M5.json
+INFO:Loaded map M5.json in 0.122s
+INFO:XX2 walk M5 HP=591 ATK=24 DEF=20 EXP=35 GOLD=9 kills=35
+INFO:Saved game to ./WalkM5.json
+INFO:Loaded game from ./WalkM5.json
+INFO:Loading map: M4.json
+INFO:Loaded map M4.json in 0.083s
+INFO:XX2 walk M4 HP=742 ATK=26 DEF=22 EXP=44 GOLD=40 kills=44
+INFO:Loading map: M3.json
+INFO:Loaded map M3.json in 0.084s
+INFO:XX2 walk M3 HP=742 ATK=26 DEF=22 EXP=44 GOLD=40 kills=44
+INFO:Loading map: M4.json
+INFO:Loaded map M4.json in 0.088s
+INFO:XX2 walk M4 HP=1034 ATK=32 DEF=28 EXP=50 GOLD=13 kills=50
+INFO:Loading map: M5.json
+INFO:Loaded map M5.json in 0.090s
+INFO:XX2 walk M5 HP=1034 ATK=32 DEF=28 EXP=50 GOLD=13 kills=50
+INFO:Saved game to ./WalkM5.json
+INFO:Loaded game from ./WalkM5.json
+INFO:Loading map: M4.json
+INFO:Loaded map M4.json in 0.083s
+INFO:XX2 walk M4 HP=754 ATK=32 DEF=28 EXP=55 GOLD=33 kills=55
+INFO:Loading map: M3.json
+INFO:Loaded map M3.json in 0.080s
+INFO:XX2 walk M3 HP=754 ATK=32 DEF=28 EXP=55 GOLD=33 kills=55
+INFO:Loading map: M4.json
+INFO:Loaded map M4.json in 0.092s
+INFO:XX2 walk M4 HP=754 ATK=35 DEF=28 EXP=55 GOLD=9 kills=55
+INFO:Loading map: M5.json
+INFO:Loaded map M5.json in 0.099s
+INFO:XX2 walk M5 HP=754 ATK=35 DEF=28 EXP=55 GOLD=9 kills=55
+INFO:Saved game to ./WalkM5.json
+INFO:Loaded game from ./WalkM5.json
+INFO:Loading map: M6.json
+INFO:Loaded map M6.json in 0.117s
+INFO:XX2 walk M6 HP=736 ATK=35 DEF=28 EXP=56 GOLD=12 kills=56
+INFO:Loading map: M7.json
+INFO:Loaded map M7.json in 0.097s
+INFO:XX2 walk M7 HP=820 ATK=35 DEF=30 EXP=64 GOLD=44 kills=64
+INFO:Saved game to ./WalkM7.json
+INFO:Loaded game from ./WalkM7.json
+INFO:Loading map: M8.json
+INFO:Loaded map M8.json in 0.112s
+INFO:XX2 walk M8 HP=1059 ATK=42 DEF=32 EXP=75 GOLD=50 kills=75
+INFO:Loading map: M9.json
+INFO:Loaded map M9.json in 0.118s
+INFO:XX2 walk M9 HP=1468 ATK=53 DEF=42 EXP=14 GOLD=55 kills=84
+INFO:Loading map: M10.json
+INFO:Loaded map M10.json in 0.117s
+INFO:XX2 walk M10 HP=1232 ATK=55 DEF=44 EXP=34 GOLD=95 kills=98
+INFO:Saved game to ./WalkM10.json
+INFO:Loaded game from ./WalkM10.json
+INFO:XX2 natural main route complete with 219 inputs
+INFO:Game exited successfully.

@@ -1,62 +1,66 @@
-local Core=require("GlobalCore")
-local Logging=require("Global.Utils.Logging")
-local Save=require("Source.Save")
-local Ability=require("Source.Gameplay.MotaBattleAbility")
-local Tests={}
-local pause=asyncio.sleep
-function Tests.Run(scene,capture,touch,dismiss,mode)
-    local tower=scene.tower
-    local function shot(name) pause(.25) capture(name) end
-    if mode=="bench" or mode=="route" or mode=="systems" or mode=="play" then
-        local suite=require("Source.XX2."..mode)
-        return suite.Run(scene,capture,touch,dismiss)
+local Logging = require("Global.Utils.Logging")
+local Save = require("Source.Save")
+local Tests = {}
+local pause = asyncio.sleep
+function Tests.Run(scene, capture, touch, dismiss, mode)
+    local tower = scene.tower
+    local function shot(name)
+        pause(.25)
+        capture(name)
     end
-    local p=scene.player
+    if mode == "TestRegions" or mode == "TestSaves" or mode == "TestKeys" or mode == "bench" or mode == "route"
+        or mode == "systems" or mode == "play" then
+        local suite = require("Source.XX2." .. mode)
+        return suite.Run(scene, capture, touch, dismiss)
+    end
+    local p = scene.player
     local function up()
-        p:MapMove(sf.Vector2i.new(0,-1))
+        p:MapMove(sf.Vector2i.new(0, -1))
         pause(.32)
     end
     up()
-    assert(tower.mode=="Self","start event "..tostring(tower.mode))
+    assert(tower.mode == "Self", "start event " .. tostring(tower.mode))
     dismiss(scene)
-    for i=1,12 do
+    for _ = 1, 12 do
         if p:getMapCell().y<=2 then break end
         up()
     end
-    p:MapMove(sf.Vector2i.new(-1,0))
+    p:MapMove(sf.Vector2i.new(-1, 0))
     pause(.32)
     up()
     dismiss(scene)
     shot("Before")
-    Logging.info("Moved to %d,%d",p:getMapCell().x,p:getMapCell().y)
-    assert(p:getMapCell().y==1)
-    p:MapMove(sf.Vector2i.new(-1,0))
+    Logging.info("Moved to %d,%d", p:getMapCell().x, p:getMapCell().y)
+    assert(p:getMapCell().y == 1)
+    p:MapMove(sf.Vector2i.new(-1, 0))
     shot("Battle")
     assert(tower.fight)
     pause(1.1)
     capture("Counter")
-    while tower.fight.state=="playing" do pause(.08) end
+    while tower.fight.state == "playing" do
+        pause(.08)
+    end
     shot("Victory")
     tower.fight:finish(true)
     pause(.2)
-    assert(p.attributes.HP==855 and p.attributes.EXP==1,"slime "..p.attributes.HP.."/"..p.attributes.EXP)
+    assert(p.attributes.HP == 855 and p.attributes.EXP == 1, "slime " .. p.attributes.HP .. "/" .. p.attributes.EXP)
     up()
-    p:MapMove(sf.Vector2i.new(1,0))
+    p:MapMove(sf.Vector2i.new(1, 0))
     pause(.7)
     shot("M2")
-    assert(scene.inst:getCurrentMapPath()=="M2.json")
-    touch(scene,"M2_2_7_h2")
+    assert(scene.inst:getCurrentMapPath() == "M2.json")
+    touch(scene, "M2_2_7_h2")
     dismiss(scene)
-    assert(p.xx.door==3)
-    local path=os.getenv("XX2_OUT").."/check.json"
-    Save.SaveGame(path,scene.inst)
-    local restored=assert(Save.LoadGame(path))
-    assert(restored:getPlayer().xx.door==3 and restored:getVariable("elder2"))
+    assert(p.xx.door == 3)
+    local path = os.getenv("XX2_OUT") .. "/check.json"
+    Save.SaveGame(path, scene.inst)
+    local restored = assert(Save.LoadGame(path))
+    assert(restored:getPlayer().xx.door == 3 and restored:getVariable("elder2"))
     scene:applyLoadedGame(restored)
     pause(.3)
-    touch(scene,"M2_2_7_h2")
+    touch(scene, "M2_2_7_h2")
     shot("Shop")
-    assert(scene.player.xx.door==3)
+    assert(scene.player.xx.door == 3)
     Logging.info("XX2 play through M2 OK")
 end
 return Tests

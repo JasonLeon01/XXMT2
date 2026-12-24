@@ -37,7 +37,7 @@ local operationExpressions = {
     ["/"] = "current / value",
     ["//"] = "current // value",
     ["%"] = "current % value",
-    ["**"] = "current ^ value"
+    ["**"] = "current ^ value",
 }
 
 ---@class Source.MapActors.Enemy
@@ -48,7 +48,7 @@ Enemy.DefeatShatterEffectEnabled = true
 Enemy._componentTypes = componentTypes
 Enemy.childActorComp = ChildActorComponent.new({
     className = "Source.MapActors.EnemyDamageText",
-    relativePosition = sf.Vector2f.new(0.0, 0.0)
+    relativePosition = sf.Vector2f.new(0.0, 0.0),
 })
 Enemy.collisionEnabled = true
 Enemy.animatable = true
@@ -118,7 +118,7 @@ function Enemy:_preparePostBattle(player, scene)
         ),
         Effects.CreateInstantModifierSpec(
             "Combat.Reward.Exp", "EXP", GlobalCore.GameplayModifier.OPERATION_ADD, self.attributes.EXP, eventData
-        )
+        ),
     }
     local stateSpecials = { { Special.Poisoning, State.Poisoned }, { Special.Weaken, State.Weak } }
     for _, stateSpecial in ipairs(stateSpecials) do
@@ -141,7 +141,7 @@ function Enemy:_preparePostBattle(player, scene)
         rebornEnemy = rebornEnemy,
         droppedActors = droppedActors,
         spawnLayer = spawnLayer,
-        effectSpecs = effectSpecs
+        effectSpecs = effectSpecs,
     }
 end
 
@@ -192,9 +192,9 @@ function Enemy:onCollision(other)
     assert(gameMap ~= nil, "Enemy combat requires an owning map")
     local scene = gameMap:getScene()
     assert(Class.isInstance(scene, GameplayScene), "Enemy combat requires a GameplayScene on its owning map")
-    ---@cast scene Source.Gameplay.GameplayScene
+    ---@cast scene Source.Scenes.SceneMap.SceneMap
     if scene:isDialogueBlocking() then return end
-    scene.tower:battle(self, function(won)
+    scene.tower:battle(self, function (won)
         if not won or self._defeatFinalising or self:isDestroyed() then return end
         self._defeatFinalising = true
         local prepared = self:_preparePostBattle(player, scene)

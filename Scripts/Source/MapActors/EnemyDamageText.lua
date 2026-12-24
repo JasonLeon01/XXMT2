@@ -28,7 +28,7 @@ local EnemyDamageText = {
     _LOW_DAMAGE_HP_DIVISOR = 4,
     _MODERATE_DAMAGE_HP_DIVISOR = 2,
     _HIGH_DAMAGE_HP_NUMERATOR = 3,
-    _HIGH_DAMAGE_HP_DENOMINATOR = 4
+    _HIGH_DAMAGE_HP_DENOMINATOR = 4,
 }
 
 EnemyDamageText.EnemyDamageHintLevel = DamageHintLevel.MAP
@@ -69,7 +69,7 @@ function EnemyDamageText:init(_texture, _rect, tag)
     self._currentOverlayWidth = nil
     self._currentOverlayHeight = nil
     self._currentBattlers = setmetatable({}, {
-        __mode = "v"
+        __mode = "v",
     })
     self._currentParentRevision = nil
     self._currentPlayerRevision = nil
@@ -115,7 +115,7 @@ function EnemyDamageText:onTick(_deltaTime)
     local battleResult = MotaBattleAbility
         .new()
         :calculate(parent:getAbilitySystemComponent(), GameplayEventData.new(nil, player))
-    ---@type number | nil
+    ---@type integer | nil
     local damage = nil
     if battleResult.code ~= BattleResultCode.CANNOT_DAMAGE then
         damage = battleResult.data.damage

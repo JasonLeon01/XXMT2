@@ -61,9 +61,9 @@ function Scene:_createMapServices()
     self._regionTitleUI = RegionTitleController.new(Display.getGameSize())
     self._regionTitleUI:prepare()
     self._playerHUD:mount(assert(self:getUIManager()))
-    local Overlay=require("Source.XX2.Overlay")
-    self.tower=Overlay.new(self)
-    self.tower:mount(assert(self:getUIManager()),Display.getGameSize())
+    local Overlay = require("Source.XX2.Overlay")
+    self.tower = Overlay.new(self)
+    self.tower:mount(assert(self:getUIManager()), Display.getGameSize())
     self.tower.root:setZOrder(5)
 end
 
@@ -116,11 +116,11 @@ function Scene:onTick(deltaTime)
         self:_interruptGameClear(false)
     end
     if self.xxDestination then
-        local nextMap=self.xxDestination
-        self.xxDestination=nil
+        local nextMap = self.xxDestination
+        self.xxDestination = nil
         self.player:setRoute({})
         self.player:setMoveEnabled(true)
-        self:gotoMapAndPos(nextMap.map,sf.Vector2i.new(nextMap.x,nextMap.y))
+        self:gotoMapAndPos(nextMap.map, sf.Vector2i.new(nextMap.x, nextMap.y))
     end
     self.tower:update(deltaTime)
     self._tutorials:update()
@@ -163,16 +163,16 @@ function Scene:loadMap(mapPath, initialPosition)
     local mapFile = MapSceneBase.loadMap(self, mapPath, initialPosition)
     local region = self._maps:updateRegion()
     if region ~= nil then self._region=region end
-    local key=mapFile:match("([^/]+)%.json$") or mapFile
-    local points=require("Source.XX2.Catalog").landings[key] or {}
-    for _,actor in ipairs(self:getGameMap():getAllActors()) do
-        local tag=actor:getMapTag()
+    local key = mapFile:match("([^/]+)%.json$") or mapFile
+    local points = require("Source.XX2.Catalog").landings[key] or {}
+    for _, actor in ipairs(self:getGameMap():getAllActors()) do
+        local tag = actor:getMapTag()
         if tag and tag:match("_s1$") and self.inst:getVariable(tag) then self.tower:reveal(actor) end
     end
-    for index,spot in ipairs(points) do
-        local cell=sf.Vector2i.new(spot.up[1],spot.up[2])
+    for index, spot in ipairs(points) do
+        local cell = sf.Vector2i.new(spot.up[1], spot.up[2])
         if self:getGameMap():isCellVisible(cell) then
-            self.inst:recordTelepoint(mapFile,cell,tostring(index))
+            self.inst:recordTelepoint(mapFile, sf.Vector2u.new(cell.x, cell.y), tostring(index))
         end
     end
     Engine.publish(MotaEventKey.PlayerChanged, { owner = self.player, kind = PlayerChangeKind.Map })
@@ -378,8 +378,14 @@ end
 function Scene:onInput()
     if self.tower and self.tower:input() then return end
     if self._windows:canOpenMenu() then
-        if Input.getKeyPressed(sf.Keyboard.Key.LBracket,true,false,false,true,false) then self:quickSave() return end
-        if Input.getKeyPressed(sf.Keyboard.Key.RBracket,true,false,false,true,false) then self:quickLoad() return end
+        if Input.getKeyPressed(sf.Keyboard.Key.LBracket, true, false, false, true, false) then
+            self:quickSave()
+            return
+        end
+        if Input.getKeyPressed(sf.Keyboard.Key.RBracket, true, false, false, true, false) then
+            self:quickLoad()
+            return
+        end
     end
     MapSceneBase.onInput(self)
 end

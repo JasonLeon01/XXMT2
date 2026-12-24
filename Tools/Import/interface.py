@@ -2,6 +2,9 @@
 from tower import *
 import xml.etree.ElementTree as ET
 D=P('Assets/System/XX2')
+(D/'Opening').mkdir(exist_ok=True)
+for frame in [*range(7,60),*range(63,120)]:
+    shutil.copyfile(root/f'frames/{frame}.png',D/f'Opening/{frame}.png')
 def asset(name,file):
     shutil.copyfile(file,D/(name+'.png'))
 def rect(name,x,y,w,h,rgba):return ui(name,'SolidRect',x,y,w,h,size=[w,h],fillColor=rgba)

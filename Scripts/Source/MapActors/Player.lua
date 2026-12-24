@@ -35,10 +35,6 @@ local function publishPlayerChanged(player, kind, name)
     })
 end
 
-local LEVEL_HP_GAIN = 400
-local LEVEL_ATK_GAIN = 2
-local LEVEL_DEF_GAIN = 2
-
 ---@param _old   integer | Class.MissingValue
 ---@param _new   integer | Class.MissingValue
 ---@param change { attribute: string, source: string, oldBase: number, newBase: number }
@@ -148,7 +144,7 @@ function Player:MapMove(offset)
     if not self:getMoveEnabled() then
         return false
     end
-    self.faceX,self.faceY=offset.x,offset.y
+    self.faceX, self.faceY = offset.x, offset.y
     local moved = MotaActor.MapMove(self, offset)
     if not moved then
         self:setMovementPresentation(self:isMoving(), sf.Vector2f.new(offset.x, offset.y))

@@ -19,7 +19,7 @@ local Core = {}
 
 ---@brief Get loaded locale identifiers.
 ---
----@return List of  locale identifiers.
+--- - @return List of locale identifiers.
 ---@return string[]
 function Core.GetLocaleKeys() end
 
@@ -32,7 +32,7 @@ function Core.Init() end
 --- - localeKey: Locale identifier (e.g., "en_GB", "zh_CN").
 --- - key: The translation key to look up.
 ---
----@return The localised string, or the key itself if not found.
+--- - @return The localised string, or the key itself if not found.
 ---@param localeKey string
 ---@param key       string
 ---@return string
@@ -42,14 +42,14 @@ function Core.GetLocaleContent(localeKey, key) end
 ---
 --- - key: The translation key to look up.
 ---
----@return The localised string, or the key itself if not found.
+--- - @return The localised string, or the key itself if not found.
 ---@param key string
 ---@return string
 function Core.GetContent(key) end
 
 ---@brief Get the locale dictionary for the current language.
 ---
----@return The locale            dictionary for the current language.
+--- - @return The locale dictionary for the current language.
 ---@return table<string, string>
 function Core.GetLocaleDict() end
 
@@ -57,7 +57,7 @@ function Core.GetLocaleDict() end
 ---
 --- - value: A locale key or source value containing `{ID}` placeholders.
 ---
----@return The localised or formatted value.
+--- - @return The localised or formatted value.
 ---@param value string
 ---@return string
 function Core.ApplyStringLocaleFormat(value) end

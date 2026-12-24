@@ -1,10 +1,11 @@
 ---@meta
 
 ---@class Source.Windows.WindowMenuWindows
----@field item     Internal.UIBase.LazyWindow<Source.Windows.WindowItem>
----@field equip    Internal.UIBase.LazyWindow<Source.Windows.WindowEquip>
----@field saveLoad Internal.UIBase.LazyWindow<Source.Windows.WindowSaveLoad>
----@field config   Internal.UIBase.LazyWindow<Source.Windows.ConfigWindow>
+---@field showTower fun(mode: string, onClose: fun())
+---@field item      Internal.UIBase.LazyWindow<Source.Windows.WindowItem>
+---@field equip     Internal.UIBase.LazyWindow<Source.Windows.WindowEquip>
+---@field saveLoad  Internal.UIBase.LazyWindow<Source.Windows.WindowSaveLoad>
+---@field config    Internal.UIBase.LazyWindow<Source.Windows.ConfigWindow>
 
 ---@brief In-game menu window that manages commands, open/close triggers, and sub-windows.
 ---
@@ -15,6 +16,7 @@
 ---@field _player             Source.MapActors.Player.Player
 ---@field ui                  Internal.UI.WindowMenu
 ---@field _moveRestoreGuard   fun(): boolean
+---@field _showTower          fun(mode: string, onClose: fun())
 ---@field _onExit             fun()
 ---@field _windowItem         Internal.UIBase.LazyWindow<Source.Windows.WindowItem>
 ---@field _windowEquip        Internal.UIBase.LazyWindow<Source.Windows.WindowEquip>
@@ -28,8 +30,8 @@ local Controller = {}
 ---@enum Source.Windows.WindowMenu.MenuIndex
 Controller._MENU_INDEX = {
     ITEM = 0,
-    EQUIP = 1,
-    SAVE = 2
+    EQUIP = -1,
+    SAVE = 4,
 }
 
 ---@enum Source.Windows.WindowMenu.SubMenu
@@ -37,7 +39,7 @@ Controller._SUB_MENU = {
     ITEM = "item",
     EQUIP = "equip",
     SAVE = "save",
-    CONFIG = "config"
+    CONFIG = "config",
 }
 
 ---@brief Construct the menu window without creating its independent sub-windows.
@@ -97,7 +99,9 @@ function Controller:isBlocking() end
 
 function Controller:openInventory() end
 
-function Controller:openEquipment() end
+--- Restore the active menu row when the selected overlay closes.
+---@param mode string
+function Controller:openTower(mode) end
 
 function Controller:openSaveLoad() end
 
