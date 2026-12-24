@@ -17,11 +17,14 @@
 ---@field portraitTime     number
 ---@field portraitInterval number
 ---@field yes              boolean
----@field medalTime        number | nil
 ---@field index            integer
 ---@field fight            Source.XX2.Battle | nil
 ---@field check            number | nil
+---@field unlockOwner Source.GameInstance.GameInstance | nil
+---@field unlock {frame: integer, elapsed: number, slot: integer, key: string} | nil
 local Controller = {}
+---@param dt number
+function Controller:updateUnlock(dt) end
 
 function Controller:bind() end
 

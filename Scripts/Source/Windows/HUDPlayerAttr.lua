@@ -59,8 +59,4 @@ function Controller:refresh()
     end
     self.ui.controls.Charge:setScale(sf.Vector2f.new(v.charge / v.maxcharge, 1))
 end
-function Controller:setMedal(label)
-    self:setText("Medal", label)
-    self.view:reflow()
-end
 return Ui.DefineWindow(View, Controller, Engine.Canvas)

@@ -19,7 +19,6 @@
 ---@field Ki5         Engine.Image
 ---@field Left        Engine.Image
 ---@field Lv          Engine.PlainText
----@field Medal       Engine.PlainText
 ---@field MenuButton  Engine.Button
 ---@field PartyEmpty  Engine.Image
 ---@field Red         Engine.PlainText

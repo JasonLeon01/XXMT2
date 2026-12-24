@@ -930,46 +930,6 @@
         }
       },
       {
-        "name": "Medal",
-        "controlId": "Engine.PlainText",
-        "properties": {
-          "text": "",
-          "characterSize": 16,
-          "colour": [
-            255,
-            243,
-            83,
-            255
-          ]
-        },
-        "editor": {},
-        "children": [],
-        "slot": {
-          "anchors": {
-            "min": [
-              0,
-              0
-            ],
-            "max": [
-              0,
-              0
-            ]
-          },
-          "offsets": {
-            "left": 286,
-            "top": 426,
-            "right": 0,
-            "bottom": 0
-          },
-          "alignment": [
-            0.5,
-            0
-          ],
-          "autoSize": true,
-          "zOrder": 0
-        }
-      },
-      {
         "name": "MenuButton",
         "controlId": "Engine.Button",
         "properties": {

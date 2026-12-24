@@ -46,6 +46,7 @@ local function padShortcut()
 end
 function Controller:bind()
     self.c = self.ui.controls
+    self.c.Unlock:setVisible(false)
     local function bind(name, command)
         Actions.BindButton(self, name, function (owner) owner:input(command) end)
     end
@@ -172,8 +173,58 @@ function Controller:award(key)
     local v = self.model.inst:getVariables()
     if v.achievements[key] then return end
     v.achievements[key] = true
-    self.medalTime = 3
-    self.model._playerHUD:setMedal(string.format(loc("ACHIEVED"), achievement(key, false)))
+    v.pendingAwards = v.pendingAwards or {}
+    v.pendingAwards[#v.pendingAwards + 1] = key
+end
+
+local unlockFrames = require("Source.XX2.UnlockFrames")
+local function showLayer(image, cfg, frame)
+    image:setVisible(frame <= cfg.count)
+    if frame > cfg.count then return end
+    local index = frame - 1
+    image:setTextureRect(sf.IntRect.new(index % cfg.cols * cfg.w, index // cfg.cols * cfg.h, cfg.w, cfg.h))
+end
+
+function Controller:updateUnlock(dt)
+    local inst = self.model.inst
+    if self.unlockOwner ~= inst then
+        self.unlockOwner = inst
+        self.unlock = nil
+        self.c.Unlock:setVisible(false)
+    end
+    local queue = inst:getVariables().pendingAwards
+    if not self.unlock then
+        if not queue or #queue == 0 or self.mode or self.model._windows:isBlocking()
+            or self.model:isDialogueBlocking() or self.model._maps:isTransferInProgress() then return end
+        -- Flash uses pending_achievement.pop(). Preserve the in-flight entry in saves.
+        local slot = #queue
+        local key = queue[slot]
+        local icon = assert(tonumber(key:sub(2))) + (key:sub(1,1) == "g" and 1 or 7)
+        self.unlock = { frame = 0, elapsed = 0, slot = slot, key = key }
+        self:setProperty("UnlockBadge", "texture", "/Game/Assets/System/XX2/Achievement" .. icon .. ".png")
+        self:setText("UnlockName", "「" .. achievement(key, false) .. "」")
+        self.view:reflow()
+        self.c.Unlock:setVisible(true)
+    end
+    local anim = self.unlock
+    anim.elapsed = anim.elapsed + dt
+    local frame = math.min(103, 1 + math.floor(anim.elapsed * 26))
+    if frame == anim.frame then return end
+    for n = anim.frame + 1, frame do
+        local id = unlockFrames.sounds[tostring(n)]
+        if id then Actions.Sound(id) end
+    end
+    anim.frame = frame
+    local visible = frame >= 19 and frame < 93
+    self.c.UnlockName:setVisible(visible)
+    self.c.UnlockBadge:setVisible(visible)
+    showLayer(self.c.UnlockBack, unlockFrames.layers.Back, frame)
+    showLayer(self.c.UnlockFront, unlockFrames.layers.Front, frame)
+    if frame == 103 then
+        self.c.Unlock:setVisible(false)
+        table.remove(queue, anim.slot)
+        self.unlock = nil
+    end
 end
 function Controller:renderMedal()
     local earned = self.model.inst:getVariables().achievements
@@ -425,13 +476,7 @@ function Controller:update(dt)
         if p:getItemCount("KEY_R")>9 then self:award("n10") end
         if p.xx.kills>1200 then self:award("n36") end
     end
-    if self.medalTime then
-        self.medalTime = self.medalTime - dt
-        if self.medalTime <= 0 then
-            self.medalTime = nil
-            self.model._playerHUD:setMedal("")
-        end
-    end
+    self:updateUnlock(dt)
     if self.mode=="Combat" or self.mode=="Death" then assert(self.fight):tick(dt) end
 end
 return Ui.Define(View, Controller)

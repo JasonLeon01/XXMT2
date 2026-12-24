@@ -71,7 +71,7 @@ for i,(field,y) in enumerate(zip(['Yellow','Blue','Red','Gold'],[265,297,329,361
     hud.append(text(field,148,y,21,white,1))
 for i in range(5):
     hud.append(pic('Ki'+str(i+1),'Lamp'+str(i+1),85+i*12,199,12,15,[85,199,12,15]))
-hud.extend([text('Medal',286,426,16,gold,0.5),hit('MenuButton',32,32,44,44),hit('HelpButton',466,384,104,32)])
+hud.extend([hit('MenuButton',32,32,44,44),hit('HelpButton',466,384,104,32)])
 view('PlayerAttrHUD',hud)
 layers=[]
 for prefix,y in [('Npc',64),('Self',224)]:
@@ -154,6 +154,16 @@ for i,code in enumerate([3585,3596,3602]):
 combat['children'][2:]=battle+[hit('Retreat',0,153,100,42),hit('Critical',308,81,33,47),
     hit('SwordSkill',341,81,22,47),hit('Breathe',363,81,24,47)]
 layers.append(hit('Continue',0,0,570,460))
+# gachievement is independent of the modal panels. Its origin is (368,208).
+unlock=read('Tools/Import/unlock.json')
+def unlockLayer(name):
+    info=unlock['layers'][name]
+    w,h=info['w'],info['h']
+    return pic('Unlock'+name,'Unlock'+name,info['x'],info['y'],w,h,[0,0,w,h])
+layers.append(panel('Unlock',0,0,570,460,[
+    unlockLayer('Back'),text('UnlockName',368,260,14,[255,102,0,255],.5),
+    pic('UnlockBadge','Achievement1',343,183,50,50),unlockLayer('Front')]))
+P('Scripts/Source/XX2/UnlockFrames.lua').write_text('return '+lua(unlock)+'\n')
 view('TowerOverlay',layers)
 data=(root/'scripts/frame_7/DoAction.as').read_text()
 seeds=re.findall(r'seed\[\d+\] = new Array\(([\d, ]+)\)',data)

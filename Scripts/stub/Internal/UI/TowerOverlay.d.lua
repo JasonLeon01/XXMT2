@@ -166,6 +166,11 @@
 ---@field TrophyClose     Engine.Button
 ---@field TrophyFrame     Engine.Image
 ---@field TrophyStone     Engine.Image
+---@field Unlock          Engine.Canvas
+---@field UnlockBack      Engine.Image
+---@field UnlockBadge     Engine.Image
+---@field UnlockFront     Engine.Image
+---@field UnlockName      Engine.PlainText
 ---@field Win             Engine.Canvas
 ---@field WinBg           Engine.Image
 ---@field WinCorner       Engine.Image

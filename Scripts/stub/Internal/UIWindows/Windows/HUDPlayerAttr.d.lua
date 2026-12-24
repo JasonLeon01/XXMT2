@@ -33,10 +33,6 @@ function Window:refresh() end
 ---@param inst Source.GameInstance.GameInstance
 function Window:setInstance(inst) end
 
---- Update the achievement line.
----@param label string
-function Window:setMedal(label) end
-
 ---@param bounds sf.FloatRect | nil
 function Window:setVirtualJoystickBounds(bounds) end
 

@@ -6,13 +6,14 @@ OUT="${XX2_OUT:-$PWD/Intermediate/XXMT2Tests}"
 mkdir -p "$OUT"
 export XX2_OUT="$OUT"
 if [ "$#" -eq 0 ]; then
-    set -- smoke TestKeys TestPointer TestDetails TestDoors TestFeedback story systems route TestRegions play TestSaves bench
+    set -- smoke TestKeys TestUnlock TestPointer TestDetails TestDoors TestFeedback story systems route TestRegions play TestSaves bench
 fi
 for mode in "$@"; do
     case "$mode" in
         smoke) check='XX2 smoke OK' ;;
         TestKeys) check='XX2 injected shortcuts passed' ;;
         TestDetails) check='XX2 portrait and short messages passed' ;;
+        TestUnlock) check='XX2 achievement timeline passed' ;;
         TestPointer) check='XX2 native button checks passed' ;;
         TestDoors) check='XX2 animated doors passed' ;;
         TestFeedback) check='XX2 pickup and battle transitions passed' ;;

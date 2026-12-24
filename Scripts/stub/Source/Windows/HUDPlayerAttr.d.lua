@@ -36,9 +36,5 @@ function Controller:getPlayer() end
 
 function Controller:refresh() end
 
---- Update the achievement line.
----@param label string
-function Controller:setMedal(label) end
-
 ---@param bounds sf.FloatRect | nil
 function Controller:setVirtualJoystickBounds(bounds) end

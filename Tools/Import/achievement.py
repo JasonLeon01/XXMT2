@@ -1,0 +1,59 @@
+"""Export the two effect layers around Flash's dynamic title and medal.
+Run from project root with the path to ffdec.jar. The input SWF stays intact.
+"""
+import struct, subprocess, sys, tempfile, shutil
+from pathlib import Path
+from PIL import Image
+from swf import body, data, main, sprites, frames, u
+
+def tag(kind, payload):
+    return struct.pack('<HI', (kind << 6) | 63, len(payload)) + payload
+
+def isolate(depths, path):
+    # Preserve the ShowFrame tags and every transform of the selected objects.
+    stream = bytearray(body[:(5+4*(body[0]>>3)+7)//8+4])
+    for kind, payload in main:
+        if kind == 39 and u(payload) == 2976:
+            payload = payload[:4] + b''.join(tag(k,d) for k,d in sprites[2976]
+                if k in (0,1) or k==26 and u(d,1) in depths or k==28 and u(d) in depths)
+        stream.extend(tag(kind,payload))
+    path.write_bytes(b'FWS'+data[3:4]+struct.pack('<I', len(stream)+8)+stream)
+
+def export(jar, out):
+    for name, depths in [('Back',{1,3,4}),('Front',{7,8})]:
+        swf = out/(name+'.swf')
+        isolate(depths, swf)
+        subprocess.run(['java','-Djava.awt.headless=true','-jar',jar,'-selectid','2976',
+            '-export','sprite',str(out/name),str(swf)],check=True)
+
+def pack(out):
+    src = Path('Reference/xxmt2_output')
+    dst = Path('Assets/System/XX2')
+    # Bounds from each exported DefineSprite, in twips relative to (368,208).
+    # The last empty frame is a real part of the playback cycle.
+    layers = {}
+    for name, count, cols, x, y in [('Back',103,10,-2268,-973),('Front',39,6,-4115,-3235)]:
+        path = out / name / 'DefineSprite_2976_gachievement'
+        w,h = Image.open(path/'1.png').size
+        sheet = Image.new('RGBA',(cols*w,((count+cols-1)//cols)*h))
+        for i in range(count):
+            with Image.open(path/f'{i+1}.png') as im:
+                sheet.paste(im.convert('RGBA'),(i%cols*w,i//cols*h))
+        sheet.save(dst/f'Unlock{name}.png')
+        layers[name]=dict(cols=cols,w=w,h=h,count=count,x=round(368+x/20),y=round(208+y/20))
+    sounds = {}
+    for n,k,d in frames(sprites[2976]):
+        if k==15:
+            sounds[str(n)]=u(d)
+            shutil.copyfile(src/'sounds'/f'{u(d)}.mp3',Path('Assets/Sounds/XX2')/f'{u(d)}.mp3')
+    # Sprite 2965 has an empty dispatch frame then the same icons as the gallery.
+    for i in range(1,46):
+        with Image.open(src/'sprites/DefineSprite_2965'/f'{i+1}.png') as a, Image.open(dst/f'Achievement{i}.png') as b:
+            assert a.convert('RGBA').tobytes()==b.convert('RGBA').tobytes()
+    from tower import write
+    write('Tools/Import/unlock.json',dict(layers=layers,sounds=sounds))
+
+if __name__=='__main__':
+    with tempfile.TemporaryDirectory() as temp:
+        export(sys.argv[1],Path(temp))
+        pack(Path(temp))

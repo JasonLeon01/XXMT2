@@ -27,7 +27,6 @@ function View:init(instance)
         Ki5 = assert(self.instance:requireControl("Ki5")),
         Left = assert(self.instance:requireControl("Left")),
         Lv = assert(self.instance:requireControl("Lv")),
-        Medal = assert(self.instance:requireControl("Medal")),
         MenuButton = assert(self.instance:requireControl("MenuButton")),
         PartyEmpty = assert(self.instance:requireControl("PartyEmpty")),
         Red = assert(self.instance:requireControl("Red")),
