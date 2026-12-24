@@ -8,7 +8,7 @@ local ChildView3 = require("Internal.UI.Parts.Shared.WindowPauseMark")
 local View = {}
 
 View.assetKey = "WindowMenu"
-View.designSize = sf.Vector2f.new(192, 192)
+View.designSize = sf.Vector2f.new(192, 256)
 
 function View:init(instance)
     UiView.init(self, instance)

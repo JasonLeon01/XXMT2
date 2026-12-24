@@ -2,6 +2,9 @@
 ---@meta Internal.UI.TowerOverlay
 
 ---@class Internal.UIBase.GeneratedControls.TowerOverlay
+---@field Ability0      Engine.Image
+---@field Ability1      Engine.Image
+---@field Ability2      Engine.Image
 ---@field Actions       Engine.PlainText
 ---@field AwardDesc     Engine.PlainText
 ---@field AwardDesc2    Engine.PlainText
@@ -34,6 +37,19 @@
 ---@field Fire3         Engine.Image
 ---@field Fire4         Engine.Image
 ---@field Fire5         Engine.Image
+---@field Fxg1          Engine.Image
+---@field Fxg2          Engine.Image
+---@field Fxg23         Engine.Image
+---@field Fxg3          Engine.Image
+---@field Fxg38         Engine.Image
+---@field Fxg4          Engine.Image
+---@field Fxg5          Engine.Image
+---@field Fxg6          Engine.Image
+---@field Fxg7          Engine.Image
+---@field Fxg9          Engine.Image
+---@field Fxgcanthit    Engine.Image
+---@field Fxgsw1        Engine.Image
+---@field Fxmiss        Engine.Image
 ---@field GainGold      Engine.PlainText
 ---@field GainXP        Engine.PlainText
 ---@field Guard         Engine.Canvas

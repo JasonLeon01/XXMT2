@@ -2,7 +2,7 @@
   "type": "uiAsset",
   "designSize": {
     "width": 192,
-    "height": 192
+    "height": 256
   },
   "palette": {
     "exposed": true,
@@ -49,7 +49,7 @@
     "properties": {
       "size": [
         192,
-        192
+        256
       ]
     },
     "editor": {},
@@ -60,7 +60,7 @@
         "properties": {
           "size": [
             192,
-            192
+            256
           ],
           "windowSkin": "",
           "repeated": false
@@ -98,7 +98,7 @@
         "properties": {
           "size": [
             160,
-            160
+            224
           ]
         },
         "slot": {
@@ -133,7 +133,7 @@
             "properties": {
               "size": [
                 160,
-                160
+                224
               ],
               "windowSkin": ""
             },
@@ -169,7 +169,7 @@
                 "properties": {
                   "size": [
                     160,
-                    160
+                    224
                   ],
                   "defaultItemHeight": 32,
                   "fixItemHeight": true,

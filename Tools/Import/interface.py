@@ -42,9 +42,13 @@ for n in range(1,6):asset('Lamp'+str(n),root/'frames'/f'{132+n}.png')
 # Original three-panel title leaves the first and last labels in their own layers.
 t=[pic('Backdrop','TitleBase',0,0,570,460),pic('Logo','TitleSkin',0,0,570,320,[0,0,570,320]),pic('Footer','TitleSkin',0,410,570,50,[0,410,570,50])]
 for i,x in enumerate([11,151,291,431],1):
-    t+=[rect('Focus'+str(i),x-2,361,132,36,gold)]
-    if i in [1,4]:t.append(pic('Option'+str(i),'TitleSkin',x,363,128,32,[45 if i==1 else 399,363,128,32]))
-    else:t.extend([stone('Option'+str(i),x,363,128,32),text('Label'+str(i),x+64,364,22,white,0.5)])
+
+    if i in [1,4]:
+        src=root/'buttons'/('DefineButton2_4011' if i==1 else 'DefineButton2_4020')
+        asset('Normal'+str(i),src/'1_up.png')
+        asset('Hover'+str(i),src/'2_over.png')
+        t.extend([pic('Option'+str(i),'Normal'+str(i),x,363,128,32),pic('Focus'+str(i),'Hover'+str(i),x,363,128,32)])
+    else:t.extend([stone('Option'+str(i),x,363,128,32),pic('Label'+str(i),'LoadInk' if i==2 else 'SettingsInk',x,363,128,32)])
 t += [text('Unavailable',285,319,17,gold,0.5),pic('Story','Prologue',0,0,570,460)]
 view('Title',t)
 # Frame 150 is the static Flash skin. Leave the map viewport completely open.
@@ -85,6 +89,27 @@ for field,x in [('M',129),('P',213)]:
 battle += [panel('Win',0,0,387,229,[stone('WinStone',2,192,383,35),pic('WinBg','Victory',0,192,387,37,[0,192,387,37]),text('GainGold',124,199,16),text('GainXP',258,199,16)])]
 layers.append(skin('Combat',175,100,387,195,battle,'Fight'))
 layers.append(panel('Death',0,0,570,460,[rect('Shade',0,0,570,460,[0,0,0,175]),pic('Over','Dead',210,170,327,149)]))
+# Reference sprites provide the hit, critical, skill and miss frame sequences.
+fx={}
+for c in sorted({json.loads(dict(re.findall(r'^(\w+) = (.*?);',script(m),re.M))['myatktype']) for m in codes if m.startswith('m')}|{'g3','gsw1','miss','gcanthit'}):
+    w,h=Image.open(spr(c)).size
+    count=len(list(spr(c).parent.glob('*.png')))
+    sheet=Image.new('RGBA',(w*count,h))
+    for i in range(count):sheet.paste(Image.open(spr(c,i+1)),(w*i,0))
+    sheet.save(D/(c+'.png'))
+    cfg=dict(w=w,h=h,count=count,crit=count+1,sounds={})
+    for n,k,d in frames(sprites[syms[c]]):
+        if k==43 and d.startswith(b'cri'):cfg['crit']=n
+        if k==15 and (root/f'sounds/{u(d)}.mp3').exists():
+            shutil.copyfile(root/f'sounds/{u(d)}.mp3',f'Assets/Sounds/XX2/{u(d)}.mp3')
+            cfg['sounds'][str(n)]=u(d)
+    fx[c]=cfg
+    battle.append(pic('Fx'+c,c,0,0,w,h,[0,0,w,h]))
+P('Scripts/Source/XX2/Effects.lua').write_text('return '+lua(fx).replace('},[','},\n[')+'\n')
+for i,code in enumerate([3585,3596,3602]):
+    asset('OK'+str(i),spr(code,4 if code==3602 else 5))
+    battle.append(pic('Ability'+str(i),'OK'+str(i),319+22*i,94,22,22))
+next(p for p in layers if p['name']=='Combat')['children'][2:]=battle
 view('TowerOverlay',layers)
 data=(root/'scripts/frame_7/DoAction.as').read_text()
 seeds=re.findall(r'seed\[\d+\] = new Array\(([\d, ]+)\)',data)

@@ -12,8 +12,6 @@ function View:init(instance)
     local controls = {
         Backdrop = assert(self.instance:requireControl("Backdrop")),
         Focus1 = assert(self.instance:requireControl("Focus1")),
-        Focus2 = assert(self.instance:requireControl("Focus2")),
-        Focus3 = assert(self.instance:requireControl("Focus3")),
         Focus4 = assert(self.instance:requireControl("Focus4")),
         Footer = assert(self.instance:requireControl("Footer")),
         Label2 = assert(self.instance:requireControl("Label2")),

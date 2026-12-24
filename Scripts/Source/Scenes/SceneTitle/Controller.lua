@@ -12,10 +12,12 @@ function Controller:bind()
     self.story=false
 end
 function Controller:refresh()
-    self:setText("Label2",Locale.GetContent("XX_LOAD"))
-    self:setText("Label3",Locale.GetContent("XX_CONFIG"))
     self:setText("Unavailable",self.index==4 and Locale.GetContent("XX_SOON") or "")
-    for i=1,4 do self.ui.controls["Focus"..i]:setVisible(self.index==i) end
+    local c=self.ui.controls
+    c.Focus1:setVisible(self.index==1)
+    c.Focus4:setVisible(self.index==4)
+    c.Label2:setColour(self.index==2 and sf.Color.new(44,255,147,255) or sf.Color.White)
+    c.Label3:setColour(self.index==3 and sf.Color.new(44,255,147,255) or sf.Color.White)
     self.ui.controls.Story:setVisible(self.story)
 end
 function Controller:handleInput()

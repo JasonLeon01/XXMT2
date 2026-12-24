@@ -3,13 +3,11 @@
 
 ---@class Internal.UIBase.GeneratedControls.Title
 ---@field Backdrop    Engine.Image
----@field Focus1      Engine.SolidRect
----@field Focus2      Engine.SolidRect
----@field Focus3      Engine.SolidRect
----@field Focus4      Engine.SolidRect
+---@field Focus1      Engine.Image
+---@field Focus4      Engine.Image
 ---@field Footer      Engine.Image
----@field Label2      Engine.PlainText
----@field Label3      Engine.PlainText
+---@field Label2      Engine.Image
+---@field Label3      Engine.Image
 ---@field Logo        Engine.Image
 ---@field Option1     Engine.Image
 ---@field Option2     Engine.Image

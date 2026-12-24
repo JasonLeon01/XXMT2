@@ -168,7 +168,7 @@ def generate():
         floor,*side=key[1:].split('_')
         suffix='['+str(int(floor)-1)+']'+('['+side[0]+']' if side else '')
         def landing(char):
-            return [int(re.search(re.escape('m'+char+axis+suffix)+' = (\d+);',fly)[1])-1 for axis in 'xy']
+            return [int(re.search(re.escape('m'+char+axis+suffix)+r' = (\d+);',fly)[1])-1 for axis in 'xy']
         db['landings'][key]={'up':landing('u'),'down':landing('d')}
         assert len(cells)==121
         f=int(key[1:].split('_')[0]);name='主塔 '+str(f)+' 层'+((' 甲' if key.endswith('0') else ' 乙') if '_' in key else '')
