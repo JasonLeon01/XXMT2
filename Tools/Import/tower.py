@@ -151,7 +151,7 @@ def generate():
             db['units'][c]=info
             d=dict(name=loc('XX_MON_'+c,name),desc=loc('XX_SPEC_'+c,spec),MAXHP=info['hp'],ATK=info['atk'],DEF=info['defense'],EXP=info['xp'],GOLD=info['gold'],drops={},special={'MultiHit':2} if info['hits']>1 else ({'Magic':True} if info['magic'] else {}),animationKey='',particleKey='')
             monsters['members'][c]=d
-            bp('Enemies/BP_'+c,c,[node('Battle',c)],'Source.MapActors.Enemy',ID=c)
+            bp('Enemies/BP_'+c,c,[node('Battle',c),node('Add','GOLD',info['gold']),node('Add','EXP',info['xp']),node('Add','kills',1),node('Remove')],'Source.MapActors.Enemy',ID=c)
         elif c.startswith('i'):
             effects={'i1':[('Give','KEY_Y',1)],'i2':[('Give','KEY_B',1)],'i3':[('Give','KEY_R',1)],'i4':[('Add','ATK',2)],'i5':[('Add','DEF',2)],'i6':[('Add','maxcharge',-1)],'i7':[('Add','HP',150)],'i8':[('Add','HP',400)],'i9':[('Clear','weak')],'i10':[('Clear','poison')],'i11':[('Add','GOLD',200)],'i18':[('Add','LEVEL',1),('Add','HP',400),('Add','ATK',5),('Add','DEF',5)],'i24':[('Add','EXP',5)],'i35':[('Add','ATK',5),('Add','criatk',6),('SetFlag','book'),('Prize','n26')],'i41':[('Add','regen',2)]}
             label=re.search(r'showMsgBox\("([^"]+)"',script(c))[1]

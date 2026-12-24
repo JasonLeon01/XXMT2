@@ -54,11 +54,11 @@ view('Title',t)
 # Frame 150 is the static Flash skin. Leave the map viewport completely open.
 hud=[pic('Top','HUD',0,0,570,32,[0,0,570,32]),pic('Left','HUD',0,32,192,352,[0,32,192,352]),pic('Right','HUD',544,32,26,352,[544,32,26,352]),
      pic('Bottom','HUD',0,384,570,76,[0,384,570,76]),stone('PartyEmpty',0,416,570,44),
-     text('Floor',368,4,17,white,0.5),text('Status',113,58,15,white,0.5),
+     text('Floor',368,8,17,white,0.5),text('Status',113,61,15,white,0.5),
      rect('ChargeTrack',87,215,58,3,[57,42,15,255]),rect('Charge',87,215,58,3,[255,180,25,255])]
-for i,(field,y) in enumerate(zip(['Lv','Health','Attack','Defense','Xp'],[84,108,130,154,177])):
+for i,(field,y) in enumerate(zip(['Lv','Health','Attack','Defense','Xp'],[88,111,134,157,180])):
     hud.append(text(field,148,y,16,white,1))
-for i,(field,y) in enumerate(zip(['Yellow','Blue','Red','Gold'],[259,291,323,355])):
+for i,(field,y) in enumerate(zip(['Yellow','Blue','Red','Gold'],[265,297,329,361])):
     hud.append(text(field,148,y,21,white,1))
 for i in range(5):
     hud.append(pic('Ki'+str(i+1),'Lamp'+str(i+1),85+i*12,199,12,15,[85,199,12,15]))
@@ -84,8 +84,8 @@ battle=[stone('Solo',180,127,88,64),actor('EnemyArt','m32',34,34),text('MonsterT
     rect('MonsterEnergy',48,141,58,4,[255,147,22,255]),rect('HeroEnergy',319,146,58,3,[255,196,41,255]),
     text('HitLeft',47,72,19,red,.5),text('HitRight',340,72,19,red,.5),text('Actions',190,161,13,gold,.5)]
 for i in range(5):battle.append(pic('Fire'+str(i+1),'Lamp1',317+i*12,131,12,14,[85,199,12,14]))
-for field,x in [('M',129),('P',213)]:
-    for i in range(4):battle.append(text(field+str(i),x,36+i*25,15,white,1 if field=='M' else 0))
+for field,x in [('M',144),('P',211)]:
+    for i in range(4):battle.append(text(field+str(i),x,40+i*25,15,white,1 if field=='M' else 0))
 battle += [panel('Win',0,0,387,229,[stone('WinStone',2,192,383,35),pic('WinBg','Victory',0,192,387,37,[0,192,387,37]),text('GainGold',124,199,16),text('GainXP',258,199,16)])]
 layers.append(skin('Combat',175,100,387,195,battle,'Fight'))
 layers.append(panel('Death',0,0,570,460,[rect('Shade',0,0,570,460,[0,0,0,175]),pic('Over','Dead',210,170,327,149)]))

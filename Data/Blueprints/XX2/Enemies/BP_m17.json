@@ -28,9 +28,79 @@
               0,
               0
             ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Add",
+            "params": [
+              "GOLD",
+              41
+            ],
+            "pos": [
+              480,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Add",
+            "params": [
+              "EXP",
+              5
+            ],
+            "pos": [
+              960,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Add",
+            "params": [
+              "kills",
+              1
+            ],
+            "pos": [
+              1440,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Remove",
+            "params": [],
+            "pos": [
+              1920,
+              0
+            ]
           }
         ],
-        "links": []
+        "links": [
+          {
+            "left": 0,
+            "right": 1,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 1,
+            "right": 2,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 2,
+            "right": 3,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 3,
+            "right": 4,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          }
+        ]
       }
     },
     "startNodes": {
@@ -56,7 +126,26 @@
       "    if not Runtime.Step() then",
       "        return",
       "    end",
-      "    Tower.Battle(\"m17\")",
+      "    Runtime.Watch(Tower.Battle(\"m17\"), function(state)",
+      "        if state == true then",
+      "            if not Runtime.Step() then",
+      "                return",
+      "            end",
+      "            Tower.Add(\"GOLD\", 41)",
+      "            if not Runtime.Step() then",
+      "                return",
+      "            end",
+      "            Tower.Add(\"EXP\", 5)",
+      "            if not Runtime.Step() then",
+      "                return",
+      "            end",
+      "            Tower.Add(\"kills\", 1)",
+      "            if not Runtime.Step() then",
+      "                return",
+      "            end",
+      "            Tower.Remove()",
+      "        end",
+      "    end)",
       "end",
       "",
       "return Runtime.DefineClass(BP_m17, metadata)",

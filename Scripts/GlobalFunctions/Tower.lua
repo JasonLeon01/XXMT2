@@ -32,6 +32,9 @@ function Tower.SetFlag(key) state()[key]=true end
 function Tower.Give(item,count) scene().player:addItem(item,count) end
 function Tower.Add(field,delta)
     local v=state()
+    if field=="HP" and (delta==150 or delta==400) and scene().player.attributes.HP<300 then
+        Tower.Prize("g4")
+    end
     if v[field]~=nil then
         v[field]=v[field]+delta
         if field=="maxcharge" then v.charge=math.min(v.charge,v.maxcharge) end
@@ -58,7 +61,7 @@ function Tower.DoorReady(code)
 end
 function Tower.DoorSound()
     local system=require("Source.System")
-    system.PlaySE(system.GetGateSE())
+    system.PlaySE(system.GetConfigValue("Audio","gateSE"))
 end
 function Tower.EnterTile(x,y)
     scene().player:setMapPosition(sf.Vector2f.new(x,y))
@@ -82,6 +85,6 @@ function Tower.Ask(text)
 end
 function Tower.Prize(key) scene().tower:award(key) end
 function Tower.Notice(text) scene().tower:notice(text) end
-function Tower.Battle(unit) scene().tower:battle(owner(),unit) end
+function Tower.Battle(unit) return scene().tower:battle(owner(),unit) end
 function Tower.Shop(kind) return scene().tower:shop(owner(),kind) end
 return Tower

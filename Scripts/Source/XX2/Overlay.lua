@@ -196,7 +196,9 @@ end
 function Controller:battle(actor,unit)
     local Battle=require("Source.XX2.Battle")
     self:begin("Combat")
+    self.op=Engine.AsyncOperation.new()
     self.fight=Battle.new(self,actor,unit)
+    return self.op
 end
 function Controller:input()
     local m=self.mode
@@ -250,6 +252,18 @@ function Controller:input()
 end
 function Controller:update(dt)
     if self.delay then self.delay=self.delay-dt end
+    self.check=(self.check or 0)+dt
+    if self.check>=0.5 then
+        self.check=0
+        local p=self.model.player
+        local a=p.attributes
+        if a.HP>5000 then self:award("g3") end
+        if a.EXP>280 then self:award("n37") end
+        if a.GOLD>1000 then self:award("n38") end
+        if a.ATK>100 and a.DEF>100 then self:award("n25") end
+        if p:getItemCount("KEY_R")>9 then self:award("n10") end
+        if p.xx.kills>1200 then self:award("n36") end
+    end
     if self.medalTime then
         self.medalTime=self.medalTime-dt
         if self.medalTime<=0 then self.medalTime=nil self.model._playerHUD:setMedal("") end
