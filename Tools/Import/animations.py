@@ -77,7 +77,7 @@ def clip(name, source, first, last, *, offset=(0,0), audio_cues=False, tags=None
 def attacks():
     effects={json.loads(re.search(r'^myatktype = (.*?);',script(m),re.M)[1])
              for m in codes if m.startswith('m')}
-    effects.update(['g3','g15','g16','g17','g18','g27','miss','gcanthit',
+    effects.update(['g3','g15','g16','g17','g18','g27','miss','gcanthit','gpoison','gweak','gupstat',
                     *[f'gsw{i}' for i in range(1,6)], *[f'gsh{i}' for i in range(1,6)]])
     for code in sorted(effects):
         if code.startswith('gspecial'):continue

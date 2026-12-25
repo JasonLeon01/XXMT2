@@ -18,6 +18,8 @@
 | 背包、道具袋 | I、B | 菜单内的背包、按下左摇杆 |
 | 会心、剑技、防御术、深呼吸、撤退 | C、Z、X、V、Q | X、Y、LB、RB、B |
 
+Debug 客户端在普通或特殊战斗中按一次 Space 即可保持 10 倍速。再次按下不会切换速度。胜利、战败、撤退或离开战斗会恢复先前速度。特殊战斗仍可用 2 或 Enter 操作中间按键。此功能只看客户端构建配置，与实时调试开关无关。
+
 鼠标和触摸都可直接选择标题选项。点击地图左上角的勇者头像打开菜单，点击右下角的 Press L 查看当前设备的操作说明。指令表下方可直接选择心镜、楼层传送器、快捷商店和随意门。战斗中可点右侧技能图标或左下角的撤退。
 
 按 F 选择楼层，再选择走过的[楼梯点位](Review/Images/StairPoints.png)。同层的不同楼梯可分别选择，往返同一座楼梯不会重复记点。自动记录的楼梯、回程法阵和[随意门揭开的暗道](Review/Images/HiddenPortal.png)统一按点位编号显示。旧存档无需转换。
@@ -74,6 +76,7 @@
 
 ## 工程组织
 
+- [快捷键配置](Scripts/Source/Configs/HotKey.lua)用 `casual` 和 `battle` 区分地图与战斗。V 在地图上打开快捷商店，在战斗中深呼吸。只有 `DEBUG` 为真才注册战斗空格键。
 - `Reference/xxmt2` 与 `Reference/xxmt2_output` 保存用户提供的 SWF 和解包资料。运行时不依赖 Flash，打包时不带参考目录。
 - `Data/Maps/M1.json` 至 `M25.json` 是实际楼层。第 6～9 层和第 21～23 层各一张图，Ludork 用 `hideDisconnectedRegions` 按地形分隔显示。楼梯继承 Ludork 的 `BP_Upstair` 和 `BP_Downstair` 蓝图，每次通行时按楼层和坐标记录两端的传送点。第 1 层使用 `normal` 和 `gledi` 两个剧情图层。常驻的无纹理 Actor `BP_Entrance` 在 `onCreate` 中读取 `mageDead`，用 Ludork 的 `SetLayerVisible` 节点切换。第 25 层的后续变化使用持久化地形与 Actor 记录。
 - `Tools/Import/rooms.py` 从原作传送表计算拼接坐标。各密室组在 `Data/Maps/Vault*/_world.json` 记录子图位置。特殊战斗共用 `Scripts/Source/XX2/Silver.lua`，战斗胜利后由敌人蓝图处理掉落。
@@ -83,9 +86,9 @@
 - `Data/Blueprints/XX2` 管理入口、对白、物品、门和商店事件。两份 `Data/CommonFunctions/XX2*.json` 计算预估与单次交锋。Lua 处理窗口、输入和战斗判定，画布负责帧动画播放。
 - 黄门、蓝门和铁门直接继承模板的 `BP_Door_Y`、`BP_Door_B`、`BP_Door_General`，复用模板的门脚本。守卫门由条件节点调用 `DoorBase.openDoor`。
 - `Data/UI` 保存界面。`Data/Locale/Locale.xlsx` 管理运行时文案。默认简体中文，设置内的「臸娥语」模拟 XXMT1 的特定动态文本错码。原图上的繁体字保留。
-- 原始模板来自 Ludork `a2ff3d7b`，已同步 `8a4ed084` 的区域显示与传送预览修复和 `d6f26ad1` 的运行时图层显隐。参考目录和用户编辑器设置应保留。
+- 编辑器打开「独立窗口」和「实时调试」后，运行时加载 `LudorkLiveDebug` 原生模块。实时移动勇士会取消自动寻路，修改 Actor 条件后立即刷新条件监听。
 
-## 构建与复测
+## 构建与运行
 
 在本机已初始化的 Ludork 开发环境中，从本项目根目录运行以下命令。生成的蓝图 Lua 与元数据由完整 Export 管理。
 
@@ -100,20 +103,6 @@ tools="$LUDORK/.tools/Toolchain"
 ./bin/Debug/Main
 ```
 
-```sh
-python3 Tools/Tests/maps.py
-python3 Tools/Tests/animation_assets.py
-python3 Tools/Tests/audio.py
-Tools/Tests/run.sh
-Tools/package-macos.sh
-```
-
-踩格事件、熔岩、自动镜头和脸书事件的回归测试运行 `Tools/Tests/run.sh TestArrival TestLava TestCamera TestFaceBook`。默认使用模拟的网页打开结果，另可在本机运行 `XX2_TEST_WEB=live XX2_TEST=TestFaceBook XX2_OUT="$TMPDIR" ./bin/Debug/Main` 测试真实跳转。
-
-侧塔专项验证运行 `Tools/Tests/run.sh TestRooms TestSilver TestSideSaves`。前一项产生的测试档供后两项使用。
-
-实机测试用 `XXMT2_Review` 独立存档目录，默认把记录写入 `Intermediate/XXMT2Tests`。魔塔定点验证按顺序运行 `Tools/Tests/run.sh TestLayout TestMagicRoute TestMagic TestMagicSaves`，后两项从路线测试生成的存档开始。可单独运行 `Tools/Tests/run.sh TestWalls`、`Tools/Tests/run.sh TestLayers TestDragon TestStairs TestUnlock TestMain TestStory TestUpper`、`Tools/Tests/run.sh TestDoors`、`Tools/Tests/run.sh bench` 或 `Tools/Tests/run.sh play TestSaves`。打包脚本创建临时副本，剔除测试入口、手写 Lua 对照和测试路径，使用本机临时签名。
-
 `Tools/Import` 中的 Python 脚本用于从参考资料重新生成初始编辑资源，依赖 Pillow、openpyxl 和 opencc-python-reimplemented。它们会重建同名地图、蓝图、界面和语言表，日常构建无需运行。新增标题图片字用 `swift Tools/Import/TitleInk.swift` 从随附的马善政字体子集生成，许可见 `Assets/Fonts/MaShanZheng-OFL.txt`。
 
 生成主塔和魔塔数据时依次运行 `tower.py`、`graphs.py`、`interface.py`，再用 Ludork 导出项目。`tower.py` 读取 [SilverStats.json](Tools/Import/SilverStats.json)，用补充工程 `project/enemys.js` 中特殊战斗 80～83 的数值覆盖 SWF 对应记录。重建 HUD、道具袋、计时条等静态底图时，先从项目根目录执行 `python3 Tools/Import/achievement.py /path/to/ffdec.jar`。
@@ -124,12 +113,13 @@ Tools/package-macos.sh
 
 [音频配置](Data/Configs/Audio.json)管理共用音效。传送和开门使用蓝图的 `stairSE`、`gateSE`，两种草药的 `onUse` 节点图负责播放恢复音。战斗和成就动画的声音跟随 Ludork 时间轴，窗口和特殊战斗按事件调用 `Actions.Sound`。
 
-重建时先运行 `python3 Tools/Import/tower.py` 和下方的动画导入命令，再从 Ludork 导出工程。导入和音效比对需要 FFmpeg。运行 `python3 Tools/Tests/audio.py` 核对音频内容、时间轴和蓝图，再运行 `Tools/Tests/run.sh TestAudio TestStairs` 检查游戏实际播放的音效和传送记录。
+重建时先运行 `python3 Tools/Import/tower.py` 和下方的动画导入命令，再从 Ludork 导出工程。导入音效需要 FFmpeg。
 
 ## 动画资源
 
+[中毒、衰弱和属性上升](Review/Images/BattleStatus.mp4)使用 `Battle_gpoison`、`Battle_gweak`、`Battle_gupstat`。战斗窗口的 `StatusEffects` 画布与 `Strikes` 分开播放，受击动作与状态效果可以同时显示。状态仍在胜利后写入角色。
 战斗、成就、熔岩和冰块采用 60 FPS，标题与序章采用 30 FPS。原作每秒 26 个时间单位只用于还原动作节奏。导入器按绝对时间换算画面、音效和事件标签，避免逐帧四舍五入累积误差。下落、收缩、波形扩张、彩球滚动和投射物根据实际经过时间更新。
 
 用 Ludork 打开 [Battle_g17](Data/Animations/Battle_g17.json) 可查看多层受击动画。[KingReturn](Data/Animations/KingReturn.json)、[KingMiss](Data/Animations/KingMiss.json) 和 [SwordShoot](Data/Animations/SwordShoot.json) 的 `impact` 标签控制伤害时点。[UnlockBack](Data/Animations/UnlockBack.json) 的 `show` 和 `hide` 控制成就名称与徽章的可见时间。UI 通过 `GlobalCore.Animation` 和画布的 `addAnim` 播放。
 
-在工程根目录运行 `python3 Tools/Import/animations.py /path/to/ffdec.jar` 重建动画，然后运行 `python3 Tools/Tests/animation_assets.py` 检查资源，再通过 Ludork 导出。导入时需要 Java、FFDec 和 ffprobe。位图从解包的 `images` 直接复用，子元件按深度、位移、缩放和旋转生成轨道。对时间轴无法表达的矢量形状、渐变形变和颜色变换，FFDec 单独导出元件的相应状态。相邻画面段的结束点提前万分之一帧，避开渲染器同时采样前后两段的边界。
+在工程根目录运行 `python3 Tools/Import/animations.py /path/to/ffdec.jar` 重建动画，再通过 Ludork 导出。导入时需要 Java、FFDec 和 ffprobe。位图从解包的 `images` 直接复用，子元件按深度、位移、缩放和旋转生成轨道。对时间轴无法表达的矢量形状、渐变形变和颜色变换，FFDec 单独导出元件的相应状态。相邻画面段的结束点提前万分之一帧，避开渲染器同时采样前后两段的边界。

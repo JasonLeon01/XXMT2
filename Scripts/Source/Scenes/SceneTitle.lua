@@ -17,7 +17,6 @@ local SceneBase = GlobalCore.SceneBase
 
 ---@class Source.Scenes.SceneTitle: GlobalCore.SceneBase
 local Scene = {}
-local reviewStarted = false
 
 ---@param inst Source.GameInstance.GameInstance | nil
 ---@return Source.Scenes.SceneMap.SceneMap
@@ -32,38 +31,6 @@ end
 ---@diagnostic disable-next-line: unused
 function Scene:onEnter()
     Transition.requestTransition("/Game/Assets/Transitions/Flat.png")
-    if os.getenv("XX2_TEST") and not reviewStarted then
-        reviewStarted = true
-        local engine = require("Engine")
-        engine.Input.setUseInjectedMouseOnly(true)
-        engine.Input.injectEvent(engine.InjectedInputEvent.new({ type = engine.InjectedInputEvent.FOCUS_GAINED }))
-        asyncio.create_required_task(function ()
-            asyncio.sleep(2.4)
-            local function capture(key)
-                local img = GlobalCore.Graphics.getCanvas():getTexture():copyToImage()
-                img:saveToFile(os.getenv("XX2_OUT") .. "/" .. key .. ".png")
-            end
-            capture("Title")
-            if os.getenv("XX2_TEST") == "TestPointer" then
-                require("Source.XX2.TestPointer").Title(self, capture)
-            elseif os.getenv("XX2_TEST") == "TestKeys" then
-                local keys = require("Source.XX2.TestKeys")
-                keys.Send("Enter")
-                asyncio.sleep(2.2)
-                capture("Intro")
-                keys.Send("Space")
-            else
-                self:_startMapEntry(nil)
-            end
-            asyncio.sleep(1.2)
-            capture("Start")
-            local test = require("Source.XX2.Review")
-            local current = SceneManager.requireScene()
-            ---@cast current Source.Scenes.SceneMap.SceneMap
-            test.Run(current, capture)
-            GlobalSystem.exit()
-        end)
-    end
 end
 
 function Scene:onCreate()

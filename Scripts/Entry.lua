@@ -1,14 +1,13 @@
 local Engine = require("Engine")
 
 local APP_NAME = "XXMT2"
-Engine.setAppName(os.getenv("XX2_TEST") and "XXMT2_Review" or APP_NAME)
+Engine.setAppName(APP_NAME)
 
 local GlobalCore = require("GlobalCore")
 local GlobalFunctions = require("GlobalFunctions")
 local Logging = require("Global.Utils.Logging")
 local MainConfig = require("Source.Configs.Main")
 local Locale = require("Source.Locale.Core")
-local LiveDebug = require("Internal.LiveDebug")
 
 local SceneManager = GlobalCore.SceneManager
 local NodeGraphFunctions = GlobalFunctions.NodeGraph
@@ -29,11 +28,9 @@ local function entry()
     Locale.SetLanguage(Locale.ResolveLanguage(GlobalSystem.getLanguage()))
     Data.InitializeRuntime()
     SourceSystem.InstallRuntimeProviders()
-    LiveDebug.Install()
     SceneManager.setScene(SceneInit.new())
     SourceSystem.Init()
     GlobalSystem.run()
-    LiveDebug.Uninstall()
     Logging.info("Game exited successfully.")
 end
 

@@ -362,6 +362,7 @@
 ---@field Socket2         Engine.Image
 ---@field Socket3         Engine.Image
 ---@field Solo            Engine.Image
+---@field StatusEffects   Engine.Canvas
 ---@field Strikes         Engine.Canvas
 ---@field SwordGuide      Engine.Image
 ---@field SwordKey1       Engine.Button

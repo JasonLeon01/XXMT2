@@ -13,12 +13,25 @@ local Seeds = require("Source.XX2.Seeds")
 local Battle = {}
 local REWARD_HOLD_SECONDS = 0.3
 local FLASH_FPS = 26
+local MONSTER_X, HERO_X, PORTRAIT_Y = 49, 338, 49
+
+local function restoreSpeed(battle)
+    if battle.previousSpeed ~= nil then
+        Core.TimeManager.setSpeed(battle.previousSpeed)
+        battle.previousSpeed = nil
+    end
+end
+
+function Battle:fastForward()
+    if not DEBUG or self.state ~= "playing" or self.previousSpeed ~= nil then
+        return
+    end
+    self.previousSpeed = Core.TimeManager.getSpeed()
+    Core.TimeManager.setSpeed(10)
+end
 
 local function round(value)
     return math.floor(value + 0.5)
-end
-local function pressed(key)
-    return Engine.Input.getKeyPressed(key, true)
 end
 local function button(value)
     return Engine.Input.isAnyJoystickButtonTriggered(value, true)
@@ -38,6 +51,7 @@ function Battle:init(view, actor)
     self.def = self.p.attributes.DEF - (self.v.weakDef or 0)
     self.life = self.p.attributes.HP
     local start = Ability.Snapshot(id, self.p, actor)
+    local hardened = start.mdf > self.unit.defense
     self.unit.atk, self.unit.defense = start.mat, start.mdf
     self.rules = Catalog.units[id] or {}
     self.partyHP = self.v.princessHP or 0
@@ -62,6 +76,7 @@ function Battle:init(view, actor)
     self.state = "playing"
     self.c = view.c
     self.c.Strikes:clearAnims()
+    self.c.StatusEffects:clearAnims()
     self.c.TrialStrikes:clearAnims()
     self.c.Win:setVisible(false)
     self.c.Solo:setVisible(not self.v.princess)
@@ -76,6 +91,9 @@ function Battle:init(view, actor)
     self:refresh()
     view.view:reflow()
     self:refreshBars()
+    if hardened then
+        Actions.Play(self.c.StatusEffects, "Battle_gupstat", MONSTER_X, PORTRAIT_Y)
+    end
     if self.rules.slime then self.trial=require("Source.XX2.Silver").Begin(self) end
 end
 local function commandState(controls, index, visible, available, queued)
@@ -161,6 +179,7 @@ function Battle:command(action)
             self.fatigue = self.fatigue + guard.fatigue
             self.ward = 3
             self.def = self.def + Skills.spiritBoost(self.p)
+            Actions.Play(self.c.StatusEffects, "Battle_gupstat", HERO_X, PORTRAIT_Y)
         end
     elseif action == 3 then
         if self.fatigue==0 then return end
@@ -182,12 +201,12 @@ function Battle:counterEffects(damage, critical)
         and not self.poison and (not rules.area or damage > 0)
         and self:roll() < rules.poison then
         self.poison = true
-        Actions.Sound("ailment")
+        Actions.Play(self.c.StatusEffects, "Battle_gpoison", HERO_X, PORTRAIT_Y)
     end
     if rules.weaken and not self.poison and self:roll() < rules.weaken then
         local n = rules.amount or 0
         self.weak = true
-        Actions.Sound("ailment")
+        Actions.Play(self.c.StatusEffects, "Battle_gweak", HERO_X, PORTRAIT_Y)
         self.weakAtk = math.min(self.p.attributes.ATK, self.weakAtk + n)
         self.weakDef = math.min(self.p.attributes.DEF, self.weakDef + n)
     end
@@ -308,6 +327,7 @@ function Battle:strike()
                 if self.ward == 0 then
                     self.shield = false
                     self.def = self.def - Skills.spiritBoost(self.p)
+                    Actions.Play(self.c.StatusEffects, "Battle_gweak", HERO_X, PORTRAIT_Y)
                 end
                 fx = "gsh4"
                 critical = false
@@ -376,7 +396,7 @@ function Battle:animate(name, left, critical, damage)
         canvas:clearAnims()
     end
     local party = not left and self.rules.archer and self.v.princess
-    local x, y = left and 49 or party and 246 or 338, party and 151 or 49
+    local x, y = left and MONSTER_X or party and 246 or HERO_X, party and 151 or PORTRAIT_Y
     if self.trial then
         x, y = x + 175, y + 100
     end
@@ -442,11 +462,14 @@ function Battle:tick(dt)
     end
     if self.cooldown > 0 then return end
     if self.life <= 0 or (self.v.princess and self.partyHP <= 0) then
+        restoreSpeed(self)
+        self.c.StatusEffects:clearAnims()
         self.state = "death"
         self.cooldown = 212 / 26
         self.view:display("Death")
         Actions.Sound("defeat")
     elseif self.hp <= 0 then
+        restoreSpeed(self)
         self.state = "win"
         self.cooldown = REWARD_HOLD_SECONDS
         self.c.Win:setVisible(true)
@@ -460,6 +483,8 @@ end
 function Battle:finish(won)
     if self.state=="done" then return end
     if won and self.state ~= "win" then return end
+    restoreSpeed(self)
+    self.c.StatusEffects:clearAnims()
     self.state = "done"
     if self.trial then self.trial:finish() end
     if self.fx then
@@ -495,18 +520,17 @@ function Battle:input(ok, cancel, command)
     if self.state == "death" then
         if ok then self:returnTitle() end
     elseif self.life > 0 and self.hp > 0 then
-        local k = sf.Keyboard.Key
-        if cancel or pressed(k.Q) or command == "Retreat" then
+        if cancel or command == "Retreat" then
             self:finish(false)
         elseif self.trial then
             self.trial:input(ok)
-        elseif pressed(k.C) or button(Engine.JoystickButton.getX()) or command == "Critical" then
+        elseif button(Engine.JoystickButton.getX()) or command == "Critical" then
             self:command(1)
-        elseif pressed(k.Z) or button(Engine.JoystickButton.getY()) or command == "SwordSkill" then
+        elseif button(Engine.JoystickButton.getY()) or command == "SwordSkill" then
             self:command(2)
-        elseif pressed(k.X) or button(Engine.JoystickButton.getLB()) or command == "ShieldSkill" then
+        elseif button(Engine.JoystickButton.getLB()) or command == "ShieldSkill" then
             self:command(4)
-        elseif pressed(k.V) or button(Engine.JoystickButton.getRB()) or command == "Breathe" then
+        elseif button(Engine.JoystickButton.getRB()) or command == "Breathe" then
             self:command(3)
         end
     end

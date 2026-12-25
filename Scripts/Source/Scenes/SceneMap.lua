@@ -5,9 +5,7 @@ local PlayerChangeKind = require("Enums.PlayerChangeKind")
 local MotaEventKey = require("Enums.MotaEventKey")
 local MapSceneBase = require("Source.Scenes.MapSceneBase")
 local GameplayScene = require("Source.Gameplay.GameplayScene")
-local ConditionalActor = require("Source.MapActors.ConditionalActor")
 local MapClickAutoPath = require("Source.SceneComponents.MapClickAutoPath")
-local LiveDebug = require("Internal.LiveDebug")
 local MapSession = require("Source.Mota.MapSession")
 local Actions = require("Source.XX2.Actions")
 local Dialogue = require("Source.Scenes.SceneMap.Dialogue")
@@ -84,8 +82,8 @@ function Scene:_createMapServices()
     self.tower.root:setZOrder(5)
 end
 
-function Scene:_bindLiveDebug()
-    LiveDebug.BindScene(self, MapClickAutoPath.CancelForMap, ConditionalActor.OnLiveVariableChanged)
+function Scene:cancelAutoPath()
+    MapClickAutoPath.CancelForMap(self:getGameMap())
 end
 
 function Scene:_interruptGameClear(resumePlay)
@@ -102,6 +100,9 @@ function Scene:_interruptGameClear(resumePlay)
 end
 
 function Scene:_cancelInteractions()
+    if self.tower.fight then
+        self.tower.fight:finish(false)
+    end
     self:_interruptGameClear(false)
     self:_updateVirtualJoystickMovement(false)
     MapSceneBase._cancelInteractions(self)
@@ -422,6 +423,10 @@ function Scene:clearFloorMapPreviewCache()
 end
 
 function Scene:onInput()
+    -- Resolve context-specific keys before a modal can consume Confirm.
+    if self.tower and self.tower.mode == "Combat" and self:_dispatchHotKeys("battle") then
+        return
+    end
     if self.tower and self.tower:input() then return end
     if self._windows:canOpenMenu() then
         if Input.getKeyPressed(sf.Keyboard.Key.LBracket, true, false, false, true, false) then

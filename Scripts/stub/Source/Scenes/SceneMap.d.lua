@@ -16,6 +16,8 @@
 ---@field private _mapClickMoveBlockedUntilLateTick boolean
 local Scene = {}
 
+function Scene:cancelAutoPath() end
+
 --- Route modal interactions before processing map shortcuts.
 function Scene:onInput() end
 

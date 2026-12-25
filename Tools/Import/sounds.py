@@ -61,7 +61,7 @@ def source_cues():
     # Script-driven effects without their own Ludork timeline. The other
     # strike, achievement and special-battle cues live on their animations.
     for name, sprite, frame in [
-        ('ailment', 2991, 3), ('wave', 3195, 3), ('pulse', 3195, 20),
+        ('wave', 3195, 3), ('pulse', 3195, 20),
         ('shatter', 857, 4), ('bomb', 1111, 1), ('explode', 1111, 16), ('blast', 1129, 4),
         ('shieldOn', 1269, 1), ('shieldOff', 1269, 8), ('runner', 3295, 9),
         ('strike', 2803, 3), ('burn', 2980, 3), ('gemHit', 2810, 3),

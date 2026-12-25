@@ -370,6 +370,7 @@ function View:init(instance)
         Socket2 = assert(self.instance:requireControl("Socket2")),
         Socket3 = assert(self.instance:requireControl("Socket3")),
         Solo = assert(self.instance:requireControl("Solo")),
+        StatusEffects = assert(self.instance:requireControl("StatusEffects")),
         Strikes = assert(self.instance:requireControl("Strikes")),
         SwordGuide = assert(self.instance:requireControl("SwordGuide")),
         SwordKey1 = assert(self.instance:requireControl("SwordKey1")),

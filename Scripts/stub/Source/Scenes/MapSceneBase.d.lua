@@ -38,6 +38,11 @@ function Scene:onFixedTick(fixedDelta) end
 ---@brief Handle map hotkeys on the window thread.
 function Scene:onInput() end
 
+---@protected
+---@param filter string
+---@return boolean
+function Scene:_dispatchHotKeys(filter) end
+
 ---@param frames? integer
 function Scene:blockMapInput(frames) end
 
@@ -177,8 +182,6 @@ function Scene:_createMapServices() end
 function Scene:_disposeMapServices() end
 
 function Scene:_bindPlayer() end
-
-function Scene:_bindLiveDebug() end
 
 ---@param deltaTime number
 function Scene:_tickMap(deltaTime) end

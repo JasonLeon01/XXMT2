@@ -244,7 +244,7 @@ trials.append(window(8,175,106,387,259,[3,9,387,259],kids+keys('GemKey',[118,175
 layers.extend(trials)
 layers.append(panel('Death',0,0,570,460,[rect('Shade',0,0,570,460,[0,0,0,175]),pic('Over','Dead',210,170,327,149)]))
 # Native canvas animations draw after their children. Keep damage above them.
-battle.insert(7,panel('Strikes',0,0,387,195,[]))
+battle[7:7]=[panel(name,0,0,387,195,[]) for name in ('Strikes','StatusEffects')]
 layers.append(panel('TrialEffects',0,0,570,460,[panel('TrialStrikes',0,0,570,460,[]),
     text('DamageShadow',0,0,19,[26,8,14,255]),text('TrialDamage',0,0,19,white)]))
 # Flash registration points for sword, shield, critical and breath.

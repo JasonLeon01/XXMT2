@@ -217,7 +217,6 @@
 ---@field BPBase                       Engine.BPBase
 ---@field ClassDict                    Engine.ClassDict
 ---@field Component                    Engine.Component
----@field EditorLiveDebug              Engine.EditorLiveDebug
 ---@field EmitterBurst                 Engine.EmitterBurst
 ---@field EmitterDistortion            Engine.EmitterDistortion
 ---@field EmitterForceField            Engine.EmitterForceField
@@ -5206,18 +5205,6 @@ function Component.init(self) end
 ---@return any[]
 function Component:onAttach(owner) end
 Engine.Component = Component
-
----@class Engine.EditorLiveDebug
-local EditorLiveDebug = {}
---- Install the current scene's editor request handler. The handler accepts
---- one request table and returns one JSON-serialisable response table.
----@param handler function
----@return nil
-function EditorLiveDebug.install(handler) end
---- Release the editor request handler when its scene is no longer active.
----@return nil
-function EditorLiveDebug.uninstall() end
-Engine.EditorLiveDebug = EditorLiveDebug
 
 ---@class Engine.EmitterBurst
 ---@field time     number

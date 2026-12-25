@@ -7024,6 +7024,42 @@
             }
           },
           {
+            "name": "StatusEffects",
+            "controlId": "Engine.Canvas",
+            "properties": {
+              "size": [
+                387,
+                195
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 0,
+                "top": 0,
+                "right": 387,
+                "bottom": 195
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
             "name": "HitLeft",
             "controlId": "Engine.PlainText",
             "properties": {

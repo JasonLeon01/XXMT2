@@ -192,6 +192,12 @@ Ludork 引擎本地提交为 `b663829a` 和 `2a16ba1b`，三语文档提交为 `
 
 [随意门揭开的黄门](Images/PortableDoor.png)与普通黄门共用同一蓝图。[守卫门](Images/GuardDoor.png)仍需两侧守卫消失后碰触才开。[专项测试](Tests/doors.txt)检查连续碰撞、钥匙扣除、无钥匙拦截、守卫条件、开门后通行及重读存档。
 
+## 战斗状态与 Debug 加速
+
+[查看战斗状态演示](Images/BattleStatus.mp4)。魔塔 14 层的毒丧尸和骷髅战士分别给勇者施加中毒和衰弱。铁怪硬化时怪物头像会出现光环。精灵罩开启时光环出现在勇者头像上，抵挡第三次攻击后显示防御下降效果。视频来自 macOS Debug 客户端，使用固定的战斗条件展示触发过程，保留正常播放速度，未录音。
+
+Debug 客户端在战斗中按一次 Space 即可保持 10 倍速，重复按下不叠加。胜利、战败或撤退会恢复原速。特殊战斗的中间动作仍可用 Enter 或 2。普通探索和对话保留原本的空格操作。
+
 ## 胜利结算与拾取提示
 
 - [胜利栏](Images/Victory.png) 显示 0.3 秒后自动关闭。第 0.29 秒仍可见，超过 0.30 秒后回到地图。已验证只结算一次，撤退不发奖励。
@@ -237,7 +243,7 @@ Ludork 的 `hideDisconnectedRegions` 现在优先选用同样式的相邻墙格�
 
 两种实现先预热 20 批，再按相反顺序交替执行。蓝图路径包含事件对象、参数转换、临时表与函数调度。约 25 倍的差距描述这段小计算的端到端开销，不能直接归因于编译器或推算整场游戏的性能。
 
-保持静止的 120 帧调用预估 0 次，持续改变攻击的 120 帧共调用 2,400 次。地图逻辑由 `_tickMap` 计时。两次协程采样之间的间隔约 18～19 毫秒，含等待和渲染，无法据此保证稳定 60 FPS。详见 [Release 测量](Tests/Release-side-bench.txt)、[魔塔版测量](Tests/Release-magic-bench.txt)、[主塔版测量](Tests/Release-main-bench.txt)、[前一次测量](Tests/Release-initial.txt)、[Debug 复测](Tests/Debug-benchmark.txt)和[对照代码](../Scripts/Source/XX2/bench.lua)。
+保持静止的 120 帧调用预估 0 次，持续改变攻击的 120 帧共调用 2,400 次。地图逻辑由 `_tickMap` 计时。两次协程采样之间的间隔约 18～19 毫秒，含等待和渲染，无法据此保证稳定 60 FPS。详见 [Release 测量](Tests/Release-side-bench.txt)、[魔塔版测量](Tests/Release-magic-bench.txt)、[主塔版测量](Tests/Release-main-bench.txt)、[前一次测量](Tests/Release-initial.txt)和[Debug 复测](Tests/Debug-benchmark.txt)。
 
 ## 验证边界
 

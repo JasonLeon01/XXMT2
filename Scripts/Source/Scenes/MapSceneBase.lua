@@ -8,7 +8,6 @@ local MapBuilder = require("Source.SceneComponents.MapBuilder")
 local MapSession = require("Source.Scenes.SceneMap.MapSession")
 local SaveWindows = require("Source.Scenes.SceneMap.SaveWindows")
 local Environment = require("Source.Scenes.SceneMap.Environment")
-local LiveDebug = require("Internal.LiveDebug")
 
 local SceneBase = GlobalCore.SceneBase
 local Graphics = GlobalCore.Graphics
@@ -44,29 +43,37 @@ function Scene:onFixedTick(fixedDelta)
 end
 
 function Scene:onInput()
+    self:_dispatchHotKeys("casual")
+end
+
+function Scene:_dispatchHotKeys(filter)
     if not (Input.isKeyPressed() or Input.isKeyReleased()) or self._maps:isTransferInProgress() or self:isInputBlocked() then
-        return
+        return false
     end
+    local handled = false
     local HotKey = require("Source.Configs.HotKey")
 
     for key, hotKeyConfig in pairs(HotKey) do
         if Class.isInstance(self, hotKeyConfig.Scene) and hotKeyConfig.Filter ~= nil
-            and table.contains(hotKeyConfig.Filter, "casual") then
+            and table.contains(hotKeyConfig.Filter, filter) then
             ---@cast self Source.Scenes.SceneMap.SceneMap
             local functionWhenPressed = hotKeyConfig.FunctionWhenPressed
             if functionWhenPressed ~= nil and Input.getKeyPressed(key, false) then
                 if functionWhenPressed(self) then
                     Input.getKeyPressed(key, true)
+                    handled = true
                 end
             end
             local functionWhenReleased = hotKeyConfig.FunctionWhenReleased
             if functionWhenReleased ~= nil and Input.getKeyReleased(key, false) then
                 if functionWhenReleased(self) then
                     Input.getKeyReleased(key, true)
+                    handled = true
                 end
             end
         end
     end
+    return handled
 end
 
 function Scene:_drawSceneAnims()
@@ -169,16 +176,11 @@ function Scene:onCreate()
     end)
     local startMap = self.inst:getCurrentMapPath() or GameSystem.GetStartMap()
     self:gotoMapAndPos(startMap, nil, true)
-    self:_bindLiveDebug()
 end
 
 function Scene:_createMapServices()
     self._maps = MapSession.new(self, self._environment, self._preparedEntry)
     self._windows = SaveWindows.new(self)
-end
-
-function Scene:_bindLiveDebug()
-    LiveDebug.BindScene(self)
 end
 
 function Scene:_cancelInteractions()
@@ -203,7 +205,6 @@ function Scene:onDestroy()
     self:_cancelPendingRequests()
     self:_cancelInteractions()
     self._gameplayRequestsActive = false
-    LiveDebug.UnbindScene(self)
     if self._localeChangedToken ~= nil then
         Engine.unsubscribe(self._localeChangedToken)
         self._localeChangedToken = nil
