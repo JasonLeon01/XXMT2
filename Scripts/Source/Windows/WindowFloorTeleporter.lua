@@ -18,10 +18,12 @@ local LOC = LocaleCore.ApplyStringLocaleFormat
 ---@param index integer
 ---@return string
 local function formatTelepointName(tag, index)
+    -- Imported stairs, return portals and gates uncovered by a portable door
+    -- all end in a floor symbol. The intermediate segments are save identities.
     local isDefaultTag = bool(
         tag:match("^.+_default_%-?%d+_%-?%d+$") or tag:match("^.+_default_%-?%d+_%-?%d+_%d+$")
-            or tag:match("^.+%.runtime_default_%d+$") or tag:match("^[MR]%d+_%d+_%d+_f%d+$")
-            or tag == "M25_return_6_1_f7" or tag == "XX2_Up" or tag == "XX2_Down"
+            or tag:match("^.+%.runtime_default_%d+$") or tag:match("^[MRSX]%d+_.+_f%d+$")
+            or tag:match("^%d+$") or tag == "XX2_Up" or tag == "XX2_Down"
     )
     if bool(tag) and not isDefaultTag then
         return LOC(tag)

@@ -83,6 +83,75 @@ function Test.Run(scene, cap)
     local multiple = assert(Save.LoadGame("Review/Saves/Save_492.json"))
     assert(#multiple:getTelepointsForMap("M12") == 1, "legacy save cannot identify which of three stairs was used")
     Log.info("XX2 legacy slots retained, unique links migrated once")
+    -- The preview may belong to a different floor from the HUD. Keep the
+    -- original actor tags in the save, including the hidden-wall suffix.
+    scene:gotoMapAndPos("R23.json", sf.Vector2i.new(1, 0), true)
+    pause(.45)
+    for _, pt in ipairs({
+        { 3, 10, "R22_4_11_f2" },
+        { 8, 9, "R22_9_10_f1" },
+        { 5, 7, "R22_6_8_s5_f7" },
+        { 5, 5, "R22_6_6_f1" },
+    }) do
+        scene.inst:recordTelepoint("R22.json", sf.Vector2u.new(pt[1], pt[2]), pt[3])
+    end
+    scene.inst:recordTelepoint("R23.json", sf.Vector2u.new(0, 0), "R23_1_1_f2")
+    Save.SaveGame(path, scene.inst)
+    scene:applyLoadedGame(assert(Save.LoadGame(path)))
+    pause(.65)
+    assert(scene:showFloorTeleporter())
+    pause(.4)
+    local window = scene._windows._windowFloorTeleporter:get()
+    Keys.Send("Up")
+    assert(window:getCommandWindow():getCurrentMapKey() == "R22")
+    Keys.Send("Enter")
+    Keys.Send("Down")
+    Keys.Send("Down")
+    cap("HiddenPortal")
+    local third = assert(window:getCurrentTelepoint())
+    assert(third.x == 5 and third.y == 7)
+    local saved = points("R22")
+    assert(#saved == 4 and saved[3].tag == "R22_6_8_s5_f7")
+    for i, entry in ipairs(window:getTelepointEntries("R22", saved)) do
+        assert(entry[2] == "点位 " .. i, entry[2])
+    end
+    local data = require("Source.XX2.Catalog")
+    local tags = {
+        "",
+        "1",
+        "2",
+        "XX2_Up",
+        "XX2_Down",
+        "M25_return_6_1_f7",
+        "R25_1_1_f10",
+        "S3_6_1_f10",
+        "X9_6_11_f11",
+        "S1_1_1_f12",
+        "R12_11_1_f13",
+        "X4_4_7_f7",
+        "X7_6_6_f7",
+    }
+    for _, edges in pairs(data.stairs) do
+        for _, edge in ipairs(edges) do
+            tags[#tags + 1] = edge.tag
+        end
+    end
+    for tag in pairs(data.walls) do
+        tags[#tags + 1] = tag .. "_f7"
+    end
+    local entries = {}
+    for _, tag in ipairs(tags) do
+        entries[#entries + 1] = { position = third, tag = tag }
+    end
+    entries[#entries + 1] = { position = third, tag = "自定义入口" }
+    local result = window:getTelepointEntries("R22", entries)
+    for i = 1, #tags do
+        assert(result[i][2] == "点位 " .. i, tags[i])
+    end
+    assert(result[#result][2] == "自定义入口")
+    window:closeByCancel()
+    pause(.42)
+    Log.info("XX2 preview, labels and saved tags passed for %d generated points", #tags)
     Log.info("XX2 individual stair points passed")
 end
 return Test
