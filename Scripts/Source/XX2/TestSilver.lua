@@ -49,6 +49,7 @@ function Test.Run(s, cap, touch, dismiss)
         return assert(b.trial), b
     end
     local function win(t, b)
+        if b.fx then b:tick(.8) end
         assert(b.hp == 0 and b.life > 0, t.kind)
         if b.state=="playing" then b:tick(.4) end
         if b.state=="win" then b:tick(.5) end
@@ -76,34 +77,102 @@ function Test.Run(s, cap, touch, dismiss)
     lane(t.lane, 1)
     Keys.Send("Num3")
     lane(t.lane, 2)
-    t.objects = { { lane = 2, color = 0, y = 189 } }
-    t:step()
-    assert(b.life == before - 50)
-    Keys.Send("Q")
-    assert(p.attributes.HP == before and actor("R4_9_4_m36"))
-    t, b = start("R4_9_4_m36")
-    -- Drive the actual random stream. Avoid debris while catching each part.
-    for _ = 1, 4000 do
-        ---@type { color: integer, lane: integer } | nil
-        local first = t.objects[1]
-        if t.aim then break end
-        if first then
-            if first.color == t.assembled + 1 then
-                t:steer(first.lane)
-            elseif first.lane == t.lane then
-                t:steer(first.lane % 5 + 1)
-            end
+    local function stepFrames(trial, n)
+        for _ = 1, n do
+            trial:step()
         end
-        t:step()
+        trial:draw()
     end
-    assert(t.aim, "sword")
-    t:steer(t.aim)
-    t:draw()
-    pause(.04)
+    local function oneDrop(trial, color, track, y)
+        trial.wait = 80
+        trial.objects = { { lane = track, color = color, y = y } }
+        stepFrames(trial, 2)
+    end
+    local function expect(actual, expected)
+        assert(actual == expected, tostring(actual) .. " expected " .. expected)
+    end
+    local function expectHealth(fight, expected)
+        assert(fight.hp == expected, "monster HP " .. fight.hp .. " expected " .. expected)
+    end
+    expectHealth(b, 2)
+    oneDrop(t, 1, 4, 40)
+    stepFrames(t, 26)
+    assert(t.objects[1].y == 96, "drop cadence")
+    oneDrop(t, 1, 4, 191)
+    expect(b.life, before - 5)
+    expect(t.stun, 0)
+    pause(.06)
+    cap("MissedPiece")
+    oneDrop(t, 0, 4, 191)
+    expect(b.life, before - 5)
+    oneDrop(t, 1, 2, 189)
+    expect(t.assembled, 1)
+    pause(.12)
+    cap("SwordJoin")
+    oneDrop(t, 3, 2, 181)
+    assert(b.life == before - 55 and t.stun > 0 and c.SwordFlash:getVisible())
+    pause(.15)
+    cap("SwordBreak")
+    assert(c.Fxg27:getVisible() and c.TrialDamage:getString() == "-50")
+    pause(.49)
+    assert(not c.Fxg27:getVisible() and not c.SwordFlash:getVisible())
+    oneDrop(t, 0, 2, 189)
+    assert(b.life == before - 105)
+    Keys.Send("Q")
+    assert(p.attributes.HP == before and actor("R4_9_4_m36") and not c.Fxg27:getVisible())
+    Log.info("XX2 missed piece -5, missed ice 0, broken sword -50, ice collision -50 and retreat passed")
+    t, b = start("R4_9_4_m36")
+    local function build(trial)
+        for _ = 1, 6000 do
+            if trial.aim then break end
+            ---@type { color: integer, lane: integer } | nil
+            local nearest
+            for _, obj in ipairs(trial.objects) do
+                if not obj.broken then
+                    nearest = obj
+                    break
+                end
+            end
+            if nearest then
+                if nearest.color == trial.assembled + 1 then
+                    trial:steer(nearest.lane)
+                elseif nearest.lane == trial.lane then
+                    trial:steer(nearest.lane % 5 + 1)
+                end
+            end
+            trial:step()
+        end
+        local laneId = assert(trial.aim, "no complete sword")
+        trial:steer(laneId % 5 + 1)
+        trial:press(2)
+        assert(trial.shooting == 0, "shot outside target")
+        trial:steer(laneId)
+        trial:draw()
+    end
+    build(t)
+    pause(.05)
     cap("SwordReady")
+    Keys.Send("Num2")
+    assert(t.shooting > 0 and not c.Aim:getVisible())
+    cap("SwordBeam")
+    expectHealth(b, 2)
+    for _ = 1, 45 do
+        if b.hp<2 then break end
+        pause(0)
+    end
+    expectHealth(b, 1)
+    pause(.22)
+    assert(c.Fxg18:getVisible() and c.TrialDamage:getString() == "-1")
+    cap("SwordHit")
+    pause(.55)
+    assert(not c.Fxg18:getVisible() and not c.Win:getVisible() and t.assembled == 0 and not t.aim)
+    build(t)
     tap(c.SwordKey2)
-    b:tick(1)
+    b:tick(.6)
+    expectHealth(b, 0)
+    assert(b.state == "playing" and c.Fxg18:getVisible() and not c.Win:getVisible())
     win(t, b)
+    Log.info("XX2 two successful shots 2 -> 1 -> 0, beam and impact before victory passed")
     assert(actor("R4_9_4_m36_i43"))
     touch(s, "R4_9_4_m36_i43")
     dismiss(s)
@@ -111,25 +180,45 @@ function Test.Run(s, cap, touch, dismiss)
     t, b = start("R4_7_2_m37")
     local function setBox(trial, index, size, target)
         local box = trial.objects[index]
-        box.size, box.target, box.wait = size, target, 0
+        box.size, box.target, box.ready, box.success = size, target, trial.frame - 34, nil
     end
+    -- Check each physical zone with independently sized targets and no
+    -- time pressure from a simultaneous, unrelated timeout.
+    for i = 1, 3 do
+        setBox(t, i, 77, 30 + i * 5)
+    end
+    t:draw()
+    pause(.05)
+    cap("GoldThree")
     setBox(t, 1, 79, 25)
     local old = p.attributes.HP
     tap(c.BoxKey1)
-    assert(b.life == old - 100)
+    assert(b.life == old - 150)
     setBox(t, 3, 11, 36)
-    t:step()
-    assert(b.life == old - 200)
+    stepFrames(t, 4)
+    assert(b.life == old - 300)
+    pause(.12)
+    cap("GoldMiss")
     mouse(c.BoxKey3, false)
     setBox(t, 3, 79, 25)
     mouse(c.BoxKey3, true)
-    assert(b.life == old - 300)
+    assert(b.life == old - 450)
     tap(c.TrialQuit)
     pause(.25)
     assert(p.attributes.HP == old and actor("R4_7_2_m37"))
     Log.info("XX2 early input, timeout and retreat passed")
     t, b = start("R4_7_2_m37")
     mouse(c.BoxKey2, false)
+    for _ = 1, 90 do
+        if t.objects[2].target then break end
+        t:step()
+    end
+    t:draw()
+    pause(.12)
+    cap("GoldOpen")
+    stepFrames(t, 14)
+    pause(.05)
+    cap("GoldReady")
     for _ = 1, 200 do
         if t.objects[2].size and math.abs(t.objects[2].size-t.objects[2].target)<=5 then break end
         t:step()
@@ -138,6 +227,13 @@ function Test.Run(s, cap, touch, dismiss)
     pause(.04)
     cap("Golden")
     mouse(c.BoxKey2, true)
+    expectHealth(b, 8)
+    cap("GoldMatch")
+    assert(c.Fxg15:getVisible())
+    for _ = 1, 8 do
+        setBox(t, 1, 39, 39)
+        tap(c.BoxKey1)
+    end
     win(t, b)
     assert(actor("R4_7_2_m37_i44"))
     go("X7", 5, 5)
@@ -149,13 +245,26 @@ function Test.Run(s, cap, touch, dismiss)
     pause(.04)
     cap("SilverKing")
     Keys.Send(t.wave == 1 and "Left" or t.wave == 2 and "Down" or "Right")
+    expectHealth(b, 6)
+    for _ = 1, 6 do
+        for _ = 1, 40 do
+            if t.wave then break end
+            t:step()
+        end
+        t:press(assert(t.wave))
+    end
     win(t, b)
     assert(actor("X7_6_3_m60_i45"))
     t, b = start("X7_2_6_m61")
     pause(.04)
     cap("GoldKing")
-    while #t.objects > 0 do
-        tap(c["BallKey" .. t.objects[1]])
+    for n = 7, 1, -1 do
+        expectHealth(b, n)
+        local count = #t.objects
+        assert(count >= 7 and count <= 13)
+        for _ = 1, count do
+            tap(c["BallKey" .. t.objects[1]])
+        end
     end
     win(t, b)
     assert(actor("X7_2_6_m61_i46"))
@@ -184,9 +293,11 @@ function Test.Run(s, cap, touch, dismiss)
             t:draw()
             pause(.04)
             cap("Gems")
-            local seq = ({ "112", "133", "333", "222", "123", "223", "111" })[t.objects[1].color]
+            ---@type string[]
+            local recipes = { "112", "133", "333", "222", "123", "223", "111" }
+            local seq = assert(recipes[t.objects[1].color])
             for i = 1, 3 do
-                t:press(tonumber(seq:sub(i, i)))
+                t:press(tonumber(string.sub(seq, i, i)))
             end
         elseif t.kind == 5 then
             while not t.objects[1] do
@@ -216,6 +327,21 @@ function Test.Run(s, cap, touch, dismiss)
         end
         win(t, b)
     end
+    p = load("Trinity")
+    go("R4", 8, 2)
+    p.xx.swordCharm = true
+    t, b = start("R4_9_4_m36")
+    expectHealth(b, 2)
+    build(t)
+    t:press(2)
+    b:tick(.6)
+    win(t, b)
+    t, b = start("R4_7_2_m37")
+    expectHealth(b, 9)
+    setBox(t, 1, 30, 30)
+    t:press(1)
+    win(t, b)
+    Log.info("XX2 strong sword charm defeated full HP 2 and 9 in one hit")
     Log.info("XX2 silver battles passed")
 end
 return Test

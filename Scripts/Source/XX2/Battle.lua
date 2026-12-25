@@ -380,21 +380,41 @@ function Battle:strike()
     self:refresh()
 end
 function Battle:animate(name, left, critical, damage)
+    if self.fx then
+        self.fx.sprite:setVisible(false)
+        self.view:setText(self.fx.left and "HitLeft" or "HitRight", "")
+    end
     local cfg = Effects[name]
     local first = critical and math.min(cfg.crit, cfg.count) or 1
     local last = (critical and cfg.count or cfg.normalStop) - 1
     local sprite = self.view:requireControl("Fx" .. name)
     ---@cast sprite Engine.Image
     local party = not left and self.rules.archer and self.v.princess
-    sprite:setPosition(
-        sf.Vector2f.new((left and 49 or party and 246 or 338) - cfg.w / 2, (party and 151 or 49) - cfg.h / 2)
-    )
+    -- The registration point of g18 is at the impact ring near the bottom.
+    local ox = name == "g18" and 108 or name == "g27" and 62 or cfg.w / 2
+    local oy = name == "g18" and 150 or name == "g27" and 69 or cfg.h / 2
+    local x, y = (left and 49 or party and 246 or 338) - ox, (party and 151 or 49) - oy
+    -- Special attacks use the full game canvas so beams can extend outside
+    -- the combat frame. The local attack anchors stay the same.
+    if self.trial then
+        x, y = x + 175, y + 100
+    end
+    sprite:setPosition(sf.Vector2f.new(x, y))
     self.fx = { sprite = sprite, config = cfg, first = first, last = last, frame = first - 1, time = 0, left = left }
     -- The same control may still point at the last normal or critical frame.
     showFrame(self.fx, first)
     sprite:setVisible(true)
     self.cooldown = (last - first + 3) / FLASH_FPS
-    self.view:setText(left and "HitLeft" or "HitRight", damage > 0 and tostring(damage) or "")
+    if self.trial then
+        self.view:setText("TrialDamage", "-" .. damage)
+        self.view:setText("DamageShadow", "-" .. damage)
+        self.c.TrialDamage:setColour(left and sf.Color.Yellow or sf.Color.new(255, 96, 75, 255))
+        local px = left and 213 or 500
+        self.c.TrialDamage:setPosition(sf.Vector2f.new(px, 168))
+        self.c.DamageShadow:setPosition(sf.Vector2f.new(px + 1, 169))
+    else
+        self.view:setText(left and "HitLeft" or "HitRight", damage > 0 and tostring(damage) or "")
+    end
 end
 function Battle:tick(dt)
     if self.state == "death" then
@@ -409,13 +429,6 @@ function Battle:tick(dt)
     end
     if self.state~="playing" then return end
     self.cooldown = self.cooldown - dt
-    if self.trial then
-        self.trial:tick(dt)
-        if self.life>0 and self.hp>0 then return end
-        self.trial:finish()
-        self.cooldown = 0
-        if self.hp<=0 and self.trial.bonus>0 and self.trial.kind<=4 then self:queueAward("g5") end
-    end
     local fx = self.fx
     if fx then
         fx.time = fx.time + dt
@@ -424,12 +437,31 @@ function Battle:tick(dt)
             -- The pause between turns must not hold the final texture.
             fx.sprite:setVisible(false)
             self.fx = nil
-            self.view:setText(fx.left and "HitLeft" or "HitRight", "")
+            if self.trial then
+                self.view:setText("TrialDamage", "")
+                self.view:setText("DamageShadow", "")
+            else
+                self.view:setText(fx.left and "HitLeft" or "HitRight", "")
+            end
         else
             if frame ~= fx.frame then showFrame(fx, frame) end
-            local hit = fx.left and self.c.HitLeft or self.c.HitRight
-            hit:setPosition(sf.Vector2f.new(fx.left and 39 or 330, 67 - 17 * math.sin(math.min(fx.time * 7, math.pi))))
+            local y = 67 - 17 * math.sin(math.min(fx.time * 7, math.pi))
+            if self.trial then
+                local px = fx.left and 213 or 500
+                self.c.TrialDamage:setPosition(sf.Vector2f.new(px, 100 + y))
+                self.c.DamageShadow:setPosition(sf.Vector2f.new(px + 1, 101 + y))
+            else
+                local hit = fx.left and self.c.HitLeft or self.c.HitRight
+                hit:setPosition(sf.Vector2f.new(fx.left and 39 or 330, y))
+            end
         end
+    end
+    if self.trial then
+        self.trial:tick(dt)
+        if self.fx or self.life>0 and self.hp>0 then return end
+        self.trial:finish()
+        self.cooldown = 0
+        if self.hp<=0 and self.trial.bonus>0 and self.trial.kind<=4 then self:queueAward("g5") end
     end
     if self.cooldown > 0 then return end
     if self.life <= 0 or (self.v.princess and self.partyHP <= 0) then
@@ -453,6 +485,10 @@ function Battle:finish(won)
     if won and self.state ~= "win" then return end
     self.state = "done"
     if self.trial then self.trial:finish() end
+    if self.fx then
+        self.fx.sprite:setVisible(false)
+        self.fx = nil
+    end
     if won then
         if self.trial then self.v.bonus=(self.v.bonus or 0)+self.trial.bonus end
         self.p:setAttr("HP", self.life)

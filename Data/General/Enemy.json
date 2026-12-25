@@ -998,7 +998,7 @@
     "m36": {
       "name": "{XX_MON_m36}",
       "desc": "{XX_SPEC_m36}",
-      "MAXHP": 1,
+      "MAXHP": 2,
       "ATK": 50,
       "DEF": 9999,
       "EXP": 1,
@@ -1015,8 +1015,8 @@
     "m37": {
       "name": "{XX_MON_m37}",
       "desc": "{XX_SPEC_m37}",
-      "MAXHP": 1,
-      "ATK": 100,
+      "MAXHP": 9,
+      "ATK": 150,
       "DEF": 9999,
       "EXP": 1,
       "GOLD": 1,
@@ -1515,7 +1515,7 @@
     "m60": {
       "name": "{XX_MON_m60}",
       "desc": "{XX_SPEC_m60}",
-      "MAXHP": 1,
+      "MAXHP": 7,
       "ATK": 150,
       "DEF": 9999,
       "EXP": 1,
@@ -1532,7 +1532,7 @@
     "m61": {
       "name": "{XX_MON_m61}",
       "desc": "{XX_SPEC_m61}",
-      "MAXHP": 1,
+      "MAXHP": 7,
       "ATK": 200,
       "DEF": 9999,
       "EXP": 1,

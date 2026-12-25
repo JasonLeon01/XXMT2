@@ -352,11 +352,16 @@ def verify():
     verify_rooms(original,tilemap,enemies,raw)
     enemies.update({'m86','m87','m88','m89','m42','m71','m21','m22','m67'})
     assert enemies=={k for k in read('Data/General/Enemy.json')['members'] if re.fullmatch('m[0-9]+',k)}
+    silver=read('Tools/Import/SilverStats.json')
+    assert {k:(d['special'],d['hp'],d['atk']) for k,d in silver.items()}=={
+        'm36':(80,2,50),'m37':(81,9,150),'m60':(82,7,150),'m61':(83,7,200)}
     for enemy in sorted(enemies):
         src=next(ref.glob('DefineSprite_*_'+enemy+'/frame_1/DoAction.as')).read_text()
         stats=read('Data/General/Enemy.json')['members'][enemy]
         for field,key in zip(('MAXHP','ATK','DEF','EXP','GOLD','chargeLimit'),('myhp','myatk','mydef','myexp','mygold','maxcharge')):
-            assert stats[field]==int(re.search(r'^'+key+r' = (\d+);',src,re.M)[1]),(enemy,field)
-    print(f'80 source maps / 9680 cells / {len(enemies)} enemy records verified against the SWF export.')
+            html_field={'MAXHP':'hp','ATK':'atk','DEF':'def','EXP':'experience','GOLD':'money'}.get(field)
+            expected=silver[enemy][html_field] if enemy in silver and html_field else int(re.search(r'^'+key+r' = (\d+);',src,re.M)[1])
+            assert stats[field]==expected,(enemy,field)
+    print(f'80 source maps / 9680 cells / {len(enemies)} enemy records checked (SWF with four HTML5 special encounters).')
 if __name__=='__main__':
     verify()

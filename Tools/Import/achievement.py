@@ -25,7 +25,7 @@ def isolate(sprite, depths, path):
 
 def export(jar, out):
     for name, sprite, depths in [('Back',2976,{1,3,4}),('Front',2976,{7,8}),
-                                ('Help',3814,set(range(89))-{72,85}),
+                                ('Box',3129,{3}),('Help',3814,set(range(89))-{72,85}),
                                 ('Bag',3679,set(range(70))-{56,64}),('Battle',3645,set(range(300))-{123,129,135,140})]:
         swf = out/(name+'.swf')
         isolate(sprite, depths, swf)
@@ -35,7 +35,17 @@ def export(jar, out):
     subprocess.run(['java','-Djava.awt.headless=true','-jar',jar,'-select','150',
         '-export','frame',str(out/'Hud'),str(out/'Battle.swf')],check=True)
 
+def box_opening(out):
+    # Only depth three of sprite 3129 is the opening ring. The target on
+    # depth one is independently sized on each roll by the minigame.
+    sheet=Image.new('RGBA',(8*115,115))
+    for n in range(8):
+        with Image.open(out/'Box/DefineSprite_3129'/f'{5+n}.png') as frame:
+            sheet.paste(frame,(115*n,0))
+    sheet.save('Assets/System/XX2/BoxOpen.png')
+
 def pack(out):
+    box_opening(out)
     src = Path('Reference/xxmt2_output')
     dst = Path('Assets/System/XX2')
     # Bounds from each exported DefineSprite, in twips relative to (368,208).

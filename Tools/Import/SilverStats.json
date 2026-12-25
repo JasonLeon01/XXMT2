@@ -1,0 +1,42 @@
+{
+  "m36": {
+    "id": "swordEmperor",
+    "special": 80,
+    "name": "白银史莱姆",
+    "hp": 2,
+    "atk": 50,
+    "def": 9999,
+    "money": 1,
+    "experience": 1
+  },
+  "m37": {
+    "id": "goldHornSlime",
+    "special": 81,
+    "name": "黄金史莱姆",
+    "hp": 9,
+    "atk": 150,
+    "def": 9999,
+    "money": 1,
+    "experience": 1
+  },
+  "m60": {
+    "id": "whiteHornSlime",
+    "special": 82,
+    "name": "白银史莱姆王",
+    "hp": 7,
+    "atk": 150,
+    "def": 9999,
+    "money": 1,
+    "experience": 1
+  },
+  "m61": {
+    "id": "silverSlime",
+    "special": 83,
+    "name": "黄金史莱姆王",
+    "hp": 7,
+    "atk": 200,
+    "def": 9999,
+    "money": 1,
+    "experience": 1
+  }
+}

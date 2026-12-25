@@ -2,32 +2,37 @@
 
 --- One fixed-step challenge. The parent battle owns all damage until it resolves.
 ---@class Source.XX2.Trial
----@field b         Source.XX2.Battle
----@field c         Internal.UIBase.GeneratedControls.TowerOverlay
----@field view      Source.XX2.Overlay
----@field textures  table<string, string | nil>
----@field kind      integer
----@field frame     integer
----@field wait      number
----@field elapsed   number
----@field bonus     integer
----@field flash     integer
----@field damage    integer
----@field stun      number
----@field lane      number
----@field shooting  number
----@field length    number
----@field assembled number
----@field nextPart  integer
----@field shield    number
----@field cooldown  number
----@field lastHP?   number
----@field wave?     integer
----@field power     number
----@field aim?      number
----@field ward      number
----@field combo     integer[]
----@field objects   table<integer, any>
+---@field b           Source.XX2.Battle
+---@field c           Internal.UIBase.GeneratedControls.TowerOverlay
+---@field view        Source.XX2.Overlay
+---@field textures    table<string, string | nil>
+---@field kind        integer
+---@field frame       integer
+---@field wait        number
+---@field elapsed     number
+---@field bonus       integer
+---@field flash       integer
+---@field damage      integer
+---@field stun        number
+---@field lane        number
+---@field impact      number
+---@field brokenParts number
+---@field join?       { frame: integer, x: number, y: number }
+---@field hitFrame    integer
+---@field timeLimit   number
+---@field shooting    number
+---@field length      number
+---@field assembled   number
+---@field nextPart    integer
+---@field shield      number
+---@field cooldown    number
+---@field lastHP?     number
+---@field wave?       integer
+---@field power       number
+---@field aim?        number
+---@field ward        number
+---@field combo       integer[]
+---@field objects     table<integer, any>
 local Trial = {}
 function Trial:finish() end
 function Trial:input(ok) end

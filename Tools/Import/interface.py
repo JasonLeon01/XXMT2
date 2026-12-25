@@ -170,12 +170,29 @@ layers.append(combat)
 # animated parts while the backdrop stays at the original pixel scale.
 for number,frame in [(1,2),(2,2),(3,2),(4,1),(5,1),(6,2),(7,2),(8,2)]:
     asset('TrialArt'+str(number),spr('gspecial'+str(number),frame))
-for name,symbol,index in [('Grip',3229,1),('Track',3235,1),('RoadHero',3295,1),('Bubble',1269,2),
+for name,symbol,index in [('RoadHero',3295,1),('Bubble',1269,2),
     ('Rock',1218,1),('Beam',1237,1),('RuneRed',1151,8),('RuneGreen',1135,8),('RuneBlue',1111,8),
     ('Wave1',3187,3),('Wave2',3187,1),('Wave3',3187,2),('Ward1',3342,5),('Ward3',3342,12)]:
     asset(name,next(root.glob(f'sprites/DefineSprite_{symbol}*/{index}.png')))
 for n in range(1,4):asset('Bottle'+str(n),spr('special6potion'+str(n)))
-for n in range(5):asset('Part'+str(n),spr('sword_p'+str(n) if n else 'sword_rubbish'))
+# Keep registration points fixed across every frame of a Flash symbol,
+# including the transparent margins of the beam and the scattered pieces.
+def symbol_strip(file,symbol,first,last):
+    images=[spr(symbol,frame) for frame in range(first,last+1)]
+    w,h=Image.open(images[0]).size
+    strip=Image.new('RGBA',(w*len(images),h))
+    for index,image in enumerate(images):
+        with Image.open(image) as frame:strip.paste(frame,(index*w,0))
+    strip.save(D/(file+'.png'))
+for n in range(5):symbol_strip('Part'+str(n),'sword_p'+str(n) if n else 'sword_rubbish',1,9)
+for strip in [('Grip',3229,1,24),('Track',3235,1,9),('SwordFlash',3237,2,11),
+              ('SwordJoin','sword_effect',1,6),('BoxReady',3121,1,24),('BoxTarget',3109,1,10),
+              ('BoxWin',3129,41,47),('BoxFlash',3155,2,11)]:
+    symbol_strip(*strip)
+asset('BoxOuter',spr(3123))
+for sound in (856,875,1419,1275,3128):
+    shutil.copyfile(root/f'sounds/{sound}.mp3',f'Assets/Sounds/XX2/{sound}.mp3')
+asset('SwordGuide',spr('gspecial4',2))
 def token(name,i,x,y):
     return pic(name,'Relics',x,y,34,34,[(i-1)*40,0,34,34])
 def keys(prefix,xs,y,width,height):
@@ -185,23 +202,34 @@ def window(n,x,y,w,h,source,kids):
 def empty(name):
     return pic(name,'Relics',0,0,34,34,[0,0,34,34])
 trials=[]
+# Sprite 3129: separately sized orange target, opening ring, traced outline,
+# contracting blue square and the success animation. All lanes use the same art.
 kids=[]
-for i,x in enumerate([58,128,198],1):
-    kids+=[rect('Target'+str(i),0,0,1,1,[255,255,255,220]),
-           ui('Box'+str(i),'SolidRect',0,0,1,1,size=[1,1],fillColor=[66,191,255,115],outlineColor=gold,outlineThickness=1)]
-trials.append(window(1,238,171,259,137,[0,0,259,137],kids+keys('BoxKey',[58,128,198],3,70,131)))
+for i,x in enumerate([59,129,199],1):
+    for control,file,w in [('Target','BoxTarget',61),('Open','BoxOpen',115),
+                            ('Trace','BoxReady',81),('Box','BoxOuter',81),('Pop','BoxWin',115)]:
+        kids.append(pic(control+str(i),file,x-w//2,52-w//2,w,w,[0,0,w,w]))
+kids += [pic('BoxFlash','BoxFlash',2,2,256,128,[0,0,256,128])]
+trials.append(window(1,254,208,259,131,[0,6,259,131],kids+keys('BoxKey',[59,129,199],2,70,127)))
 kids=[pic('Wave'+str(i),'Wave'+str(i),0,0,224,130) for i in range(1,4)]
 kids+=[token('WaveKeyArt'+str(i),i,20+76*(i-1),86) for i in range(1,4)]
 trials.append(window(2,255,176,227,131,[0,120,227,131],kids+keys('WaveKey',[37,113,189],5,74,121)))
 kids=[empty('Ball'+str(i)) for i in range(1,14)]
 kids+=[rect('Time',16,81,195,4,[165,0,0,255])]
 trials.append(window(3,255,177,227,131,[0,0,227,131],kids+keys('BallKey',[53,113,173],48,60,81)))
-kids=[pic('Aim','Track',0,1,27,190),pic('Grip','Grip',0,190,27,21,[63,271,27,21])]
-kids+=[pic('Joined'+str(i),'Part'+str(i),0,0,w,h,[x,y,w,h]) for i,(x,y,w,h) in enumerate([(0,1,9,10),(2,2,9,9),(2,2,9,9),(1,2,8,5)],1)]
+# Frame 2 of 3238 places the guide on the right, with five lanes at
+# 20-pixel intervals starting at panel.x + 5, relative to the arena origin.
+kids=[pic('SwordGuide','SwordGuide',130,155,27,55,[161,235,27,55]),
+      pic('Aim','Track',0,17,27,190,[0,0,27,190]),
+      pic('Grip','Grip',0,0,153,323,[0,0,153,323])]
+kids+=[pic('Joined'+str(i),'Part'+str(i),0,0,w,h,[0,0,w,h])
+       for i,(w,h) in enumerate([(15,15),(14,14),(14,14),(11,10)],1)]
 kids+=[empty('Drop'+str(i)) for i in range(1,6)]
-kids+=[token('GripKey'+str(i),i,x-17,220) for i,x in enumerate([22,81,141],1)]
-kids+=[hit('Lane'+str(i+1),x,3,w,210) for i,(x,w) in enumerate([(4,47),(51,20),(71,20),(91,20),(111,48)])]
-trials.append(window(4,287,110,163,259,[31,80,163,259],kids+keys('SwordKey',[22,81,141],214,44,44)))
+kids+=[pic('SwordJoin','SwordJoin',0,0,85,85,[0,0,85,85]),
+       pic('SwordFlash','SwordFlash',2,2,160,257,[0,0,160,257])]
+kids+=[token('GripKey'+str(i),i,x-17,222) for i,x in enumerate([23,83,142],1)]
+kids+=[hit('Lane'+str(i+1),x,3,w,210) for i,(x,w) in enumerate([(3,27),(30,20),(50,20),(70,20),(90,70)])]
+trials.append(window(4,273,178,163,259,[31,80,163,259],kids+keys('SwordKey',[23,83,142],214,42,44)))
 kids=[]
 for i in range(1,9):kids.extend([empty('Bomb'+str(i)),text('Fuse'+str(i),0,0,13,gold,.5)])
 trials.append(window(5,222,120,291,227,[83,4,291,227],kids+keys('BombKey',[57,145,231],145,86,78)))
@@ -221,6 +249,7 @@ layers.append(panel('TrialHint',175,386,387,28,[stone('HintStone',0,0,387,28),
 layers.append(panel('Death',0,0,570,460,[rect('Shade',0,0,570,460,[0,0,0,175]),pic('Over','Dead',210,170,327,149)]))
 # Reference sprites provide the hit, critical, skill and miss frame sequences.
 fx={}
+trialFX=[]
 for c in sorted({json.loads(dict(re.findall(r'^(\w+) = (.*?);',script(m),re.M))['myatktype']) for m in codes if m.startswith('m')}|{'g3','gsw1','gsw2','gsw3','gsw4','gsw5','gsh5','gsh1','gsh2','gsh3','gsh4','g15','g17','g18','g27','miss','gcanthit'}):
     if c.startswith('gspecial'):continue
     w,h=Image.open(spr(c)).size
@@ -242,7 +271,12 @@ for c in sorted({json.loads(dict(re.findall(r'^(\w+) = (.*?);',script(m),re.M))[
              if 'gotoAndStop("dis")' in f.read_text() or 'this.removeMovieClip()' in f.read_text()]
     cfg['normalStop'] = min(stops + [cfg['crit'], count])
     fx[c]=cfg
-    battle.append(pic('Fx'+c,c,0,0,w,h,[0,0,w,h]))
+    images=trialFX if c in ('g15','g17','g18','g27') else battle
+    images.append(pic('Fx'+c,c,0,0,w,h,[0,0,w,h]))
+# The impact beam reaches well above the combat window. Render it in full
+# screen coordinates, with the damage text over its light.
+trialFX.extend([text('DamageShadow',0,0,19,[26,8,14,255]),text('TrialDamage',0,0,19,white)])
+layers.append(panel('TrialEffects',0,0,570,460,trialFX))
 P('Scripts/Source/XX2/Effects.lua').write_text('return '+lua(fx).replace('},[','},\n[')+'\n')
 # Flash registration points for sword, shield, critical and breath.
 for i,(name,code,cx,cy,x,y,w,h) in enumerate([

@@ -20,7 +20,7 @@
 
 鼠标和触摸都可直接选择标题选项。点击地图左上角的勇者头像打开菜单，点击右下角的 Press L 查看当前设备的操作说明。指令表下方可直接选择心镜、楼层传送器、快捷商店和随意门。战斗中可点右侧技能图标或左下角的撤退。
 
-按 F 选择楼层，再选择走过的[楼梯点位](Review/Images/StairPoints.png)。同层的不同楼梯可分别选择，往返同一座楼梯不会重复记点。
+按 F 选择楼层，再选择走过的[楼梯点位](Review/Images/StairPoints.png)。同层的不同楼梯可分别选择，往返同一座楼梯不会重复记点。自动记录的楼梯、回程法阵和[随意门揭开的暗道](Review/Images/HiddenPortal.png)统一按点位编号显示。旧存档无需转换。
 
 普通存档和快速存档成功后会显示短消息。确认后继续游戏。随意门数量在商店和使用确认框中显示。
 
@@ -47,6 +47,8 @@
 ## 侧塔与密室
 
 从魔塔 12 层右上角进入侧塔。三件神器分布在侧塔 10 层的三个角落，要走不同的楼梯路线。集齐后，HUD 下方会亮起三枚印记。白银系战斗按 1、2、3 或方向键左、下、右操作。鼠标、触摸可以直接选轨道或点击图案，手柄可以用方向键和 A。Q 或返回键可撤退。
+
+挑战白银史莱姆时，按顺序接齐四段剑身，进入光柱后按 2 发射。挑战黄金史莱姆时，等金边浅蓝色外框缩到与内框接近再按对应数字。两种战斗每次命中扣 1 HP，拿到强剑之首饰后一次命中即可击败敌人。[查看拼剑和方框判定演示](Review/Images/SlimeTrials.mp4)
 
 四组复合地图在游戏里统一显示为「密室」，独立房间继续显示编号。20 间密室中，1～4、5～6、8～13、16～17 组成四张 Ludork 复合地图。只有原作中同一行或列、位于相对边界并且互相指向的出口才改成可步行的普通地板。其余房间和传送阵保留原作落点。密室内禁止飞行和快捷商店。详见[试玩路径](Review/README.md)。
 
@@ -96,4 +98,4 @@ Tools/package-macos.sh
 
 `Tools/Import` 中的 Python 脚本用于从参考资料重新生成初始编辑资源，依赖 Pillow、openpyxl 和 opencc-python-reimplemented。它们会重建同名地图、蓝图、界面和语言表，日常构建无需运行。新增标题图片字用 `swift Tools/Import/TitleInk.swift` 从随附的马善政字体子集生成，许可见 `Assets/Fonts/MaShanZheng-OFL.txt`。
 
-生成主塔和魔塔数据时依次运行 `tower.py`、`graphs.py`、`interface.py`，再用 Ludork 导出项目。需要从原 SWF 重建成就光效、HUD、气息条、道具袋、脸书窗口和无按钮战斗背景时，先从项目根目录执行 `python3 Tools/Import/achievement.py /path/to/ffdec.jar`。该脚本只在临时副本中分离显示层。
+生成主塔和魔塔数据时依次运行 `tower.py`、`graphs.py`、`interface.py`，再用 Ludork 导出项目。`tower.py` 读取 [SilverStats.json](Tools/Import/SilverStats.json)，用补充工程 `project/enemys.js` 中特殊战斗 80～83 的数值覆盖 SWF 对应记录。需要从原 SWF 重建成就光效、HUD、气息条、道具袋、脸书窗口、黄金史莱姆起始光圈和无按钮战斗背景时，先从项目根目录执行 `python3 Tools/Import/achievement.py /path/to/ffdec.jar`。该脚本只在临时副本中分离显示层。

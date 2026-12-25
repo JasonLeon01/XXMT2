@@ -400,6 +400,9 @@ def generate():
     atlas([spr(c) for c in ground],len(ground),'Assets/Tilesets/XX2.png')
     write('Data/Tilesets/XX2.json',dict(type='tileset',name='XX2',dir4=[[True]*4 for c in ground],passable=[c in ('f3','f6','f9','f10','f11','f12','f13','f8') for c in ground],fileName='/Game/Assets/Tilesets/XX2.png',materials={},surfaceProperties={},materialParameters={}))
     items=read('Data/General/Item.json')
+    # The supplied Flash build sets all challenge HP to one. These four
+    # records are from the user's HTML5 project/enemys.js (special 80–83).
+    silver=read('Tools/Import/SilverStats.json')
     monsters=read('Data/General/Enemy.json')
     for field,default in [('chargeLimit',40),('strikeEffect','g2'),('stickyHit',False),('criticalPercent',200)]:
         monsters['params'][field]=dict(type={int:'int',str:'string',bool:'bool'}[type(default)],defaultValue=default,comment='XXMT2 '+field)
@@ -411,6 +414,11 @@ def generate():
             num=lambda k:int(vals[k])
             name=json.loads(vals['myname']);spec=json.loads(vals.get('special','""'))
             info=dict(hp=num('myhp'),atk=num('myatk'),defense=num('mydef'),gold=num('mygold'),xp=num('myexp'),hits=num('mytimes'),limit=num('maxcharge'),magic='monsterMagicHit' in script(c) or 'monsterSuperMagic' in script(c),fx=vals.get('myatktype','"g2"').strip('"'))
+            if c in silver:
+                stats=silver[c]
+                assert stats['name']==name and spec=='特殊战斗'
+                info.update(hp=stats['hp'],atk=stats['atk'],defense=stats['def'],
+                            gold=stats['money'],xp=stats['experience'])
             combat=script(c)
             params=dict(re.findall(r'^(eff\w+) = (\d+);',combat,re.M))
             chance=re.search(r'srand\(100\) < (\d+)',combat)

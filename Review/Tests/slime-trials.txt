@@ -1,0 +1,50 @@
+XXMT2 macOS arm64 | Release client with isolated test entry points
+Source data checked against project/enemys.js (special 80-83)
+m36 HP 2 ATK 50 | m37 HP 9 ATK 150 | m60 HP 7 ATK 150 | m61 HP 7 ATK 200
+Map scan: all 278 placed teleporter actors carry generated tags.
+Saved games: 197 distinct tag values checked, including empty and hidden portal tags.
+Static checks: UI generation and validation, exports, global functions, 781 Lua files.
+Release archive extracted and code signature verified. No test hooks included.
+
+TestStairs
+M1 -> M2.json (5,0) points 1/1
+M2 -> M1.json (5,0) points 1/1
+M12 -> M13.json (4,4) points 1/1
+M13 -> M12.json (6,4) points 2/2
+M13 -> M12.json (7,0) points 3/3
+M12 -> M13.json (4,4) points 3/3
+legacy slots retained, unique links migrated once
+preview, labels and saved tags passed for 259 generated points
+individual stair points passed
+
+TestSilver
+missed piece -5, missed ice 0, broken sword -50, ice collision -50 and retreat passed
+special 4 victory
+two successful shots 2 -> 1 -> 0, beam and impact before victory passed
+early input, timeout and retreat passed
+special 1 victory
+special 2 victory
+special 3 victory
+special 7 victory
+special 8 victory
+special 5 victory
+special 6 victory
+special 4 victory
+special 1 victory
+strong sword charm defeated full HP 2 and 9 in one hit
+silver battles passed
+
+TestFeedback
+slash / pause / counter / normal after critical OK
+pickup and battle transitions passed
+
+TestDragon
+golden dragon branch passed
+
+bench
+comparison passed 4200 cases
+benchmark passed
+
+Keyboard entry from review saves
+save 479 (Down) entered trial 4 with 2 HP and retreated
+save 478 (Up Left) entered trial 1 with 9 HP and retreated

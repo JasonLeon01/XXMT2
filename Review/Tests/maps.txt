@@ -55,4 +55,4 @@ R1: 121 cells, 44 actors
 121 magic stair origins checked, all reachable in terrain graph without hidden rooms.
 10 side floors / 48 stair ends / 10 falls / 20 rooms / 4 worlds / 8 concealed walls.
 Vault1 uses original water walls, all joined passages are plain floor, no extra seam openings.
-80 source maps / 9680 cells / 75 enemy records verified against the SWF export.
+80 source maps / 9680 cells / 75 enemy records checked (SWF with four HTML5 special encounters).

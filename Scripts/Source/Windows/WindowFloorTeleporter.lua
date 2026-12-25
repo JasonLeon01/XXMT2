@@ -22,8 +22,8 @@ local function formatTelepointName(tag, index)
     -- all end in a floor symbol. The intermediate segments are save identities.
     local isDefaultTag = bool(
         tag:match("^.+_default_%-?%d+_%-?%d+$") or tag:match("^.+_default_%-?%d+_%-?%d+_%d+$")
-            or tag:match("^.+%.runtime_default_%d+$") or tag:match("^[MRSX]%d+_.+_f%d+$")
-            or tag:match("^%d+$") or tag == "XX2_Up" or tag == "XX2_Down"
+            or tag:match("^.+%.runtime_default_%d+$") or tag:match("^[MRSX]%d+_.+_f%d+$") or tag:match("^%d+$")
+            or tag == "XX2_Up" or tag == "XX2_Down"
     )
     if bool(tag) and not isDefaultTag then
         return LOC(tag)
