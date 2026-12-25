@@ -78,7 +78,7 @@ def verify_rooms(original,tilemap,enemies,raw):
     count=0
     for world,keys in world_keys.items():
         manifest=read('Data/Maps/'+world+'/_world.json')
-        assert manifest['type']=='worldMap'
+        assert manifest['type']=='worldMap' and manifest['worldName']=='{Secret}'
         assert {p['map'] for p in manifest['placements']}=={f'X{n}.json' for n in keys}
         board={}
         for part in manifest['placements']:
@@ -175,7 +175,44 @@ def verify_rooms(original,tilemap,enemies,raw):
     print('Vault1 uses original water walls, all joined passages are plain floor, no extra seam openings.')
 
 
+def verify_events():
+    lava=read('Data/Blueprints/XX2/Events/BP_Lava.json')
+    assert not lava['attrs']['collisionEnabled']
+    events=lava['graph']['nodeGraph']
+    assert not events['onCollision']['nodes']
+    functions={n['nodeFunction'] for n in events['onOverlap']['nodes']}
+    assert {'GlobalFunctions.Player.MeetPlayer','GlobalFunctions.Tower.Lava'}<=functions
+    book_maps=set()
+    for path in Path('Data/Maps').rglob('*.json'):
+        if path.name.startswith('_'):continue
+        for actor in read(path)['actors']['default']:
+            if not actor['tag'].endswith('_h11'):continue
+            bp=read(actor['bp'].replace('.','/')+'.json')
+            nodes=bp['graph']['nodeGraph']['onCollision']['nodes']
+            def calls(fn):return [n['params'] for n in nodes if n['nodeFunction']==fn]
+            key=path.stem
+            book_maps.add(key)
+            name='HELP' if key=='R25' else key
+            assert calls('GlobalFunctions.Tower.FaceBook')==[['{XX_BOOK_'+name+'}',key=='R25']],key
+            assert calls('Engine.OpenWebView')==[['https://space.bilibili.com/8183775']]
+            assert len(calls('GlobalFunctions.Tower.Say'))=={'M3':9,'R25':2}.get(key,0)
+            assert len(calls('GlobalFunctions.Tower.Rescue'))==int(key=='R25')
+            assert calls('GlobalFunctions.Tower.Prize')==[['n24']]
+    assert len(book_maps)==23
+    for lang in ('zh_CN','zh_ZHIE'):
+        labels=Path('Scripts/Source/Locale/'+lang+'.lua').read_text()
+        assert '["XX_SHARE_BOOK_1"] = "前往盐铁桶子的空间"' in labels
+        assert all('["XX_BOOK_'+k+'"]' in labels for k in book_maps-{'R25'})
+        assert '回复1000体力' in labels and '回复2000体力' not in labels
+        assert '["Secret"] = "密室"' in labels
+        assert 'Facebook' not in labels and 'XX_BOOK_ACCOUNT' not in labels
+    overlay=Path('Data/UI/TowerOverlay.json').read_text()
+    assert all(name not in overlay for name in ('BookEdit','BookMessage','BookDraft','BookAccount','BookProfile'))
+    print('Lava uses player-guarded overlap. All 23 h11 encounters and both locales verified.')
+
+
 def verify():
+    verify_events()
     ref = Path('Reference/xxmt2_output/scripts')
     original = {}
     for line in (ref/'frame_90/DoAction.as').read_text().splitlines():

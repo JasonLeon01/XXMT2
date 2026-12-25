@@ -3,6 +3,7 @@ local Core = require("GlobalCore")
 local Ui = require("Internal.UIBase.Ui")
 local View = require("Internal.UI.TowerOverlay")
 local Locale = require("Source.Locale.Core")
+local FaceBook = require("Source.XX2.FaceBook")
 local Actions = require("Source.XX2.Actions")
 ---@class Source.XX2.Overlay: Internal.UIBase.UiController
 local Controller = {}
@@ -20,6 +21,7 @@ local pages = {
     "Trophy",
     "Help",
     "Choice",
+    "FaceBook",
     "Bag",
     "Transfer",
     "Combat",
@@ -63,6 +65,7 @@ end
 function Controller:bind()
     self.c = self.ui.controls
     require("Source.XX2.Silver").Bind(self)
+    FaceBook.Bind(self)
     self.c.Unlock:setVisible(false)
     self.c.Lava:setVisible(false)
     local function bind(name, command)
@@ -179,6 +182,9 @@ function Controller:notice(text, itemID)
 end
 function Controller:saved(slot)
     self:showTip((Locale.GetContent("QUICK_SAVE"):gsub("{slot}", tostring(slot))))
+end
+function Controller:openBook(greeting, rescue)
+    return FaceBook.Open(self, greeting, rescue)
 end
 function Controller:ask(text, action)
     self:begin("Choice", action)
@@ -627,6 +633,10 @@ function Controller:input(command)
         self:shortcut(shortcut)
         return true
     end
+    if m == "FaceBook" then
+        if self.delay<=0 then FaceBook.Input(self,command) end
+        return true
+    end
     local ok = command == "Confirm" or Actions.Confirm()
     local cancel = command == "Cancel" or Actions.Back()
     if self.delay>0 then return true end
@@ -710,13 +720,14 @@ function Controller:input(command)
 end
 function Controller:update(dt)
     if self.delay then self.delay=self.delay-dt end
-    if self.mode == "Npc" then
+    if self.mode == "Npc" or self.mode == "FaceBook" then
         -- The two poses are at opposite ends of each four-cell NPC strip.
         local interval = self.portraitInterval
         local prev = self.portraitTime
         self.portraitTime = (prev + dt) % (2 * interval)
         if (prev < interval) ~= (self.portraitTime < interval) then
-            self.c.NpcFace:setTextureRect(sf.IntRect.new(self.portraitTime < interval and 0 or 96, 0, 32, 32))
+            local portrait = self.mode == "Npc" and self.c.NpcFace or self.c.BookFace
+            portrait:setTextureRect(sf.IntRect.new(self.portraitTime < interval and 0 or 96, 0, 32, 32))
         end
     end
     self.check = (self.check or 0) + dt

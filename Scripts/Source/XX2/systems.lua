@@ -82,9 +82,9 @@ function Test.Run(scene, cap, touch, dismiss)
     dismiss(scene)
     touch(scene, "M3_11_11_h11")
     pause(.2)
-    assert(t.mode == "Choice")
-    t:finish(false)
-    assert(not p.xx.achievements.n24)
+    assert(t.mode == "FaceBook")
+    t:input("BookRow2")
+    assert(not t.mode and not p.xx.achievements.n24)
     load("M5")
     touch(scene, "M5_1_1_h2")
     dismiss(scene)
@@ -114,15 +114,14 @@ function Test.Run(scene, cap, touch, dismiss)
     load("M9")
     local monster = "M9_3_6_m16"
     local cash, xp, kills = p.attributes.GOLD, p.attributes.EXP, p.xx.kills
+    local beforeRetreat = p.attributes.HP
     touch(scene, monster)
     local battle = t.fight
     battle:strike()
     battle:strike()
-    local remaining = battle.life
     battle:finish(false)
-    assert(
-        p.attributes.GOLD == cash and p.attributes.EXP == xp and p.xx.kills == kills and p.attributes.HP == remaining
-    )
+    assert(p.attributes.GOLD == cash and p.attributes.EXP == xp
+            and p.xx.kills == kills and p.attributes.HP == beforeRetreat)
     p:setAttr("ATK", 250)
     touch(scene, monster)
     battle = t.fight

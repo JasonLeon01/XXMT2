@@ -10,7 +10,7 @@ signatures={
 'Clear':('status:string',),
 'GuardsCleared':('','fork'),'LevelAtLeast':('level:int','fork'),
 'Place':('kind:string x:int y:int',),'Rebuild':('map:string',),'Lava':('',),'ClearDragon':('',),
-'CanRescue':('','fork'),'Rescue':('',),'ClearOctopus':('',),'Drop':('code:string',),
+'FaceBook':('welcome:string rescue:bool','wait'),'Rescue':('',),'ClearOctopus':('',),'Drop':('code:string',),
 'JoinPrincess':('',),'DragonReady':('','fork'),'DragonTiles':('phase:string',),
 'EnterTile':('x:int y:int',),'Remove':('',),'RemoveOnMap':('mapPath:string tag:string',),'Shop':('kind:string','wait'),
 'Field':('key:string','int'),'Store':('key:string value:int',),

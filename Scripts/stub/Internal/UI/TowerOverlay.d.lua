@@ -87,6 +87,13 @@
 ---@field BombKey1        Engine.Button
 ---@field BombKey2        Engine.Button
 ---@field BombKey3        Engine.Button
+---@field BookBacking     Engine.Image
+---@field BookCursor      Engine.Image
+---@field BookFace        Engine.Image
+---@field BookFrame       Engine.Image
+---@field BookLeft        Engine.PlainText
+---@field BookRescue      Engine.PlainText
+---@field BookWelcome     Engine.PlainText
 ---@field Box1            Engine.SolidRect
 ---@field Box2            Engine.SolidRect
 ---@field Box3            Engine.SolidRect
@@ -122,6 +129,7 @@
 ---@field Drop4           Engine.Image
 ---@field Drop5           Engine.Image
 ---@field EnemyArt        Engine.Image
+---@field FaceBook        Engine.Canvas
 ---@field Fire1           Engine.Image
 ---@field Fire2           Engine.Image
 ---@field Fire3           Engine.Image
@@ -308,6 +316,14 @@
 ---@field Ready1          Engine.Image
 ---@field Ready2          Engine.Image
 ---@field Ready3          Engine.Image
+---@field RescueHit1      Engine.Button
+---@field RescueHit2      Engine.Button
+---@field RescueHit3      Engine.Button
+---@field RescueHit4      Engine.Button
+---@field RescueOption1   Engine.PlainText
+---@field RescueOption2   Engine.PlainText
+---@field RescueOption3   Engine.PlainText
+---@field RescueOption4   Engine.PlainText
 ---@field Retreat         Engine.Button
 ---@field RoadFill        Engine.Image
 ---@field RoadHero        Engine.Image
@@ -343,6 +359,10 @@
 ---@field SelfName        Engine.PlainText
 ---@field SelfStone       Engine.Image
 ---@field Shade           Engine.SolidRect
+---@field ShareHit1       Engine.Button
+---@field ShareHit2       Engine.Button
+---@field ShareOption1    Engine.PlainText
+---@field ShareOption2    Engine.PlainText
 ---@field ShieldSkill     Engine.Button
 ---@field Shortcut0       Engine.PlainText
 ---@field Shortcut1       Engine.PlainText

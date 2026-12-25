@@ -93,7 +93,7 @@ def compose(groups,owners,exits,rooms,ground,write,loc,borders):
         keys=sorted(positions,key=lambda k:int(k[1:]))
         write(base+'_info.json',dict(order=keys))
         write(base+'_world.json',dict(type='worldMap',
-            worldName=loc('XX_'+world,'密室 '+keys[0][1:]+'～'+keys[-1][1:]),
+            worldName=loc('Secret','密室'),
             width=width*pitch+pad,height=height*pitch+pad,layerOrder=['floor','default'],
             fog=dict(enabled=False,colour=[255]*4,density=.5,scale=256,velocity=[15,15],turbulence=.5,seed=0),
             panorama='/Game/Assets/System/XX2/Water.png' if world=='Vault1' else '',placements=placements))

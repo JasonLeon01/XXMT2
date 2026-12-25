@@ -278,8 +278,8 @@ function Tower.ClearOctopus()
     end
     current:clearFloorMapPreviewCache()
 end
-function Tower.CanRescue()
-    return state().rescues < 3 and 0 or 1
+function Tower.FaceBook(welcome, rescue)
+    return scene().tower:openBook(welcome, rescue)
 end
 function Tower.Rescue()
     if state().rescues>=3 then return end

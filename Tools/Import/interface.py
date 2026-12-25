@@ -132,6 +132,19 @@ for i in range(4):
                       hit('ShortcutButton'+str(i),x,291,80,33)])
 helpItems.extend([hit('HelpClose',0,324,352,28),hit('HelpBody',0,0,352,291)])
 layers.append(skin('Help',192,32,352,352,helpItems))
+# The two offline h11 layouts share the upper 227 x 259 of the rescue
+# panel. Keep the original Flash anchor and omit the social account footer.
+asset('BookCursor',root/'buttons/DefineButton2_3829/1_up.png')
+book=[stone('BookBacking',2,2,223,255),pic('BookFrame','BookHelp',0,0,227,259,[85,0,227,259]),
+      actor('BookFace','h11',32,32),text('BookWelcome',77,31,12),
+      text('BookRescue',77,31,10),text('BookLeft',7,134,12)]
+for prefix,ys in [('Share',[159,212]),('Rescue',[155,177,198,228])]:
+    for i,y in enumerate(ys,1):
+        height=48 if prefix=='Share' else 21
+        book += [text(prefix+'Option'+str(i),44,y,12),
+                 hit(prefix+'Hit'+str(i),4,y+7-height//2,219,height)]
+book.append(pic('BookCursor','BookCursor',16,159,13,14))
+layers.append(panel('FaceBook',256,48,227,259,book))
 layers.append(skin('Choice',217,159,302,102,[text('ChoiceText',151,16,16,white,.5),text('Yes',79,58,17,gold,.5),text('No',222,58,17,white,.5),
     hit('ConfirmYes',0,48,151,54),hit('ConfirmNo',151,48,151,54)]))
 battle=[stone('Solo',180,127,88,64),text('BattlePartyHP',183,147,13,white,1),text('BattlePartyDEF',183,169,13,white,1),actor('EnemyArt','m32',34,34),text('MonsterTitle',12,7,15),

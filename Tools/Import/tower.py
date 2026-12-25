@@ -139,9 +139,6 @@ def lines(s,k,face,name=None):
         raw=re.sub(r'" \+ _root\.(?:machar\.)?(maxcharge|maxtired|criatk|cridef)(?: \+ "|$)',lambda m:'@'+m[1]+('"' if not m[0].endswith('"') else ''),raw)
         text=json.loads(raw)
         who=text[0];v=text[1:].replace('@maxcharge','@charge')
-        if face=='h11':
-            if 'Facebook' in v:v='我能打开哔哩哔哩的个人空间。想去看看时，再和我说话吧！'
-            if '分享' in v:v='往后的冒险中还有我的同伴，记得去找他们聊聊。'
         if k.startswith('m_11_10_11'):
             v=v.replace('按了 D 后再按一次 D','按 D 打开心镜，选中怪物再确认').replace('再确认 。','再确认。')
         key='XX_'+k+'_'+str(sum(cmd[0] in ('Say','MessageBox') for cmd in out))
@@ -155,8 +152,7 @@ def lines(s,k,face,name=None):
 def dialog(c,f,x,y,repeat=False):
     k=f'm_{f}_{x}_{y}'
     s=script(c)
-    if c=='h11':s=s.split('if(mapkey == "m_3")')[1].split('else if(mapkey')[0]
-    elif c!='h9':s=s.split('mapkey == "'+k+'"')[1].split('else if(mapkey')[0]
+    if c!='h9':s=s.split('mapkey == "'+k+'"')[1].split('else if(mapkey')[0]
     n=re.search(r'msg.name\[2\] = "([^"]+)"',s)
     if c=='h2' and f==25:
         # The other identifications require objects from the later towers.
@@ -192,15 +188,39 @@ def portal(name,target,x,y,code="f7",record=True):
         texturePath=f'/Game/Assets/Characters/XX2/{code}.png',defaultRect=[[0,0,32,32]],
         stairSE='/Game/Assets/Sounds/XX2/3916.mp3',collisionEnabled=False,animatable=code=='f7')))
 
+def face_book(key):
+    # h11 keys refer to the source floor even when a room is part of a world.
+    floor=key[0].lower()+'_'+key[1:]
+    source=script('h11').split('mapkey == "'+floor+'"')[1].split('else if(mapkey')[0]
+    rescue=key=='R25'
+    window=script('wfbsaveme' if rescue else 'wfbshare')
+    for i in range(1,5 if rescue else 3):
+        label=re.search(r'^option'+str(i)+r' = "([^"]+)"',window,re.M)[1]
+        if not rescue and i==1:label='前往盐铁桶子的空间'
+        loc('XX_'+('HELP_BOOK_' if rescue else 'SHARE_BOOK_')+str(i),label)
+    if rescue:
+        welcome=loc('XX_BOOK_HELP','你好，这里是救助中心！\n前往盐铁桶子的空间，\n就能请求救助。\n成功后能回复1000体力！\n你现在需要帮助吗？')
+        loc('XX_BOOK_LEFT','你还有 %d 次救助机会')
+        loc('XX_BOOK_NO_REQUEST','你现在没有还未完成的救助！')
+        loc('XX_BOOK_EXHAUSTED','你已经使用了所有救助机会！')
+        source=source.replace('回复2000体力','回复1000体力').replace('在这里你可以向你的朋友们发送救助邀请。',r'\n你可以前往盐铁桶子的空间请求救助。\n')
+    else:
+        greeting=re.search(r'selectw.welcome = "([^"]+)"',source)[1]
+        greeting=re.sub(r'想[^？]*分享[^？]*吗？$', '\n想前往盐铁桶子的空间吗？',greeting).lstrip()
+        welcome=loc('XX_BOOK_'+key,greeting)
+        source=source.replace('将你目前游戏状况分享至Facebook','带你前往盐铁桶子的空间').replace('每一个分享的讯息','每一个要说的话')
+    award=[node('Prize','n24')]+([node('Rescue')] if rescue else [])
+    confirm=[node('FaceBook',welcome,rescue),
+             node('Engine.OpenWebView','https://space.bilibili.com/8183775'),
+             node('GlobalFunctions.Utils.IF',False),dict(yes=award,no=[
+                 node('MessageBox',loc('XX_BOOK_FAILURE','发生了一点问题！！稍后再试试！'))])]
+    if key not in ('M3','R25'):return confirm
+    flag='rescueMet' if rescue else 'facebook'
+    intro=lines(source,'r_25_8_10' if rescue else 'm_3_11_11','h11')
+    return [node('Flag',flag),dict(yes=confirm,no=[node('SetFlag',flag)]+intro)]
+
 def magic_npc(c,f,x,y):
     k=f'r_{f}_{x}_{y}'
-    if c=='h11':
-        share=[node('Ask','{XX_WEB}'),node('Engine.OpenWebView','https://space.bilibili.com/8183775'),
-               node('GlobalFunctions.Utils.IF',False),node('Prize','n24')]
-        if f!=25:return share
-        return [node('Flag','rescueMet'),dict(no=[node('SetFlag','rescueMet'),
-            node('Say',loc('XX_RESCUE_NAME','脸书'),loc('XX_RESCUE_INTRO','需要救助时可以再来找我。每次打开个人空间可回复 1000 体力，共有三次机会。'),'h11')],
-            yes=[node('CanRescue'),dict(yes=share+[node('Rescue')],no=[node('MessageBox',loc('XX_RESCUE_END','已经用完三次救助机会。'))])])]
     shops={'h5':'mxp','h6':'mgold'}
     if c in shops:return [node('Shop',shops[c])]
     if c=='h7' and f in [5,22]:return [node('Shop','doctor' if f==22 else 'coins')]
@@ -220,7 +240,6 @@ def magic_npc(c,f,x,y):
     return say(0)
 
 def extra_npc(c,key,x,y):
-    if c=='h11':return magic_npc(c,0,x,y)
     k=key[0].lower()+'_'+key[1:]+f'_{x}_{y}'
     part=script(c).split('mapkey == "'+k+'"')[1].split('else if(mapkey')[0]
     if key=='S10':
@@ -265,10 +284,6 @@ def npc(c,f,x,y):
     if c=='h5':return [node('Shop','xp')]
     if c=='h6':return [node('Shop','gold')]
     if c=='h8' and f==6:return [node('Flag','blueSold'),dict(yes=dialog(c,f,x,y,True),no=[node('Shop','blue')])]
-    if c=='h11':
-        share=[node('Ask',loc('XX_WEB','打开哔哩哔哩个人空间？')),node('Engine.OpenWebView','https://space.bilibili.com/8183775'),node('GlobalFunctions.Utils.IF',False),node('Prize','n24')]
-        if f!=3:return share
-        return [node('Flag','facebook'),dict(no=[node('SetFlag','facebook')]+dialog(c,f,x,y),yes=share)]
     if c=='h2' and f in [1,2,5,11]:
         flag='elder'+str(f)
         once=[node('SetFlag',flag)]
@@ -577,7 +592,8 @@ def generate():
                 bpname='Events/BP_Stair_'+c
             else:
                 bpname='Events/BP_'+tag
-                if key in side|hidden:cmd=extra_npc(c,key,x+1,y+1)
+                if c=='h11':cmd=face_book(key)
+                elif key in side|hidden:cmd=extra_npc(c,key,x+1,y+1)
                 elif c.startswith('h'):cmd=(magic_npc if is_magic else npc)(c,f,x+1,y+1)
                 elif c=='f5':cmd=[node('EnterTile',x,y)]+dialog(c,f,x+1,y+1)+[node('Remove')]
                 else:raise ValueError(tag)

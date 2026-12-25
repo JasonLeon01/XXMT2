@@ -17,6 +17,8 @@
 ---@field portraitTime     number
 ---@field portraitInterval number
 ---@field yes              boolean
+---@field bookIndex        integer
+---@field rescueBook       boolean
 ---@field index            integer
 ---@field fight            Source.XX2.Battle | nil
 ---@field check            number | nil
@@ -82,6 +84,11 @@ function Controller:saved(slot) end
 ---@param action? fun(result: boolean)
 ---@return Engine.AsyncOperation
 function Controller:ask(text, action) end
+
+---@param greeting string
+---@param rescue   boolean
+---@return Engine.AsyncOperation
+function Controller:openBook(greeting, rescue) end
 
 function Controller:choiceLabels() end
 

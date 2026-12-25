@@ -25,6 +25,7 @@ def isolate(sprite, depths, path):
 
 def export(jar, out):
     for name, sprite, depths in [('Back',2976,{1,3,4}),('Front',2976,{7,8}),
+                                ('Help',3814,set(range(89))-{72,85}),
                                 ('Bag',3679,set(range(70))-{56,64}),('Battle',3645,set(range(300))-{123,129,135,140})]:
         swf = out/(name+'.swf')
         isolate(sprite, depths, swf)
@@ -41,6 +42,8 @@ def pack(out):
     # The last empty frame is a real part of the playback cycle.
     shutil.copyfile(out/'Battle/DefineSprite_3645_battlewin/7.png',dst/'Fight.png')
     shutil.copyfile(out/'Hud/150.png',dst/'HUD.png')
+    # The h11 portrait and cursor are native controls.
+    shutil.copyfile(out/'Help/DefineSprite_3814_wfbsaveme/1.png',dst/'BookHelp.png')
     shutil.copyfile(out/'Bag/DefineSprite_3679_wbag/1.png',dst/'Bag.png')
     shutil.copyfile(src/'sprites/DefineSprite_3572/1.png',dst/'Charge.png')
     layers = {}
