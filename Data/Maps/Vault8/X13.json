@@ -1,0 +1,1135 @@
+{
+  "mapName": "{XX_X13}",
+  "width": 12,
+  "height": 12,
+  "layerOrder": [
+    "floor",
+    "default"
+  ],
+  "layers": {
+    "floor": {
+      "layerName": "floor",
+      "layerTileset": "XX2",
+      "tiles": [
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          3,
+          0,
+          3,
+          3
+        ],
+        [
+          0,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          0,
+          3,
+          0,
+          3,
+          3
+        ],
+        [
+          1,
+          3,
+          0,
+          0,
+          0,
+          0,
+          3,
+          0,
+          3,
+          0,
+          3,
+          3
+        ],
+        [
+          1,
+          3,
+          0,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          3,
+          3
+        ],
+        [
+          17,
+          0,
+          0,
+          3,
+          3,
+          0,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3
+        ],
+        [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          0,
+          3,
+          3,
+          3
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3
+        ],
+        [
+          3,
+          3,
+          3,
+          0,
+          0,
+          3,
+          3,
+          3,
+          3,
+          0,
+          0,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          3
+        ],
+        [
+          0,
+          0,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      ],
+      "autoTiles": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "actors": []
+    },
+    "default": {
+      "layerName": "default",
+      "layerTileset": "XX2",
+      "tiles": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "autoTiles": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "actors": []
+    }
+  },
+  "ambientLight": [
+    255,
+    255,
+    255,
+    255
+  ],
+  "actors": {
+    "floor": [],
+    "default": [
+      {
+        "bp": "Data.Blueprints.XX2.Items.BP_i1",
+        "tag": "X13_1_1_i1",
+        "position": [
+          0,
+          0
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Items.BP_i7",
+        "tag": "X13_2_1_i7",
+        "position": [
+          1,
+          0
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Enemies.BP_m10",
+        "tag": "X13_4_1_m10",
+        "position": [
+          3,
+          0
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Enemies.BP_m58",
+        "tag": "X13_5_1_m58",
+        "position": [
+          4,
+          0
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Enemies.BP_m60",
+        "tag": "X13_6_1_m60",
+        "position": [
+          5,
+          0
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Items.BP_i8",
+        "tag": "X13_7_1_i8",
+        "position": [
+          6,
+          0
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Items.BP_i1",
+        "tag": "X13_10_2_i1",
+        "position": [
+          9,
+          1
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Items.BP_i28",
+        "tag": "X13_3_3_i28",
+        "position": [
+          2,
+          2
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Items.BP_i24",
+        "tag": "X13_4_3_i24",
+        "position": [
+          3,
+          2
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Items.BP_i24",
+        "tag": "X13_5_3_i24",
+        "position": [
+          4,
+          2
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Items.BP_i28",
+        "tag": "X13_6_3_i28",
+        "position": [
+          5,
+          2
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Events.BP_Lava",
+        "tag": "X13_8_3_f4",
+        "position": [
+          7,
+          2
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Enemies.BP_m37",
+        "tag": "X13_10_3_m37",
+        "position": [
+          9,
+          2
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Enemies.BP_m41",
+        "tag": "X13_3_4_m41",
+        "position": [
+          2,
+          3
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Events.BP_Lava",
+        "tag": "X13_5_4_f4",
+        "position": [
+          4,
+          3
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Items.BP_i4",
+        "tag": "X13_8_4_i4",
+        "position": [
+          7,
+          3
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Enemies.BP_m51",
+        "tag": "X13_10_4_m51",
+        "position": [
+          9,
+          3
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Doors.BP_d5",
+        "tag": "X13_3_5_d5",
+        "position": [
+          2,
+          4
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Doors.BP_d4",
+        "tag": "X13_6_5_d4",
+        "position": [
+          5,
+          4
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Enemies.BP_m37",
+        "tag": "X13_2_6_m37",
+        "position": [
+          1,
+          5
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Items.BP_i7",
+        "tag": "X13_3_6_i7",
+        "position": [
+          2,
+          5
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Enemies.BP_m36",
+        "tag": "X13_4_6_m36",
+        "position": [
+          3,
+          5
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Enemies.BP_m37",
+        "tag": "X13_5_6_m37",
+        "position": [
+          4,
+          5
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Items.BP_i7",
+        "tag": "X13_6_6_i7",
+        "position": [
+          5,
+          5
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Events.BP_Lava",
+        "tag": "X13_7_6_f4",
+        "position": [
+          6,
+          5
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Enemies.BP_m58",
+        "tag": "X13_8_6_m58",
+        "position": [
+          7,
+          5
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Enemies.BP_m23",
+        "tag": "X13_9_6_m23",
+        "position": [
+          8,
+          5
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Items.BP_i5",
+        "tag": "X13_11_6_i5",
+        "position": [
+          10,
+          5
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Doors.BP_d1",
+        "tag": "X13_9_7_d1",
+        "position": [
+          8,
+          6
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Items.BP_i29",
+        "tag": "X13_1_8_i29",
+        "position": [
+          0,
+          7
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Enemies.BP_m55",
+        "tag": "X13_2_8_m55",
+        "position": [
+          1,
+          7
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Items.BP_i8",
+        "tag": "X13_4_8_i8",
+        "position": [
+          3,
+          7
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Items.BP_i7",
+        "tag": "X13_5_8_i7",
+        "position": [
+          4,
+          7
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Enemies.BP_m36",
+        "tag": "X13_6_8_m36",
+        "position": [
+          5,
+          7
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Enemies.BP_m47",
+        "tag": "X13_7_8_m47",
+        "position": [
+          6,
+          7
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Events.BP_Lava",
+        "tag": "X13_9_8_f4",
+        "position": [
+          8,
+          7
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Enemies.BP_m69",
+        "tag": "X13_10_8_m69",
+        "position": [
+          9,
+          7
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Items.BP_i7",
+        "tag": "X13_4_9_i7",
+        "position": [
+          3,
+          8
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Items.BP_i8",
+        "tag": "X13_5_9_i8",
+        "position": [
+          4,
+          8
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Enemies.BP_m23",
+        "tag": "X13_10_9_m23",
+        "position": [
+          9,
+          8
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Items.BP_i8",
+        "tag": "X13_1_10_i8",
+        "position": [
+          0,
+          9
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Items.BP_i24",
+        "tag": "X13_2_10_i24",
+        "position": [
+          1,
+          9
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Doors.BP_d1",
+        "tag": "X13_3_10_d1",
+        "position": [
+          2,
+          9
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Enemies.BP_m55",
+        "tag": "X13_4_10_m55",
+        "position": [
+          3,
+          9
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Events.BP_Lava",
+        "tag": "X13_5_10_f4",
+        "position": [
+          4,
+          9
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Enemies.BP_m23",
+        "tag": "X13_7_10_m23",
+        "position": [
+          6,
+          9
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Enemies.BP_m61",
+        "tag": "X13_8_10_m61",
+        "position": [
+          7,
+          9
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Items.BP_i7",
+        "tag": "X13_11_10_i7",
+        "position": [
+          10,
+          9
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Items.BP_i8",
+        "tag": "X13_1_11_i8",
+        "position": [
+          0,
+          10
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Items.BP_i24",
+        "tag": "X13_2_11_i24",
+        "position": [
+          1,
+          10
+        ]
+      }
+    ]
+  },
+  "bgm": "/Game/Assets/Musics/3683.mp3",
+  "bgmFilter": {},
+  "bgs": "",
+  "bgsFilter": {},
+  "fog": {
+    "enabled": false,
+    "colour": [
+      255,
+      255,
+      255,
+      255
+    ],
+    "density": 0.5,
+    "scale": 256,
+    "velocity": [
+      15,
+      15
+    ],
+    "turbulence": 0.5,
+    "seed": 0
+  },
+  "BPClassVarChanged": {},
+  "type": "map"
+}

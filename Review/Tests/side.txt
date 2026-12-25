@@ -1,0 +1,68 @@
+INFO:XX2 R12_11_1_f13 -> S1.json at 0 0
+INFO:XX2 S1_1_11_f2 -> S2.json at 0 10
+INFO:XX2 S2_10_7_f14 -> S1.json at 9 6
+INFO:XX2 S3_6_1_f10 -> Vault8/_world.json at 18 11
+INFO:XX2 X9_6_11_f11 -> S3.json at 5 0
+INFO:XX2 S1_1_11_f2 -> S2.json at 0 10
+INFO:XX2 S2_1_1_f2 -> S3.json at 0 0
+INFO:XX2 S3_1_11_f2 -> S4.json at 0 10
+INFO:XX2 S4_1_1_f2 -> S5.json at 0 0
+INFO:XX2 S5_1_11_f2 -> S6.json at 0 10
+INFO:XX2 S6_1_1_f2 -> S7.json at 0 0
+INFO:XX2 S7_1_11_f2 -> S8.json at 0 10
+INFO:XX2 S8_1_1_f2 -> S9.json at 0 0
+INFO:XX2 S9_1_11_f2 -> S10.json at 0 10
+INFO:XX2 S10_5_2_f7 -> S9.json at 5 8
+INFO:XX2 S9_8_1_f7 -> S4.json at 10 8
+INFO:XX2 S4_11_1_f2 -> S5.json at 10 0
+INFO:XX2 S5_11_9_f2 -> S6.json at 10 8
+INFO:XX2 S6_11_1_f2 -> S7.json at 10 0
+INFO:XX2 S7_11_9_f2 -> S8.json at 10 8
+INFO:XX2 S8_11_1_f2 -> S9.json at 10 0
+INFO:XX2 S9_11_9_f2 -> S10.json at 10 8
+INFO:XX2 S9_4_1_f7 -> S2.json at 2 10
+INFO:XX2 S2_11_11_f2 -> S3.json at 10 10
+INFO:XX2 S3_3_11_f2 -> S4.json at 2 10
+INFO:XX2 S4_11_11_f2 -> S5.json at 10 10
+INFO:XX2 S5_3_11_f2 -> S6.json at 2 10
+INFO:XX2 S6_11_11_f2 -> S7.json at 10 10
+INFO:XX2 S7_3_11_f2 -> S8.json at 2 10
+INFO:XX2 S8_11_11_f2 -> S9.json at 10 10
+INFO:XX2 S9_3_11_f2 -> S10.json at 2 10
+INFO:XX2 three side routes and all relics passed
+INFO:XX2 S10_7_4_s6_f7 -> Vault16/_world.json at 7 4
+INFO:XX2 X17_5_8_s7_f7 -> M17.json at 2 7
+INFO:XX2 R11_2_6_s6_f7 -> Vault1/_world.json at 15 3
+INFO:XX2 X3_4_10_f7 -> Vault5/_world.json at 6 23
+INFO:XX2 X4_4_7_f7 -> Vault1/_world.json at 30 19
+INFO:XX2 X4_11_2_s8_f7 -> X7.json at 5 5
+INFO:XX2 R17_6_6_s6_f7 -> X18.json at 9 9
+INFO:XX2 R22_6_8_s5_f7 -> X14.json at 5 10
+INFO:XX2 R6_7_1_s3_f7 -> X20.json at 5 5
+INFO:XX2 lava after ice, hp 15000 -> 14990, terrain cleared true
+INFO:XX2 crystal identification, frozen fountain and eternal ice passed
+INFO:XX2 R25_1_1_f10 -> X15.json at 0 10
+INFO:XX2 room routes and world saves passed
+INFO:XX2 special 4 victory
+INFO:XX2 early input, timeout and retreat passed
+INFO:XX2 box before mouse 56 59
+INFO:XX2 box after mouse nil nil HP 15000
+INFO:XX2 special 1 victory
+INFO:XX2 special 2 victory
+INFO:XX2 special 3 victory
+INFO:XX2 special 7 victory
+INFO:XX2 special 8 victory
+INFO:XX2 special 5 victory
+INFO:XX2 special 6 victory
+INFO:XX2 silver battles passed
+INFO:XX2 review slot 481 S1.json
+INFO:XX2 review slot 480 S10.json
+INFO:XX2 review slot 479 R4.json
+INFO:XX2 review slot 478 X7.json
+INFO:XX2 review slot 477 Vault8/_world.json
+INFO:XX2 review slot 476 Vault1/_world.json
+INFO:XX2 review slot 475 Vault5/_world.json
+INFO:XX2 review slot 474 Vault16/_world.json
+INFO:XX2 review slot 473 X14.json
+INFO:XX2 review slot 472 R25.json
+INFO:XX2 side saves passed

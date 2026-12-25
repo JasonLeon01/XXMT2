@@ -1253,6 +1253,123 @@
           "autoSize": false,
           "zOrder": 0
         }
+      },
+      {
+        "name": "Relic1",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/XX2/Relics.png",
+          "textureRect": [
+            0,
+            0,
+            34,
+            34
+          ]
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 237,
+            "top": 421,
+            "right": 34,
+            "bottom": 34
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 0
+        }
+      },
+      {
+        "name": "Relic2",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/XX2/Relics.png",
+          "textureRect": [
+            40,
+            0,
+            34,
+            34
+          ]
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 277,
+            "top": 421,
+            "right": 34,
+            "bottom": 34
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 0
+        }
+      },
+      {
+        "name": "Relic3",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/XX2/Relics.png",
+          "textureRect": [
+            80,
+            0,
+            34,
+            34
+          ]
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 317,
+            "top": 421,
+            "right": 34,
+            "bottom": 34
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 0
+        }
       }
     ]
   }

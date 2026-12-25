@@ -50,10 +50,10 @@ asset('Transfer',spr('wregenerate'))
 asset('Party',spr(4154))
 asset('SelectSkill',spr(3678))
 asset('Equipped',spr(3933))
-fire=[spr('gfire',n) for n in range(1,14)]
-sheet=Image.new('RGBA',(44*13,44))
-for i,frame in enumerate(fire):sheet.paste(Image.open(frame),(i*44,0))
-sheet.save(D/'Lava.png')
+for code,file in [('gfire','Lava'),('gice','Ice')]:
+    sheet=Image.new('RGBA',(44*13,44))
+    for i in range(13):sheet.paste(Image.open(spr(code,i+1)),(i*44,0))
+    sheet.save(D/(file+'.png'))
 for n in range(1,46):asset('Achievement'+str(n),spr(3658,n))
 for n in range(1,6):asset('Lamp'+str(n),root/'frames'/f'{132+n}.png')
 # Original three-panel title leaves the first and last labels in their own layers.
@@ -83,6 +83,8 @@ for i in range(5):
 hud.extend([hit('MenuButton',32,32,44,44),hit('HelpButton',466,384,104,32)])
 hud.append(panel('Princess',4,418,223,43,[pic('PartyArt','Party',0,0,223,43),text('PartyHP',144,2,15,white,1),text('PartyDEF',144,23,15,white,1),hit('TransferButton',0,0,223,43)]))
 hud.append(panel('BagAccess',448,418,114,40,[text('BagLabel',57,8,15,gold,.5),hit('BagButton',0,0,114,40)]))
+asset('Relics',spr(4162))
+for i in range(3):hud.append(pic('Relic'+str(i+1),'Relics',237+40*i,421,34,34,[40*i,0,34,34]))
 view('PlayerAttrHUD',hud)
 layers=[]
 for prefix,y in [('Npc',64),('Self',224)]:
@@ -100,7 +102,7 @@ for k,skinName in [('Blade','Sword'),('Guard','Shield')]:
     items=[pic(k+'Keys',skinName,239,4,81,50,[239,4,81,50]),
         text(k+'Name',12,50,16,gold),text(k+'Need',98,50,14),text(k+'Cost',12,73,14),
         hit(k+'Apply',0,48,238,115),hit(k+'Enter',238,0,85,32),hit(k+'Quit',238,32,85,131)]
-    for i in range(3 if k=='Blade' else 4):
+    for i in range(5):
         x=12+i*40
         book='i'+str((35 if k=='Blade' else 30)+i)
         items.extend([actor(k+'Icon'+str(i),book,x-2,10),hit(k+'Slot'+str(i),x-4,4,40,44)])
@@ -151,10 +153,63 @@ combat=skin('Combat',175,100,387,195,battle,'Fight')
 combat['properties']['size'][1]=229
 combat['slot']['offsets']['bottom']=229
 layers.append(combat)
+# Source positions are relative to the battle symbol. Child controls supply the
+# animated parts while the backdrop stays at the original pixel scale.
+for number,frame in [(1,2),(2,2),(3,2),(4,1),(5,1),(6,2),(7,2),(8,2)]:
+    asset('TrialArt'+str(number),spr('gspecial'+str(number),frame))
+for name,symbol,index in [('Grip',3229,1),('Track',3235,1),('RoadHero',3295,1),('Bubble',1269,2),
+    ('Rock',1218,1),('Beam',1237,1),('RuneRed',1151,8),('RuneGreen',1135,8),('RuneBlue',1111,8),
+    ('Wave1',3187,3),('Wave2',3187,1),('Wave3',3187,2),('Ward1',3342,5),('Ward3',3342,12)]:
+    asset(name,next(root.glob(f'sprites/DefineSprite_{symbol}*/{index}.png')))
+for n in range(1,4):asset('Bottle'+str(n),spr('special6potion'+str(n)))
+for n in range(5):asset('Part'+str(n),spr('sword_p'+str(n) if n else 'sword_rubbish'))
+def token(name,i,x,y):
+    return pic(name,'Relics',x,y,34,34,[(i-1)*40,0,34,34])
+def keys(prefix,xs,y,width,height):
+    return [hit(prefix+str(i+1),x-width//2,y,width,height) for i,x in enumerate(xs)]
+def window(n,x,y,w,h,source,kids):
+    return panel('Trial'+str(n),x,y,w,h,[pic('Arena'+str(n),'TrialArt'+str(n),0,0,w,h,source)]+kids)
+def empty(name):
+    return pic(name,'Relics',0,0,34,34,[0,0,34,34])
+trials=[]
+kids=[]
+for i,x in enumerate([58,128,198],1):
+    kids+=[rect('Target'+str(i),0,0,1,1,[255,255,255,220]),
+           ui('Box'+str(i),'SolidRect',0,0,1,1,size=[1,1],fillColor=[66,191,255,115],outlineColor=gold,outlineThickness=1)]
+trials.append(window(1,238,171,259,137,[0,0,259,137],kids+keys('BoxKey',[58,128,198],3,70,131)))
+kids=[pic('Wave'+str(i),'Wave'+str(i),0,0,224,130) for i in range(1,4)]
+kids+=[token('WaveKeyArt'+str(i),i,20+76*(i-1),86) for i in range(1,4)]
+trials.append(window(2,255,176,227,131,[0,120,227,131],kids+keys('WaveKey',[37,113,189],5,74,121)))
+kids=[empty('Ball'+str(i)) for i in range(1,14)]
+kids+=[rect('Time',16,81,195,4,[165,0,0,255])]
+trials.append(window(3,255,177,227,131,[0,0,227,131],kids+keys('BallKey',[53,113,173],48,60,81)))
+kids=[pic('Aim','Track',0,1,27,190),pic('Grip','Grip',0,190,27,21,[63,271,27,21])]
+kids+=[pic('Joined'+str(i),'Part'+str(i),0,0,w,h,[x,y,w,h]) for i,(x,y,w,h) in enumerate([(0,1,9,10),(2,2,9,9),(2,2,9,9),(1,2,8,5)],1)]
+kids+=[empty('Drop'+str(i)) for i in range(1,6)]
+kids+=[token('GripKey'+str(i),i,x-17,220) for i,x in enumerate([22,81,141],1)]
+kids+=[hit('Lane'+str(i+1),x,3,w,210) for i,(x,w) in enumerate([(4,47),(51,20),(71,20),(91,20),(111,48)])]
+trials.append(window(4,287,110,163,259,[31,80,163,259],kids+keys('SwordKey',[22,81,141],214,44,44)))
+kids=[]
+for i in range(1,9):kids.extend([empty('Bomb'+str(i)),text('Fuse'+str(i),0,0,13,gold,.5)])
+trials.append(window(5,222,120,291,227,[83,4,291,227],kids+keys('BombKey',[57,145,231],145,86,78)))
+kids=[pic('RoadFill','TrialArt6',104,205,39,43,[106,414,39,43]),pic('RoadHero','RoadHero',65,211,32,32),pic('Bubble','Bubble',0,0,102,103)]
+kids+=[empty('RoadObj'+str(i)) for i in range(1,19)]
+kids+=[hit('RoadLane'+str(i+1),49+50*i,6,50,241) for i in range(3)]
+kids+= [hit('RoadKey1',0,202,43,54),hit('RoadKey2',94,259,60,37),hit('RoadKey3',205,202,43,54)]
+trials.append(window(6,244,90,248,296,[0,256,248,296],kids))
+kids=[pic('Ward'+str(i),'Ward'+str(i),0,0,163,137) for i in (1,3)]+[empty('Shot'+str(i)) for i in range(1,21)]
+trials.append(window(7,11,166,547,131,[13,8,547,131],kids+keys('MagicKey',[405,462,518],80,55,50)))
+kids=[empty('Gem'+str(i)) for i in range(1,17)]
+kids += [empty('Socket'+str(i)) for i in range(1,4)]
+trials.append(window(8,175,106,387,259,[3,9,387,259],kids+keys('GemKey',[118,175,232],207,52,50)))
+layers.extend(trials)
+layers.append(panel('TrialHint',175,386,387,28,[stone('HintStone',0,0,387,28),
+    text('TrialLife',5,5,12),text('HintText',202,5,12,gold,.5),text('TrialBack',353,5,12,white,.5),hit('TrialQuit',316,0,71,28)]))
 layers.append(panel('Death',0,0,570,460,[rect('Shade',0,0,570,460,[0,0,0,175]),pic('Over','Dead',210,170,327,149)]))
 # Reference sprites provide the hit, critical, skill and miss frame sequences.
 fx={}
-for c in sorted({json.loads(dict(re.findall(r'^(\w+) = (.*?);',script(m),re.M))['myatktype']) for m in codes if m.startswith('m')}|{'g3','gsw1','gsw2','gsw3','gsh1','gsh2','gsh3','gsh4','g15','g17','g18','g27','miss','gcanthit'}):
+for c in sorted({json.loads(dict(re.findall(r'^(\w+) = (.*?);',script(m),re.M))['myatktype']) for m in codes if m.startswith('m')}|{'g3','gsw1','gsw2','gsw3','gsw4','gsw5','gsh5','gsh1','gsh2','gsh3','gsh4','g15','g17','g18','g27','miss','gcanthit'}):
+    if c.startswith('gspecial'):continue
     w,h=Image.open(spr(c)).size
     count=len(list(spr(c).parent.glob('*.png')))
     cols=min(count,4096//w)

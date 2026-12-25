@@ -18,6 +18,9 @@ function Test.Run(scene, cap)
                 local gone = data:getDestroyedActors(path)
                 table.remove(gone, assert(table.index(gone, tag)))
             end
+            local gone = data:getDestroyedActors("R25.json")
+            local trigger = table.index(gone, "R25_1_4_f5")
+            if trigger then table.remove(gone,trigger) end
         elseif n < 25 then
             local p = data:getPlayer()
             p:setAttr("LEVEL", 65)

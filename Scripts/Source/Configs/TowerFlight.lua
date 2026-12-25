@@ -13,7 +13,8 @@ function TowerFlight.CanDepart(instance)
         return instance:getVariable("kingDead") == true
     end
     if here=="R1.json" then return instance:getVariable("demonDead")==true end
-    local eyes = here and Catalog.eyes[here:match("^R%d+") or ""]
+    if here and (here:match("^X%d+") or here:match("^Vault%d+/")) then return false end
+    local eyes = here and Catalog.eyes[here:match("^[RS]%d+") or ""]
     if eyes and here then
         local gone = instance:getDestroyedActors(here)
         for _, tag in ipairs(eyes) do

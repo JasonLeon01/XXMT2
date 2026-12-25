@@ -16,6 +16,9 @@ for mode in "$@"; do
         TestCheckpoints) check='XX2 main tower review saves passed' ;;
         TestStairs) check='XX2 individual stair points passed' ;;
         TestLayout) check='XX2 layout, gauges and merchants passed' ;;
+        TestRooms) check="XX2 room routes and world saves passed" ;;
+        TestSilver) check="XX2 silver battles passed" ;;
+        TestSideSaves) check="XX2 side saves passed" ;;
         TestMagicRoute) check='XX2 all 25 magic floors passed' ;;
         TestMagic) check='XX2 magic events passed' ;;
         TestMagicSaves) check='XX2 magic review saves passed' ;;

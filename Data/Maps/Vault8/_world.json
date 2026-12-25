@@ -1,0 +1,84 @@
+{
+  "type": "worldMap",
+  "worldName": "{XX_Vault8}",
+  "width": 37,
+  "height": 25,
+  "layerOrder": [
+    "floor",
+    "default"
+  ],
+  "fog": {
+    "enabled": false,
+    "colour": [
+      255,
+      255,
+      255,
+      255
+    ],
+    "density": 0.5,
+    "scale": 256,
+    "velocity": [
+      15,
+      15
+    ],
+    "turbulence": 0.5,
+    "seed": 0
+  },
+  "panorama": "",
+  "placements": [
+    {
+      "map": "X8.json",
+      "rect": [
+        0,
+        0,
+        13,
+        13
+      ]
+    },
+    {
+      "map": "X9.json",
+      "rect": [
+        13,
+        0,
+        12,
+        13
+      ]
+    },
+    {
+      "map": "X11.json",
+      "rect": [
+        0,
+        13,
+        13,
+        12
+      ]
+    },
+    {
+      "map": "X10.json",
+      "rect": [
+        25,
+        0,
+        12,
+        13
+      ]
+    },
+    {
+      "map": "X12.json",
+      "rect": [
+        13,
+        13,
+        12,
+        12
+      ]
+    },
+    {
+      "map": "X13.json",
+      "rect": [
+        25,
+        13,
+        12,
+        12
+      ]
+    }
+  ]
+}

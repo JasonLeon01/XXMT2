@@ -49,6 +49,9 @@ function Tower.Flag(key)
 end
 function Tower.SetFlag(key)
     state()[key] = true
+    local v = state()
+    if v.book and v.drain and v.crimson and v.heaven and v.royal then Tower.Prize("n7") end
+    if v.shield and v.crystal and v.reflect and v.spirit and v.sage then Tower.Prize("n8") end
     if key == "bag" then scene()._playerHUD:refresh() end
 end
 function Tower.Give(item, count)
@@ -148,6 +151,123 @@ function Tower.Drop(code)
     current:recordAddedActor(replacement)
     current:clearFloorMapPreviewCache()
 end
+local function place(path, tag, x, y)
+    local current = scene()
+    local obj = newActor(path, tag, x, y)
+    current:getGameMap():spawnActor(obj, "default")
+    current:recordAddedActor(obj)
+    current:clearFloorMapPreviewCache()
+end
+local function floorAt(x, y, id)
+    require("GlobalFunctions.Scene").DestroyTerrain("floor", sf.Vector2i.new(x, y), id)
+end
+function Tower.SlimePresent()
+    return scene():getGameMap():getActorByTag("R25_1_3_m33") and 0 or 1
+end
+function Tower.RevealSlimeExit()
+    local current = scene()
+    for _, tag in ipairs({ "R25_1_3_m33", "R25_1_4_f5" }) do
+        local actor = current:getGameMap():getActorByTag(tag)
+        if actor then
+            current:recordDestroyedActor(actor)
+            actor:destroy()
+        end
+    end
+    floorAt(0, 0, 0)
+    floorAt(0, 1, 0)
+    place("Events/BP_SlimeExit", "R25_1_1_f10", 0, 0)
+end
+function Tower.EnterOwner()
+    local pos = owner():getMapCell()
+    Tower.EnterTile(pos.x, pos.y)
+end
+function Tower.HolyWater()
+    local player = scene().player
+    player:addAttr("HP", math.floor((player.attributes.HP + 1) / 2))
+    Tower.Prize(state().achievements.n28 and "n29" or "n28")
+end
+function Tower.Relic(id)
+    local v = state()
+    v.hasRelic = true
+    v["relic" .. id] = true
+    if v.relic20 and v.relic21 and v.relic22 then
+        v.trinity = true
+        Tower.Prize("n6")
+    end
+    scene()._playerHUD:refresh()
+end
+function Tower.Attune(kind)
+    local v = state()
+    v["orb" .. kind] = false
+    v.blessing = kind
+end
+function Tower.Orb(kind)
+    local current = scene()
+    state()["orb" .. kind] = true
+    for i, pos in ipairs({ { 10, 5 }, { 0, 5 }, { 5, 10 } }) do
+        if i ~= kind then
+            local other = current:getGameMap():getActorByTag("X7_" .. (pos[1] + 1)
+                    .. "_" .. (pos[2] + 1)
+                    .. "_i" .. (i + 24))
+            if other then
+                current:recordDestroyedActor(other)
+                other:destroy()
+            end
+            floorAt(pos[1], pos[2], 16)
+        end
+    end
+end
+function Tower.FreezeSpring()
+    state().iceBlock = false
+    for y, width in ipairs({ 3, 2, 1, 1 }) do
+        for x = 5 - width, 5 + width do
+            floorAt(x, y - 1, 0)
+            place("Doors/BP_s4", "Spring_" .. x .. "_" .. y .. "_s4", x, y - 1)
+        end
+    end
+end
+function Tower.Forge()
+    state().pickaxe = false
+    local pos = owner():getMapCell()
+    place("Items/BP_i14", "X16_2_6_i14", pos.x - 4, pos.y + 5)
+end
+function Tower.IceReward()
+    if state().frozenDrop == owner():getMapTag() then
+        state().frozenDrop = nil
+        Tower.Drop("i40")
+    end
+end
+function Tower.ClearPoisonDragon()
+    local current = scene()
+    for _, part in ipairs(current:getGameMap():getAllActors()) do
+        if (part:getMapTag() or ""):match("^X5_%d+_%d+_w%d+$") then
+            current:recordDestroyedActor(part)
+            part:destroy()
+        end
+    end
+    current:clearFloorMapPreviewCache()
+end
+function Tower.Spread(code)
+    local current = scene()
+    local map = current:getGameMap()
+    local tile = owner():getMapCell()
+    local tag = assert(owner():getMapTag())
+    local x, y = tag:match("^X%d+_(%d+)_(%d+)_")
+    local col, row = assert(tonumber(x)), assert(tonumber(y))
+    local path = code == "s4" and "Doors/BP_s4" or "Events/BP_Lava"
+    for j = -1, 1 do
+        for i = -1, 1 do
+            local pos = sf.Vector2i.new(tile.x + i, tile.y + j)
+            if i == 0 and j == 0 then
+                Tower.Drop(code)
+            elseif col + i >= 1 and col + i <= 11
+                and row + j >= 1 and row + j <= 11
+                and map:getTerrainTile("floor", pos) == 0 and #map:getActorsAt(pos.x, pos.y) == 0 then
+                place(path, tag .. "_" .. (i + 1) .. (j + 1) .. "_" .. code, pos.x, pos.y)
+            end
+        end
+    end
+end
 function Tower.ClearOctopus()
     local current = scene()
     for _, part in ipairs(current:getGameMap():getAllActors()) do
@@ -224,7 +344,9 @@ function Tower.Lava()
     local cell = owner():getMapCell()
     Tower.EnterTile(cell.x, cell.y)
     local player = current.player
-    player:setAttr("HP", math.max(0, player.attributes.HP - 50))
+    local icy = player.xx.eternalIce
+    player:setAttr("HP", math.max(0, player.attributes.HP - (icy and 10 or 50)))
+    if icy then Tower.Remove() end
     current._playerHUD:refresh()
     current.tower:burn(cell)
 end

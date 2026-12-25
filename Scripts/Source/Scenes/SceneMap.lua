@@ -205,19 +205,34 @@ function Scene:replaceDoorWall(wall)
     if wall:isDestroyed() or wall:getMap() ~= map then return false end
     local tag = wall:getMapTag()
     local layer = assert(map:getActorLayer(wall))
-    if tag and tag:match("_s4$") then
+    local crystal = tag == "Spring_5_2_s4"
+    if tag and tag:match("_s4$") and not crystal then
         self:recordDestroyedActor(wall)
         wall:destroy()
         self:clearFloorMapPreviewCache()
         return true
     end
-    local door = assert(Data.GenActorFromClassPath("Data.Blueprints.XX2.Doors.BP_d1"))
-    door:setMapTag(tag .. "_d1")
+    local extra = require("Source.XX2.Catalog").walls[tag]
+    local path = extra or crystal and "Items/BP_i15" or "Doors/BP_d1"
+    if tag and tag:match("^X15_") then
+        if tag ~= "X15_11_3_s1" then
+            local pos = wall:getMapCell()
+            self:recordDestroyedActor(wall)
+            wall:destroy()
+            self:recordTerrainDestructions("floor", map:setTerrainTiles("floor", { pos }, 1))
+            self:clearFloorMapPreviewCache()
+            return true
+        end
+        path = "Items/BP_i13"
+    end
+    local door = assert(Data.GenActorFromClassPath("Data.Blueprints.XX2." .. path:gsub("/", ".")))
+    door:setMapTag(tag .. (extra and "_f7" or crystal and "_i15" or path == "Items/BP_i13" and "_i13" or "_d1"))
     door:setMapPosition(sf.Vector2f.new(wall:getMapCell():unpack()))
     self:recordDestroyedActor(wall)
     wall:destroy()
     map:spawnActor(door, layer)
     self:recordAddedActor(door)
+    self:clearFloorMapPreviewCache()
     return true
 end
 

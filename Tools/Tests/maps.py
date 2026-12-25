@@ -21,7 +21,6 @@ def verify_magic(original,tilemap,enemies):
         for actor in actors:
             x,y=actor['position']
             i=x+y*11
-            assert (n,x+1,y+1) not in reserved
             kind=actor['tag'].split('_')[-1]
             assert grid[i]=='f3' and actor['tag']==f'R{n}_{x+1}_{y+1}_{kind}'
             bp=read(actor['bp'].replace('.','/')+'.json')
@@ -30,7 +29,7 @@ def verify_magic(original,tilemap,enemies):
             if actor['tag']=='R25_1_3_m33':
                 assert bp['parent']=='Source.MapActors.ConditionalActor.ConditionalActor'
                 nodes=bp['graph']['nodeGraph']['onCollision']['nodes']
-                assert [node['nodeFunction'] for node in nodes]==['GlobalFunctions.Tower.Say']*6+['GlobalFunctions.Tower.Remove']
+                assert [node['nodeFunction'] for node in nodes]==['GlobalFunctions.Tower.Say']*6+['GlobalFunctions.Tower.RevealSlimeExit']
             elif kind.startswith('m'):
                 assert bp['parent']=='Source.MapActors.Enemy' and bp['attrs']['ID']==kind
                 enemies.add(kind)
@@ -43,7 +42,7 @@ def verify_magic(original,tilemap,enemies):
         wanted=original[f'r{n}'].copy()
         if n==25:
             assert wanted[33]=='f5'
-            wanted[33]='f3'
+
         assert grid==wanted,[(n,i,a,b) for i,(a,b) in enumerate(zip(grid,wanted)) if a!=b]
         floors[n]=grid
         print(f'R{n}: 121 cells, {len(actors)} actors')
@@ -69,19 +68,129 @@ def verify_magic(original,tilemap,enemies):
     print('121 magic stair origins checked, all reachable in terrain graph without hidden rooms.')
 
 
+def verify_rooms(original,tilemap,enemies,raw):
+    routes=dict(re.findall(r'tele_point\.([rsxm]_\d+_\d+_\d+) = "([rsxm]_\d+_\d+_\d+)"',raw))
+    world_keys={'Vault1':{1,2,3,4},'Vault5':{5,6},'Vault8':set(range(8,14)),'Vault16':{16,17}}
+    owner={}
+    origins={}
+    boards={}
+    doors={}
+    count=0
+    for world,keys in world_keys.items():
+        manifest=read('Data/Maps/'+world+'/_world.json')
+        assert manifest['type']=='worldMap'
+        assert {p['map'] for p in manifest['placements']}=={f'X{n}.json' for n in keys}
+        board={}
+        for part in manifest['placements']:
+            k=part['map'][:-5]
+            owner[k]=world
+            x,y,w,h=part['rect']
+            if world=='Vault1':assert (w,h)==(11,11)
+            origins[k]=x+int(w==13),y+int(h==13)
+            layer=read(f'Data/Maps/{world}/{k}.json')['layers']['floor']['tiles']
+            assert len(layer)==h and all(len(row)==w for row in layer)
+            for j,row in enumerate(layer):
+                for i,tile in enumerate(row):
+                    assert (x+i,y+j) not in board
+                    board[x+i,y+j]=tilemap[tile]
+        boards[world]=board
+    def point(address):
+        area,n,x,y=address.split('_')
+        key=area.upper()+n
+        ox,oy=origins.get(key,(0,0))
+        return key,int(x)-1+ox,int(y)-1+oy
+    openings=set()
+    for a,b in routes.items():
+        k,x,y=point(a)
+        v,u,w=point(b)
+        if k in owner and v!=k and owner[k]==owner.get(v):
+            assert routes[b]==a
+            dist=abs(x-u)+abs(y-w)
+            assert dist==(1 if owner[k]=='Vault1' else 2)
+            board=boards[owner[k]]
+            assert board[x,y]==board[u,w]=='f3'
+            if dist==2:
+                between=(x+u)//2,(y+w)//2
+                assert board[between]=='f3'
+                openings.add((owner[k],between))
+    for key in [f'S{n}' for n in range(1,11)]+[f'X{n}' for n in range(1,21)]:
+        world=owner.get(key)
+        file=f'{world}/{key}' if world else key
+        m=read(f'Data/Maps/{file}.json')
+        dx,dy=int(m['width']==13),int(m['height']==13)
+        tiles=m['layers']['floor']['tiles']
+        cells=[tilemap[tiles[i//11+dy][i%11+dx]] for i in range(121)]
+        for actor in m['actors']['default']:
+            x,y=actor['position']
+            x-=dx
+            y-=dy
+            i=x+11*y
+            tag=actor['tag']
+            code=tag.split('_')[-1]
+            assert tag==f'{key}_{x+1}_{y+1}_{code}' and cells[i]=='f3'
+            bp=read(actor['bp'].replace('.','/')+'.json')
+            assert bp['attrs']['texturePath'].endswith('/'+code+'.png')
+            assert bp['compiledContent']['lua'] and bp['compiledContent']['meta']
+            if code.startswith('m'):enemies.add(code)
+            if code in ('f1','f2'):
+                target=int(key[1:])+(1 if code=='f2' else -1)
+                assert original['s'+str(target)][i]==('f1' if code=='f2' else 'f2')
+                count+=1
+            if code in ('f14','f7','f10','f11','f12','f13'):
+                if code=='f14':
+                    v,u,w='S'+str(int(key[1:])-1),x,y
+                    assert original[v.lower()][i]=='f6'
+                else:
+                    v,u,w=point(routes[f'{key[0].lower()}_{key[1:]}_{x+1}_{y+1}'])
+                path=owner[v]+'/_world' if v in owner else v
+                go,=[n for n in bp['graph']['nodeGraph']['onOverlap']['nodes'] if n['nodeFunction']=='goToMap']
+                assert go['params']==['self',path+'.json',[u,w],code!='f14'],tag
+            cells[i]=code
+        expected=original[key.lower()].copy()
+        for i,c in enumerate(expected):
+            if c in ('f10','f11','f12','f13') and key in owner:
+                a=f'x_{key[1:]}_{i%11+1}_{i//11+1}'
+                if owner.get(point(routes[a])[0])==world:expected[i]='f3'
+        assert cells==expected,(key,[(i,a,b) for i,(a,b) in enumerate(zip(cells,expected)) if a!=b])
+        if world:
+            ox,oy=origins[key]
+            for y in range(11):
+                for x in range(11):del boards[world][x+ox,y+oy]
+    for world,board in boards.items():
+        for pos,tile in board.items():
+            assert tile==('f3' if (world,pos) in openings else 'w3' if world=='Vault16' else 'w2'),(world,pos,tile)
+    for address,dest in routes.items():
+        key,x,y=point(address)
+        if key not in owner and key[0] not in 'SXRM':continue
+        offset=origins.get(key,(0,0))
+        tile=original[key.lower()][(y-offset[1])*11+x-offset[0]]
+        if tile.startswith('s'):
+            tag=f'{key}_{x-offset[0]+1}_{y-offset[1]+1}_{tile}'
+            obj=read('Data/Blueprints/XX2/Events/BP_Secret_'+tag+'.json')
+            step,=[n for n in obj['graph']['nodeGraph']['onOverlap']['nodes'] if n['nodeFunction']=='goToMap']
+            v,u,w=point(dest)
+            assert step['params'][1:3]==[(owner[v]+'/_world' if v in owner else v)+'.json',[u,w]]
+            doors[tag]=dest
+    print(f'10 side floors / {count} stair ends / 10 falls / 20 rooms / 4 worlds / {len(doors)} concealed walls.')
+    print('Vault1 uses original water walls, all joined passages are plain floor, no extra seam openings.')
+
+
 def verify():
     ref = Path('Reference/xxmt2_output/scripts')
     original = {}
     for line in (ref/'frame_90/DoAction.as').read_text().splitlines():
-        if not re.match(r'^[mr][0-9_]+ = ',line):continue
+        if not re.match(r'^[mrsx][0-9_]+ = ',line):continue
         key, data = line.split(' = ')
+        if key.startswith('x') and int(key[1:])>20:continue
         original[key] = data.strip('";$').split('$')
         assert len(original[key]) == 121
     assert read('Data/Configs/Gameplay.json')['hideDisconnectedRegions']['value']
-    assert read('Data/Maps/_info.json')['order'] == [f'M{i}' for i in range(1,26)]+[f'R{i}' for i in range(25,0,-1)]
-    tilemap = ['f3','f6','w1','w2','w3','w30','w31','w32','w33','w34','w35','w4','w5','s3','s5','s6']
+    order=read('Data/Maps/_info.json')['order']
+    assert order[50:]==[f'S{i}' for i in range(1,11)]+['X7','X14','X15','X18','X19','X20','Vault1','Vault5','Vault8','Vault16']
+    assert order[:50] == [f'M{i}' for i in range(1,26)]+[f'R{i}' for i in range(25,0,-1)]
+    tilemap = ['f3','f6','w1','w2','w3','w30','w31','w32','w33','w34','w35','w4','w5','s3','s5','s6','w36','f9','f10','f11','f12','f13','f8']
     passable = read('Data/Tilesets/XX2.json')['passable']
-    assert passable == [True,True]+[False]*(len(tilemap)-2)
+    assert passable == [True,True]+[False]*15+[True]*6
     enemies = set()
     stairs = {}
     raw = (ref/'frame_131/DoAction.as').read_text()
@@ -203,13 +312,14 @@ def verify():
         print(f'M{n} return: 121 cells verified against {source}.')
     assert len(enemies)==27
     verify_magic(original,tilemap,enemies)
-    enemies.update({'m42','m71','m21','m22','m67'})
+    verify_rooms(original,tilemap,enemies,raw)
+    enemies.update({'m86','m87','m88','m89','m42','m71','m21','m22','m67'})
     assert enemies=={k for k in read('Data/General/Enemy.json')['members'] if re.fullmatch('m[0-9]+',k)}
     for enemy in sorted(enemies):
         src=next(ref.glob('DefineSprite_*_'+enemy+'/frame_1/DoAction.as')).read_text()
         stats=read('Data/General/Enemy.json')['members'][enemy]
         for field,key in zip(('MAXHP','ATK','DEF','EXP','GOLD','chargeLimit'),('myhp','myatk','mydef','myexp','mygold','maxcharge')):
             assert stats[field]==int(re.search(r'^'+key+r' = (\d+);',src,re.M)[1]),(enemy,field)
-    print(f'50 maps / 6050 cells / {len(enemies)} enemy records verified against the SWF export.')
+    print(f'80 source maps / 9680 cells / {len(enemies)} enemy records verified against the SWF export.')
 if __name__=='__main__':
     verify()

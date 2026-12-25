@@ -1,4 +1,4 @@
-# 新新魔塔2 · 主塔与魔塔各 25 层
+# 新新魔塔2 · 主塔、魔塔、侧塔与密室
 
 本地单机试玩工程采用 Ludork MOTA C++ Source 模板。用编辑器打开 `Main.proj`，或在本机直接打开 [macOS 客户端](dist/XXMT2-0.1.0.app)。[试玩说明与验证记录](Review/README.md) 包含存档位置、路线和蓝图性能测试。
 
@@ -36,7 +36,13 @@
 
 第 25 层击败暗黑魔法师后会出现下楼梯。穿过熔岩救出公主，返回第 1 层击败魔王，再到第 25 层找老人。老人让路后打开守卫门，抵达通往魔塔的魔法阵。踏上魔法阵后到达魔塔第 25 层。原地离开再走回来可返回主塔。旧版主塔存档可以继续使用。
 
-主塔入口的史莱姆若被击败，魔塔第 25 层的红色史莱姆就不会出现。放过它时可以在魔塔左上角与它交谈一次。本次未放置密室传送 Actor。魔塔第 12 层的侧塔入口暂未开放，三相之力和白银系特殊战斗尚未接入，第 4 层往下请用测试档 484、483 检查。
+主塔入口的史莱姆若被击败，魔塔第 25 层的红色史莱姆就不会出现。放过它时可以在魔塔左上角与它交谈一次。对话后左上方打开密道，通往密室 15。曾在旧版本完成这段对话的存档会在加载时补上入口。
+
+## 侧塔与密室
+
+从魔塔 12 层右上角进入侧塔。三件神器分布在侧塔 10 层的三个角落，要走不同的楼梯路线。集齐后，HUD 下方会亮起三枚印记。白银系战斗按 1、2、3 或方向键左、下、右操作。鼠标、触摸可以直接选轨道或点击图案，手柄可以用方向键和 A。Q 或返回键可撤退。
+
+20 间密室中，1～4、5～6、8～13、16～17 组成四张 Ludork 复合地图。只有原作中同一行或列、位于相对边界并且互相指向的出口才改成可步行的普通地板。其余房间和传送阵保留原作落点。密室内禁止飞行和快捷商店。详见[试玩路径](Review/README.md)。
 
 魔塔第 23 层的妖精会给冒险袋。拿到之前，拾取草药精华和高级草药精华会立即使用。拿到之后，拾取时会放进背包。按 I 可直接给勇者用药，按 B 可选择勇者或公主，两处共用同一份库存。
 
@@ -46,6 +52,7 @@
 
 - `Reference/xxmt2` 与 `Reference/xxmt2_output` 保存用户提供的 SWF 和解包资料。运行时不依赖 Flash，打包时不带参考目录。
 - `Data/Maps/M1.json` 至 `M25.json` 是实际楼层。第 6～9 层和第 21～23 层各一张图，Ludork 用 `hideDisconnectedRegions` 按地形分隔显示。楼梯继承 Ludork 的 `BP_Upstair` 和 `BP_Downstair` 蓝图，每次通行时按楼层和坐标记录两端的传送点。第 1 层使用 `normal` 和 `gledi` 两个剧情图层。常驻的无纹理 Actor `BP_Entrance` 在 `onCreate` 中读取 `mageDead`，用 Ludork 的 `SetLayerVisible` 节点切换。第 25 层的后续变化使用持久化地形与 Actor 记录。
+- `Tools/Import/rooms.py` 从原作传送表计算拼接坐标。各密室组在 `Data/Maps/Vault*/_world.json` 记录子图位置。特殊战斗共用 `Scripts/Source/XX2/Silver.lua`，战斗胜利后由敌人蓝图处理掉落。
 - 魔塔地图为 `Data/Maps/R25.json` 至 `R1.json`，独立区域为 `Magic`。两种药品在 `Data/General/Item.json` 中使用 `onUse` 节点图，商人和拾取事件都把药品加入玩家物品栏。
 - 第 17 层恶龙下方的触发点由 `BP_DragonPath` 管理。取得宝石锄头的道具蓝图是 `BP_i14`，条件成立后消耗一次，黄金龙击败事件负责掉落与成就。
 - `Data/General/Enemy.json` 管理属性、经验、金币和攻击表现。普通敌人继承 `Source.MapActors.Enemy`，胜利后统一结算。独有事件可使用 `onDefeat`。
@@ -74,6 +81,8 @@ python3 Tools/Tests/maps.py
 Tools/Tests/run.sh
 Tools/package-macos.sh
 ```
+
+侧塔专项验证运行 `Tools/Tests/run.sh TestRooms TestSilver TestSideSaves`。前一项产生的测试档供后两项使用。
 
 实机测试用 `XXMT2_Review` 独立存档目录，默认把记录写入 `Intermediate/XXMT2Tests`。魔塔定点验证按顺序运行 `Tools/Tests/run.sh TestLayout TestMagicRoute TestMagic TestMagicSaves`，后两项从路线测试生成的存档开始。可单独运行 `Tools/Tests/run.sh TestLayers TestDragon TestStairs TestUnlock TestMain TestStory TestUpper`、`Tools/Tests/run.sh TestDoors`、`Tools/Tests/run.sh bench` 或 `Tools/Tests/run.sh play TestSaves`。打包脚本创建临时副本，剔除测试入口、手写 Lua 对照和测试路径，使用本机临时签名。
 

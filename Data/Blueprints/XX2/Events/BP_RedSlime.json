@@ -91,7 +91,7 @@
             ]
           },
           {
-            "nodeFunction": "GlobalFunctions.Tower.Remove",
+            "nodeFunction": "GlobalFunctions.Tower.RevealSlimeExit",
             "params": [],
             "pos": [
               2880,
@@ -197,7 +197,7 @@
       "                                                    if not Runtime.Step() then",
       "                                                        return",
       "                                                    end",
-      "                                                    Tower.Remove()",
+      "                                                    Tower.RevealSlimeExit()",
       "                                                end",
       "                                            end)",
       "                                        end",

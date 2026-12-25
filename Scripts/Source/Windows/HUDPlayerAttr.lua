@@ -45,6 +45,9 @@ function Controller:refresh()
     if not self._inst then return end
     local player = self:getPlayer()
     local v = self._inst:getVariables()
+    for i, id in ipairs({ 22, 20, 21 }) do
+        self.ui.controls["Relic" .. i]:setVisible(v.trinity == true or v["relic" .. id] == true)
+    end
     self.ui.controls.BagAccess:setVisible(v.bag == true)
     self:setText("BagLabel", Locale.GetContent("XX_BAG"))
     self.ui.controls.Princess:setVisible(v.princess == true)

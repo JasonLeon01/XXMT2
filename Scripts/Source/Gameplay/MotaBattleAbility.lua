@@ -49,10 +49,11 @@ function MotaBattleAbility.Snapshot(unit, player, actor)
     local rules = Catalog.units[unit] or {}
     local dark = rules.dark and stats.atk >= defense
     local atk = player.attributes.ATK - (v.weakAtk or 0)
+    local hard = unit == "m58" and atk > stats.defense
     return {
         hp = stats.hp,
-        mat = dark and stats.atk * 3 or stats.atk,
-        mdf = unit == "m20" and math.max(atk, stats.defense) or stats.defense,
+        mat = hard and atk or dark and stats.atk * 3 or stats.atk,
+        mdf = hard and atk or unit == "m20" and math.max(atk, stats.defense) or stats.defense,
         hits = rules.archer and v.princess and 0 or stats.hits,
         magic = stats.magic and 1 or 0,
         atk = atk,

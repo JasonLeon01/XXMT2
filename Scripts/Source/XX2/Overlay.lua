@@ -62,6 +62,7 @@ local function padShortcut()
 end
 function Controller:bind()
     self.c = self.ui.controls
+    require("Source.XX2.Silver").Bind(self)
     self.c.Unlock:setVisible(false)
     self.c.Lava:setVisible(false)
     local function bind(name, command)
@@ -324,10 +325,11 @@ function Controller:open(mode, back)
     if mode == "Door" then
         local cell = p:getMapCell()
         local x, y = cell.x + (p.faceX or 0), cell.y + (p.faceY or -1)
-        if x >= 0 and x < 11 and y >= 0 and y < 11 then
+        local size = self.model:getGameMap():getSize()
+        if x >= 0 and x < size.x and y >= 0 and y < size.y then
             for _, a in ipairs(self.model:getGameMap():getActorsAt(x, y)) do
                 local tag = a:getMapTag()
-                if tag and tag:match("_s[12346]$") and not a:isDestroyed() then
+                if tag and tag:match("_s[1-8]$") and not a:isDestroyed() then
                     self:begin("Door", function (ok)
                         if ok and v.door > 0 and self.model:replaceDoorWall(a) then
                             v.door = v.door - 1
@@ -429,12 +431,13 @@ function Controller:chooseSkill(command, ok)
     if not ok and not (selected and step==0) then return end
     local entry = Skills.books(m)[self.skill]
     local p = self.model.player
-    if not entry or not v[entry.flag] or p.attributes.HP <= 50 or p.attributes.LEVEL < entry.level then
+    local free = v.blessing == 3 or (m == "Blade" and v.blessing == 1) or (m == "Guard" and v.blessing == 2)
+    if not entry or not v[entry.flag] or (not free and p.attributes.HP <= 50) or p.attributes.LEVEL < entry.level then
         Actions.Sound(3919)
         return
     end
     if Skills.equipped(v, m) ~= self.skill then
-        p:addAttr("HP", -50)
+        if not free then p:addAttr("HP", -50) end
         if m == "Blade" then
             v.blade, v.equipped = self.skill, true
         else
@@ -546,8 +549,15 @@ function Controller:poisonStep()
 end
 function Controller:burn(cell)
     self.lavaTime = 0
+    self:setProperty(
+        "Lava", "texture",
+        "/Game/Assets/System/XX2/" .. (self.model.player.xx.eternalIce and "Ice" or "Lava")
+            .. ".png"
+    )
     self.c.Lava:setTextureRect(sf.IntRect.new(0, 0, 44, 44))
-    self.c.Lava:setPosition(sf.Vector2f.new(192 + cell.x * 32 - 6, 32 + cell.y * 32 - 6))
+    self.c.Lava:setPosition(
+        self.model:getGameMap():worldToUIScreenPosition(sf.Vector2f.new(cell.x * 32 - 6, cell.y * 32 - 6))
+    )
     self.c.Lava:setVisible(true)
     if self.model.player.attributes.HP > 0 then
         self:poisonStep()
@@ -580,7 +590,8 @@ function Controller:shop(actor, kind)
     )
 end
 function Controller:battle(actor, onResolved)
-    if (actor.ID == "m36" or actor.ID == "m37") and not self.model.player.xx.trinity then
+    local rule = require("Source.XX2.Catalog").units[actor.ID]
+    if rule and rule.slime and not self.model.player.xx.trinity then
         self:notice("{XX_TRINITY}")
         return
     end

@@ -28,6 +28,9 @@
 ---@field PartyHP        Engine.PlainText
 ---@field Princess       Engine.Canvas
 ---@field Red            Engine.PlainText
+---@field Relic1         Engine.Image
+---@field Relic2         Engine.Image
+---@field Relic3         Engine.Image
 ---@field Right          Engine.Image
 ---@field Root           Engine.Canvas
 ---@field Status         Engine.PlainText

@@ -672,6 +672,14 @@
         ]
       },
       {
+        "bp": "Data.Blueprints.XX2.Events.BP_SecretPath",
+        "tag": "R25_1_4_f5",
+        "position": [
+          0,
+          3
+        ]
+      },
+      {
         "bp": "Data.Blueprints.XX2.Enemies.BP_m30",
         "tag": "R25_10_4_m30",
         "position": [

@@ -88,6 +88,7 @@ function Battle:init(view, actor)
     self:refresh()
     view.view:reflow()
     self:refreshBars()
+    if self.rules.slime then self.trial=require("Source.XX2.Silver").Begin(self) end
 end
 local function commandState(controls, index, visible, available, queued)
     controls["Action" .. index]:setVisible(visible and not available and not queued)
@@ -254,8 +255,17 @@ function Battle:strike()
                     self:gain(round(self.energy / 2))
                     self.energy = 0
                 else
-                    damage = math.min(self.hp - 1, round(damage * .8))
-                    self.life = self.life + round(damage * .3)
+                    if slot == 3 then
+                        damage = math.min(self.hp - 1, round(damage * .8))
+                        self.life = self.life + round(damage * .3)
+                    elseif slot == 4 then
+                        damage = round(damage * 1.8)
+                        self.tired = self.tired + 15
+                    else
+                        if damage*5>=self.hp then self:queueAward("n32") end
+                        damage = math.min(self.hp - 1, damage * 5)
+                        self.atk = u.defense
+                    end
                 end
                 self.ki = self.ki - sword.ki
                 self.fatigue = self.fatigue + sword.fatigue
@@ -291,6 +301,15 @@ function Battle:strike()
             partyHit = math.max(1, u.atk - self.v.princessDef) * (charged and 2 or 1)
         end
         self.partyHP = math.max(0, self.partyHP - partyHit)
+        if partyHit > 0 then
+            if self.v.blessing == 1 then
+                self.hp = math.max(0, self.hp - round(partyHit / 2))
+            elseif self.v.blessing == 2 then
+                self.tired = self.tired + 5
+            elseif self.v.blessing == 3 then
+                self:gain(round(partyHit / 3))
+            end
+        end
         if not archer and self.shield and self.v.guard then
             local slot = self.v.guard
             local guard = assert(Skills.Guard[slot])
@@ -310,10 +329,15 @@ function Battle:strike()
                         u.atk = math.max(0, u.atk - self.rules.amount)
                         u.defense = math.max(0, u.defense - self.rules.amount)
                     end
-                    if self.id=="m19" or self.id=="m20" then self:queueAward("n32") end
+                    if self.id=="m19" or self.id=="m20" or self.id=="m58" then self:queueAward("n32") end
                     self.hp = math.max(0, self.hp - reflected)
                 end
-                damage = math.ceil(damage / (slot == 1 and 2.5 or slot == 2 and 1.5 or 1.3))
+                if slot == 5 then
+                    if damage>0 then self.partyHP=self.partyHP+round(damage*1.5) end
+                else
+                    damage = math.ceil(damage / (slot == 1 and 2.5 or slot == 2 and 1.5 or 1.3))
+                end
+                if slot==2 and u.fx=="g4" then self.frozenDrop=true end
                 self.shield = false
                 self.freeze = slot == 2
                 self.ki = self.ki - guard.ki
@@ -385,6 +409,13 @@ function Battle:tick(dt)
     end
     if self.state~="playing" then return end
     self.cooldown = self.cooldown - dt
+    if self.trial then
+        self.trial:tick(dt)
+        if self.life>0 and self.hp>0 then return end
+        self.trial:finish()
+        self.cooldown = 0
+        if self.hp<=0 and self.trial.bonus>0 and self.trial.kind<=4 then self:queueAward("g5") end
+    end
     local fx = self.fx
     if fx then
         fx.time = fx.time + dt
@@ -421,8 +452,11 @@ function Battle:finish(won)
     if self.state=="done" then return end
     if won and self.state ~= "win" then return end
     self.state = "done"
+    if self.trial then self.trial:finish() end
     if won then
+        if self.trial then self.v.bonus=(self.v.bonus or 0)+self.trial.bonus end
         self.p:setAttr("HP", self.life)
+        if self.frozenDrop then self.v.frozenDrop=self.actor:getMapTag() end
         self.v.seedtimes = self.seedtimes
         if self.v.princess then self.v.princessHP=self.partyHP end
         self.v.weak, self.v.poison = self.weak, self.poison
@@ -453,6 +487,8 @@ function Battle:input(ok, cancel, command)
         local k = sf.Keyboard.Key
         if cancel or pressed(k.Q) or command == "Retreat" then
             self:finish(false)
+        elseif self.trial then
+            self.trial:input(ok)
         elseif pressed(k.C) or button(Engine.JoystickButton.getX()) or command == "Critical" then
             self:command(1)
         elseif pressed(k.Z) or button(Engine.JoystickButton.getY()) or command == "SwordSkill" then

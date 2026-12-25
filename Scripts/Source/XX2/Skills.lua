@@ -4,12 +4,15 @@ local Skills = {
         { flag = "book", key = "BLADE", level = 1, ki = 1, fatigue = 10 },
         { flag = "drain", key = "DRAIN", level = 20, ki = 1, fatigue = 4 },
         { flag = "crimson", key = "CRIMSON", level = 26, ki = 1, fatigue = 4 },
+        { flag = "heaven", key = "HEAVEN", level = 79, ki = 2, fatigue = 8 },
+        { flag = "royal", key = "ROYAL", level = 100, ki = 2, fatigue = 30 },
     },
     Guard = {
         { flag = "shield", key = "MIRROR", level = 1, ki = 1, fatigue = 3 },
         { flag = "crystal", key = "CRYSTAL", level = 18, ki = 2, fatigue = 12 },
         { flag = "reflect", key = "REFLECT", level = 28, ki = 1, fatigue = 3 },
         { flag = "spirit", key = "SPIRIT", level = 57, ki = 2, fatigue = 9 },
+        { flag = "sage", key = "SAGE", level = 100, ki = 2, fatigue = 2 },
     },
 }
 function Skills.spiritBoost(p)

@@ -11,42 +11,44 @@
 
 --- State for one fight. The enemy owns victory rewards and removal.
 ---@class Source.XX2.Battle
----@field new       fun(view: Source.XX2.Overlay, actor: Source.MapActors.Enemy): Source.XX2.Battle
----@field fx        Source.XX2.StrikeEffect | nil
----@field view      Source.XX2.Overlay
----@field scene     Source.Scenes.SceneMap.SceneMap
----@field p         Source.MapActors.Player.Player
----@field v         Source.XX2.Progress
----@field rules     Source.XX2.MonsterRules
----@field partyHP   integer
----@field ward      integer
----@field weak      boolean
----@field poison    boolean
----@field weakAtk   integer
----@field weakDef   integer
----@field unit      Source.XX2.EnemyStats
----@field id        string
----@field actor     Source.MapActors.Enemy
----@field seedtimes integer
----@field awards    string[]
----@field hp        integer
----@field atk       integer
----@field def       integer
----@field life      integer
----@field turn      integer
----@field total     integer
----@field shield    boolean
----@field freeze    boolean
----@field fatigue   integer
----@field tired     integer
----@field charge    integer
----@field ki        integer
----@field energy    integer
----@field combo     integer
----@field action    integer
----@field cooldown  number
----@field state     string
----@field c         Internal.UIBase.GeneratedControls.TowerOverlay
+---@field new         fun(view: Source.XX2.Overlay, actor: Source.MapActors.Enemy): Source.XX2.Battle
+---@field trial?      Source.XX2.Trial
+---@field frozenDrop? boolean
+---@field fx          Source.XX2.StrikeEffect | nil
+---@field view        Source.XX2.Overlay
+---@field scene       Source.Scenes.SceneMap.SceneMap
+---@field p           Source.MapActors.Player.Player
+---@field v           Source.XX2.Progress
+---@field rules       Source.XX2.MonsterRules
+---@field partyHP     integer
+---@field ward        integer
+---@field weak        boolean
+---@field poison      boolean
+---@field weakAtk     integer
+---@field weakDef     integer
+---@field unit        Source.XX2.EnemyStats
+---@field id          string
+---@field actor       Source.MapActors.Enemy
+---@field seedtimes   integer
+---@field awards      string[]
+---@field hp          integer
+---@field atk         integer
+---@field def         integer
+---@field life        integer
+---@field turn        integer
+---@field total       integer
+---@field shield      boolean
+---@field freeze      boolean
+---@field fatigue     integer
+---@field tired       integer
+---@field charge      integer
+---@field ki          integer
+---@field energy      integer
+---@field combo       integer
+---@field action      integer
+---@field cooldown    number
+---@field state       string
+---@field c           Internal.UIBase.GeneratedControls.TowerOverlay
 local Battle = {}
 
 ---@param view  Source.XX2.Overlay

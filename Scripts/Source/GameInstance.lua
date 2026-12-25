@@ -13,6 +13,8 @@ local function initMagic(v)
     v.princessDef = v.princessDef or 100
     v.MagicPrice = v.MagicPrice or 50
     v.rescues = v.rescues or 0
+    v.silverBar = v.silverBar or 0
+    v.goldBar = v.goldBar or 0
     v.silverCoin = v.silverCoin or 0
     v.goldCoin = v.goldCoin or 0
 end
@@ -200,6 +202,17 @@ function GameInstance:restoreFromData(data)
     -- Saves made before the entrance slime had an onDefeat graph.
     if table.contains(self:getDestroyedActors("M1.json"), "M1_4_2_m32") then
         self:recordDestroyedActorTag("R25.json", "R25_1_3_m33")
+        self:recordDestroyedActorTag("R25.json", "R25_1_4_f5")
+    elseif table.contains(self:getDestroyedActors("R25.json"), "R25_1_3_m33")
+        and not table.contains(self:getDestroyedActors("R25.json"), "R25_1_4_f5") then
+        -- In the earlier build this conversation ended before the exit was placed.
+        local Data = require("Global.Data")
+        local portal = assert(Data.GenActorFromClassPath("Data.Blueprints.XX2.Events.BP_SlimeExit", "R25_1_1_f10"))
+        portal:setMapPosition(sf.Vector2f.new(0, 0))
+        self:recordDestroyedActorTag("R25.json", "R25_1_4_f5")
+        self:recordTerrainDestruction("R25.json", "floor", sf.Vector2i.new(0, 0), 0)
+        self:recordTerrainDestruction("R25.json", "floor", sf.Vector2i.new(0, 1), 0)
+        self:recordAddedActor("R25.json", portal, "default")
     end
     self._cachedNewItem = normaliseObtainedItems(data.obtainedItems)
     -- Earlier pilot saves recorded consumed map actors but no pickup flags.
