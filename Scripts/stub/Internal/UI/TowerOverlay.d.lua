@@ -16,6 +16,12 @@
 ---@field Arena6          Engine.Image
 ---@field Arena7          Engine.Image
 ---@field Arena8          Engine.Image
+---@field ArenaBase1      Engine.Image
+---@field ArenaBase2      Engine.Image
+---@field ArenaBase3      Engine.Image
+---@field ArenaBase5      Engine.Image
+---@field ArenaBase7      Engine.Image
+---@field ArenaBase8      Engine.Image
 ---@field AwardDesc       Engine.PlainText
 ---@field AwardDesc2      Engine.PlainText
 ---@field AwardTitle      Engine.PlainText
@@ -270,8 +276,6 @@
 ---@field HerbCount       Engine.PlainText
 ---@field HeroAmount      Engine.PlainText
 ---@field HeroEnergy      Engine.Image
----@field HintStone       Engine.Image
----@field HintText        Engine.PlainText
 ---@field HitLeft         Engine.PlainText
 ---@field HitRight        Engine.PlainText
 ---@field Joined1         Engine.Image
@@ -333,7 +337,6 @@
 ---@field RescueOption3   Engine.PlainText
 ---@field RescueOption4   Engine.PlainText
 ---@field Retreat         Engine.Button
----@field RoadFill        Engine.Image
 ---@field RoadHero        Engine.Image
 ---@field RoadKey1        Engine.Button
 ---@field RoadKey2        Engine.Button
@@ -418,7 +421,7 @@
 ---@field Target1         Engine.Image
 ---@field Target2         Engine.Image
 ---@field Target3         Engine.Image
----@field Time            Engine.SolidRect
+---@field Time            Engine.Image
 ---@field Tip             Engine.Canvas
 ---@field TipFrame        Engine.Image
 ---@field TipLabel        Engine.PlainText
@@ -441,12 +444,8 @@
 ---@field Trial6          Engine.Canvas
 ---@field Trial7          Engine.Canvas
 ---@field Trial8          Engine.Canvas
----@field TrialBack       Engine.PlainText
 ---@field TrialDamage     Engine.PlainText
 ---@field TrialEffects    Engine.Canvas
----@field TrialHint       Engine.Canvas
----@field TrialLife       Engine.PlainText
----@field TrialQuit       Engine.Button
 ---@field Trophy          Engine.Canvas
 ---@field TrophyClose     Engine.Button
 ---@field TrophyFrame     Engine.Image

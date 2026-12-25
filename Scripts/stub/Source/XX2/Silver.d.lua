@@ -26,7 +26,6 @@
 ---@field nextPart    integer
 ---@field shield      number
 ---@field cooldown    number
----@field lastHP?     number
 ---@field wave?       integer
 ---@field power       number
 ---@field aim?        number

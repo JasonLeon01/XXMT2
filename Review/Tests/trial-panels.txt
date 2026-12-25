@@ -1,0 +1,66 @@
+XXMT2 macOS arm64 Release | HUD and trial panels
+Eight trials at 1x, 1.5x and 2x. Frames captured with gameplay paused.
+For each pair, toggle Combat while leaving the trial in place.
+Confirm a change in the uncovered combat frame, then compare every pixel
+inside the three-pixel panel border (road panel only for trial 6).
+Rows show trial_scale, pixels compared, and changed pixels.
+
+1_1 tested 31625 changed 0
+2_1 tested 27625 changed 0
+3_1 tested 27625 changed 0
+4_1 tested 39721 changed 0
+5_1 tested 62985 changed 0
+6_1 tested 39721 changed 0
+7_1 tested 67625 changed 0
+8_1 tested 96393 changed 0
+1_1.5 tested 70873 changed 0
+2_1.5 tested 61897 changed 0
+3_1.5 tested 61897 changed 0
+4_1.5 tested 89065 changed 0
+5_1.5 tested 141337 changed 0
+6_1.5 tested 89065 changed 0
+7_1.5 tested 151657 changed 0
+8_1.5 tested 216409 changed 0
+1_2 tested 126500 changed 0
+2_2 tested 110500 changed 0
+3_2 tested 110500 changed 0
+4_2 tested 158884 changed 0
+5_2 tested 251940 changed 0
+6_2 tested 158884 changed 0
+7_2 tested 270500 changed 0
+8_2 tested 385572 changed 0
+Matched pairs 24
+
+paired trial rendering at 1.0x
+paired trial rendering at 1.5x
+Retreat trial 1 via mouse true
+Retreat trial 2 via mouse true
+Retreat trial 3 via mouse true
+Retreat trial 4 via mouse true
+Retreat trial 5 via mouse true
+Retreat trial 6 via mouse true
+Retreat trial 7 via mouse true
+Retreat trial 8 via mouse true
+paired trial rendering at 2.0x
+HUD bag locked before acquisition, slot 487 B key open and close passed
+HUD bag mouse and touch access passed
+missed piece -5, missed ice 0, broken sword -50, ice collision -50 and retreat passed
+special 4 victory
+two successful shots 2 -> 1 -> 0, beam and impact before victory passed
+early input, timeout and retreat passed
+special 1 victory
+special 2 victory
+special 3 victory
+special 7 victory
+special 8 victory
+special 5 victory
+special 6 victory
+special 4 victory
+special 1 victory
+strong sword charm defeated full HP 2 and 9 in one hit
+silver battles passed
+slash / pause / counter / normal after critical OK
+pickup and battle transitions passed
+
+Mouse and keyboard events injected on macOS. Touch callbacks exercised without a physical device.
+UI export validation, locale export, Lua diagnostics and archive verification passed.

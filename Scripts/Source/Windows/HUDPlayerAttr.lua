@@ -48,8 +48,7 @@ function Controller:refresh()
     for i, id in ipairs({ 22, 20, 21 }) do
         self.ui.controls["Relic" .. i]:setVisible(v.trinity == true or v["relic" .. id] == true)
     end
-    self.ui.controls.BagAccess:setVisible(v.bag == true)
-    self:setText("BagLabel", Locale.GetContent("XX_BAG"))
+    self.ui.controls.BagButton:setVisible(v.bag == true)
     self.ui.controls.Princess:setVisible(v.princess == true)
     self:setText("PartyHP", v.princess and tostring(v.princessHP or 500) or "")
     self:setText("PartyDEF", v.princess and tostring(v.princessDef) or "")

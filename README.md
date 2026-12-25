@@ -52,7 +52,7 @@
 
 四组复合地图在游戏里统一显示为「密室」，独立房间继续显示编号。20 间密室中，1～4、5～6、8～13、16～17 组成四张 Ludork 复合地图。只有原作中同一行或列、位于相对边界并且互相指向的出口才改成可步行的普通地板。其余房间和传送阵保留原作落点。密室内禁止飞行和快捷商店。详见[试玩路径](Review/README.md)。
 
-魔塔第 23 层的妖精会给冒险袋。拿到之前，拾取草药精华和高级草药精华会立即使用。拿到之后，拾取时会放进背包。按 I 可直接给勇者用药，按 B 可选择勇者或公主，两处共用同一份库存。
+魔塔第 23 层的妖精会给冒险袋。拿到之前，拾取草药精华和高级草药精华会立即使用。拿到之后，拾取时会放进背包。按 I 可直接给勇者用药，按 B 或点击 [Press L 下方的空白处](Review/Images/TrinityHUD.png)可选择勇者或公主，两处共用同一份库存。
 
 邪眼和魔神会同时封锁 F 和 V。清除这一层全部邪眼或击败魔神后解锁。魔塔第 1 层击败魔神后会出现回程楼梯和风之翼。
 
@@ -98,4 +98,4 @@ Tools/package-macos.sh
 
 `Tools/Import` 中的 Python 脚本用于从参考资料重新生成初始编辑资源，依赖 Pillow、openpyxl 和 opencc-python-reimplemented。它们会重建同名地图、蓝图、界面和语言表，日常构建无需运行。新增标题图片字用 `swift Tools/Import/TitleInk.swift` 从随附的马善政字体子集生成，许可见 `Assets/Fonts/MaShanZheng-OFL.txt`。
 
-生成主塔和魔塔数据时依次运行 `tower.py`、`graphs.py`、`interface.py`，再用 Ludork 导出项目。`tower.py` 读取 [SilverStats.json](Tools/Import/SilverStats.json)，用补充工程 `project/enemys.js` 中特殊战斗 80～83 的数值覆盖 SWF 对应记录。需要从原 SWF 重建成就光效、HUD、气息条、道具袋、脸书窗口、黄金史莱姆起始光圈和无按钮战斗背景时，先从项目根目录执行 `python3 Tools/Import/achievement.py /path/to/ffdec.jar`。该脚本只在临时副本中分离显示层。
+生成主塔和魔塔数据时依次运行 `tower.py`、`graphs.py`、`interface.py`，再用 Ludork 导出项目。`tower.py` 读取 [SilverStats.json](Tools/Import/SilverStats.json)，用补充工程 `project/enemys.js` 中特殊战斗 80～83 的数值覆盖 SWF 对应记录。需要从原 SWF 重建成就光效、HUD、气息条、道具袋、脸书窗口、黄金史莱姆起始光圈和战斗背景时，先从项目根目录执行 `python3 Tools/Import/achievement.py /path/to/ffdec.jar`。该脚本只在临时副本中分离显示层，保留黄金史莱姆王计时条和牧师赛道的空底图。运行时由独立控件绘制进度和角色。

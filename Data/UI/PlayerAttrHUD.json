@@ -1145,90 +1145,13 @@
         }
       },
       {
-        "name": "BagAccess",
-        "controlId": "Engine.Canvas",
+        "name": "BagButton",
+        "controlId": "Engine.Button",
         "properties": {
-          "size": [
-            114,
-            40
-          ]
+          "texture": "/Game/Assets/System/XX2/Hit.png"
         },
         "editor": {},
-        "children": [
-          {
-            "name": "BagLabel",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "text": "",
-              "characterSize": 15,
-              "colour": [
-                255,
-                243,
-                83,
-                255
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 57,
-                "top": 8,
-                "right": 0,
-                "bottom": 0
-              },
-              "alignment": [
-                0.5,
-                0
-              ],
-              "autoSize": true,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "BagButton",
-            "controlId": "Engine.Button",
-            "properties": {
-              "texture": "/Game/Assets/System/XX2/Hit.png"
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 0,
-                "right": 114,
-                "bottom": 40
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 10
-            }
-          }
-        ],
+        "children": [],
         "slot": {
           "anchors": {
             "min": [
@@ -1251,7 +1174,7 @@
             0
           ],
           "autoSize": false,
-          "zOrder": 0
+          "zOrder": 10
         }
       },
       {

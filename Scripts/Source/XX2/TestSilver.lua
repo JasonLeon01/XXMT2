@@ -57,11 +57,30 @@ function Test.Run(s, cap, touch, dismiss)
         assert(not s.tower.fight)
         Log.info("XX2 special %d victory", t.kind)
     end
+    local function expect(actual, expected)
+        assert(actual == expected, tostring(actual) .. " expected " .. expected)
+    end
     load("Side")
     touch(s, "S1_7_3_m37")
     assert(not s.tower.fight and s.tower.mode == "Tip")
     dismiss(s)
     local p = load("Trinity")
+    local bag = s._playerHUD.ui.controls.BagButton
+    assert(bag:getVisible())
+    if s.tower.unlock then s.tower:updateUnlock(4) end
+    pause(.1)
+    cap("TrinityHUD")
+    mouse(bag, true)
+    pause(.15)
+    expect(s.tower.mode, "Bag")
+    Keys.Send("B")
+    assert(not s.tower.mode)
+    tap(bag)
+    pause(.15)
+    expect(s.tower.mode, "Bag")
+    tap(s.tower.c.BagQuit)
+    assert(not s.tower.mode)
+    Log.info("XX2 HUD bag mouse and touch access passed")
     go("R4", 8, 2)
     local function lane(actual, n)
         assert(actual == n, tostring(actual))
@@ -87,9 +106,6 @@ function Test.Run(s, cap, touch, dismiss)
         trial.wait = 80
         trial.objects = { { lane = track, color = color, y = y } }
         stepFrames(trial, 2)
-    end
-    local function expect(actual, expected)
-        assert(actual == expected, tostring(actual) .. " expected " .. expected)
     end
     local function expectHealth(fight, expected)
         assert(fight.hp == expected, "monster HP " .. fight.hp .. " expected " .. expected)
@@ -121,6 +137,10 @@ function Test.Run(s, cap, touch, dismiss)
     Keys.Send("Q")
     assert(p.attributes.HP == before and actor("R4_9_4_m36") and not c.Fxg27:getVisible())
     Log.info("XX2 missed piece -5, missed ice 0, broken sword -50, ice collision -50 and retreat passed")
+    start("R4_9_4_m36")
+    mouse(c.Retreat, true)
+    pause(.25)
+    assert(not s.tower.fight and actor("R4_9_4_m36"))
     t, b = start("R4_9_4_m36")
     local function build(trial)
         for _ = 1, 6000 do
@@ -203,7 +223,7 @@ function Test.Run(s, cap, touch, dismiss)
     setBox(t, 3, 79, 25)
     mouse(c.BoxKey3, true)
     assert(b.life == old - 450)
-    tap(c.TrialQuit)
+    tap(c.Retreat)
     pause(.25)
     assert(p.attributes.HP == old and actor("R4_7_2_m37"))
     Log.info("XX2 early input, timeout and retreat passed")
@@ -256,7 +276,9 @@ function Test.Run(s, cap, touch, dismiss)
     win(t, b)
     assert(actor("X7_6_3_m60_i45"))
     t, b = start("X7_2_6_m61")
+    stepFrames(t, 180)
     pause(.04)
+    assert(c.Time:getScale().x < .75)
     cap("GoldKing")
     for n = 7, 1, -1 do
         expectHealth(b, n)
@@ -290,14 +312,15 @@ function Test.Run(s, cap, touch, dismiss)
             for _ = 1, 37 do
                 t:step()
             end
-            t:draw()
-            pause(.04)
-            cap("Gems")
             ---@type string[]
             local recipes = { "112", "133", "333", "222", "123", "223", "111" }
             local seq = assert(recipes[t.objects[1].color])
             for i = 1, 3 do
                 t:press(tonumber(string.sub(seq, i, i)))
+                if i == 2 then
+                    pause(.06)
+                    cap("Gems")
+                end
             end
         elseif t.kind == 5 then
             while not t.objects[1] do

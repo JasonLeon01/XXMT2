@@ -12,11 +12,13 @@ def tag(kind, payload):
 def isolate(sprite, depths, path):
     # Preserve the ShowFrame tags and every transform of the selected objects.
     stream = bytearray(body[:(5+4*(body[0]>>3)+7)//8+4])
+    # Runtime controls supply the charge, trial timer fill and moving hero.
+    # Remove the nested instances while keeping their original frames.
+    live = {3574:1, 3206:1, 3300:5}
     for kind, payload in main:
-        # The shared charge bar's first depth is mybar (3572), scaled by
-        # gameplay. Keep the frame separate from the live gradient.
-        if kind==39 and u(payload)==3574:
-            payload=payload[:4]+b''.join(tag(k,d) for k,d in sprites[3574] if k!=26 or u(d,1)!=1)
+        if kind==39 and u(payload) in live:
+            symbol=u(payload)
+            payload=payload[:4]+b''.join(tag(k,d) for k,d in sprites[symbol] if k!=26 or u(d,1)!=live[symbol])
         if kind == 39 and u(payload) == sprite:
             payload = payload[:4] + b''.join(tag(k,d) for k,d in sprites[sprite]
                 if k in (0,1) or k==26 and u(d,1) in depths or k==28 and u(d) in depths)
@@ -25,7 +27,8 @@ def isolate(sprite, depths, path):
 
 def export(jar, out):
     for name, sprite, depths in [('Back',2976,{1,3,4}),('Front',2976,{7,8}),
-                                ('Box',3129,{3}),('Help',3814,set(range(89))-{72,85}),
+                                ('Box',3129,{3}),('Timer',3209,set(range(61))),('Road',3301,set(range(78))),
+                                ('Help',3814,set(range(89))-{72,85}),
                                 ('Bag',3679,set(range(70))-{56,64}),('Battle',3645,set(range(300))-{123,129,135,140})]:
         swf = out/(name+'.swf')
         isolate(sprite, depths, swf)
@@ -55,6 +58,8 @@ def pack(out):
     # The h11 portrait and cursor are native controls.
     shutil.copyfile(out/'Help/DefineSprite_3814_wfbsaveme/1.png',dst/'BookHelp.png')
     shutil.copyfile(out/'Bag/DefineSprite_3679_wbag/1.png',dst/'Bag.png')
+    shutil.copyfile(out/'Timer/DefineSprite_3209_gspecial3/2.png',dst/'TrialArt3.png')
+    shutil.copyfile(out/'Road/DefineSprite_3301_gspecial6/2.png',dst/'TrialArt6.png')
     shutil.copyfile(src/'sprites/DefineSprite_3572/1.png',dst/'Charge.png')
     layers = {}
     for name, count, cols, x, y in [('Back',103,10,-2268,-973),('Front',39,6,-4115,-3235)]:

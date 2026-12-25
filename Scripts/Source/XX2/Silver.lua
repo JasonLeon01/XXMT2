@@ -2,7 +2,6 @@
 -- encounter, including its random stream and provisional damage.
 local Engine = require("Engine")
 local Actions = require("Source.XX2.Actions")
-local Locale = require("Source.Locale.Core")
 local Input = Engine.Input
 local K = sf.Keyboard.Key
 local Silver = {}
@@ -17,6 +16,9 @@ local recipe = { "210", "102", "003", "030", "111", "021", "300" }
 ---@type [integer, integer, integer, integer, integer][]
 local parts = { { 15, 15, 4, 10, 11 }, { 14, 14, 6, 10, 12 }, { 14, 14, 6, 10, 12 }, { 11, 10, 5, 5, 7 } }
 local ice = { 45, 46, 10, 37, 38 }
+-- Native bounds of the seven transparent gem symbols (recipe order).
+---@type [integer, integer][]
+local gemSize = { { 18, 18 }, { 15, 16 }, { 15, 15 }, { 17, 17 }, { 19, 18 }, { 15, 15 }, { 19, 19 } }
 local function move(c, x, y)
     c:setPosition(sf.Vector2f.new(math.floor(x + .5), math.floor(y + .5)))
 end
@@ -75,7 +77,6 @@ function Trial:hit()
 end
 function Trial:finish()
     self.c["Trial" .. self.kind]:setVisible(false)
-    self.c.TrialHint:setVisible(false)
     self.c.TrialEffects:setVisible(false)
     self.view:setText("HitLeft", "")
     self.view:setText("HitRight", "")
@@ -85,9 +86,7 @@ local function current(controller)
     return fight and fight.state == "playing" and fight.trial or nil
 end
 function Silver.Bind(view)
-    view.c.TrialHint:setVisible(false)
     view.c.TrialEffects:setVisible(false)
-    Actions.BindButton(view, "TrialQuit", function (controller) controller:input("Retreat") end)
     for kind, prefix in ipairs(keys) do
         view.c["Trial" .. kind]:setVisible(false)
         for i = 1, 3 do
@@ -621,10 +620,6 @@ end
 function Trial:draw()
     local c = self.c
     local kind = self.kind
-    if self.lastHP ~= self.b.life then
-        self.lastHP = self.b.life
-        self.view:setText("TrialLife", "HP " .. self.lastHP)
-    end
     if kind == 1 then
         drawBoxes(self)
     elseif kind == 2 then
@@ -643,7 +638,7 @@ function Trial:draw()
             self:rune("Ball" .. i, color, i == 1 and 22 or 48 + ((i - 2) % 6) * 29, i <= 7 and 25 or 55, size)
         end
         hideTail(c, "Ball", #self.objects, 13)
-        c.Time:setSize(sf.Vector2f.new(195 * self.wait / self.timeLimit, 4))
+        c.Time:setScale(sf.Vector2f.new(self.wait / self.timeLimit, 1))
     elseif kind == 4 then
         drawSword(self)
     elseif kind == 5 then
@@ -683,13 +678,14 @@ function Trial:draw()
         hideTail(c, "Shot", #self.objects, 20)
     else
         for i, g in ipairs(self.objects) do
-            local image = self:art("Gem" .. i, "TrialArt8", 268, 30 + (g.color - 1) * 32, 20, 20)
-            move(image, g.x - 10, g.y - 10)
+            ---@type [integer, integer]
+            local size = assert(gemSize[g.color])
+            local image = self:art("Gem" .. i, "TrialGem" .. g.color, 0, 0, size[1], size[2])
+            move(image, g.x - size[1] / 2, g.y - size[2] / 2)
         end
         hideTail(c, "Gem", #self.objects, 16)
         for i, n in ipairs(self.combo) do
-            local stone = self:art("Socket" .. i, "TrialArt8", 295, 29 + (n == 1 and 0 or n == 2 and 96 or 64), 19, 21)
-            move(stone, i * 30 - 12, 222)
+            self:art("Socket" .. i, "TrialSlot" .. n, 0, 0, 13, 18)
         end
         hideTail(c, "Socket", #self.combo, 3)
     end
@@ -733,7 +729,6 @@ function Silver.Begin(b)
         game.wait = 1
     end
     b.c["Trial" .. kind]:setVisible(true)
-    b.c.TrialHint:setVisible(true)
     b.c.TrialEffects:setVisible(kind == 1 or kind == 4)
     b.view:setText("DamageShadow", "")
     b.view:setText("TrialDamage", "")
@@ -743,12 +738,6 @@ function Silver.Begin(b)
             b.scene._playerHUD.ui.controls["Relic" .. i]:setVisible(false)
         end
     end
-    local pad = Input.getInputHintDevice() == Engine.InputHintDevice.Gamepad
-    local hint = pad and ((kind == 4 or kind == 6) and "XX_PAD_MOVE" or "XX_PAD_KEYS") or "XX_TRIAL" .. kind
-    b.view:setText("TrialBack", Locale.GetContent("XX_TRIAL_BACK"))
-    b.view:setText("HintText", Locale.GetContent(hint))
-    b.view.view:reflow()
-    move(b.c.TrialHint, 175, kind == 4 and 66 or 386)
     game:draw()
     return game
 end

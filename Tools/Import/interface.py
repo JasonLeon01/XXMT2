@@ -82,7 +82,7 @@ for i in range(5):
     hud.append(pic('Ki'+str(i+1),'Lamp'+str(i+1),85+i*12,199,12,15,[85,199,12,15]))
 hud.extend([hit('MenuButton',32,32,44,44),hit('HelpButton',466,384,104,32)])
 hud.append(panel('Princess',4,418,223,43,[pic('PartyArt','Party',0,0,223,43),text('PartyHP',144,2,15,white,1),text('PartyDEF',144,23,15,white,1),hit('TransferButton',0,0,223,43)]))
-hud.append(panel('BagAccess',448,418,114,40,[text('BagLabel',57,8,15,gold,.5),hit('BagButton',0,0,114,40)]))
+hud.append(hit('BagButton',448,418,114,40))
 asset('Relics',spr(4162))
 for i in range(3):hud.append(pic('Relic'+str(i+1),'Relics',237+40*i,421,34,34,[40*i,0,34,34]))
 view('PlayerAttrHUD',hud)
@@ -168,8 +168,14 @@ combat['slot']['offsets']['bottom']=229
 layers.append(combat)
 # Source positions are relative to the battle symbol. Child controls supply the
 # animated parts while the backdrop stays at the original pixel scale.
-for number,frame in [(1,2),(2,2),(3,2),(4,1),(5,1),(6,2),(7,2),(8,2)]:
+# TrialArt3 and TrialArt6 come from achievement.py without the live objects.
+for number,frame in [(1,2),(2,2),(4,1),(5,1),(7,2),(8,2)]:
     asset('TrialArt'+str(number),spr('gspecial'+str(number),frame))
+asset('TrialBrick',root/'images/88.png')
+asset('TrialTime',spr(3204))
+for prefix,symbols in [('TrialGem',[1436,1440,1444,1448,1452,1456,1460]),('TrialSlot',[3385,3388,3390])]:
+    for i,symbol in enumerate(symbols,1):
+        asset(prefix+str(i),spr(symbol,5))
 for name,symbol,index in [('RoadHero',3295,1),('Bubble',1269,2),
     ('Rock',1218,1),('Beam',1237,1),('RuneRed',1151,8),('RuneGreen',1135,8),('RuneBlue',1111,8),
     ('Wave1',3187,3),('Wave2',3187,1),('Wave3',3187,2),('Ward1',3342,5),('Ward3',3342,12)]:
@@ -198,7 +204,16 @@ def token(name,i,x,y):
 def keys(prefix,xs,y,width,height):
     return [hit(prefix+str(i+1),x-width//2,y,width,height) for i,x in enumerate(xs)]
 def window(n,x,y,w,h,source,kids):
-    return panel('Trial'+str(n),x,y,w,h,[pic('Arena'+str(n),'TrialArt'+str(n),0,0,w,h,source)]+kids)
+    # FFDec leaves unpainted rows or columns between 32px tiles. Align
+    # a continuous copy of the original pattern under the affected panels.
+    origins={1:(2,1),2:(2,2),3:(2,2),5:(1,2),7:(1,2),8:(2,1)}
+    art=[]
+    if n in origins:
+        dx,dy=origins[n]
+        texture='TrialBrick' if n==8 else 'Stone'
+        art.append(pic('ArenaBase'+str(n),texture,dx,dy,w-dx-1,h-dy-1,tile=True))
+    art.append(pic('Arena'+str(n),'TrialArt'+str(n),0,0,w,h,source))
+    return panel('Trial'+str(n),x,y,w,h,art+kids)
 def empty(name):
     return pic(name,'Relics',0,0,34,34,[0,0,34,34])
 trials=[]
@@ -215,7 +230,7 @@ kids=[pic('Wave'+str(i),'Wave'+str(i),0,0,224,130) for i in range(1,4)]
 kids+=[token('WaveKeyArt'+str(i),i,20+76*(i-1),86) for i in range(1,4)]
 trials.append(window(2,255,176,227,131,[0,120,227,131],kids+keys('WaveKey',[37,113,189],5,74,121)))
 kids=[empty('Ball'+str(i)) for i in range(1,14)]
-kids+=[rect('Time',16,81,195,4,[165,0,0,255])]
+kids+=[pic('Time','TrialTime',16,81,195,4,[1,1,195,4])]
 trials.append(window(3,255,177,227,131,[0,0,227,131],kids+keys('BallKey',[53,113,173],48,60,81)))
 # Frame 2 of 3238 places the guide on the right, with five lanes at
 # 20-pixel intervals starting at panel.x + 5, relative to the arena origin.
@@ -233,7 +248,7 @@ trials.append(window(4,273,178,163,259,[31,80,163,259],kids+keys('SwordKey',[23,
 kids=[]
 for i in range(1,9):kids.extend([empty('Bomb'+str(i)),text('Fuse'+str(i),0,0,13,gold,.5)])
 trials.append(window(5,222,120,291,227,[83,4,291,227],kids+keys('BombKey',[57,145,231],145,86,78)))
-kids=[pic('RoadFill','TrialArt6',104,205,39,43,[106,414,39,43]),pic('RoadHero','RoadHero',65,211,32,32),pic('Bubble','Bubble',0,0,102,103)]
+kids=[pic('RoadHero','RoadHero',65,211,32,32),pic('Bubble','Bubble',0,0,102,103)]
 kids+=[empty('RoadObj'+str(i)) for i in range(1,19)]
 kids+=[hit('RoadLane'+str(i+1),49+50*i,6,50,241) for i in range(3)]
 kids+= [hit('RoadKey1',0,202,43,54),hit('RoadKey2',94,259,60,37),hit('RoadKey3',205,202,43,54)]
@@ -241,11 +256,9 @@ trials.append(window(6,244,90,248,296,[0,256,248,296],kids))
 kids=[pic('Ward'+str(i),'Ward'+str(i),0,0,163,137) for i in (1,3)]+[empty('Shot'+str(i)) for i in range(1,21)]
 trials.append(window(7,11,166,547,131,[13,8,547,131],kids+keys('MagicKey',[405,462,518],80,55,50)))
 kids=[empty('Gem'+str(i)) for i in range(1,17)]
-kids += [empty('Socket'+str(i)) for i in range(1,4)]
+kids += [pic('Socket'+str(i),'TrialSlot1',x,223,13,18) for i,x in enumerate((17,48,78),1)]
 trials.append(window(8,175,106,387,259,[3,9,387,259],kids+keys('GemKey',[118,175,232],207,52,50)))
 layers.extend(trials)
-layers.append(panel('TrialHint',175,386,387,28,[stone('HintStone',0,0,387,28),
-    text('TrialLife',5,5,12),text('HintText',202,5,12,gold,.5),text('TrialBack',353,5,12,white,.5),hit('TrialQuit',316,0,71,28)]))
 layers.append(panel('Death',0,0,570,460,[rect('Shade',0,0,570,460,[0,0,0,175]),pic('Over','Dead',210,170,327,149)]))
 # Reference sprites provide the hit, critical, skill and miss frame sequences.
 fx={}
