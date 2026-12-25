@@ -57,7 +57,7 @@ function Test.Run(s, cap)
     pause(.49)
     Engine.Input.injectEvent(event.new({ type = event.KEY_RELEASED, key = "Up" }))
     pause(.31)
-    assert(p:getMapCell().y == 4 and p.attributes.HP == hp - 165 and p.xx.poisonLoss == 15)
+    assert(p:getMapCell().y == 4 and p.attributes.HP == hp - 165 and s.inst:getVariable("poisonLoss") == 15)
     cap("Lava")
     p.xx.eternalIce = true
     assert(p:MapMove(sf.Vector2i.new(0, 1)))

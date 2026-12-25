@@ -8,7 +8,8 @@ function Tests.Run(scene, capture, touch, dismiss, mode)
         pause(.25)
         capture(name)
     end
-    if mode == "TestLava" or mode == "TestRooms"
+    if mode == "TestFaceBook" or mode == "TestCamera"
+        or mode == "TestLava" or mode == "TestRooms"
         or mode == "TestSilver" or mode == "TestSideSaves"
         or mode == "TestMagicRoute" or mode == "TestMagic"
         or mode == "TestMagicSaves" or mode == "TestLayout"
