@@ -9,6 +9,14 @@ local GameInstance = {
     EnableShopRecord = true,
 }
 
+local function initMagic(v)
+    v.princessDef = v.princessDef or 100
+    v.MagicPrice = v.MagicPrice or 50
+    v.rescues = v.rescues or 0
+    v.silverCoin = v.silverCoin or 0
+    v.goldCoin = v.goldCoin or 0
+end
+
 function GameInstance:init(skipDefaultPlayer)
     MapGameInstance.init(self, skipDefaultPlayer)
     self._cachedNewItem = {}
@@ -20,6 +28,7 @@ function GameInstance:init(skipDefaultPlayer)
         v.criatk, v.cridef, v.charge, v.maxcharge, v.ki, v.door, v.regen = 10, 40, 0, 40, 0, 0, 5
         v.seedtimes, v.addseed, v.kills = 0, math.random(0, 999), 0
         v.maxtired = 20
+        initMagic(v)
         v.achievements = {}
         local player = self:getPlayer()
         player.xx = v
@@ -181,12 +190,22 @@ function GameInstance:restoreFromData(data)
         self:getTerrainDestructions("M1.json").floor = nil
     end
     v.maxtired = v.maxtired or 20
-    self:getPlayer().xx = v
+    initMagic(v)
+    local player = self:getPlayer()
+    player.xx = v
+    -- The preview stored both potions as counters. Move them exactly once.
+    if (v.herb or 0) > 0 then player:addItem("Herb", v.herb) end
+    if (v.tonic or 0) > 0 then player:addItem("StrongHerb", v.tonic) end
+    v.herb, v.tonic = nil, nil
+    -- Saves made before the entrance slime had an onDefeat graph.
+    if table.contains(self:getDestroyedActors("M1.json"), "M1_4_2_m32") then
+        self:recordDestroyedActorTag("R25.json", "R25_1_3_m33")
+    end
     self._cachedNewItem = normaliseObtainedItems(data.obtainedItems)
     -- Earlier pilot saves recorded consumed map actors but no pickup flags.
     for _, tags in pairs(data.destroyedActors) do
         for _, tag in ipairs(tags) do
-            local code = tag:match("^M%d+_%d+_%d+_(i%d+)$")
+            local code = tag:match("^[MR]%d+_%d+_%d+_(i%d+)$")
             if code then self:setCachedNewItem("XX2." .. code) end
         end
     end

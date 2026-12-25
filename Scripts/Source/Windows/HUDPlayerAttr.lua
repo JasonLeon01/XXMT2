@@ -20,6 +20,10 @@ function Controller:bind()
         local fn = owner._shortcutCallbacks.transfer
         if fn then fn() end
     end)
+    Actions.BindButton(self, "BagButton", function (owner)
+        local fn = owner._shortcutCallbacks.bag
+        if fn then fn() end
+    end)
     Actions.BindButton(self, "MenuButton", function (owner)
         if owner._openMenuCallback then owner._openMenuCallback() end
     end)
@@ -41,9 +45,11 @@ function Controller:refresh()
     if not self._inst then return end
     local player = self:getPlayer()
     local v = self._inst:getVariables()
+    self.ui.controls.BagAccess:setVisible(v.bag == true)
+    self:setText("BagLabel", Locale.GetContent("XX_BAG"))
     self.ui.controls.Princess:setVisible(v.princess == true)
     self:setText("PartyHP", v.princess and tostring(v.princessHP or 500) or "")
-    self:setText("PartyDEF", v.princess and "100" or "")
+    self:setText("PartyDEF", v.princess and tostring(v.princessDef) or "")
     local a = player.attributes
     self:setText("Lv", tostring(a.LEVEL))
     self:setText("Health", tostring(a.HP))

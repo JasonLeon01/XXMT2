@@ -20,6 +20,7 @@ local pages = {
     "Trophy",
     "Help",
     "Choice",
+    "Bag",
     "Transfer",
     "Combat",
     "Death",
@@ -79,6 +80,11 @@ function Controller:bind()
         for i in ipairs(Skills.books(mode)) do
             bind(mode .. "Slot" .. (i - 1), "Skill" .. i)
         end
+    end
+    bind("BagQuit", "Cancel")
+    bind("BagConfirm", "Confirm")
+    for _, name in ipairs({ "BagHerb", "BagTonic", "BagHero", "BagPrincess", "BagBack" }) do
+        bind(name, name)
     end
     bind("TransferConfirm", "Confirm")
     bind("TransferQuit", "Cancel")
@@ -281,6 +287,17 @@ end
 function Controller:open(mode, back)
     local v = self.model.inst:getVariables()
     local p = self.model.player
+    if mode == "Bag" then
+        if not v.bag then
+            Actions.Sound(3919)
+            return
+        end
+        self:begin("Bag", back)
+        self.bagItem = 1
+        self.bagTarget = nil
+        self:renderBag()
+        return
+    end
     if mode == "Transfer" then
         if not v.converter or not v.princess then
             Actions.Sound(3919)
@@ -310,7 +327,7 @@ function Controller:open(mode, back)
         if x >= 0 and x < 11 and y >= 0 and y < 11 then
             for _, a in ipairs(self.model:getGameMap():getActorsAt(x, y)) do
                 local tag = a:getMapTag()
-                if tag and tag:match("_s[12]$") and not a:isDestroyed() then
+                if tag and tag:match("_s[12346]$") and not a:isDestroyed() then
                     self:begin("Door", function (ok)
                         if ok and v.door > 0 and self.model:replaceDoorWall(a) then
                             v.door = v.door - 1
@@ -342,7 +359,7 @@ function Controller:open(mode, back)
         if not gamepad and not touch then
             if p:hasItem("Teleport") then rows[#rows+1]=loc("FLY") end
             if v.book or v.drain or v.crimson then rows[#rows+1]=loc("W") end
-            if v.shield or v.crystal then rows[#rows+1]=loc("H") end
+            if v.shield or v.crystal or v.reflect or v.spirit then rows[#rows+1]=loc("H") end
         end
         if v.converter then
             rows[#rows + 1] = gamepad and loc("TRANSFER_PAD") or touch and loc("TRANSFER_TOUCH") or loc("TRANSFER")
@@ -378,6 +395,11 @@ function Controller:renderSkill()
     local lv = self.model.player.attributes.LEVEL
     local content = entry and loc(entry.key .. "_DESC") or ""
     if entry and entry.key=="BLADE" then content=string.format(content,lv,math.floor(lv*1.5+.5),lv) end
+    if entry and entry.key == "REFLECT" then
+        content = string.format(content, math.floor(self.model.player.attributes.ATK / 10 + .5))
+    elseif entry and entry.key == "SPIRIT" then
+        content = string.format(content, Skills.spiritBoost(self.model.player))
+    end
     local lines = wrap(content, 42)
     for j = 0, 3 do
         self:setText(m .. "Desc" .. j, lines[j + 1] or "")
@@ -421,6 +443,70 @@ function Controller:chooseSkill(command, ok)
     end
     self:finish()
 end
+function Controller:renderBag()
+    local player = self.model.player
+    self:setText("HerbCount", tostring(player:getItemCount("Herb")))
+    self:setText("TonicCount", tostring(player:getItemCount("StrongHerb")))
+    local effect = ""
+    if self.bagTarget == 1 then
+        effect = loc(self.bagItem == 1 and "BAG_HERB" or "BAG_TONIC")
+    elseif self.bagTarget == 2 then
+        effect = string.format(loc("BAG_LIFE"), self.bagItem == 1 and 80 or 180)
+    elseif self.bagTarget == 3 then
+        effect = loc("BAG_BACK")
+    end
+    self:setText("BagEffect", effect)
+    self.view:reflow()
+    self.c.BagArrow:setPosition(sf.Vector2f.new(12, 45 + 32 * (self.bagItem - 1)))
+    self.c.BagTarget:setVisible(self.bagTarget ~= nil)
+    self.c.BagTarget:setPosition(sf.Vector2f.new(217, 13 + 32 * ((self.bagTarget or 1) - 1)))
+end
+function Controller:bagInput(command, ok, cancel)
+    if cancel then
+        self:finish()
+        return
+    end
+    local v = self.model.inst:getVariables()
+    local step = Actions.Step()
+    if command == "BagHerb" or command == "BagTonic" then
+        self.bagItem = command == "BagHerb" and 1 or 2
+        self.bagTarget = nil
+        ok = true
+    elseif self.bagTarget and (command == "BagHero" or command == "BagPrincess" or command == "BagBack") then
+        self.bagTarget = command == "BagHero" and 1 or command == "BagPrincess" and 2 or 3
+        ok = true
+    elseif step ~= 0 then
+        if self.bagTarget then
+            self.bagTarget = math.max(1, math.min(self.bagTarget + step, 3))
+        else
+            self.bagItem = math.max(1, math.min(self.bagItem + step, 2))
+        end
+        Actions.Sound(3917)
+    end
+    if ok then
+        local player = self.model.player
+        local item = self.bagItem == 1 and "Herb" or "StrongHerb"
+        if self.bagTarget == 3 then
+            self.bagTarget = nil
+        elseif not player:hasItem(item) or (self.bagTarget == 2 and not v.princess) then
+            Actions.Sound(3919)
+        elseif not self.bagTarget then
+            self.bagTarget = 1
+        else
+            if self.bagTarget == 2 then
+                if not player:removeItem(item, 1) then return end
+                v.princessHP = v.princessHP + (self.bagItem == 1 and 80 or 180)
+            else
+                local result = player:activateItem(item)
+                if not result.ok then return end
+            end
+            if not player:hasItem(item) then self.bagTarget=nil end
+            self.model._playerHUD:refresh()
+            Actions.Sound(3915)
+        end
+    end
+    self:renderBag()
+end
 function Controller:transfer(step, confirm)
     local p = self.model.player
     local v = p.xx
@@ -443,12 +529,29 @@ function Controller:transfer(step, confirm)
     self:setText("TransferValue", tostring(v.princessHP))
     self.view:reflow()
 end
+-- Both normal movement and collision-based lava steps count once.
+function Controller:poisonStep()
+    local player = self.model.player
+    local v = player.xx
+    if not v.poison or player.attributes.HP <= 0 then return end
+    player:setAttr("HP", math.max(0, player.attributes.HP - 5))
+    v.poisonLoss = (v.poisonLoss or 0) + 5
+    if v.poisonLoss > 100 then self:award("n34") end
+    self.model._playerHUD:refresh()
+    if player.attributes.HP <= 0 then
+        self:begin("Death")
+        self.delay = 0.2
+        Actions.Sound(3848)
+    end
+end
 function Controller:burn(cell)
     self.lavaTime = 0
     self.c.Lava:setTextureRect(sf.IntRect.new(0, 0, 44, 44))
     self.c.Lava:setPosition(sf.Vector2f.new(192 + cell.x * 32 - 6, 32 + cell.y * 32 - 6))
     self.c.Lava:setVisible(true)
-    if self.model.player.attributes.HP <= 0 then
+    if self.model.player.attributes.HP > 0 then
+        self:poisonStep()
+    else
         self:begin("Death")
         self.delay = 0.2
         Actions.Sound(3848)
@@ -457,6 +560,12 @@ end
 function Controller:shop(actor, kind)
     local mota = require("GlobalFunctions.Mota")
     local offers = {
+        mgold = { { HP = 800, ATK = 6, DEF = 6 }, "MagicPrice", 2, "GOLD" },
+        mxp = { { LEVEL = 3, ATK = 3, DEF = 5 }, { 190, 40, 40 }, 0, "EXP" },
+        trade = { { EXP = 190 }, 190, 0, "GOLD" },
+        herbs = { { HP = 10 }, 300, 0, "GOLD" },
+        doctor = { { HP = 1 }, 100, 0, "GOLD" },
+        coins = { { HP = 200, EXP = 400 }, { 0, 0 }, 0, "GOLD" },
         gold = { { HP = 400, ATK = 3, DEF = 3 }, "ShopPrice", 1, "GOLD" },
         xp = { { LEVEL = 1, ATK = 1, DEF = 2 }, { 70, 20, 20 }, 0, "EXP" },
         door = { { HP = 1 }, 30, 0, "GOLD" },
@@ -471,6 +580,10 @@ function Controller:shop(actor, kind)
     )
 end
 function Controller:battle(actor, onResolved)
+    if (actor.ID == "m36" or actor.ID == "m37") and not self.model.player.xx.trinity then
+        self:notice("{XX_TRINITY}")
+        return
+    end
     local Battle = require("Source.XX2.Battle")
     self:begin("Combat", onResolved)
     self.fight = Battle.new(self, actor)
@@ -492,6 +605,10 @@ function Controller:input(command)
         if command or not self.model._windows:canOpenMenu() then return false end
         if Input.isAnyJoystickButtonTriggered(pad.getView(), true) then
             self:open("Help")
+            return true
+        end
+        if Input.isAnyJoystickButtonTriggered(pad.getLS(), true) then
+            self:open("Bag")
             return true
         end
         if Input.isAnyJoystickButtonTriggered(pad.getRS(), true) then
@@ -551,6 +668,8 @@ function Controller:input(command)
         else
             self:chooseSkill(command, ok)
         end
+    elseif m == "Bag" then
+        self:bagInput(command, ok, cancel or pressed(K.B))
     elseif m == "Transfer" then
         if cancel or pressed(K.G) then
             self:finish()

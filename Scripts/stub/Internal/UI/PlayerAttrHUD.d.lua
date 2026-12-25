@@ -3,6 +3,9 @@
 
 ---@class Internal.UIBase.GeneratedControls.PlayerAttrHUD
 ---@field Attack         Engine.PlainText
+---@field BagAccess      Engine.Canvas
+---@field BagButton      Engine.Button
+---@field BagLabel       Engine.PlainText
 ---@field Blue           Engine.PlainText
 ---@field Bottom         Engine.Image
 ---@field Charge         Engine.Image

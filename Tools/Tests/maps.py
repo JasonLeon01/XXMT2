@@ -7,19 +7,81 @@ import json
 def read(path):
     return json.loads(Path(path).read_text())
 
+def verify_magic(original,tilemap,enemies):
+    # Source coordinates are 1-based. The R25 trigger would create a passage to X15.
+    reserved={(25,1,4),(25,1,1),(11,2,6),(17,6,6),(22,6,8),(6,7,1)}
+    floors={}
+    stairs={}
+    for n in range(25,0,-1):
+        data=read(f'Data/Maps/R{n}.json')
+        assert data['width']==data['height']==11
+        assert data['layerOrder']==['floor','default'] and not data['actors']['floor']
+        grid=[tilemap[t] for row in data['layers']['floor']['tiles'] for t in row]
+        actors=data['actors']['default']
+        for actor in actors:
+            x,y=actor['position']
+            i=x+y*11
+            assert (n,x+1,y+1) not in reserved
+            kind=actor['tag'].split('_')[-1]
+            assert grid[i]=='f3' and actor['tag']==f'R{n}_{x+1}_{y+1}_{kind}'
+            bp=read(actor['bp'].replace('.','/')+'.json')
+            assert bp['attrs']['texturePath'].endswith('/'+kind+'.png'),actor
+            assert bp['compiledContent']['lua'] and bp['compiledContent']['meta']
+            if actor['tag']=='R25_1_3_m33':
+                assert bp['parent']=='Source.MapActors.ConditionalActor.ConditionalActor'
+                nodes=bp['graph']['nodeGraph']['onCollision']['nodes']
+                assert [node['nodeFunction'] for node in nodes]==['GlobalFunctions.Tower.Say']*6+['GlobalFunctions.Tower.Remove']
+            elif kind.startswith('m'):
+                assert bp['parent']=='Source.MapActors.Enemy' and bp['attrs']['ID']==kind
+                enemies.add(kind)
+            if kind in ('f1','f2'):
+                target=n+(-1 if kind=='f1' else 1)
+                stairs[n,i]=target
+                direction='Down' if kind=='f1' else 'Up'
+                assert bp['parent']==f'Data.Blueprints.Teleportations.BP_{direction}stair'
+            grid[i]=kind
+        wanted=original[f'r{n}'].copy()
+        if n==25:
+            assert wanted[33]=='f5'
+            wanted[33]='f3'
+        assert grid==wanted,[(n,i,a,b) for i,(a,b) in enumerate(zip(grid,wanted)) if a!=b]
+        floors[n]=grid
+        print(f'R{n}: 121 cells, {len(actors)} actors')
+    assert len(stairs)==121
+    for (n,i),target in stairs.items():
+        if (n,i)==(2,93):
+            assert floors[1][i]=='f3' # the demon creates the return stair
+        else:
+            assert stairs[target,i]==n
+    # Check only the topology. Combat, keys and quest items are separate requirements.
+    queue=deque([(25,115)])
+    seen=set()
+    while queue:
+        n,i=queue.popleft()
+        if (n,i) in seen:continue
+        seen.add((n,i))
+        if (n,i) in stairs:queue.append((stairs[n,i],i))
+        for j in (i-1,i+1,i-11,i+11):
+            if not 0<=j<121 or abs(i%11-j%11)>1:continue
+            if floors[n][j][0]=='w' or (n,j%11+1,j//11+1) in reserved:continue
+            queue.append((stairs.get((n,j),n),j))
+    assert set(stairs)-seen=={(2,93)} and (1,93) in seen
+    print('121 magic stair origins checked, all reachable in terrain graph without hidden rooms.')
+
+
 def verify():
     ref = Path('Reference/xxmt2_output/scripts')
     original = {}
     for line in (ref/'frame_90/DoAction.as').read_text().splitlines():
-        if not re.match(r'^m[0-9_]+ = ',line):continue
+        if not re.match(r'^[mr][0-9_]+ = ',line):continue
         key, data = line.split(' = ')
         original[key] = data.strip('";$').split('$')
         assert len(original[key]) == 121
     assert read('Data/Configs/Gameplay.json')['hideDisconnectedRegions']['value']
-    assert read('Data/Maps/_info.json')['order'] == [f'M{i}' for i in range(1,26)]
-    tilemap = ['f3','f6','w1','w2','w3','w30','w31','w32','w33','w34','w35']
+    assert read('Data/Maps/_info.json')['order'] == [f'M{i}' for i in range(1,26)]+[f'R{i}' for i in range(25,0,-1)]
+    tilemap = ['f3','f6','w1','w2','w3','w30','w31','w32','w33','w34','w35','w4','w5','s3','s5','s6']
     passable = read('Data/Tilesets/XX2.json')['passable']
-    assert passable == [True,True]+[False]*9
+    assert passable == [True,True]+[False]*(len(tilemap)-2)
     enemies = set()
     stairs = {}
     raw = (ref/'frame_131/DoAction.as').read_text()
@@ -68,6 +130,10 @@ def verify():
             if kind[0]=='m':
                 assert bp['parent']=='Source.MapActors.Enemy'
                 assert not bp['graph']['nodeGraph'].get('onCollision',{}).get('nodes')
+                if actor['tag']=='M1_4_2_m32':
+                    suppress,=bp['graph']['nodeGraph']['onDefeat']['nodes']
+                    assert suppress['nodeFunction']=='GlobalFunctions.Tower.RemoveOnMap'
+                    assert suppress['params']==['R25.json','R25_1_3_m33']
                 if kind in ('m2','m24','m42'): assert bp['graph']['nodeGraph']['onDefeat']['nodes']
                 assert bp['attrs']['ID']==kind
                 enemies.add(kind)
@@ -136,11 +202,14 @@ def verify():
         assert grid==expected,[(n,i,a,b) for i,(a,b) in enumerate(zip(grid,expected)) if a!=b]
         print(f'M{n} return: 121 cells verified against {source}.')
     assert len(enemies)==27
-    for enemy in sorted(enemies | {'m42','m71'}):
+    verify_magic(original,tilemap,enemies)
+    enemies.update({'m42','m71','m21','m22','m67'})
+    assert enemies=={k for k in read('Data/General/Enemy.json')['members'] if re.fullmatch('m[0-9]+',k)}
+    for enemy in sorted(enemies):
         src=next(ref.glob('DefineSprite_*_'+enemy+'/frame_1/DoAction.as')).read_text()
         stats=read('Data/General/Enemy.json')['members'][enemy]
         for field,key in zip(('MAXHP','ATK','DEF','EXP','GOLD','chargeLimit'),('myhp','myatk','mydef','myexp','mygold','maxcharge')):
             assert stats[field]==int(re.search(r'^'+key+r' = (\d+);',src,re.M)[1]),(enemy,field)
-    print('25 maps / 3025 cells / 27 initial enemy records, return boss and golden dragon verified against the SWF export.')
+    print(f'50 maps / 6050 cells / {len(enemies)} enemy records verified against the SWF export.')
 if __name__=='__main__':
     verify()

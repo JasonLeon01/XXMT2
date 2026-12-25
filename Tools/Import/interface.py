@@ -82,6 +82,7 @@ for i in range(5):
     hud.append(pic('Ki'+str(i+1),'Lamp'+str(i+1),85+i*12,199,12,15,[85,199,12,15]))
 hud.extend([hit('MenuButton',32,32,44,44),hit('HelpButton',466,384,104,32)])
 hud.append(panel('Princess',4,418,223,43,[pic('PartyArt','Party',0,0,223,43),text('PartyHP',144,2,15,white,1),text('PartyDEF',144,23,15,white,1),hit('TransferButton',0,0,223,43)]))
+hud.append(panel('BagAccess',448,418,114,40,[text('BagLabel',57,8,15,gold,.5),hit('BagButton',0,0,114,40)]))
 view('PlayerAttrHUD',hud)
 layers=[]
 for prefix,y in [('Npc',64),('Self',224)]:
@@ -99,13 +100,20 @@ for k,skinName in [('Blade','Sword'),('Guard','Shield')]:
     items=[pic(k+'Keys',skinName,239,4,81,50,[239,4,81,50]),
         text(k+'Name',12,50,16,gold),text(k+'Need',98,50,14),text(k+'Cost',12,73,14),
         hit(k+'Apply',0,48,238,115),hit(k+'Enter',238,0,85,32),hit(k+'Quit',238,32,85,131)]
-    for i in range(3 if k=='Blade' else 2):
+    for i in range(3 if k=='Blade' else 4):
         x=12+i*40
         book='i'+str((35 if k=='Blade' else 30)+i)
         items.extend([actor(k+'Icon'+str(i),book,x-2,10),hit(k+'Slot'+str(i),x-4,4,40,44)])
     items += [pic(k+'Cursor','SelectSkill',9,9,35,35),pic(k+'Equipped','Equipped',12,13,10,10)]
     items += [text(k+'Desc'+str(j),12,95+15*j,13) for j in range(4)]
     layers.append(skin(k,210,128,323,163,items))
+asset('BagArrow',root/'buttons/DefineButton2_3619/1_up.png')
+layers.append(skin('Bag',240,160,259,163,[
+    pic('BagArrow','BagArrow',12,45,14,13),pic('BagTarget','SelectSkill',217,13,35,35),
+    text('HerbCount',132,41,16,white,1),text('TonicCount',132,74,16,white,1),text('BagEffect',130,103,14,gold,.5),
+    hit('BagHerb',4,34,164,32),hit('BagTonic',4,66,164,32),
+    hit('BagHero',191,12,66,34),hit('BagPrincess',191,46,66,32),hit('BagBack',191,78,66,32),
+    hit('BagQuit',0,124,127,39),hit('BagConfirm',127,124,132,39)],'Bag'))
 layers.append(skin('Transfer',240,176,259,131,[
     text('PrincessAmount',42,78,14,green,.5),text('HeroAmount',220,78,14,red,.5),
     text('TransferValue',130,71,14,gold,.5),hit('AddLife',0,32,129,64),hit('LessLife',129,32,130,64),
@@ -146,7 +154,7 @@ layers.append(combat)
 layers.append(panel('Death',0,0,570,460,[rect('Shade',0,0,570,460,[0,0,0,175]),pic('Over','Dead',210,170,327,149)]))
 # Reference sprites provide the hit, critical, skill and miss frame sequences.
 fx={}
-for c in sorted({json.loads(dict(re.findall(r'^(\w+) = (.*?);',script(m),re.M))['myatktype']) for m in codes if m.startswith('m')}|{'g3','gsw1','gsw2','gsw3','gsh1','gsh2','miss','gcanthit'}):
+for c in sorted({json.loads(dict(re.findall(r'^(\w+) = (.*?);',script(m),re.M))['myatktype']) for m in codes if m.startswith('m')}|{'g3','gsw1','gsw2','gsw3','gsh1','gsh2','gsh3','gsh4','g15','g17','g18','g27','miss','gcanthit'}):
     w,h=Image.open(spr(c)).size
     count=len(list(spr(c).parent.glob('*.png')))
     cols=min(count,4096//w)

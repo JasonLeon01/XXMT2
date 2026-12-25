@@ -1,4 +1,4 @@
-# 新新魔塔2 · 主塔 1～25 层
+# 新新魔塔2 · 主塔与魔塔各 25 层
 
 本地单机试玩工程采用 Ludork MOTA C++ Source 模板。用编辑器打开 `Main.proj`，或在本机直接打开 [macOS 客户端](dist/XXMT2-0.1.0.app)。[试玩说明与验证记录](Review/README.md) 包含存档位置、路线和蓝图性能测试。
 
@@ -15,6 +15,7 @@
 | 切换音乐 | S | 从设置进入 |
 | 查看成就、剑技、防御术 | P、W、H | 从菜单进入 |
 | 心镜、传送器、随意门、快捷商店 | D、F、T、V | X、Y、RB、LB |
+| 背包、道具袋 | I、B | 菜单内的背包、按下左摇杆 |
 | 会心、剑技、防御术、深呼吸、撤退 | C、Z、X、V、Q | X、Y、LB、RB、B |
 
 鼠标和触摸都可直接选择标题选项。点击地图左上角的勇者头像打开菜单，点击右下角的 Press L 查看当前设备的操作说明。指令表下方可直接选择心镜、楼层传送器、快捷商店和随意门。战斗中可点右侧技能图标或左下角的撤退。
@@ -31,14 +32,21 @@
 
 第 25 层的暗黑魔法师和返回第 1 层后出现的格勒第都能封锁传送器与快捷商店。击败对应首领后，两项功能同时恢复。
 
-## 主塔终点
+## 从主塔进入魔塔
 
-第 25 层击败暗黑魔法师后会出现下楼梯。穿过熔岩救出公主，返回第 1 层击败魔王，再到第 25 层找老人。老人让路后打开守卫门，抵达通往魔塔的魔法阵。当前范围到这里为止。旧版第 10 层存档可以继续使用。
+第 25 层击败暗黑魔法师后会出现下楼梯。穿过熔岩救出公主，返回第 1 层击败魔王，再到第 25 层找老人。老人让路后打开守卫门，抵达通往魔塔的魔法阵。踏上魔法阵后到达魔塔第 25 层。原地离开再走回来可返回主塔。旧版主塔存档可以继续使用。
+
+主塔入口的史莱姆若被击败，魔塔第 25 层的红色史莱姆就不会出现。放过它时可以在魔塔左上角与它交谈一次。本次未放置密室传送 Actor。魔塔第 12 层的侧塔入口暂未开放，三相之力和白银系特殊战斗尚未接入，第 4 层往下请用测试档 484、483 检查。
+
+魔塔第 23 层的妖精会给冒险袋。拿到之前，拾取草药精华和高级草药精华会立即使用。拿到之后，拾取时会放进背包。按 I 可直接给勇者用药，按 B 可选择勇者或公主，两处共用同一份库存。
+
+邪眼和魔神会同时封锁 F 和 V。清除这一层全部邪眼或击败魔神后解锁。魔塔第 1 层击败魔神后会出现回程楼梯和风之翼。
 
 ## 工程组织
 
 - `Reference/xxmt2` 与 `Reference/xxmt2_output` 保存用户提供的 SWF 和解包资料。运行时不依赖 Flash，打包时不带参考目录。
 - `Data/Maps/M1.json` 至 `M25.json` 是实际楼层。第 6～9 层和第 21～23 层各一张图，Ludork 用 `hideDisconnectedRegions` 按地形分隔显示。楼梯继承 Ludork 的 `BP_Upstair` 和 `BP_Downstair` 蓝图，每次通行时按楼层和坐标记录两端的传送点。第 1 层使用 `normal` 和 `gledi` 两个剧情图层。常驻的无纹理 Actor `BP_Entrance` 在 `onCreate` 中读取 `mageDead`，用 Ludork 的 `SetLayerVisible` 节点切换。第 25 层的后续变化使用持久化地形与 Actor 记录。
+- 魔塔地图为 `Data/Maps/R25.json` 至 `R1.json`，独立区域为 `Magic`。两种药品在 `Data/General/Item.json` 中使用 `onUse` 节点图，商人和拾取事件都把药品加入玩家物品栏。
 - 第 17 层恶龙下方的触发点由 `BP_DragonPath` 管理。取得宝石锄头的道具蓝图是 `BP_i14`，条件成立后消耗一次，黄金龙击败事件负责掉落与成就。
 - `Data/General/Enemy.json` 管理属性、经验、金币和攻击表现。普通敌人继承 `Source.MapActors.Enemy`，胜利后统一结算。独有事件可使用 `onDefeat`。
 - `Data/Blueprints/XX2` 管理入口、对白、物品、门和商店事件。两份 `Data/CommonFunctions/XX2*.json` 计算预估与单次交锋。窗口控制、输入和战斗动画计时在项目 Lua 侧。
@@ -67,8 +75,8 @@ Tools/Tests/run.sh
 Tools/package-macos.sh
 ```
 
-实机测试用 `XXMT2_Review` 独立存档目录，默认把记录写入 `Intermediate/XXMT2Tests`。可单独运行 `Tools/Tests/run.sh TestLayers TestDragon TestStairs TestUnlock TestMain TestStory TestUpper`、`Tools/Tests/run.sh TestDoors`、`Tools/Tests/run.sh bench` 或 `Tools/Tests/run.sh play TestSaves`。打包脚本创建临时副本，剔除测试入口、手写 Lua 对照和测试路径，使用本机临时签名。
+实机测试用 `XXMT2_Review` 独立存档目录，默认把记录写入 `Intermediate/XXMT2Tests`。魔塔定点验证按顺序运行 `Tools/Tests/run.sh TestLayout TestMagicRoute TestMagic TestMagicSaves`，后两项从路线测试生成的存档开始。可单独运行 `Tools/Tests/run.sh TestLayers TestDragon TestStairs TestUnlock TestMain TestStory TestUpper`、`Tools/Tests/run.sh TestDoors`、`Tools/Tests/run.sh bench` 或 `Tools/Tests/run.sh play TestSaves`。打包脚本创建临时副本，剔除测试入口、手写 Lua 对照和测试路径，使用本机临时签名。
 
 `Tools/Import` 中的 Python 脚本用于从参考资料重新生成初始编辑资源，依赖 Pillow、openpyxl 和 opencc-python-reimplemented。它们会重建同名地图、蓝图、界面和语言表，日常构建无需运行。新增标题图片字用 `swift Tools/Import/TitleInk.swift` 从随附的马善政字体子集生成，许可见 `Assets/Fonts/MaShanZheng-OFL.txt`。
 
-生成主塔数据时依次运行 `tower.py`、`graphs.py`、`interface.py`，再用 Ludork 导出项目。需要从原 SWF 重建成就光效和无按钮战斗背景时，先从项目根目录执行 `python3 Tools/Import/achievement.py /path/to/ffdec.jar`。该脚本只在临时副本中分离显示层。
+生成主塔和魔塔数据时依次运行 `tower.py`、`graphs.py`、`interface.py`，再用 Ludork 导出项目。需要从原 SWF 重建成就光效、HUD、气息条、道具袋和无按钮战斗背景时，先从项目根目录执行 `python3 Tools/Import/achievement.py /path/to/ffdec.jar`。该脚本只在临时副本中分离显示层。

@@ -1,0 +1,438 @@
+{
+  "type": "blueprint",
+  "parent": "Source.MapActors.Enemy",
+  "attrs": {
+    "texturePath": "/Game/Assets/Characters/XX2/m62.png",
+    "defaultRect": [
+      [
+        0,
+        0,
+        32,
+        32
+      ]
+    ],
+    "collisionEnabled": true,
+    "animatable": true,
+    "ID": "m62"
+  },
+  "graph": {
+    "nodeGraph": {
+      "onDefeat": {
+        "nodes": [
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_magicBoss_0_Name}",
+              "{XX_magicBoss_0}",
+              "m62"
+            ],
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_magicBoss_1_Name}",
+              "{XX_magicBoss_1}",
+              "hero"
+            ],
+            "pos": [
+              480,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_magicBoss_2_Name}",
+              "{XX_magicBoss_2}",
+              "m62"
+            ],
+            "pos": [
+              960,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_magicBoss_3_Name}",
+              "{XX_magicBoss_3}",
+              "m62"
+            ],
+            "pos": [
+              1440,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_magicBoss_4_Name}",
+              "{XX_magicBoss_4}",
+              "hero"
+            ],
+            "pos": [
+              1920,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_magicBoss_5_Name}",
+              "{XX_magicBoss_5}",
+              "m62"
+            ],
+            "pos": [
+              2400,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_magicBoss_6_Name}",
+              "{XX_magicBoss_6}",
+              "m62"
+            ],
+            "pos": [
+              2880,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_magicBoss_7_Name}",
+              "{XX_magicBoss_7}",
+              "hero"
+            ],
+            "pos": [
+              3360,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_magicBoss_8_Name}",
+              "{XX_magicBoss_8}",
+              "h9"
+            ],
+            "pos": [
+              3840,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_magicBoss_9_Name}",
+              "{XX_magicBoss_9}",
+              "hero"
+            ],
+            "pos": [
+              4320,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_magicBoss_10_Name}",
+              "{XX_magicBoss_10}",
+              "h9"
+            ],
+            "pos": [
+              4800,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Prize",
+            "params": [
+              "n30"
+            ],
+            "pos": [
+              5280,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.SetFlag",
+            "params": [
+              "demonDead"
+            ],
+            "pos": [
+              5760,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Place",
+            "params": [
+              "Up",
+              5,
+              8
+            ],
+            "pos": [
+              6240,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Drop",
+            "params": [
+              "i23"
+            ],
+            "pos": [
+              6720,
+              0
+            ]
+          }
+        ],
+        "links": [
+          {
+            "left": 0,
+            "right": 1,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 1,
+            "right": 2,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 2,
+            "right": 3,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 3,
+            "right": 4,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 4,
+            "right": 5,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 5,
+            "right": 6,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 6,
+            "right": 7,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 7,
+            "right": 8,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 8,
+            "right": 9,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 9,
+            "right": 10,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 10,
+            "right": 11,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 11,
+            "right": 12,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 12,
+            "right": 13,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 13,
+            "right": 14,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          }
+        ]
+      }
+    },
+    "startNodes": {
+      "onDefeat": 0
+    }
+  },
+  "compiledContent": {
+    "lua": [
+      "-- AUTO-GENERATED by Ludork Blueprint Compiler. DO NOT EDIT.",
+      "",
+      "local Runtime, metadata = ...",
+      "local Tower = require(\"GlobalFunctions.Tower\")",
+      "",
+      "local BP_m62 = {",
+      "    ID = \"m62\",",
+      "    animatable = true,",
+      "    collisionEnabled = true,",
+      "    defaultRect = {{0, 0, 32, 32}},",
+      "    texturePath = \"/Game/Assets/Characters/XX2/m62.png\",",
+      "}",
+      "",
+      "function BP_m62:onDefeat()",
+      "    if not Runtime.Step() then",
+      "        return",
+      "    end",
+      "    Runtime.Watch(Tower.Say(\"{XX_magicBoss_0_Name}\", \"{XX_magicBoss_0}\", \"m62\"), function(state)",
+      "        if state == true then",
+      "            if not Runtime.Step() then",
+      "                return",
+      "            end",
+      "            Runtime.Watch(Tower.Say(\"{XX_magicBoss_1_Name}\", \"{XX_magicBoss_1}\", \"hero\"), function(state)",
+      "                if state == true then",
+      "                    if not Runtime.Step() then",
+      "                        return",
+      "                    end",
+      "                    Runtime.Watch(Tower.Say(\"{XX_magicBoss_2_Name}\", \"{XX_magicBoss_2}\", \"m62\"), function(state)",
+      "                        if state == true then",
+      "                            if not Runtime.Step() then",
+      "                                return",
+      "                            end",
+      "                            Runtime.Watch(Tower.Say(\"{XX_magicBoss_3_Name}\", \"{XX_magicBoss_3}\", \"m62\"), function(state)",
+      "                                if state == true then",
+      "                                    if not Runtime.Step() then",
+      "                                        return",
+      "                                    end",
+      "                                    Runtime.Watch(Tower.Say(\"{XX_magicBoss_4_Name}\", \"{XX_magicBoss_4}\", \"hero\"), function(state)",
+      "                                        if state == true then",
+      "                                            if not Runtime.Step() then",
+      "                                                return",
+      "                                            end",
+      "                                            Runtime.Watch(Tower.Say(\"{XX_magicBoss_5_Name}\", \"{XX_magicBoss_5}\", \"m62\"), function(state)",
+      "                                                if state == true then",
+      "                                                    if not Runtime.Step() then",
+      "                                                        return",
+      "                                                    end",
+      "                                                    Runtime.Watch(Tower.Say(\"{XX_magicBoss_6_Name}\", \"{XX_magicBoss_6}\", \"m62\"), function(state)",
+      "                                                        if state == true then",
+      "                                                            if not Runtime.Step() then",
+      "                                                                return",
+      "                                                            end",
+      "                                                            Runtime.Watch(Tower.Say(\"{XX_magicBoss_7_Name}\", \"{XX_magicBoss_7}\", \"hero\"), function(state)",
+      "                                                                if state == true then",
+      "                                                                    if not Runtime.Step() then",
+      "                                                                        return",
+      "                                                                    end",
+      "                                                                    Runtime.Watch(Tower.Say(\"{XX_magicBoss_8_Name}\", \"{XX_magicBoss_8}\", \"h9\"), function(state)",
+      "                                                                        if state == true then",
+      "                                                                            if not Runtime.Step() then",
+      "                                                                                return",
+      "                                                                            end",
+      "                                                                            Runtime.Watch(Tower.Say(\"{XX_magicBoss_9_Name}\", \"{XX_magicBoss_9}\", \"hero\"), function(state)",
+      "                                                                                if state == true then",
+      "                                                                                    if not Runtime.Step() then",
+      "                                                                                        return",
+      "                                                                                    end",
+      "                                                                                    Runtime.Watch(Tower.Say(\"{XX_magicBoss_10_Name}\", \"{XX_magicBoss_10}\", \"h9\"), function(state)",
+      "                                                                                        if state == true then",
+      "                                                                                            if not Runtime.Step() then",
+      "                                                                                                return",
+      "                                                                                            end",
+      "                                                                                            Tower.Prize(\"n30\")",
+      "                                                                                            if not Runtime.Step() then",
+      "                                                                                                return",
+      "                                                                                            end",
+      "                                                                                            Tower.SetFlag(\"demonDead\")",
+      "                                                                                            if not Runtime.Step() then",
+      "                                                                                                return",
+      "                                                                                            end",
+      "                                                                                            Tower.Place(\"Up\", 5, 8)",
+      "                                                                                            if not Runtime.Step() then",
+      "                                                                                                return",
+      "                                                                                            end",
+      "                                                                                            Tower.Drop(\"i23\")",
+      "                                                                                        end",
+      "                                                                                    end)",
+      "                                                                                end",
+      "                                                                            end)",
+      "                                                                        end",
+      "                                                                    end)",
+      "                                                                end",
+      "                                                            end)",
+      "                                                        end",
+      "                                                    end)",
+      "                                                end",
+      "                                            end)",
+      "                                        end",
+      "                                    end)",
+      "                                end",
+      "                            end)",
+      "                        end",
+      "                    end)",
+      "                end",
+      "            end)",
+      "        end",
+      "    end)",
+      "end",
+      "",
+      "return Runtime.DefineClass(BP_m62, metadata)",
+      ""
+    ],
+    "meta": [
+      "-- AUTO-GENERATED by Ludork Blueprint Compiler. DO NOT EDIT.",
+      "",
+      "local _METADATA = {",
+      "    BP_m62 = {",
+      "        moduleReturn = true,",
+      "        bases = {{\"Source.MapActors.Enemy\", \"Enemy\"}},",
+      "        attrs = {},",
+      "        onDefeat = {",
+      "            type = \"event\",",
+      "            parameters = {},",
+      "            [\"return\"] = {},",
+      "            ExecSplit = { \"default\", default = \"nil\" },",
+      "        },",
+      "    },",
+      "}",
+      "",
+      "return _METADATA",
+      ""
+    ]
+  }
+}

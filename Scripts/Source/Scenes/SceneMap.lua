@@ -57,6 +57,11 @@ function Scene:_createMapServices()
             enemyBook = bindSceneShortcut(sceneRef, Scene.showEnemyBook),
             floorTeleporter = bindSceneShortcut(sceneRef, Scene.showFloorTeleporter),
             shopRecords = bindSceneShortcut(sceneRef, Scene.showShopRecords),
+            bag = bindSceneShortcut(sceneRef, function (scene)
+                if not scene._windows:canOpenMenu() then return false end
+                scene.tower:open("Bag")
+                return true
+            end),
             transfer = bindSceneShortcut(sceneRef, function (scene)
                 if not scene._windows:canOpenMenu() then return false end
                 scene.tower:open("Transfer")
@@ -200,6 +205,12 @@ function Scene:replaceDoorWall(wall)
     if wall:isDestroyed() or wall:getMap() ~= map then return false end
     local tag = wall:getMapTag()
     local layer = assert(map:getActorLayer(wall))
+    if tag and tag:match("_s4$") then
+        self:recordDestroyedActor(wall)
+        wall:destroy()
+        self:clearFloorMapPreviewCache()
+        return true
+    end
     local door = assert(Data.GenActorFromClassPath("Data.Blueprints.XX2.Doors.BP_d1"))
     door:setMapTag(tag .. "_d1")
     door:setMapPosition(sf.Vector2f.new(wall:getMapCell():unpack()))
@@ -390,6 +401,9 @@ function Scene:requestFloorStep(teleporter, step)
     -- These landings temporarily have no opposite stair. Keep the arrival at
     -- the same cell and let MapSession record both ends of the transfer.
     local here = self.inst:getCurrentMapPath()
+    if here == "R2.json" and step == -1 and not self.inst:getVariable("demonDead") then
+        return self._maps:requestMapTransfer(teleporter, "R1.json", teleporter:getTeleportPosition(), true)
+    end
     if here == "M24.json" and step == 1 and not self.inst:getVariable("mageDead") then
         return self._maps:requestMapTransfer(teleporter, "M25.json", teleporter:getTeleportPosition(), true)
     end

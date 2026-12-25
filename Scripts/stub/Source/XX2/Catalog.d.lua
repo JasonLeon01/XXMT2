@@ -9,8 +9,21 @@
 ---@field targetSide integer
 ---@field tag        string
 
+---@class Source.XX2.MonsterRules
+---@field archer? boolean
+---@field area?   boolean
+---@field dark?   boolean
+---@field slime?  boolean
+---@field poison? integer
+---@field weaken? integer
+---@field amount? integer
+---@field drain?  integer
+---@field tire?   integer
+
 ---@class Source.XX2.Catalog
----@field units   table<string, boolean>
+---@field units   table<string, Source.XX2.MonsterRules | nil>
+---@field shops   table<string, string | nil>
+---@field eyes    table<string, string[]>
 ---@field stairs  table<string, Source.XX2.Stair[]>
 ---@field spawn   table<string, string>
 ---@field dragon  table<string, [integer, integer, string, string][]>

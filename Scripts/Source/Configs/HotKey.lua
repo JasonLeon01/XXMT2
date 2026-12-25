@@ -20,6 +20,7 @@ return {
     [K.RBracket] = key(SceneMap.openLoadUI),
     [K.W] = show("Blade"),
     [K.H] = show("Guard"),
+    [K.B] = show("Bag"),
     [K.P] = show("Trophy"),
     [K.L] = show("Help"),
     [K.R] = show("Reset"),

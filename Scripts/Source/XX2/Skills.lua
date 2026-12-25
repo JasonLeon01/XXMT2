@@ -8,8 +8,13 @@ local Skills = {
     Guard = {
         { flag = "shield", key = "MIRROR", level = 1, ki = 1, fatigue = 3 },
         { flag = "crystal", key = "CRYSTAL", level = 18, ki = 2, fatigue = 12 },
+        { flag = "reflect", key = "REFLECT", level = 28, ki = 1, fatigue = 3 },
+        { flag = "spirit", key = "SPIRIT", level = 57, ki = 2, fatigue = 9 },
     },
 }
+function Skills.spiritBoost(p)
+    return math.floor(p.attributes.DEF / 50 + .5 + p.attributes.HP % math.max(1, p.attributes.LEVEL))
+end
 function Skills.books(mode)
     if mode=="Guard" then return Skills.Guard end
     return Skills.Blade

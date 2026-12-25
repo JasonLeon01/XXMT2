@@ -1,0 +1,43 @@
+INFO:XX2 layout, gauges and merchants passed
+INFO:XX2 R25_4_6_f1 -> R24 (3,5)
+INFO:XX2 R24_1_1_f1 -> R23 (0,0)
+INFO:XX2 R23_4_11_f1 -> R22 (3,10)
+INFO:XX2 R22_6_6_f1 -> R21 (5,5)
+INFO:XX2 R21_10_2_f1 -> R20 (9,1)
+INFO:XX2 R20_4_1_f1 -> R19 (3,0)
+INFO:XX2 R19_1_1_f1 -> R18 (0,0)
+INFO:XX2 R18_5_1_f1 -> R17 (4,0)
+INFO:XX2 R17_3_3_f1 -> R16 (2,2)
+INFO:XX2 R16_6_4_f1 -> R15 (5,3)
+INFO:XX2 R15_6_7_f1 -> R14 (5,6)
+INFO:XX2 R14_6_1_f1 -> R13 (5,0)
+INFO:XX2 R13_7_8_f1 -> R12 (6,7)
+INFO:XX2 R12_2_8_f1 -> R11 (1,7)
+INFO:XX2 R11_7_1_f1 -> R10 (6,0)
+INFO:XX2 R10_1_11_f1 -> R9 (0,10)
+INFO:XX2 R9_1_1_f1 -> R8 (0,0)
+INFO:XX2 R8_7_1_f2 -> R9 (6,0)
+INFO:XX2 R9_11_1_f1 -> R8 (10,0)
+INFO:XX2 R8_10_1_f1 -> R7 (9,0)
+INFO:XX2 R7_11_1_f1 -> R6 (10,0)
+INFO:XX2 R6_2_10_f1 -> R5 (1,9)
+INFO:XX2 R5_10_2_f1 -> R4 (9,1)
+INFO:XX2 R4_7_4_f1 -> R3 (6,3)
+INFO:XX2 R3_5_6_f1 -> R2 (4,5)
+INFO:XX2 R2_6_9_f1 -> R1 (5,8)
+INFO:XX2 all 25 magic floors passed
+INFO:XX2 spare, talk once, kill and legacy entrance slime branches passed
+INFO:XX2 inventory, cleanse, shared counts and legacy migration passed
+INFO:XX2 poison movement, lava and achievement passed
+INFO:XX2 party hit, retreat, bag and herb passed
+INFO:XX2 evil eye restrictions and shop rules passed
+INFO:XX2 both guard pairs, revivals and three doors passed
+INFO:XX2 magic events passed
+INFO:XX2 review slot 488 R25.json
+INFO:XX2 review slot 487 R21.json
+INFO:XX2 review slot 486 R11.json
+INFO:XX2 review slot 485 R8.json
+INFO:XX2 review slot 484 R3.json
+INFO:XX2 review slot 483 R1.json
+INFO:XX2 review slot 482 R25.json
+INFO:XX2 magic review saves passed

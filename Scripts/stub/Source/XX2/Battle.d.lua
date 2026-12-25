@@ -17,6 +17,13 @@
 ---@field scene     Source.Scenes.SceneMap.SceneMap
 ---@field p         Source.MapActors.Player.Player
 ---@field v         Source.XX2.Progress
+---@field rules     Source.XX2.MonsterRules
+---@field partyHP   integer
+---@field ward      integer
+---@field weak      boolean
+---@field poison    boolean
+---@field weakAtk   integer
+---@field weakDef   integer
 ---@field unit      Source.XX2.EnemyStats
 ---@field id        string
 ---@field actor     Source.MapActors.Enemy
@@ -61,6 +68,10 @@ function Battle:gain(amount) end
 
 ---@param action integer
 function Battle:command(action) end
+
+---@param damage   integer
+---@param critical boolean
+function Battle:counterEffects(damage, critical) end
 
 function Battle:strike() end
 

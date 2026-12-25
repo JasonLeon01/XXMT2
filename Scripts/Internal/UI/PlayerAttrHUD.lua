@@ -11,6 +11,9 @@ function View:init(instance)
     UiView.init(self, instance)
     local controls = {
         Attack = assert(self.instance:requireControl("Attack")),
+        BagAccess = assert(self.instance:requireControl("BagAccess")),
+        BagButton = assert(self.instance:requireControl("BagButton")),
+        BagLabel = assert(self.instance:requireControl("BagLabel")),
         Blue = assert(self.instance:requireControl("Blue")),
         Bottom = assert(self.instance:requireControl("Bottom")),
         Charge = assert(self.instance:requireControl("Charge")),

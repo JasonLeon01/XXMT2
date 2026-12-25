@@ -1,6 +1,8 @@
 local MapPath = require("Global.Utils.MapPath")
 
+local Catalog = require("Source.XX2.Catalog")
 local Shops = {}
+local singleUse = { BLUE = true, HEAL = true, TRADE = true, HERBS = true }
 
 ---@param mapPath string
 ---@param mapTag  string
@@ -53,7 +55,7 @@ end
 function Shops.Append(shops, mapPath, mapTag)
     mapPath = normaliseKey(mapPath, mapTag)
     -- Decode uses Append too, so single-use merchants disappear from old records.
-    if mapTag == "M6_8_7_h8" or mapTag == "M16_3_4_h8" then return false end
+    if singleUse[Catalog.shops[mapTag] or ""] then return false end
     if findRecord(shops, mapPath, mapTag) ~= nil then
         return false
     end

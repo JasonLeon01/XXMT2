@@ -26,4 +26,30 @@ M25: 121 cells, 14 actors, 1 terrain component(s)
 69 stair origins and destinations verified.
 M1 return: 121 cells verified against h9.
 M25 return: 121 cells verified against m42.
-25 maps / 3025 cells / 27 initial enemy records, return boss and golden dragon verified against the SWF export.
+R25: 121 cells, 29 actors
+R24: 121 cells, 31 actors
+R23: 121 cells, 35 actors
+R22: 121 cells, 72 actors
+R21: 121 cells, 52 actors
+R20: 121 cells, 36 actors
+R19: 121 cells, 38 actors
+R18: 121 cells, 41 actors
+R17: 121 cells, 40 actors
+R16: 121 cells, 45 actors
+R15: 121 cells, 43 actors
+R14: 121 cells, 47 actors
+R13: 121 cells, 53 actors
+R12: 121 cells, 49 actors
+R11: 121 cells, 47 actors
+R10: 121 cells, 45 actors
+R9: 121 cells, 52 actors
+R8: 121 cells, 52 actors
+R7: 121 cells, 50 actors
+R6: 121 cells, 54 actors
+R5: 121 cells, 27 actors
+R4: 121 cells, 18 actors
+R3: 121 cells, 28 actors
+R2: 121 cells, 23 actors
+R1: 121 cells, 44 actors
+121 magic stair origins checked, all reachable in terrain graph without hidden rooms.
+50 maps / 6050 cells / 63 enemy records verified against the SWF export.

@@ -1225,7 +1225,7 @@
         ]
       },
       {
-        "bp": "Data.Blueprints.XX2.Enemies.BP_m32",
+        "bp": "Data.Blueprints.XX2.Enemies.BP_EntranceSlime",
         "tag": "M1_4_2_m32",
         "position": [
           3,

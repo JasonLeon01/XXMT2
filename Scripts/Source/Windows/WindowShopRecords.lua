@@ -6,6 +6,8 @@ local LocaleCore = require("Source.Locale.Core")
 local MapDisplayName = require("Source.Utils.MapDisplayName")
 local SelectableTextRowController = require("Source.Windows.Shared.SelectableTextRow.Controller")
 
+local Catalog = require("Source.XX2.Catalog")
+
 ---@class Source.Windows.WindowShopRecords.Controller
 local Controller = {}
 
@@ -62,10 +64,9 @@ function Controller:onTick(deltaTime)
 end
 
 function Controller:formatShopName(shop)
-    local names = { M2_2_7_h2 = "XX_DOOR", M3_7_8_h6 = "XX_GOLD", M8_4_6_h5 = "XX_XP", M13_4_1_h3 = "XX_KEYS" }
-    local label = names[shop[2]]
+    local label = Catalog.shops[shop[2]]
     return MapDisplayName.GetCached(shop[1], self._currentMapPath) .. " "
-        .. (label and LocaleCore.GetContent(label) or LocaleCore.ApplyStringLocaleFormat(shop[2]))
+        .. (label and LocaleCore.GetContent("XX_" .. label) or LocaleCore.ApplyStringLocaleFormat(shop[2]))
 end
 
 function Controller:refreshLocale()

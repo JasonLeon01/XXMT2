@@ -95,10 +95,22 @@ def join_routes():
         original[f'M{f}']=[second if first==('w1' if f<10 else 'w35') else first for first,second in zip(a,b)]
     return {f'M{f}':original[f'M{f}'] for f in range(1,26)}
 maps=join_routes()
+# The second tower is entered at the top. Retain the source floor numbers.
+magic={l.split()[0].upper():l.split('"')[1].strip('$').split('$')
+       for l in (root/'scripts/frame_90/DoAction.as').read_text().splitlines()
+       if re.match(r'^r[0-9]+ = ',l)}
+assert list(magic)==[f'R{i}' for i in range(25,0,-1)]
+maps.update(magic)
+OCTOPUS={f'w{i}' for i in range(22,30)}
+DRAGON.update(OCTOPUS)
+# Secret-room transports are not part of this map set. Retain the wall
+# appearance as terrain, without a destructible wall or teleport Actor.
+hiddenWalls={('R22',6,8),('R17',6,6),('R11',2,6),('R6',7,1)}
+extra={'m21','m22','m67','i23','i43','i44','s4'}
 # The princess and the demon replace the first and top floors in the same save.
 returns={key:re.search(r'_root\.'+key.lower()+r' = "([^"]+)"',script(c))[1].strip('$').split('$')
          for key,c in [('M1','h9'),('M25','m42')]}
-codes=sorted(set().union(*maps.values(),*returns.values(),GOLD_PARTS,{'i14','i16','m71'}))
+codes=sorted(set().union(*maps.values(),*returns.values(),extra,GOLD_PARTS,{'i14','i16','m71'}))
 syms={v:int(i) for i,v in csv.reader((root/'symbolClass/symbols.csv').open(),delimiter=';')}
 source=(root/'scripts/frame_131/DoAction.as').read_text()
 def lines(s,k,face,name=None):
@@ -151,7 +163,50 @@ def dragon_elder():
     return [node('Flag','dragonElder'),dict(yes=speech(again,'again'),no=[
         node('DragonReady'),dict(no=once+speech(dead,'dead'),yes=[
             node('LevelAtLeast',26),dict(yes=moved,no=speech(weak,'weak'))])])]
+def portal(name,target,x,y):
+    # The stock MOTA overlap event checks MeetPlayer before requesting a
+    # transfer. Explicit positions keep the two towers in separate regions.
+    graph=read('Data/Blueprints/Teleportations/BP_Upstair.json')['graph']
+    step=next(n for n in graph['nodeGraph']['onOverlap']['nodes'] if n['nodeFunction']=='goUpstairs')
+    step.update(nodeFunction='goToMap',params=['self',target+'.json',[x,y],True])
+    write('Data/Blueprints/XX2/Events/BP_'+name+'.json',dict(type='blueprint',
+        parent='Source.MapActors.Teleporter.Teleporter',graph=graph,attrs=dict(
+        texturePath='/Game/Assets/Characters/XX2/f7.png',defaultRect=[[0,0,32,32]],
+        stairSE='/Game/Assets/Sounds/XX2/3916.mp3',collisionEnabled=False,animatable=True)))
+
+def magic_npc(c,f,x,y):
+    k=f'r_{f}_{x}_{y}'
+    if c=='h11':
+        share=[node('Ask','{XX_WEB}'),node('Engine.OpenWebView','https://space.bilibili.com/8183775'),
+               node('GlobalFunctions.Utils.IF',False),node('Prize','n24')]
+        if f!=25:return share
+        return [node('Flag','rescueMet'),dict(no=[node('SetFlag','rescueMet'),
+            node('Say',loc('XX_RESCUE_NAME','脸书'),loc('XX_RESCUE_INTRO','需要救助时可以再来找我。每次打开个人空间可回复 1000 体力，共有三次机会。'),'h11')],
+            yes=[node('CanRescue'),dict(yes=share+[node('Rescue')],no=[node('MessageBox',loc('XX_RESCUE_END','已经用完三次救助机会。'))])])]
+    shops={'h5':'mxp','h6':'mgold'}
+    if c in shops:return [node('Shop',shops[c])]
+    if c=='h7' and f in [5,22]:return [node('Shop','doctor' if f==22 else 'coins')]
+    section=script(c).split('mapkey == "'+k+'"')[1].split('else if(mapkey')[0].split('if(showdialog)')[0]
+    pieces=section.split('\n      else\n')
+    name=re.search(r'msg.name\[2\] = "([^"]+)"',section)[1]
+    def say(i):return lines(pieces[i],k+('_Again' if i else ''),c,name)
+    if c=='h1' and f in [13,17]:
+        kind='trade' if f==17 else 'herbs'
+        return [node('Flag',kind+'Sold'),dict(yes=say(1),no=[node('Shop',kind)])]
+    if c=='h4' and f in [23,3]:
+        flag='bag' if f==23 else 'fairy3'
+        return [node('Flag',flag),dict(no=[node('SetFlag',flag)]+say(0),yes=say(1))]
+    if len(pieces)>1:
+        flag='iceBlock' if c=='h3' else 'trinity'
+        return [node('Flag',flag),dict(yes=say(0),no=say(1))]
+    return say(0)
+
 def defeat(c):
+    if c=='m4':return [node('ClearOctopus')]
+    if c=='m62':
+        return lines(script(c),'magicBoss','m62')+[node('SetFlag','demonDead'),node('Place','Up',5,8),node('Drop','i23')]
+    if (change:=re.search(r'^changeme = "(\w+)"',script(c),re.M)):
+        if c in ('m8','m23','m22','m36','m37','m68','m70'):return [node('Drop',change[1])]
     if c=='m2':return [node('SetFlag','dragonDead'),node('ClearDragon')]
     if c=='m71':return [node('SetFlag','dragonDead'),node('ClearDragon'),node('DragonTiles','loot'),node('Prize','n31')]
     if c=='m24':return [node('SetFlag','mageDead'),node('Place','Down',5,3)]
@@ -247,12 +302,12 @@ def generate_doors():
             door['graph']=graph.graph()
         write('Data/Blueprints/XX2/Doors/BP_'+code+'.json',door)
     # Before the player uses the portable door, s1 is just a collidable wall.
-    for c in ['s1','s2']:bp('Doors/BP_'+c,c,[])
+    for c in ['s1','s2','s3','s4','s6']:bp('Doors/BP_'+c,c,[])
 
 def generate():
     patch('Data/Configs/System.json',gameSize=[570,460],titleBackgroundFile='/Game/Assets/System/XX2/Opening/7.png',startMap='M1.json',startPos=[5,10],title=loc('XX_TITLE','新新魔塔2'))
     patch('Data/Configs/Gameplay.json',enemyDamageHintLevel=2,enemyDefeatShatterEffectEnabled=False,maxSaveSlots=500,enableShopRecord=True,hideDisconnectedRegions=True)
-    for i in [3680,3681]:shutil.copyfile(root/f'sounds/{i}.mp3',f'Assets/Musics/{i}.mp3')
+    for i in [3680,3681,3682]:shutil.copyfile(root/f'sounds/{i}.mp3',f'Assets/Musics/{i}.mp3')
     sounds={'cursorSE':3917,'decisionSE':3915,'cancelSE':3128,'buzzerSE':3919,'shopSE':3918,'gateSE':3914,'stairSE':3916,'getSE':157,'equipSE':3915}
     for i in set(sounds.values())|{3634,1655,1644,3292,3920,2785,1632,1621,4010,3848}:
         if (root/f'sounds/{i}.mp3').exists():shutil.copyfile(root/f'sounds/{i}.mp3',f'Assets/Sounds/XX2/{i}.mp3')
@@ -282,37 +337,76 @@ def generate():
             atlas([paths[i*len(paths)//4] for i in range(4)],4,dst)
         else:shutil.copyfile(spr(c),dst)
     ground=['f3','f6','w1','w2','w3','w30','w31','w32','w33','w34','w35']
+    ground+=['w4','w5']
     assert set(ground[2:]) | DRAGON == {c for c in codes if c.startswith('w')}
+    ground+=['s3','s5','s6']
     atlas([spr(c) for c in ground],len(ground),'Assets/Tilesets/XX2.png')
-    write('Data/Tilesets/XX2.json',dict(type='tileset',name='XX2',dir4=[[True]*4 for c in ground],passable=[not c.startswith('w') for c in ground],fileName='/Game/Assets/Tilesets/XX2.png',materials={},surfaceProperties={},materialParameters={}))
+    write('Data/Tilesets/XX2.json',dict(type='tileset',name='XX2',dir4=[[True]*4 for c in ground],passable=[c in ('f3','f6') for c in ground],fileName='/Game/Assets/Tilesets/XX2.png',materials={},surfaceProperties={},materialParameters={}))
+    items=read('Data/General/Item.json')
     monsters=read('Data/General/Enemy.json')
     for field,default in [('chargeLimit',40),('strikeEffect','g2'),('stickyHit',False),('criticalPercent',200)]:
         monsters['params'][field]=dict(type={int:'int',str:'string',bool:'bool'}[type(default)],defaultValue=default,comment='XXMT2 '+field)
         for row in monsters['members'].values():row.setdefault(field,default)
-    db={'units':{},'stairs':{}}
+    db={'units':{},'stairs':{},'eyes':{},'shops':{}}
     for c in codes:
         if c.startswith('m'):
             vals=dict(re.findall(r'^(\w+) = (.*?);',script(c),re.M))
             num=lambda k:int(vals[k])
             name=json.loads(vals['myname']);spec=json.loads(vals.get('special','""'))
-            info=dict(hp=num('myhp'),atk=num('myatk'),defense=num('mydef'),gold=num('mygold'),xp=num('myexp'),hits=num('mytimes'),limit=num('maxcharge'),magic='魔法' in spec,fx=vals.get('myatktype','"g2"').strip('"'))
-            db['units'][c]=True
+            info=dict(hp=num('myhp'),atk=num('myatk'),defense=num('mydef'),gold=num('mygold'),xp=num('myexp'),hits=num('mytimes'),limit=num('maxcharge'),magic='monsterMagicHit' in script(c) or 'monsterSuperMagic' in script(c),fx=vals.get('myatktype','"g2"').strip('"'))
+            combat=script(c)
+            params=dict(re.findall(r'^(eff\w+) = (\d+);',combat,re.M))
+            chance=re.search(r'srand\(100\) < (\d+)',combat)
+            rules={}
+            if 'monsterSuperMagic' in combat:rules['area']=True
+            if 'monsterSpecialHit' in combat:rules['archer']=True
+            if 'effpoison' in params:rules['poison']=int(chance[1])
+            if 'effweak' in params:rules.update(weaken=int(chance[1]),amount=int(params['effweak']))
+            if 'efftired' in params:rules['tire']=int(params['efftired'])
+            if '暗魔法' in spec:rules['dark']=True
+            if '吸血' in spec or '血魔法' in spec:rules['drain']=3 if c=='m21' else 2
+            if '特殊战斗' in spec:rules['slime']=True
+            db['units'][c]=rules
             d=dict(name=loc('XX_MON_'+c,name),desc=loc('XX_SPEC_'+c,spec),MAXHP=info['hp'],ATK=info['atk'],DEF=info['defense'],EXP=info['xp'],GOLD=info['gold'],drops={},special={'MultiHit':info['hits']} if info['hits']>1 else ({'Magic':True} if info['magic'] else {}),animationKey='',particleKey='')
-            d.update(chargeLimit=info['limit'],strikeEffect=info['fx'],stickyHit=c in ('m14','m56'),criticalPercent=250 if c in ('m29','m30') else 200)
+            d.update(chargeLimit=info['limit'],strikeEffect=info['fx'],stickyHit=c in ('m14','m56'),criticalPercent=400 if c=='m63' else 250 if '必杀' in spec else 200)
             monsters['members'][c]=d
             after=defeat(c)
             bp('Enemies/BP_'+c,c,after,'Source.MapActors.Enemy',event='onDefeat' if after else 'onCollision',ID=c)
         elif c.startswith('i'):
             effects={'i1':[('Give','KEY_Y',1)],'i2':[('Give','KEY_B',1)],'i3':[('Give','KEY_R',1)],'i4':[('Add','ATK',2)],'i5':[('Add','DEF',2)],'i6':[('Add','maxcharge',-1)],'i7':[('Add','HP',150)],'i8':[('Add','HP',400)],'i9':[('Clear','weak')],'i10':[('Clear','poison')],'i11':[('Add','GOLD',200)],'i18':[('Add','LEVEL',1),('Add','HP',400),('Add','ATK',5),('Add','DEF',5)],'i24':[('Add','EXP',5)],'i35':[('Add','ATK',5),('Add','criatk',6),('SetFlag','book'),('Prize','n26')],'i41':[('Add','regen',2)]}
+            effects.update(i17=[('Add','princessDef',5)],i23=[('SetFlag','wings')],
+                          i43=[('Add','silverCoin',1)],i44=[('Add','goldCoin',1)])
+            if c in ('i28','i29'):
+                bag,direct=re.findall(r'showMsgBox\("([^"]+)"',script(c))
+                item,heal,status,name=(('Herb',80,'poison','草药精华') if c=='i28' else
+                                       ('StrongHerb',180,'weak','高级草药精华'))
+                effect=[node('Add','HP',heal),node('Clear',status)]
+                # Both inventory and the adventure bag activate the same player ability.
+                use=Graph()
+                use.chain([node('GlobalFunctions.Player.RemoveItem',item,1)]+effect)
+                items['members'][item]=dict(name=loc('XX_ITEM_'+c+'_Name',name),
+                    desc='{XX_BAG_HERB}' if c=='i28' else '{XX_BAG_TONIC}',usable=True,price=0,
+                    icon='/Game/Assets/Characters/XX2/'+c+'.png',cost=True,_graph=use.graph('onUse'))
+                def notify(suffix,label):return [node('NotifyPickup',c+suffix,loc('XX_ITEM_'+c+suffix,label)),node('Remove')]
+                bp('Items/BP_'+c,c,[node('Flag','bag'),dict(
+                    yes=[node('Give',item,1)]+notify('_Bag',bag),
+                    no=effect+notify('',direct))])
+                continue
             effects.update(i14=[('SetFlag','gemPickaxe'),('Prize','n13')],i16=[('SetFlag','swordCharm'),('Prize','n4')])
             effects.update(i12=[('Give','KEY_Y',1),('Give','KEY_B',1),('Give','KEY_R',1)],i42=[('Add','maxtired',2)])
-            for book,flag in [('i30','shield'),('i31','crystal'),('i36','drain'),('i37','crimson')]:
-                guard=book in ('i30','i31')
+            for book,flag in [('i30','shield'),('i31','crystal'),('i32','reflect'),('i33','spirit'),('i36','drain'),('i37','crimson')]:
+                guard=book in ('i30','i31','i32','i33')
                 effects[book]=[('Add','DEF' if guard else 'ATK',5),('Add','cridef' if guard else 'criatk',-6 if guard else 6),
                                ('SetFlag',flag),('Prize','n27' if guard else 'n26')]
             label=re.search(r'showMsgBox\("([^"]+)"',script(c))[1]
             bp('Items/BP_'+c,c,[node(*a) for a in effects[c]]+[node('NotifyPickup',c,loc('XX_ITEM_'+c,label)),node('Remove')])
     write('Data/General/Enemy.json',monsters)
+    write('Data/General/Item.json',items)
+    # Only this instance of m32 affects the reunion in the other tower.
+    bp('Enemies/BP_EntranceSlime','m32',[node('RemoveOnMap','R25.json','R25_1_3_m33')],
+       'Source.MapActors.Enemy',event='onDefeat',ID='m32')
+    reunion=script('f5').split('mapkey == "r_25_1_4"')[1].split('else if(mapkey')[0]
+    bp('Events/BP_RedSlime','m33',lines(reunion,'redSlime','m33')+[node('Remove')])
     # Keep the template's onOverlap graph and player check on the parent.
     # All four Flash stair symbols use the native MOTA transfer and recording path.
     for code,direction in [('f1','Down'),('f2','Up'),('f38','Down'),('f39','Up')]:
@@ -334,7 +428,12 @@ def generate():
         attrs=dict(collisionEnabled=False,animatable=False),graph=switch.graph('onCreate')))
     db['spawn']={'Down':'Events/BP_Stair_f1','Up':'Events/BP_Stair_f2','Elder17':'Events/BP_M17_6_1_h7','Elder25':'Events/BP_Elder25'}
     bp('Events/BP_Elder25','h2',npc('h2',25,5,3))
-    bp('Events/BP_Exit','f7',[node('MessageBox',loc('XX_END','主塔已完成。魔法阵通往魔塔，本次复刻到此为止。'))])
+    portal('Exit','R25',5,10)
+    portal('ReturnPortal','M25',5,0)
+    bp('Events/BP_SideGate','f13',[node('MessageBox',loc('XX_SIDE','这里通往侧塔，暂未开放。'))])
+    loc('XX_END','取得风之翼。')
+    boss=script('f5').split('mapkey == "r_1_6_2"')[1].split('else if(mapkey')[0]
+    bp('Events/BP_DemonIntro','f5',[node('EnterTile',5,1)]+lines(boss,'demonIntro','m62')+[node('Remove')])
     s=script('f5').split('else if(_root.triggerEvent("mapevent",1))')[1].split('else if(mapkey')[0]
     bp('Events/BP_Return','f5',[node('EnterTile',5,9)]+lines(s,'returnStart','m42')+[node('Remove')])
     for key,cells in returns.items():
@@ -352,37 +451,55 @@ def generate():
                 dest={'h2':'Events/BP_Elder25','f7':'Events/BP_Exit','d5':'Doors/BP_d5'}[after]
                 changes['add'].append([x,y,dest,f'{key}_return_{x+1}_{y+1}_{after}'])
         db['rebuild'][key]=changes
+    def shops(commands):
+        for cmd in commands:
+            if isinstance(cmd,dict):
+                yield from shops(cmd['yes'])
+                yield from shops(cmd['no'])
+            elif cmd[0]=='Shop':yield cmd[1][0]
     for key,cells in maps.items():
         f=int(key[1:])
         assert len(cells)==121
-        name='主塔 '+str(f)+' 层'
-        m=read('Tools/Import/MapBase.json');m.update(width=11,height=11,actors={'floor':[],'default':[]},layers={},mapName=loc('XX_'+key,name),layerOrder=['floor','default'],ambientLight=[255]*4,BPClassVarChanged={},bgm='/Game/Assets/Musics/'+('3680' if f==1 else '3681')+'.mp3')
+        is_magic=key.startswith('R')
+        name=('魔塔 ' if is_magic else '主塔 ')+str(f)+' 层'
+        m=read('Tools/Import/MapBase.json');m.update(width=11,height=11,actors={'floor':[],'default':[]},layers={},mapName=loc('XX_'+key,name),layerOrder=['floor','default'],ambientLight=[255]*4,BPClassVarChanged={},bgm='/Game/Assets/Musics/'+('3682' if is_magic and f<=23 else '3680' if key=='M1' else '3681')+'.mp3')
         def empty():return [[None]*11 for _ in range(11)]
         for layer in m['layerOrder']:m['layers'][layer]=dict(layerName=layer,layerTileset='XX2',tiles=empty(),autoTiles=empty(),actors=[])
         db['stairs'][key]=[]
         for pos,c in enumerate(cells):
             x,y=pos%11,pos//11
-            m['layers']['floor']['tiles'][y][x]=ground.index(c) if c in ground else 0
-            if c in ground:continue
+            if (key,x+1,y+1) in hiddenWalls:
+                m['layers']['floor']['tiles'][y][x]=ground.index(c)
+                continue
+            if key=='R25' and c=='f5':c='f3' # speak to the NPC itself, no secret-room trigger
+            terrain=c in ground and not c.startswith('s')
+            m['layers']['floor']['tiles'][y][x]=ground.index(c) if terrain else 0
+            if terrain:continue
             tag=f'{key}_{x+1}_{y+1}_{c}'
             path={'i':'Items','m':'Enemies','d':'Doors','s':'Doors'}.get(c[0])
+            if c=='m59':db['eyes'].setdefault(key,[]).append(tag)
             if c in DRAGON:
                 bpname='Events/BP_'+c
                 bp(bpname,c,[])
             elif c=='f4':
                 bpname='Events/BP_Lava'
                 bp(bpname,c,[node('Lava')])
+            elif c=='f13':bpname='Events/BP_SideGate'
+            elif c=='f7':bpname='Events/BP_ReturnPortal'
+            elif c=='f5' and key=='R1':bpname='Events/BP_DemonIntro'
             elif c=='f5' and f==17:
                 bpname='Events/BP_DragonPath'
                 message=lines(dragon_event(),'goldDragon','m2')
                 transform=[node('Clear','gemPickaxe'),node('SetFlag','dragonTransformed')]+message+[node('DragonTiles','gold')]
                 bp(bpname,c,[node('EnterTile',x,y),node('Flag','gemPickaxe'),dict(no=[],yes=[
                     node('DragonReady'),dict(no=[],yes=transform)])])
+            elif tag=='M1_4_2_m32':bpname='Enemies/BP_EntranceSlime'
+            elif tag=='R25_1_3_m33':bpname='Events/BP_RedSlime'
             elif path:bpname=path+'/BP_'+c
             elif c in ('f1','f2','f38','f39'):
                 up=c in ('f2','f39')
-                side=2 if f in SPLIT and originals[key+'_1'][pos]==c else 1
-                target='M'+str(f+(1 if up else -1))
+                side=2 if not is_magic and f in SPLIT and originals[key+'_1'][pos]==c else 1
+                target=key[0]+str(f+(1 if up else -1))
                 # Legacy saves only identified visited areas, not every staircase.
                 other=originals.get(target+'_1')
                 targetSide=2 if other and other[pos] in ('f1','f2','f38','f39') else 1
@@ -390,15 +507,16 @@ def generate():
                 bpname='Events/BP_Stair_'+c
             else:
                 bpname='Events/BP_'+tag
-                if c.startswith('h'):cmd=npc(c,f,x+1,y+1)
+                if c.startswith('h'):cmd=(magic_npc if is_magic else npc)(c,f,x+1,y+1)
                 elif c=='f5':cmd=[node('EnterTile',x,y)]+dialog(c,f,x+1,y+1)+[node('Remove')]
                 else:raise ValueError(tag)
+                for kind in shops(cmd):db['shops'][tag]=kind.upper()
                 bp(bpname,c,cmd)
             m['actors']['default'].append(dict(bp='Data.Blueprints.XX2.'+bpname.replace('/','.'),tag=tag,position=[x,y]))
         if key=='M1':entrance_layers(m,ground)
         write(f'Data/Maps/{key}.json',m)
     write('Data/Maps/_info.json',dict(order=list(maps)))
-    P('Scripts/Source/Configs/RegionDict.lua').write_text('return { Mota = '+lua(list(maps))+' }\n')
+    P('Scripts/Source/Configs/RegionDict.lua').write_text('return { Mota = '+lua([k for k in maps if k.startswith('M')])+', Magic = '+lua(list(reversed(magic)))+' }\n')
     for k,i,v in re.findall(r'\b([gn]achievement(?:_desc)?)\[(\d+)\] = "([^"]*)";',source):loc('XX_'+k+'_'+i,v)
     P('Scripts/Source/XX2/Catalog.lua').write_text('-- Source tables from mting.swf. Rebuild via Tools/Import/tower.py.\nreturn '+lua(db).replace('},[','},\n[')+'\n')
 def workbook():
@@ -408,7 +526,7 @@ def workbook():
             if row[0].value=='QUICK_SAVE':row[2].value='数据 {slot} 保存成功！'
             row[1].value=row[2].value
         sh.cell(1,2).value='zh_CN';sh.cell(1,3).value='zh_ZHIE'
-    words.update(zh_ZHIE='臸娥语')
+    words.update(zh_ZHIE='臸娥语',Magic='魔塔')
     sh=wb.create_sheet('XX2');sh.append(['ID','zh_CN','zh_ZHIE'])
     for k,v in sorted(words.items()):
         alt=v

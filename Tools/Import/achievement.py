@@ -25,7 +25,7 @@ def isolate(sprite, depths, path):
 
 def export(jar, out):
     for name, sprite, depths in [('Back',2976,{1,3,4}),('Front',2976,{7,8}),
-                                ('Battle',3645,set(range(300))-{123,129,135,140})]:
+                                ('Bag',3679,set(range(70))-{56,64}),('Battle',3645,set(range(300))-{123,129,135,140})]:
         swf = out/(name+'.swf')
         isolate(sprite, depths, swf)
         subprocess.run(['java','-Djava.awt.headless=true','-jar',jar,'-selectid',str(sprite),
@@ -41,6 +41,7 @@ def pack(out):
     # The last empty frame is a real part of the playback cycle.
     shutil.copyfile(out/'Battle/DefineSprite_3645_battlewin/7.png',dst/'Fight.png')
     shutil.copyfile(out/'Hud/150.png',dst/'HUD.png')
+    shutil.copyfile(out/'Bag/DefineSprite_3679_wbag/1.png',dst/'Bag.png')
     shutil.copyfile(src/'sprites/DefineSprite_3572/1.png',dst/'Charge.png')
     layers = {}
     for name, count, cols, x, y in [('Back',103,10,-2268,-973),('Front',39,6,-4115,-3235)]:

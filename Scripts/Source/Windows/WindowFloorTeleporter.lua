@@ -18,9 +18,11 @@ local LOC = LocaleCore.ApplyStringLocaleFormat
 ---@param index integer
 ---@return string
 local function formatTelepointName(tag, index)
-    local isDefaultTag = bool(tag:match("^.+_default_%-?%d+_%-?%d+$") or tag:match("^.+_default_%-?%d+_%-?%d+_%d+$")
-            or tag:match("^.+%.runtime_default_%d+$") or tag:match("^M%d+_%d+_%d+_f%d+$")
-            or tag == "XX2_Up" or tag == "XX2_Down")
+    local isDefaultTag = bool(
+        tag:match("^.+_default_%-?%d+_%-?%d+$") or tag:match("^.+_default_%-?%d+_%-?%d+_%d+$")
+            or tag:match("^.+%.runtime_default_%d+$") or tag:match("^[MR]%d+_%d+_%d+_f%d+$")
+            or tag == "M25_return_6_1_f7" or tag == "XX2_Up" or tag == "XX2_Down"
+    )
     if bool(tag) and not isDefaultTag then
         return LOC(tag)
     end

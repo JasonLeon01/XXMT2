@@ -20,19 +20,27 @@
 ---@field index            integer
 ---@field fight            Source.XX2.Battle | nil
 ---@field check            number | nil
----@field unlockOwner Source.GameInstance.GameInstance | nil
----@field unlock {frame: integer, elapsed: number, slot: integer, key: string} | nil
----@field skill integer
----@field amount integer
----@field lavaTime number | nil
+---@field unlockOwner      Source.GameInstance.GameInstance | nil
+---@field unlock           { frame: integer, elapsed: number, slot: integer, key: string } | nil
+---@field skill            integer
+---@field amount           integer
+---@field lavaTime         number | nil
+---@field bagItem          integer
+---@field bagTarget        integer | nil
 local Controller = {}
+function Controller:renderBag() end
+---@param command string | nil
+---@param ok      boolean
+---@param cancel  boolean
+function Controller:bagInput(command, ok, cancel) end
 function Controller:renderSkill() end
 ---@param command? string
----@param ok boolean
-function Controller:chooseSkill(command,ok) end
----@param step integer
+---@param ok       boolean
+function Controller:chooseSkill(command, ok) end
+---@param step    integer
 ---@param confirm boolean
-function Controller:transfer(step,confirm) end
+function Controller:transfer(step, confirm) end
+function Controller:poisonStep() end
 ---@param cell sf.Vector2i
 function Controller:burn(cell) end
 

@@ -125,7 +125,8 @@ function Controller:refreshPriceText()
             gold = math.trunc(tonumber(priceValue) or 0),
         })
         if self._xxShop == "DOOR" then
-            self._priceTextValue = self._priceTextValue .. "    " .. string.format(LOC("XX_DOOR_COUNT"), self._player.xx.door)
+            self._priceTextValue = self._priceTextValue .. "    "
+                .. string.format(LOC("XX_DOOR_COUNT"), self._player.xx.door)
         end
     end
     self:setText("Price", self._priceTextValue)
@@ -173,7 +174,8 @@ function Controller:confirmItem()
         return
     end
     GameSystem.PlaySE(GameSystem.GetConfigValue("Audio", "shopSE"))
-    if self._xxShop == "BLUE" or self._xxShop == "HEAL" then
+    if self._xxShop == "BLUE" or self._xxShop == "HEAL" or self._xxShop == "TRADE" or self._xxShop == "HERBS"
+        or self._xxShop == "DOCTOR" then
         self:close(true)
         return
     end
@@ -237,12 +239,21 @@ end
 function Controller:formatPurchaseText(abilityKey, delta, price, moneyDisplayName)
     if self._xxShop=="DOOR" then return LOC("XX_DOOR_OFFER") end
     if self._xxShop == "KEYS" then
-        return tostring(price) .. " " .. moneyDisplayName .. "   " .. LOC(abilityKey == "ATK" and "XX_YKEY" or "XX_BKEY")
+        return tostring(price) .. " "
+            .. moneyDisplayName .. "   "
+            .. LOC(abilityKey == "ATK" and "XX_YKEY" or "XX_BKEY")
     end
-    if self._xxShop == "XP" and abilityKey == "LEVEL" then
+    if self._xxShop=="HERBS" then return LOC("XX_HERBS_OFFER") end
+    if self._xxShop=="DOCTOR" then return LOC("XX_CURE") end
+    if self._xxShop == "COINS" then
+        local v = self._player.xx
+        return abilityKey == "HP" and string.format(LOC("XX_SILVER_PAY"), v.silverCoin)
+            or string.format(LOC("XX_GOLD_PAY"), v.goldCoin)
+    end
+    if (self._xxShop == "XP" or self._xxShop == "MXP") and abilityKey == "LEVEL" then
         return tostring(price) .. " "
             .. LOC("EXP") .. "  "
-            .. LOC("XX_LEVEL_OFFER")
+            .. LOC(self._xxShop == "MXP" and "XX_MLEVEL" or "XX_LEVEL_OFFER")
     end
     local priceValue = self:getSharedPrice()
     if priceValue ~= nil then
@@ -351,6 +362,15 @@ function Controller:getSharedPrice()
     return math.trunc(tonumber(price) or 0)
 end
 
+local function canPurchase(player, shop, key)
+    local v = player.xx
+    if shop=="COINS" then return (key=="HP" and v.silverCoin or v.goldCoin)>0 end
+    if shop=="DOCTOR" then return v.poison or v.weak or false end
+    if shop=="TRADE" then return not v.tradeSold end
+    if shop=="HERBS" then return not v.herbsSold end
+    return true
+end
+
 function Controller:getOffers()
     local prices = self:_getPrices()
     local result = {}
@@ -361,7 +381,7 @@ function Controller:getOffers()
             delta = self._abilities[key],
             price = price,
             available = self._player.attributes[self._moneyName] ~= nil and self._player.attributes[key] ~= nil
-                and self._player.attributes[self._moneyName] >= price,
+                and self._player.attributes[self._moneyName] >= price and canPurchase(self._player, self._xxShop, key),
         }
     end
     return result
@@ -378,9 +398,19 @@ function Controller:purchaseAttribute(key)
         return false
     end
     local abilitySystem = self._player:getAbilitySystemComponent()
+    if not canPurchase(self._player,self._xxShop,key) then return false end
     local changedAttributes = { [self._moneyName] = self._player:getAttr(self._moneyName, true) - price }
     local v = self._player.xx
-    if self._xxShop == "DOOR" then
+    if self._xxShop == "DOCTOR" then
+        v.weak, v.poison, v.weakAtk, v.weakDef, v.poisonLoss = false, false, 0, 0, 0
+    elseif self._xxShop == "HERBS" then
+        self._player:addItem("Herb", 10)
+        v.herbsSold = true
+    elseif self._xxShop == "COINS" then
+        local coin = key == "HP" and "silverCoin" or "goldCoin"
+        v[coin] = v[coin] - 1
+        changedAttributes.HP = self._player:getAttr("HP", true) + self._abilities[key]
+    elseif self._xxShop == "DOOR" then
         v.door = v.door + 1
         if v.door > 15 then
             local core = require("GlobalCore")
@@ -399,7 +429,12 @@ function Controller:purchaseAttribute(key)
     else
         changedAttributes[key] = (changedAttributes[key] or self._player:getAttr(key, true)) + self._abilities[key]
         if self._xxShop=="BLUE" then v.blueSold=true end
-        if self._xxShop == "XP" and key == "LEVEL" then
+        if self._xxShop=="TRADE" then v.tradeSold=true end
+        if self._xxShop == "MXP" and key == "LEVEL" then
+            changedAttributes.ATK = self._player:getAttr("ATK", true) + 10
+            changedAttributes.DEF = self._player:getAttr("DEF", true) + 10
+            changedAttributes.HP = self._player:getAttr("HP", true) + 600
+        elseif self._xxShop == "XP" and key == "LEVEL" then
             changedAttributes.ATK = self._player:getAttr("ATK", true) + 3
             changedAttributes.DEF = self._player:getAttr("DEF", true) + 3
             changedAttributes.HP = self._player:getAttr("HP", true) + 250

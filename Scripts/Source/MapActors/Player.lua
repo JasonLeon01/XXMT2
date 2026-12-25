@@ -138,6 +138,13 @@ end
 
 function Player:_onArrivedAtMapCell()
     self._movementSpecialPath[#self._movementSpecialPath + 1] = self:getMapCell()
+    if self.xx and self.xx.poison then
+        local map = assert(self:getMap())
+        ---@cast map GameMap
+        local scene = map:getScene()
+        ---@cast scene Source.Scenes.SceneMap.SceneMap
+        scene.tower:poisonStep()
+    end
 end
 
 function Player:MapMove(offset)

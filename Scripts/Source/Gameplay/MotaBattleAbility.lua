@@ -3,6 +3,7 @@ local Data = require("Global.Data")
 local Blueprint = require("Global.Blueprint")
 local BattleCode = require("Enums.BattleResultCode")
 local CriticalCode = require("Enums.CriticalResultCode")
+local Catalog = require("Source.XX2.Catalog")
 local SourceData = require("Source.Data")
 
 local Ability = GlobalCore.GameplayAbility
@@ -45,14 +46,16 @@ function MotaBattleAbility.Snapshot(unit, player, actor)
     local stats = MotaBattleAbility.Stats(unit, actor)
     local v = player.xx or {}
     local defense = player.attributes.DEF - (v.weakDef or 0)
-    local dark = unit == "m24" and stats.atk >= defense
+    local rules = Catalog.units[unit] or {}
+    local dark = rules.dark and stats.atk >= defense
+    local atk = player.attributes.ATK - (v.weakAtk or 0)
     return {
         hp = stats.hp,
         mat = dark and stats.atk * 3 or stats.atk,
-        mdf = stats.defense,
-        hits = stats.hits,
+        mdf = unit == "m20" and math.max(atk, stats.defense) or stats.defense,
+        hits = rules.archer and v.princess and 0 or stats.hits,
         magic = stats.magic and 1 or 0,
-        atk = player.attributes.ATK - (v.weakAtk or 0),
+        atk = atk,
         def = defense,
         pierce = v.criatk or 10,
         guard = v.cridef or 40,
@@ -63,8 +66,19 @@ function MotaBattleAbility:calculate(abilitySystem, eventData)
     local enemy = abilitySystem:getOwner()
     local player = assert(eventData.target)
     local s = MotaBattleAbility.Evaluate("Forecast", MotaBattleAbility.Snapshot(enemy.ID, player, enemy))
+    local rules = Catalog.units[enemy.ID] or {}
+    ---@type number
+    local partyLoss = 0
+    if player.xx.princess then
+        if rules.archer then
+            partyLoss = s.rounds * s.mat
+        elseif rules.area then
+            partyLoss = s.rounds * math.max(1, s.mat - player.xx.princessDef)
+        end
+    end
+    local lethal = s.loss >= player.attributes.HP or (partyLoss > 0 and partyLoss >= player.xx.princessHP)
     local code = s.strike == 0 and BattleCode.CANNOT_DAMAGE
-        or (s.loss >= player.attributes.HP and BattleCode.LETHAL_COUNTER_DAMAGE or BattleCode.WIN)
+        or (lethal and BattleCode.LETHAL_COUNTER_DAMAGE or BattleCode.WIN)
     local critical = s.critical == 0 and Result.Success(CriticalCode.NOT_NEEDED)
         or Result.Success(CriticalCode.VALUE, { value = s.critical })
     return assert(Result.Success(code, {

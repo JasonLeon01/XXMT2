@@ -49,6 +49,7 @@ function Tower.Flag(key)
 end
 function Tower.SetFlag(key)
     state()[key] = true
+    if key == "bag" then scene()._playerHUD:refresh() end
 end
 function Tower.Give(item, count)
     scene().player:addItem(item, count)
@@ -60,6 +61,7 @@ function Tower.Add(field, delta)
     end
     if v[field] ~= nil then
         v[field] = v[field] + delta
+        if field=="princessDef" and v.princessDef>260 then Tower.Prize("n23") end
         if field=="maxcharge" then v.charge=math.min(v.charge,v.maxcharge) end
     else
         scene().player:addAttr(field, delta)
@@ -132,6 +134,38 @@ local function clearDragonTiles(transform)
     end
     current:clearFloorMapPreviewCache()
 end
+-- Each successor has a new persistent tag so removing its predecessor
+-- cannot remove the new actor when a save is restored.
+function Tower.Drop(code)
+    local current = scene()
+    local old = owner()
+    local cell = old:getMapCell()
+    ---@type string | nil
+    local folder = ({ i = "Items", m = "Enemies", s = "Doors" })[code:sub(1, 1)]
+    local path = code == "f4" and "Events/BP_Lava" or assert(folder) .. "/BP_" .. code
+    local replacement = newActor(path, assert(old:getMapTag()) .. "_" .. code, cell.x, cell.y)
+    current:getGameMap():spawnActor(replacement, "default")
+    current:recordAddedActor(replacement)
+    current:clearFloorMapPreviewCache()
+end
+function Tower.ClearOctopus()
+    local current = scene()
+    for _, part in ipairs(current:getGameMap():getAllActors()) do
+        if (part:getMapTag() or ""):match("^R11_%d+_%d+_w2[2-9]$") then
+            current:recordDestroyedActor(part)
+            part:destroy()
+        end
+    end
+    current:clearFloorMapPreviewCache()
+end
+function Tower.CanRescue()
+    return state().rescues < 3 and 0 or 1
+end
+function Tower.Rescue()
+    if state().rescues>=3 then return end
+    state().rescues = state().rescues + 1
+    scene().player:addAttr("HP", 1000)
+end
 function Tower.ClearDragon()
     clearDragonTiles(false)
 end
@@ -152,7 +186,13 @@ function Tower.DragonTiles(phase)
     current:clearFloorMapPreviewCache()
 end
 function Tower.Clear(status)
-    state()[status] = false
+    local v = state()
+    v[status] = false
+    if status=="poison" then v.poisonLoss=0 end
+    if status == "weak" then
+        v.weakAtk, v.weakDef = 0, 0
+    end
+    if status == "poison" or status == "weak" then scene()._playerHUD:refresh() end
 end
 -- d5 opens on contact only when both cells below the gate are clear.
 function Tower.GuardsCleared()
@@ -169,6 +209,11 @@ function Tower.EnterTile(x, y)
     local player = scene().player
     player:setMapPosition(sf.Vector2f.new(x, y))
     scene():getGameMap():updateActorOccupancy(player)
+end
+function Tower.RemoveOnMap(mapPath, tag)
+    local current = scene()
+    current.inst:recordDestroyedActorTag(mapPath, tag)
+    current:clearFloorMapPreviewCache()
 end
 function Tower.Remove()
     scene():recordDestroyedActor(owner())
