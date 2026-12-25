@@ -24,7 +24,7 @@
 
 普通存档和快速存档成功后会显示短消息。确认后继续游戏。随意门数量在商店和使用确认框中显示。
 
-先选中手册中的怪物再确认，即可查看详情。黄金色羽根需要在第 5 层修复。使用随意门时先朝向可改造的墙，确认后再消耗黄钥匙开门。第 12 层可取得镜膜盾，第 23 层的另一条路线可取得结晶盾。装备后战斗中按 X 或 LB 使用。公主加入后，顶层老人识别能量转换器，按 G、手柄右摇杆或点击公主头像打开。标题的「白银之间」保留入口，本期未开放。
+先选中手册中的怪物再确认，即可查看详情。黄金色羽根需要在第 5 层修复。随意门只作用于勇士正前方一格。确认拆墙消耗一件随意门，露出黄门时才需要另外用黄钥匙开门。第 12 层可取得镜膜盾，第 23 层的另一条路线可取得结晶盾。装备后战斗中按 X 或 LB 使用。公主加入后，顶层老人识别能量转换器，按 G、手柄右摇杆或点击公主头像打开。标题的「白银之间」保留入口，本期未开放。
 
 战斗胜利后，金币和经验栏显示 0.3 秒，随后自动结算并返回地图。撤退会保留战前的 HP、状态、气息格和充能进度，也不会提交战斗期间的成就。同一局内每种地图道具仅在首次拾取时弹窗。重复拾取仍会播放音效并应用道具效果。
 
@@ -37,6 +37,12 @@
 走到熔岩格后，勇者失去 50 体力。持有永恒冰结晶时只损失 10 体力，并清除该格熔岩。中毒时按通常规则另扣 5 点。普通地板和熔岩的步速相同。
 
 主塔 3 层初见脸书时先对话。再次交谈，可选择「前往盐铁桶子的空间」。游戏内打开 [B 站个人空间](https://space.bilibili.com/8183775)，没有自订分享框和 Facebook 账号栏。魔塔 25 层救助中心提供三次救助，每次增加 1,000 体力。取消和打开请求被拒绝都不消耗次数。
+
+### 随意门和隐藏内容
+
+在编辑器里关闭 `default` 层可检查 `floor` 层的黄门、传送阵和道具。比如[密室 15](Data/Maps/X15.json)的 (10, 2)，上层是可移除的墙，下层是锄头。墙体蓝图统一继承 `BP_PortableWall`。操作时通过 Ludork 的 `GetPlayerFrontPosition` 和碰撞查询选取当前朝向的最上层墙，确认时复查，仅记录墙的销毁。密室 14 的泉水事件由[蓝图](Data/Blueprints/XX2/Events/BP_Fountain.json)查找并替换水墙，`springFrozen` 控制冰墙和结晶显隐。旧存档沿用原来的 Actor 标签。
+
+[星空墙](Data/AutoTiles/XX2Stars.json)和[水墙](Data/AutoTiles/XX2Water.json)用解包的两帧图案。岩浆墙复用 MOTA 的 [lava](Data/AutoTiles/lava.json) 和四帧纹理，本项目将倒影材质留空。三种墙都由引擎同步播放并阻挡通行。战斗窗口的 `EnemyArt` 使用 `CharacterView` 播放敌人的角色纹理。[查看实机演示](Review/Images/Walls.mp4)
 
 ## 从主塔进入魔塔
 
@@ -67,7 +73,7 @@
 - 第 17 层恶龙下方的触发点由 `BP_DragonPath` 管理。取得宝石锄头的道具蓝图是 `BP_i14`，条件成立后消耗一次，黄金龙击败事件负责掉落与成就。
 - `Data/General/Enemy.json` 管理属性、经验、金币和攻击表现。普通敌人继承 `Source.MapActors.Enemy`，胜利后统一结算。独有事件可使用 `onDefeat`。
 - `Data/Blueprints/XX2` 管理入口、对白、物品、门和商店事件。两份 `Data/CommonFunctions/XX2*.json` 计算预估与单次交锋。Lua 处理窗口、输入和战斗判定，画布负责帧动画播放。
-- 黄门、蓝门和铁门直接继承模板的 `BP_Door_Y`、`BP_Door_B`、`BP_Door_General`，复用模板的门脚本。守卫门由条件节点调用 `DoorBase.openDoor`，随意门改造墙壁后生成同一份黄门蓝图。
+- 黄门、蓝门和铁门直接继承模板的 `BP_Door_Y`、`BP_Door_B`、`BP_Door_General`，复用模板的门脚本。守卫门由条件节点调用 `DoorBase.openDoor`。
 - `Data/UI` 保存界面。`Data/Locale/Locale.xlsx` 管理运行时文案。默认简体中文，设置内的「臸娥语」模拟 XXMT1 的特定动态文本错码。原图上的繁体字保留。
 - 原始模板来自 Ludork `a2ff3d7b`，已同步 `8a4ed084` 的区域显示与传送预览修复和 `d6f26ad1` 的运行时图层显隐。参考目录和用户编辑器设置应保留。
 
@@ -97,7 +103,7 @@ Tools/package-macos.sh
 
 侧塔专项验证运行 `Tools/Tests/run.sh TestRooms TestSilver TestSideSaves`。前一项产生的测试档供后两项使用。
 
-实机测试用 `XXMT2_Review` 独立存档目录，默认把记录写入 `Intermediate/XXMT2Tests`。魔塔定点验证按顺序运行 `Tools/Tests/run.sh TestLayout TestMagicRoute TestMagic TestMagicSaves`，后两项从路线测试生成的存档开始。可单独运行 `Tools/Tests/run.sh TestLayers TestDragon TestStairs TestUnlock TestMain TestStory TestUpper`、`Tools/Tests/run.sh TestDoors`、`Tools/Tests/run.sh bench` 或 `Tools/Tests/run.sh play TestSaves`。打包脚本创建临时副本，剔除测试入口、手写 Lua 对照和测试路径，使用本机临时签名。
+实机测试用 `XXMT2_Review` 独立存档目录，默认把记录写入 `Intermediate/XXMT2Tests`。魔塔定点验证按顺序运行 `Tools/Tests/run.sh TestLayout TestMagicRoute TestMagic TestMagicSaves`，后两项从路线测试生成的存档开始。可单独运行 `Tools/Tests/run.sh TestWalls`、`Tools/Tests/run.sh TestLayers TestDragon TestStairs TestUnlock TestMain TestStory TestUpper`、`Tools/Tests/run.sh TestDoors`、`Tools/Tests/run.sh bench` 或 `Tools/Tests/run.sh play TestSaves`。打包脚本创建临时副本，剔除测试入口、手写 Lua 对照和测试路径，使用本机临时签名。
 
 `Tools/Import` 中的 Python 脚本用于从参考资料重新生成初始编辑资源，依赖 Pillow、openpyxl 和 opencc-python-reimplemented。它们会重建同名地图、蓝图、界面和语言表，日常构建无需运行。新增标题图片字用 `swift Tools/Import/TitleInk.swift` 从随附的马善政字体子集生成，许可见 `Assets/Fonts/MaShanZheng-OFL.txt`。
 

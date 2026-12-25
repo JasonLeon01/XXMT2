@@ -7,6 +7,64 @@ import json
 def read(path):
     return json.loads(Path(path).read_text())
 
+def terrain_grid(layer, tilemap):
+    result=[]
+    for tiles, autos in zip(layer['tiles'], layer['autoTiles'], strict=True):
+        row=[]
+        for tile, auto in zip(tiles, autos, strict=True):
+            if auto:
+                assert tile is None
+                row.append({'XX2Stars':'w3','XX2Water':'w36','lava':'w2'}[auto])
+            else:
+                assert tilemap[tile] not in ('w2','w3','w36'), 'static wall where AutoTile expected'
+                row.append(tilemap[tile])
+        result.append(row)
+    return result
+
+def verify_covers(tilemap):
+    import struct
+    from collections import Counter
+    for name in ('XX2Stars','XX2Water','lava'):
+        data=read('Data/AutoTiles/'+name+'.json')
+        assert data['type']=='autoTile' and not data['passable']
+        if name=='lava':
+            assert data['fileName'].endswith('/101-CF_Lava01.png') and not data['material']
+        path=Path(data['fileName'].removeprefix('/Game/'))
+        assert struct.unpack('>II',path.read_bytes()[16:24])==((384 if name=='lava' else 192),128)
+    totals={'d1':0,'f7':0,'i13':0,'i15':0,'f6':0,'ice':0}
+    counts=Counter()
+    for file in Path('Data/Maps').rglob('*.json'):
+        m=read(file)
+        if not m.get('layers'):continue
+        counts.update(v for layer in m['layers'].values() for row in layer['autoTiles'] for v in row if v)
+        if file.stem=='M1':continue
+        below={tuple(a['position']):a for a in m['actors']['floor']}
+        assert len(below)==len(m['actors']['floor'])
+        for wall in m['actors']['default']:
+            if not re.search(r'_s[1-8]$',wall['tag']):continue
+            assert read(wall['bp'].replace('.','/')+'.json')['parent']=='Data.Blueprints.XX2.Doors.BP_PortableWall'
+            x,y=wall['position']
+            tile=terrain_grid(m['layers']['floor'],tilemap)[y][x]
+            item=below.pop((x,y),None)
+            if file.stem=='X15' and (x,y)!=(10,2):
+                assert tile=='f6' and item is None
+                totals['f6']+=1
+            elif file.stem=='X14' and (x,y)!=(5,1):
+                assert tile=='w36' and item is None
+                totals['ice']+=1
+            else:
+                assert tile==('w36' if file.stem=='X14' else 'f3') and item
+                code=item['tag'].split('_')[-1]
+                assert item['tag']==wall['tag']+'_'+code
+                expected={'d1':'Doors.BP_d1','f7':'Events.BP_Secret_'+wall['tag'],
+                          'i13':'Items.BP_i13','i15':'Items.BP_i15'}
+                assert item['bp']=='Data.Blueprints.XX2.'+expected[code]
+                totals[code]+=1
+        assert not below,file
+    assert totals==dict(d1=7,f7=8,i13=1,i15=1,f6=31,ice=17),totals
+    assert counts['XX2Stars']==265 and counts['XX2Water']==492 and counts['lava']>=574
+    print(f'Impassable AutoTiles: {dict(counts)}. Authored contents under covers: {totals}')
+
 def verify_magic(original,tilemap,enemies):
     # Source coordinates are 1-based. The R25 trigger would create a passage to X15.
     reserved={(25,1,4),(25,1,1),(11,2,6),(17,6,6),(22,6,8),(6,7,1)}
@@ -15,8 +73,8 @@ def verify_magic(original,tilemap,enemies):
     for n in range(25,0,-1):
         data=read(f'Data/Maps/R{n}.json')
         assert data['width']==data['height']==11
-        assert data['layerOrder']==['floor','default'] and not data['actors']['floor']
-        grid=[tilemap[t] for row in data['layers']['floor']['tiles'] for t in row]
+        assert data['layerOrder']==['floor','default']
+        grid=sum(terrain_grid(data['layers']['floor'],tilemap),[])
         actors=data['actors']['default']
         for actor in actors:
             x,y=actor['position']
@@ -87,12 +145,12 @@ def verify_rooms(original,tilemap,enemies,raw):
             x,y,w,h=part['rect']
             if world=='Vault1':assert (w,h)==(11,11)
             origins[k]=x+int(w==13),y+int(h==13)
-            layer=read(f'Data/Maps/{world}/{k}.json')['layers']['floor']['tiles']
+            layer=terrain_grid(read(f'Data/Maps/{world}/{k}.json')['layers']['floor'],tilemap)
             assert len(layer)==h and all(len(row)==w for row in layer)
             for j,row in enumerate(layer):
                 for i,tile in enumerate(row):
                     assert (x+i,y+j) not in board
-                    board[x+i,y+j]=tilemap[tile]
+                    board[x+i,y+j]=tile
         boards[world]=board
     def point(address):
         area,n,x,y=address.split('_')
@@ -118,8 +176,14 @@ def verify_rooms(original,tilemap,enemies,raw):
         file=f'{world}/{key}' if world else key
         m=read(f'Data/Maps/{file}.json')
         dx,dy=int(m['width']==13),int(m['height']==13)
-        tiles=m['layers']['floor']['tiles']
-        cells=[tilemap[tiles[i//11+dy][i%11+dx]] for i in range(121)]
+        tiles=terrain_grid(m['layers']['floor'],tilemap)
+        cells=[tiles[i//11+dy][i%11+dx] for i in range(121)]
+        if key=='X14':
+            water={(i%11,i//11) for i,c in enumerate(cells) if c=='w36'}
+            ice=[a for a in m['actors']['default'] if a['tag'].startswith('Spring_')]
+            assert len(water)==18 and water=={tuple(a['position']) for a in ice}
+            for a in ice+m['actors']['floor']:
+                assert m['BPClassVarChanged'][a['tag']]==dict(conditionVariable='springFrozen',conditionValue=True)
         for actor in m['actors']['default']:
             x,y=actor['position']
             x-=dx
@@ -127,6 +191,8 @@ def verify_rooms(original,tilemap,enemies,raw):
             i=x+11*y
             tag=actor['tag']
             code=tag.split('_')[-1]
+            if tag.startswith('Spring_'):continue
+            if key=='X15' and code=='s1' and cells[i]=='f6':cells[i]='f3'
             assert tag==f'{key}_{x+1}_{y+1}_{code}' and cells[i]=='f3'
             bp=read(actor['bp'].replace('.','/')+'.json')
             assert bp['attrs']['texturePath'].endswith('/'+code+'.png')
@@ -246,7 +312,7 @@ def verify():
             assert nodes[0]['params']==['mageDead']
             assert [node['params'] for node in nodes[1:] if node['nodeFunction']=='GlobalFunctions.GameMap.SetLayerVisible']==[
                 ['normal',False],['gledi',True],['gledi',False],['normal',True]]
-        grid = [tilemap[t] for row in data['layers'][terrain]['tiles'] for t in row]
+        grid = sum(terrain_grid(data['layers'][terrain],tilemap),[])
         moves = {i for i,x in enumerate(grid) if x[0]!='w'}
         occupied = set()
         for actor in data['actors'][objects]:
@@ -334,7 +400,7 @@ def verify():
         saved=read(f'Review/Saves/Save_{slot}.json')
         initial=read('Data/Maps/'+key)
         layer='gledi' if n==1 else 'floor'
-        grid=[tilemap[t] for row in initial['layers'][layer]['tiles'] for t in row]
+        grid=sum(terrain_grid(initial['layers'][layer],tilemap),[])
         actors=initial['actors']['gledi'] if n==1 else initial['actors']['default']+saved['addedActors'][key]
         if n==25:
             for edit in saved['destroyedTerrain'][key]['floor']:
@@ -348,6 +414,7 @@ def verify():
         assert grid==expected,[(n,i,a,b) for i,(a,b) in enumerate(zip(grid,expected)) if a!=b]
         print(f'M{n} return: 121 cells verified against {source}.')
     assert len(enemies)==27
+    verify_covers(tilemap)
     verify_magic(original,tilemap,enemies)
     verify_rooms(original,tilemap,enemies,raw)
     enemies.update({'m86','m87','m88','m89','m42','m71','m21','m22','m67'})

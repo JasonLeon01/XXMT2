@@ -36,7 +36,7 @@ function Test.Run(s, cap, touch, dismiss)
         local wall = assert(actor(tag), tag)
         local cell = wall:getMapCell()
         s.player:setMapPosition(sf.Vector2f.new(cell.x - dx, cell.y - dy))
-        s.player.faceX, s.player.faceY = dx, dy
+        s.player:setMovementPresentation(false, sf.Vector2f.new(dx, dy))
         local v = s.player.xx
         local count = v.door
         s.tower:open("Door")

@@ -23,7 +23,6 @@
 ---@class Source.XX2.Catalog
 ---@field units   table<string, Source.XX2.MonsterRules | nil>
 ---@field shops   table<string, string | nil>
----@field walls   table<string, string | nil>
 ---@field worlds  table<string, table<string, [integer, integer]>>
 ---@field eyes    table<string, string[]>
 ---@field stairs  table<string, Source.XX2.Stair[]>

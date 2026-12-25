@@ -37,6 +37,9 @@ function Test.Run(scene, capture, touch, dismiss)
     fight:tick(6 / 26)
     check(fight, "Battle_g3Critical")
     fight:tick(1)
+    -- This assertion exercises a normal slash. The critical added fatigue,
+    -- which can otherwise randomly select the miss clip for the next strike.
+    fight.fatigue = 0
     fight:tick(1)
     check(fight, "Battle_g3")
     fight:finish(false)

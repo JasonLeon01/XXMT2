@@ -605,7 +605,16 @@
     255
   ],
   "actors": {
-    "floor": [],
+    "floor": [
+      {
+        "bp": "Data.Blueprints.XX2.Events.BP_Secret_R22_6_8_s5",
+        "tag": "R22_6_8_s5_f7",
+        "position": [
+          5,
+          7
+        ]
+      }
+    ],
     "default": [
       {
         "bp": "Data.Blueprints.XX2.Items.BP_i8",

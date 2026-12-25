@@ -1,3 +1,4 @@
+local Engine = require("Engine")
 local Log = require("Global.Utils.Logging")
 local Keys = require("Source.XX2.TestKeys")
 local Save = require("Source.Save")
@@ -247,7 +248,7 @@ function Test.Run(s, cap, touch, dismiss)
     assert(actor("R8_6_3_m8_f4") and actor("R8_6_4_m70_s4"))
     p.xx.door = 1
     p:setMapPosition(sf.Vector2f.new(4, 3))
-    p.faceX, p.faceY = 1, 0
+    p.direction = Engine.Direction.RIGHT
     s.tower:open("Door")
     assert(s.tower.mode == "Door")
     s.tower:finish(true)

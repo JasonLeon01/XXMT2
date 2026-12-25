@@ -2,7 +2,7 @@
 from tower import Graph,meta,node,link,write,P
 signatures={
 'IceReward':('',),'ClearPoisonDragon':('',),'Spread':('code:string',),'Relic':('id:int',),'Attune':('kind:int',),'HolyWater':('',),'Orb':('kind:int',),
-'SlimePresent':('','fork'),'RevealSlimeExit':('',),'FreezeSpring':('',),'Forge':('',),'EnterOwner':('',),
+'SlimePresent':('','fork'),'RevealSlimeExit':('',),'Forge':('',),'EnterOwner':('',),
 'Flag':('key:string','fork'),'SetFlag':('key:string',),'Give':('item:string count:int',),
 'Add':('field:string delta:int',),'Say':('speaker:string text:string face:string','wait'),
 'MessageBox':('text:string','wait'),

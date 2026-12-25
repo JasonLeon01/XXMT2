@@ -67,8 +67,10 @@ function Battle:init(view, actor)
     self.c.Solo:setVisible(not self.v.princess)
     view:setText("BattlePartyDEF", self.v.princess and tostring(self.v.princessDef) or "")
     view:setText("MonsterTitle", Locale.ApplyStringLocaleFormat(actor.attributes.name))
-    view:setProperty("EnemyArt", "texture", "/Game/Assets/Characters/XX2/" .. id .. ".png")
-    self.c.EnemyArt:setTextureRect(sf.IntRect.new(0, 0, 32, 32))
+    -- The four-column character sheet samples the eight source frames in pairs.
+    self.c.EnemyArt:setCharacter(
+        actor:getSpriteTexture(), sf.IntRect.new(0, 0, 32, 32), sf.Vector2f.new(1, 1), true, 2 / FLASH_FPS
+    )
     view:setText("HitLeft", "")
     view:setText("HitRight", "")
     self:refresh()

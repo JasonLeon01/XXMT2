@@ -356,8 +356,54 @@ def generate_doors():
             graph.links.append(link(0,1))
             door['graph']=graph.graph()
         write('Data/Blueprints/XX2/Doors/BP_'+code+'.json',door)
-    # Before the player uses the portable door, s1 is just a collidable wall.
-    for c in ['s1','s2','s3','s4','s5','s6','s7','s8']:bp('Doors/BP_'+c,c,[])
+    # A common class marks removable covers, independent of map tags or artwork.
+    write('Data/Blueprints/XX2/Doors/BP_PortableWall.json',dict(type='blueprint',
+        parent='Source.MapActors.ConditionalActor.ConditionalActor',
+        attrs=dict(collisionEnabled=True,animatable=False),graph=Graph().graph()))
+    for n in range(1,9):
+        bp(f'Doors/BP_s{n}',f's{n}',[],parent='Data.Blueprints.XX2.Doors.BP_PortableWall')
+
+def cover_contents(m,key,ground):
+    """Store each outcome in the map. Opening a cover never spawns its contents."""
+    floor=m['actors']['floor']
+    walls=m['actors']['default']
+    tiles=m['layers']['floor']['tiles']
+    def place(layer,path,tag,x,y):
+        layer.append(dict(bp='Data.Blueprints.XX2.'+path,tag=tag,position=[x,y]))
+    for wall in walls:
+        tag=wall['tag']
+        if not re.search(r'_s[1-8]$',tag):continue
+        x,y=wall['position']
+        if (key,x,y) in exits:
+            place(floor,'Events.BP_Secret_'+tag,tag+'_f7',x,y)
+        elif key=='X15':
+            if (x,y)==(10,2):
+                place(floor,'Items.BP_i13',tag+'_i13',x,y)
+            else:
+                tiles[y][x]=ground.index('f6')
+        else:
+            place(floor,'Doors.BP_d1',tag+'_d1',x,y)
+    if key=='X14':
+        # The water is solid terrain until the fountain graph freezes it.
+        frozen=dict(conditionVariable='springFrozen',conditionValue=True)
+        for y,row in enumerate(tiles):
+            for x,tile in enumerate(row):
+                if tile!=ground.index('w36'):continue
+                tag=f'Spring_{x}_{y+1}_s4'
+                place(walls,'Doors.BP_s4',tag,x,y)
+                m['BPClassVarChanged'][tag]=frozen
+        place(floor,'Items.BP_i15','Spring_5_2_s4_i15',5,1)
+        m['BPClassVarChanged']['Spring_5_2_s4_i15']=frozen
+
+def animated_walls(m,ground):
+    # Convert after composing rooms, so shared seams and perimeter use the same art.
+    keys={ground.index('w3'):'XX2Stars',ground.index('w36'):'XX2Water',ground.index('w2'):'lava'}
+    for layer in m['layers'].values():
+        for row,auto in zip(layer['tiles'],layer['autoTiles']):
+            for x,tile in enumerate(row):
+                if tile in keys:
+                    auto[x]=keys[tile]
+                    row[x]=None
 
 def generate():
     # Package metadata reads the title before the locale engine starts.
@@ -397,6 +443,13 @@ def generate():
     ground+=['w4','w5']
     assert set(ground[2:]+['w36']) | DRAGON == {c for c in codes if c.startswith('w')}
     ground+=['s3','s5','s6','w36','f9','f10','f11','f12','f13','f8']
+    # The MOTA template already owns lava. Each water/star frame uses a
+    # 3x4 panel with one seamless pattern across all adjacency cases.
+    for key,symbol in [('XX2Stars',syms['w3']-1),('XX2Water','w36')]:
+        path='Assets/Autotiles/'+key+'.png'
+        atlas([spr(symbol,f) for row in range(4) for f in (1,5) for col in range(3)],6,path)
+        write('Data/AutoTiles/'+key+'.json',dict(type='autoTile',name=key,fileName='/Game/'+path,
+            passable=False,material=''))
     atlas([spr(c) for c in ground],len(ground),'Assets/Tilesets/XX2.png')
     write('Data/Tilesets/XX2.json',dict(type='tileset',name='XX2',dir4=[[True]*4 for c in ground],passable=[c in ('f3','f6','f9','f10','f11','f12','f13','f8') for c in ground],fileName='/Game/Assets/Tilesets/XX2.png',materials={},surfaceProperties={},materialParameters={}))
     items=read('Data/General/Item.json')
@@ -506,17 +559,25 @@ def generate():
             collisionEnabled=False,animatable=True)))
     portal('Exit','R25',5,10)
     portal('ReturnPortal','M25',5,0)
-    db['walls']={}
     db['worlds']={w+'/_world.json':{k:list(destination(k,0,0)[1:]) for k,(x,y) in ps.items()} for w,ps in worlds.items()}
     portal('SlimeExit','X15',0,10,'f10')
     for (key,x,y),dest in exits.items():
         if maps[key][x+y*11].startswith('s'):
             tag=f'{key}_{x+1}_{y+1}_'+maps[key][x+y*11]
             portal('Secret_'+tag,*dest)
-            db['walls'][tag]='Events/BP_Secret_'+tag
     frost=script('f5').split('mapkey == "x_14_6_5"')[1].split('else if(mapkey')[0]
-    bp('Events/BP_Fountain','f5',[node('EnterTile',5,4),node('Flag','iceBlock'),dict(
-        yes=lines(frost,'fountain','h10')+[node('FreezeSpring'),node('Remove')],no=[])])
+    spring=Graph()
+    spring.chain([node('EnterTile',5,4),node('Flag','iceBlock'),dict(
+        yes=lines(frost,'fountain','h10')+[node('Clear','iceBlock'),
+            node('GlobalFunctions.Scene.DestroyTerrainList','floor',[],0),
+            node('SetFlag','springFrozen'),node('Remove')],no=[])])
+    freeze=next(i for i,n in enumerate(spring.nodes) if n['nodeFunction'].endswith('.DestroyTerrainList'))
+    water=spring.add(node('GlobalFunctions.Scene.GetTerrainTilePositions','floor','XX2Water'),freeze-1,1)
+    spring.links.append(link(water,freeze,0,1,'Params'))
+    write('Data/Blueprints/XX2/Events/BP_Fountain.json',dict(type='blueprint',
+        parent='Source.MapActors.ConditionalActor.ConditionalActor',graph=spring.graph(),
+        attrs=dict(texturePath='/Game/Assets/Characters/XX2/f5.png',defaultRect=[[0,0,32,32]],
+                   collisionEnabled=True,animatable=False)))
     bp('Events/BP_Forge','f8',[node('EnterOwner'),node('Flag','pickaxe'),dict(
         yes=lines(script('f8'),'forge','h10')+[node('Forge')],no=[])])
     loc('XX_END','取得风之翼。')
@@ -610,13 +671,16 @@ def generate():
                 for kind in shops(cmd):db['shops'][tag]=kind.upper()
                 bp(bpname,c,cmd)
             m['actors']['default'].append(dict(bp='Data.Blueprints.XX2.'+bpname.replace('/','.'),tag=tag,position=[x,y]))
+        cover_contents(m,key,ground)
         if key=='M1':entrance_layers(m,ground)
         if key in owner:children[key]=m
-        else:write(f'Data/Maps/{key}.json',m)
+        else:
+            animated_walls(m,ground)
+            write(f'Data/Maps/{key}.json',m)
     # Fill only the unplaced corners of the T-shaped world, without expanding
     # the room maps, changing collision or adding any extra wall cells.
     atlas([spr('w36')]*121,11,'Assets/System/XX2/Water.png')
-    rooms.compose(worlds,owner,exits,children,ground,write,loc,borders)
+    rooms.compose(worlds,owner,exits,children,ground,write,loc,borders,animated_walls)
     write('Data/Maps/_info.json',dict(order=[k for k in maps if k not in owner]+list(worlds)))
     P('Scripts/Source/Configs/RegionDict.lua').write_text('return { Mota = '+lua([k for k in maps if k.startswith('M')])+', Magic = '+lua(list(reversed(magic)))+', Side = '+lua([k for k in maps if k in side])+', Secret = '+lua([k for k in maps if k in hidden-owner.keys()]+[w+'/_world' for w in worlds])+' }\n')
     for k,i,v in re.findall(r'\b([gn]achievement(?:_desc)?)\[(\d+)\] = "([^"]*)";',source):loc('XX_'+k+'_'+i,v)

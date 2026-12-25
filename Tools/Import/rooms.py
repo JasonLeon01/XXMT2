@@ -60,7 +60,7 @@ def boundaries(groups,maps):
         result[world]=(0 if enclosed else 1,wall)
     return result
 
-def compose(groups,owners,exits,rooms,ground,write,loc,borders):
+def compose(groups,owners,exits,rooms,ground,write,loc,borders,animated_walls):
     # One common lava wall between adjacent 11x11 interiors. Each child owns its
     # east and south seam. Only the outside edge includes a north/west border.
     for world,positions in groups.items():
@@ -80,14 +80,16 @@ def compose(groups,owners,exits,rooms,ground,write,loc,borders):
                 tiles=[[fill]*w for _ in range(h)]
                 for y,line in enumerate(layer['tiles']):tiles[y+dy][dx:dx+11]=line
                 layer.update(tiles=tiles,autoTiles=[[None]*w for _ in range(h)])
-            for actor in child['actors']['default']:
-                x,y=actor['position']
-                actor['position']=[x+dx,y+dy]
+            for layer in child['actors'].values():
+                for actor in layer:
+                    x,y=actor['position']
+                    actor['position']=[x+dx,y+dy]
             floor=child['layers']['floor']['tiles']
             for (a,x,y),(b,u,v) in exits.items():
                 if not pad or key!=a or owners.get(b)!=world or a==b:continue
                 if x-u==10 and y==v:floor[y+dy][w-1]=0
                 if y-v==10 and x==u:floor[h-1][x+dx]=0
+            animated_walls(child,ground)
             write(base+key+'.json',child)
             placements.append(dict(map=key+'.json',rect=[col*pitch+pad-dx,row*pitch+pad-dy,w,h]))
         keys=sorted(positions,key=lambda k:int(k[1:]))

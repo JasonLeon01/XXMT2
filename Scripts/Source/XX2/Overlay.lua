@@ -1,5 +1,8 @@
 local Engine = require("Engine")
 local Core = require("GlobalCore")
+local Data = require("Global.Data")
+local PlayerNodes = require("GlobalFunctions.Player")
+local SceneNodes = require("GlobalFunctions.Scene")
 local Ui = require("Internal.UIBase.Ui")
 local View = require("Internal.UI.TowerOverlay")
 local Locale = require("Source.Locale.Core")
@@ -288,6 +291,22 @@ function Controller:renderMedal()
     self:setProperty("MedalIcon", "texture", "/Game/Assets/System/XX2/Achievement" .. i .. ".png")
     self.c.MedalIcon:setColour(sf.Color.new(255, 255, 255, earned[key] and 255 or 26))
 end
+-- Use the same facing and topmost collision query as movement. The
+-- underlying door, pickup or teleporter already belongs to the map.
+---@param scene Source.Scenes.SceneMap.SceneMap
+---@return Engine.Actor | nil
+local function frontWall(scene)
+    local cell = PlayerNodes.GetPlayerFrontPosition()
+    if not cell then return nil end
+    local map = scene:getGameMap()
+    local size = map:getSize()
+    if cell.x < 0 or cell.y < 0 or cell.x >= size.x or cell.y >= size.y then return nil end
+    local wallClass = assert(Data.GetClass("Data.Blueprints.XX2.Doors.BP_PortableWall"))
+    for _, actor in ipairs(map:getCollision(scene.player, cell)) do
+        if Class.isInstance(actor, wallClass) then return actor end
+    end
+    return nil
+end
 function Controller:open(mode, back)
     local v = self.model.inst:getVariables()
     local p = self.model.player
@@ -326,27 +345,21 @@ function Controller:open(mode, back)
         return
     end
     if mode == "Door" then
-        local cell = p:getMapCell()
-        local x, y = cell.x + (p.faceX or 0), cell.y + (p.faceY or -1)
-        local size = self.model:getGameMap():getSize()
-        if x >= 0 and x < size.x and y >= 0 and y < size.y then
-            for _, a in ipairs(self.model:getGameMap():getActorsAt(x, y)) do
-                local tag = a:getMapTag()
-                if tag and tag:match("_s[1-8]$") and not a:isDestroyed() then
-                    self:begin("Door", function (ok)
-                        if ok and v.door > 0 and self.model:replaceDoorWall(a) then
-                            v.door = v.door - 1
-                            self.model._playerHUD:refresh()
-                        end
-                    end)
-                    self.yes = true
-                    self:setText("DoorCount", tostring(v.door))
-                    self:choiceLabels()
-                    return
-                end
-            end
+        local wall = frontWall(self.model)
+        if not wall then
+            Actions.Sound(3919)
+            return
         end
-        Actions.Sound(3919)
+        self:begin("Door", function (ok)
+            if not ok or v.door <= 0 or frontWall(self.model) ~= wall then return end
+            SceneNodes.RecordAndDestroyActor(wall)
+            v.door = v.door - 1
+            self.model:clearFloorMapPreviewCache()
+            self.model._playerHUD:refresh()
+        end)
+        self.yes = true
+        self:setText("DoorCount", tostring(v.door))
+        self:choiceLabels()
         return
     end
     self:begin(mode, back)

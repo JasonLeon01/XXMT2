@@ -5,12 +5,19 @@ local _METADATA = {
         attrs = {
             "MTExample",
             "ShopPrice",
+            "springFrozen",
         },
         ["MTExample"] = {
             type = "int",
         },
         ["ShopPrice"] = {
             type = "int",
+        },
+        ["springFrozen"] = {
+            type = "bool",
+            Meta = {
+                Remark = "密室 14 泉水已结冰",
+            },
         },
     },
 }

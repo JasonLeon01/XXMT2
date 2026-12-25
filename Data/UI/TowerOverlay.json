@@ -6822,7 +6822,7 @@
           },
           {
             "name": "EnemyArt",
-            "controlId": "Engine.Image",
+            "controlId": "Engine.CharacterView",
             "properties": {
               "texture": "/Game/Assets/Characters/XX2/m32.png",
               "textureRect": [
@@ -6830,7 +6830,17 @@
                 0,
                 32,
                 32
-              ]
+              ],
+              "size": [
+                32,
+                32
+              ],
+              "characterScale": [
+                1,
+                1
+              ],
+              "animatable": true,
+              "switchInterval": 0.07692307692307693
             },
             "editor": {},
             "children": [],

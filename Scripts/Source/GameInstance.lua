@@ -182,6 +182,25 @@ end
 function GameInstance:restoreFromData(data)
     MapGameInstance.restoreFromData(self, data)
     local v = self:getVariables()
+    -- Older saves spawned these actors when a wall was removed. The maps
+    -- now own the same tags, including streamed regions. Keep destruction records.
+    if v.springFrozen == nil then
+        v.springFrozen = table.contains(self:getDestroyedActors("X14.json"), "X14_6_5_f5")
+        for _, records in pairs(self._cachedAddedActors) do
+            for i = #records, 1, -1 do
+                local tag = records[i].tag
+                if tag:match("_s[1-8]_f7$") or tag:match("_s[1-8]_d1$")
+                    or tag:match("_s1_i13$") or tag:match("^Spring_%d+_%d+_s4") then
+                    table.remove(records, i)
+                end
+            end
+        end
+        -- The earliest pilot recorded a flag instead of destroying the cover.
+        for tag, used in pairs(v) do
+            local map = type(tag) == "string" and tag:match("^(M%d+)_%d+_%d+_s1$")
+            if used and map then self:recordDestroyedActorTag(map .. ".json", tag) end
+        end
+    end
     -- Pre-layer saves carry a full M1 replacement. The authored layer uses
     -- those same actor tags, so keep the destruction history and dynamic stair.
     local added = self._cachedAddedActors["M1.json"]

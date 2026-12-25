@@ -140,7 +140,9 @@ book.append(pic('BookCursor','BookCursor',16,159,13,14))
 layers.append(panel('FaceBook',256,48,227,259,book))
 layers.append(skin('Choice',217,159,302,102,[text('ChoiceText',151,16,16,white,.5),text('Yes',79,58,17,gold,.5),text('No',222,58,17,white,.5),
     hit('ConfirmYes',0,48,151,54),hit('ConfirmNo',151,48,151,54)]))
-battle=[stone('Solo',180,127,88,64),text('BattlePartyHP',183,147,13,white,1),text('BattlePartyDEF',183,169,13,white,1),actor('EnemyArt','m32',34,34),text('MonsterTitle',12,7,15),
+battle=[stone('Solo',180,127,88,64),text('BattlePartyHP',183,147,13,white,1),text('BattlePartyDEF',183,169,13,white,1),ui('EnemyArt','CharacterView',34,34,32,32,
+        texture='/Game/Assets/Characters/XX2/m32.png',textureRect=[0,0,32,32],size=[32,32],
+        characterScale=[1,1],animatable=True,switchInterval=2/26),text('MonsterTitle',12,7,15),
     pic('MonsterEnergy','Charge',47,141,60,5,[0,0,60,3]),pic('HeroEnergy','Charge',318,147,60,2,[0,0,60,3]),
     text('HitLeft',47,72,19,red,.5),text('HitRight',340,72,19,red,.5),text('Actions',105,161,13,gold)]
 for i in range(5):battle.append(pic('Fire'+str(i+1),'Lamp1',317+i*12,131,12,14,[85,199,12,14]))

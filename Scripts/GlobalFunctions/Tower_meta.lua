@@ -8,7 +8,6 @@ HolyWater={type="function",parameters={},["return"]={}, ExecSplit={"default",def
 Orb={type="function",parameters={"kind",kind="int",},["return"]={}, ExecSplit={"default",default="nil"}},
 SlimePresent={type="function",parameters={},["return"]={"result",result="int"},ExecSplit={"Yes","No",Yes={0},No={1}}},
 RevealSlimeExit={type="function",parameters={},["return"]={}, ExecSplit={"default",default="nil"}},
-FreezeSpring={type="function",parameters={},["return"]={}, ExecSplit={"default",default="nil"}},
 Forge={type="function",parameters={},["return"]={}, ExecSplit={"default",default="nil"}},
 EnterOwner={type="function",parameters={},["return"]={}, ExecSplit={"default",default="nil"}},
 Flag={type="function",parameters={"key",key="string",},["return"]={"result",result="int"},ExecSplit={"Yes","No",Yes={0},No={1}}},

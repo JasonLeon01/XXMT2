@@ -14,8 +14,6 @@
 ---@field ID                                 string
 ---@field attributes                         Source.Configs.GeneralDataTypes.PlayerAttributeSet
 ---@field xx                                 Source.XX2.Progress                                                     Current save variables, bound by GameInstance on creation or load.
----@field faceX                              integer | nil                                                           Last attempted horizontal movement.
----@field faceY                              integer | nil                                                           Last attempted vertical movement.
 ---@field _loading                           boolean
 ---@field _items                             table<string, integer>
 ---@field _equips                            table<string, integer>

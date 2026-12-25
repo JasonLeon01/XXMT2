@@ -1,3 +1,4 @@
+local Engine = require("Engine")
 local Log = require("Global.Utils.Logging")
 local Save = require("Source.Save")
 local DoorBase = require("Source.MapActors.DoorBase")
@@ -53,8 +54,7 @@ function Test.Run(scene, cap, touch)
     assert(not actor("M2_6_7_d2"))
     scene.player:setMapPosition(sf.Vector2f.new(1, 8))
     scene.player.xx.door = 1
-    scene.player.faceX = 0
-    scene.player.faceY = 1
+    scene.player.direction = Engine.Direction.DOWN
     touch(scene, "M2_2_10_s1")
     assert(scene.player:getItemCount("KEY_Y") == 5)
     scene.tower:open("Door")

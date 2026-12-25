@@ -72,9 +72,9 @@
           0,
           0,
           12,
-          4,
+          null,
           0,
-          4
+          null
         ],
         [
           0,
@@ -85,9 +85,9 @@
           0,
           12,
           12,
-          4,
+          null,
           0,
-          4
+          null
         ],
         [
           0,
@@ -98,9 +98,9 @@
           0,
           0,
           12,
-          4,
+          null,
           0,
-          4
+          null
         ],
         [
           0,
@@ -217,9 +217,9 @@
           null,
           null,
           null,
+          "XX2Stars",
           null,
-          null,
-          null
+          "XX2Stars"
         ],
         [
           null,
@@ -230,9 +230,9 @@
           null,
           null,
           null,
+          "XX2Stars",
           null,
-          null,
-          null
+          "XX2Stars"
         ],
         [
           null,
@@ -243,9 +243,9 @@
           null,
           null,
           null,
+          "XX2Stars",
           null,
-          null,
-          null
+          "XX2Stars"
         ],
         [
           null,

@@ -19,10 +19,10 @@
           1,
           0,
           2,
-          0,
-          0,
-          0,
-          0
+          1,
+          1,
+          1,
+          1
         ],
         [
           17,
@@ -32,10 +32,10 @@
           0,
           1,
           2,
-          0,
-          0,
-          0,
-          0
+          1,
+          1,
+          1,
+          1
         ],
         [
           0,
@@ -45,65 +45,65 @@
           0,
           0,
           2,
-          0,
-          0,
-          0,
+          1,
+          1,
+          1,
           0
         ],
         [
-          16,
-          16,
-          16,
-          16,
-          16,
-          16,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          2,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          null,
+          2,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          null,
           2,
           0,
           0,
-          0,
-          0
+          1,
+          1
         ],
         [
-          0,
-          0,
-          0,
-          0,
-          0,
-          16,
-          2,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          0,
-          0,
-          16,
-          2,
-          0,
-          0,
-          0,
-          0
-        ],
-        [
-          16,
-          16,
-          16,
-          16,
+          null,
+          null,
+          null,
+          null,
           0,
           0,
           2,
           1,
           1,
-          0,
-          0
+          1,
+          1
         ],
         [
-          16,
+          null,
           0,
           0,
           0,
@@ -112,47 +112,47 @@
           0,
           1,
           2,
-          0,
-          0
+          1,
+          1
         ],
         [
-          16,
+          null,
           0,
           0,
           0,
-          16,
-          16,
-          16,
-          16,
+          null,
+          null,
+          null,
+          null,
           2,
-          0,
-          0
+          1,
+          1
         ],
         [
           0,
           0,
-          16,
-          16,
+          null,
+          null,
           0,
           1,
           0,
           0,
           2,
-          0,
-          0
+          1,
+          1
         ],
         [
           0,
-          16,
-          16,
+          null,
+          null,
           0,
           0,
           1,
           0,
           0,
           2,
-          0,
-          0
+          1,
+          1
         ]
       ],
       "autoTiles": [
@@ -196,25 +196,12 @@
           null
         ],
         [
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null
-        ],
-        [
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
+          "XX2Water",
+          "XX2Water",
+          "XX2Water",
+          "XX2Water",
+          "XX2Water",
+          "XX2Water",
           null,
           null,
           null,
@@ -227,20 +214,7 @@
           null,
           null,
           null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null
-        ],
-        [
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
+          "XX2Water",
           null,
           null,
           null,
@@ -253,20 +227,7 @@
           null,
           null,
           null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null
-        ],
-        [
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
+          "XX2Water",
           null,
           null,
           null,
@@ -274,10 +235,10 @@
           null
         ],
         [
-          null,
-          null,
-          null,
-          null,
+          "XX2Water",
+          "XX2Water",
+          "XX2Water",
+          "XX2Water",
           null,
           null,
           null,
@@ -287,9 +248,48 @@
           null
         ],
         [
+          "XX2Water",
           null,
           null,
           null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "XX2Water",
+          null,
+          null,
+          null,
+          "XX2Water",
+          "XX2Water",
+          "XX2Water",
+          "XX2Water",
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          "XX2Water",
+          "XX2Water",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          "XX2Water",
+          "XX2Water",
           null,
           null,
           null,
@@ -605,7 +605,16 @@
     255
   ],
   "actors": {
-    "floor": [],
+    "floor": [
+      {
+        "bp": "Data.Blueprints.XX2.Items.BP_i13",
+        "tag": "X15_11_3_s1_i13",
+        "position": [
+          10,
+          2
+        ]
+      }
+    ],
     "default": [
       {
         "bp": "Data.Blueprints.XX2.Enemies.BP_m33",

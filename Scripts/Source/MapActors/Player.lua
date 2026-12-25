@@ -151,7 +151,6 @@ function Player:MapMove(offset)
     if not self:getMoveEnabled() then
         return false
     end
-    self.faceX, self.faceY = offset.x, offset.y
     local moved = MotaActor.MapMove(self, offset)
     if not moved then
         self:setMovementPresentation(self:isMoving(), sf.Vector2f.new(offset.x, offset.y))

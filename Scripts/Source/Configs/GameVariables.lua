@@ -3,4 +3,5 @@
 return {
     ["MTExample"] = 0,
     ["ShopPrice"] = 20,
+    ["springFrozen"] = false,
 }

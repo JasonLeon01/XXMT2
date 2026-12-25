@@ -93,7 +93,7 @@ function Test.Run(scene, cap, touch)
     scene:recordDestroyedActor(enemy)
     enemy:destroy()
     scene.player:setMapPosition(sf.Vector2f.new(1, 8))
-    scene.player.faceX, scene.player.faceY = 0, 1
+    scene.player.direction = Engine.Direction.DOWN
     local help = scene._playerHUD.ui.controls.HelpButton
     help:onClick(Engine.UiInputEventArguments.new({}))
     pause(.2)

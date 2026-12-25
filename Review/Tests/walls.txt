@@ -1,0 +1,61 @@
+XXMT2 | macOS arm64 | Portable walls, AutoTiles and combat portrait
+Impassable AutoTiles: {'lava': 849, 'XX2Stars': 265, 'XX2Water': 492}. Authored contents under covers: {'d1': 7, 'f7': 8, 'i13': 1, 'i15': 1, 'f6': 31, 'ice': 17}
+Lava texture compared byte for byte with the Ludork MOTA template. XXMT2 material is empty.
+Captured 12 frames per wall type and compared the same stationary 64x32 area.
+Star and water samples each showed two distinct states. MOTA lava showed three distinct states from four frames.
+Mercury portrait frames 0/32 and 64/96 matched in each pair. The two pairs differed.
+Release ZIP extracted, signature and shipped map / AutoTile data verified.
+780 Lua files checked without diagnostics.
+
+Release / TestWalls
+front-only targeting, turn during confirmation, no early key use and same door passed
+X15 floor, covered pickup, reveal, reload and one-time pickup passed
+water blocks the unfrozen spring, ice survives reload and covers the crystal
+legacy world portal restored without duplicate tags
+wall layers, facing, AutoTiles and animated portrait passed
+
+Release / TestDoors
+M1_6_7_d4 strip offsets 0,32,64,96,128,160, key cost 0
+M2_6_7_d2 strip offsets 0,32,64,96,128,160, key cost 1
+M2_2_10_s1_d1 strip offsets 0,32,64,96,128,160, key cost 1
+M3_7_9_d5 strip offsets 0,32,64,96,128,160, key cost 0
+M3_5_6_d1 strip offsets 0,32,64,96,128,160, key cost 1
+animated doors passed
+
+Release / TestFeedback
+slash / pause / counter / normal after critical OK
+pickup and battle transitions passed
+
+Release / TestLayers
+native layer toggles, gate, overlap, terrain and visibility passed
+retreat after damage and victory-only settlement passed
+shop and flight locks, mage switch and legacy saves passed
+
+Release / TestLava
+R4 x=1 ticks at 60Hz 13,13,13
+R4 x=4 ticks at 60Hz 13,13,13
+lava speed, overlap, poison, ice, persistence and death passed
+
+Debug / TestStairs
+preview, labels and saved tags passed for 259 generated points
+individual stair points passed
+
+Debug / TestDetails
+portrait and short messages passed
+
+Debug / TestRooms
+three side routes and all relics passed
+crystal identification, frozen fountain and eternal ice passed
+room routes and world saves passed
+
+Debug / TestMagic
+spare, talk once, kill and legacy entrance slime branches passed
+inventory, cleanse, shared counts and legacy migration passed
+poison movement, lava and achievement passed
+party hit, retreat, bag and herb passed
+evil eye restrictions and shop rules passed
+both guard pairs, revivals and three doors passed
+magic events passed
+
+Debug / TestUpper
+upper tower events passed

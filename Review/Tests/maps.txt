@@ -27,6 +27,7 @@ M25: 121 cells, 14 actors, 1 terrain component(s)
 69 stair origins and destinations verified.
 M1 return: 121 cells verified against h9.
 M25 return: 121 cells verified against m42.
+Impassable AutoTiles: {'lava': 849, 'XX2Stars': 265, 'XX2Water': 492}. Authored contents under covers: {'d1': 7, 'f7': 8, 'i13': 1, 'i15': 1, 'f6': 31, 'ice': 17}
 R25: 121 cells, 30 actors
 R24: 121 cells, 31 actors
 R23: 121 cells, 35 actors

@@ -605,7 +605,16 @@
     255
   ],
   "actors": {
-    "floor": [],
+    "floor": [
+      {
+        "bp": "Data.Blueprints.XX2.Doors.BP_d1",
+        "tag": "M8_10_9_s1_d1",
+        "position": [
+          9,
+          8
+        ]
+      }
+    ],
     "default": [
       {
         "bp": "Data.Blueprints.XX2.Events.BP_Stair_f38",

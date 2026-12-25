@@ -130,14 +130,19 @@ function Test.Run(scene, cap)
         "R12_11_1_f13",
         "X4_4_7_f7",
         "X7_6_6_f7",
+        "R11_2_6_s6_f7",
+        "R17_6_6_s6_f7",
+        "R22_6_8_s5_f7",
+        "R6_7_1_s3_f7",
+        "S10_7_4_s6_f7",
+        "X4_11_2_s8_f7",
+        "X5_6_1_s5_f7",
+        "X17_5_8_s7_f7",
     }
     for _, edges in pairs(data.stairs) do
         for _, edge in ipairs(edges) do
             tags[#tags + 1] = edge.tag
         end
-    end
-    for tag in pairs(data.walls) do
-        tags[#tags + 1] = tag .. "_f7"
     end
     local entries = {}
     for _, tag in ipairs(tags) do

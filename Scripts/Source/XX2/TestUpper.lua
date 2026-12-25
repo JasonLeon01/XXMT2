@@ -1,3 +1,4 @@
+local Engine = require("Engine")
 local Save = require("Source.Save")
 local Log = require("Global.Utils.Logging")
 local Keys = require("Source.XX2.TestKeys")
@@ -67,7 +68,7 @@ function Test.Run(s, cap, touch, dismiss)
     assert(use("M17_6_1_h7") == 3 and actor("XX2_Elder17") and not actor("M17_6_1_h7"))
     p.xx.door = 2
     p:setMapPosition(sf.Vector2f.new(5, 0))
-    p.faceX, p.faceY = -1, 0
+    p.direction = Engine.Direction.LEFT
     t:open("Door")
     t:finish(true)
     assert(actor("M17_5_1_s2_d1"))

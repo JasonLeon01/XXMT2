@@ -128,7 +128,7 @@
 ---@field Drop3           Engine.Image
 ---@field Drop4           Engine.Image
 ---@field Drop5           Engine.Image
----@field EnemyArt        Engine.Image
+---@field EnemyArt        Engine.CharacterView
 ---@field FaceBook        Engine.Canvas
 ---@field FieldEffects    Engine.Canvas
 ---@field Fire1           Engine.Image

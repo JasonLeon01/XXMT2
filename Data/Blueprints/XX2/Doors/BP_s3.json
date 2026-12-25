@@ -1,6 +1,6 @@
 {
   "type": "blueprint",
-  "parent": "Source.MapActors.ConditionalActor.ConditionalActor",
+  "parent": "Data.Blueprints.XX2.Doors.BP_PortableWall",
   "attrs": {
     "texturePath": "/Game/Assets/Characters/XX2/s3.png",
     "defaultRect": [
@@ -47,7 +47,7 @@
       "local _METADATA = {",
       "    BP_s3 = {",
       "        moduleReturn = true,",
-      "        bases = {{\"Source.MapActors.ConditionalActor\", \"ConditionalActor\"}},",
+      "        bases = {{\"Data.Blueprints.XX2.Doors.BP_PortableWall\", \"BP_PortableWall\"}},",
       "        attrs = {},",
       "    },",
       "}",

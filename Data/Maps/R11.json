@@ -40,8 +40,8 @@
         [
           11,
           0,
-          3,
-          3,
+          null,
+          null,
           0,
           0,
           0,
@@ -53,13 +53,13 @@
         [
           11,
           0,
-          3,
-          3,
+          null,
+          null,
           0,
           11,
           0,
-          3,
-          3,
+          null,
+          null,
           0,
           11
         ],
@@ -71,8 +71,8 @@
           0,
           11,
           0,
-          3,
-          3,
+          null,
+          null,
           0,
           11
         ],
@@ -96,7 +96,7 @@
           0,
           0,
           0,
-          3,
+          null,
           0,
           11,
           11,
@@ -105,11 +105,11 @@
         [
           11,
           0,
-          3,
+          null,
           0,
           0,
           0,
-          3,
+          null,
           0,
           0,
           11,
@@ -118,11 +118,11 @@
         [
           11,
           0,
-          3,
+          null,
           0,
           0,
           0,
-          3,
+          null,
           0,
           0,
           0,
@@ -131,14 +131,14 @@
         [
           0,
           0,
-          3,
-          3,
+          null,
+          null,
           0,
-          3,
-          3,
+          null,
+          null,
           0,
-          3,
-          3,
+          null,
+          null,
           0
         ],
         [
@@ -150,8 +150,8 @@
           0,
           0,
           0,
-          3,
-          3,
+          null,
+          null,
           0
         ]
       ],
@@ -185,6 +185,30 @@
         [
           null,
           null,
+          "lava",
+          "lava",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          "lava",
+          "lava",
+          null,
+          null,
+          null,
+          "lava",
+          "lava",
+          null,
+          null
+        ],
+        [
           null,
           null,
           null,
@@ -192,6 +216,8 @@
           null,
           null,
           null,
+          "lava",
+          "lava",
           null,
           null
         ],
@@ -215,10 +241,49 @@
           null,
           null,
           null,
+          "lava",
           null,
           null,
           null,
+          null
+        ],
+        [
           null,
+          null,
+          "lava",
+          null,
+          null,
+          null,
+          "lava",
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          "lava",
+          null,
+          null,
+          null,
+          "lava",
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          "lava",
+          "lava",
+          null,
+          "lava",
+          "lava",
+          null,
+          "lava",
+          "lava",
           null
         ],
         [
@@ -230,73 +295,8 @@
           null,
           null,
           null,
-          null,
-          null,
-          null
-        ],
-        [
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null
-        ],
-        [
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null
-        ],
-        [
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null
-        ],
-        [
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null
-        ],
-        [
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
+          "lava",
+          "lava",
           null
         ]
       ],
@@ -605,7 +605,16 @@
     255
   ],
   "actors": {
-    "floor": [],
+    "floor": [
+      {
+        "bp": "Data.Blueprints.XX2.Events.BP_Secret_R11_2_6_s6",
+        "tag": "R11_2_6_s6_f7",
+        "position": [
+          1,
+          5
+        ]
+      }
+    ],
     "default": [
       {
         "bp": "Data.Blueprints.XX2.Events.BP_R11_4_1_h5",

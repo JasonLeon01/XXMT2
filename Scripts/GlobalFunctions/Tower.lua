@@ -217,15 +217,6 @@ function Tower.Orb(kind)
         end
     end
 end
-function Tower.FreezeSpring()
-    state().iceBlock = false
-    for y, width in ipairs({ 3, 2, 1, 1 }) do
-        for x = 5 - width, 5 + width do
-            floorAt(x, y - 1, 0)
-            place("Doors/BP_s4", "Spring_" .. x .. "_" .. y .. "_s4", x, y - 1)
-        end
-    end
-end
 function Tower.Forge()
     state().pickaxe = false
     local pos = owner():getMapCell()

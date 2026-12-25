@@ -14,13 +14,13 @@
         [
           0,
           2,
-          16,
-          16,
-          16,
-          16,
-          16,
-          16,
-          16,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
           2,
           0
         ],
@@ -28,11 +28,11 @@
           1,
           2,
           2,
-          16,
-          16,
-          16,
-          16,
-          16,
+          null,
+          null,
+          null,
+          null,
+          null,
           2,
           2,
           0
@@ -42,9 +42,9 @@
           0,
           2,
           2,
-          16,
-          16,
-          16,
+          null,
+          null,
+          null,
           2,
           2,
           0,
@@ -55,9 +55,9 @@
           0,
           0,
           2,
-          16,
-          16,
-          16,
+          null,
+          null,
+          null,
           2,
           0,
           0,
@@ -159,11 +159,37 @@
         [
           null,
           null,
+          "XX2Water",
+          "XX2Water",
+          "XX2Water",
+          "XX2Water",
+          "XX2Water",
+          "XX2Water",
+          "XX2Water",
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          "XX2Water",
+          "XX2Water",
+          "XX2Water",
+          "XX2Water",
+          "XX2Water",
+          null,
+          null,
+          null
+        ],
+        [
           null,
           null,
           null,
           null,
-          null,
+          "XX2Water",
+          "XX2Water",
+          "XX2Water",
           null,
           null,
           null,
@@ -174,35 +200,9 @@
           null,
           null,
           null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null
-        ],
-        [
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null
-        ],
-        [
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
+          "XX2Water",
+          "XX2Water",
+          "XX2Water",
           null,
           null,
           null,
@@ -605,7 +605,16 @@
     255
   ],
   "actors": {
-    "floor": [],
+    "floor": [
+      {
+        "bp": "Data.Blueprints.XX2.Items.BP_i15",
+        "tag": "Spring_5_2_s4_i15",
+        "position": [
+          5,
+          1
+        ]
+      }
+    ],
     "default": [
       {
         "bp": "Data.Blueprints.XX2.Items.BP_i3",
@@ -734,6 +743,150 @@
           10,
           10
         ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Doors.BP_s4",
+        "tag": "Spring_2_1_s4",
+        "position": [
+          2,
+          0
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Doors.BP_s4",
+        "tag": "Spring_3_1_s4",
+        "position": [
+          3,
+          0
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Doors.BP_s4",
+        "tag": "Spring_4_1_s4",
+        "position": [
+          4,
+          0
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Doors.BP_s4",
+        "tag": "Spring_5_1_s4",
+        "position": [
+          5,
+          0
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Doors.BP_s4",
+        "tag": "Spring_6_1_s4",
+        "position": [
+          6,
+          0
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Doors.BP_s4",
+        "tag": "Spring_7_1_s4",
+        "position": [
+          7,
+          0
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Doors.BP_s4",
+        "tag": "Spring_8_1_s4",
+        "position": [
+          8,
+          0
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Doors.BP_s4",
+        "tag": "Spring_3_2_s4",
+        "position": [
+          3,
+          1
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Doors.BP_s4",
+        "tag": "Spring_4_2_s4",
+        "position": [
+          4,
+          1
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Doors.BP_s4",
+        "tag": "Spring_5_2_s4",
+        "position": [
+          5,
+          1
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Doors.BP_s4",
+        "tag": "Spring_6_2_s4",
+        "position": [
+          6,
+          1
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Doors.BP_s4",
+        "tag": "Spring_7_2_s4",
+        "position": [
+          7,
+          1
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Doors.BP_s4",
+        "tag": "Spring_4_3_s4",
+        "position": [
+          4,
+          2
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Doors.BP_s4",
+        "tag": "Spring_5_3_s4",
+        "position": [
+          5,
+          2
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Doors.BP_s4",
+        "tag": "Spring_6_3_s4",
+        "position": [
+          6,
+          2
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Doors.BP_s4",
+        "tag": "Spring_4_4_s4",
+        "position": [
+          4,
+          3
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Doors.BP_s4",
+        "tag": "Spring_5_4_s4",
+        "position": [
+          5,
+          3
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Doors.BP_s4",
+        "tag": "Spring_6_4_s4",
+        "position": [
+          6,
+          3
+        ]
       }
     ]
   },
@@ -758,6 +911,83 @@
     "turbulence": 0.5,
     "seed": 0
   },
-  "BPClassVarChanged": {},
+  "BPClassVarChanged": {
+    "Spring_2_1_s4": {
+      "conditionVariable": "springFrozen",
+      "conditionValue": true
+    },
+    "Spring_3_1_s4": {
+      "conditionVariable": "springFrozen",
+      "conditionValue": true
+    },
+    "Spring_4_1_s4": {
+      "conditionVariable": "springFrozen",
+      "conditionValue": true
+    },
+    "Spring_5_1_s4": {
+      "conditionVariable": "springFrozen",
+      "conditionValue": true
+    },
+    "Spring_6_1_s4": {
+      "conditionVariable": "springFrozen",
+      "conditionValue": true
+    },
+    "Spring_7_1_s4": {
+      "conditionVariable": "springFrozen",
+      "conditionValue": true
+    },
+    "Spring_8_1_s4": {
+      "conditionVariable": "springFrozen",
+      "conditionValue": true
+    },
+    "Spring_3_2_s4": {
+      "conditionVariable": "springFrozen",
+      "conditionValue": true
+    },
+    "Spring_4_2_s4": {
+      "conditionVariable": "springFrozen",
+      "conditionValue": true
+    },
+    "Spring_5_2_s4": {
+      "conditionVariable": "springFrozen",
+      "conditionValue": true
+    },
+    "Spring_6_2_s4": {
+      "conditionVariable": "springFrozen",
+      "conditionValue": true
+    },
+    "Spring_7_2_s4": {
+      "conditionVariable": "springFrozen",
+      "conditionValue": true
+    },
+    "Spring_4_3_s4": {
+      "conditionVariable": "springFrozen",
+      "conditionValue": true
+    },
+    "Spring_5_3_s4": {
+      "conditionVariable": "springFrozen",
+      "conditionValue": true
+    },
+    "Spring_6_3_s4": {
+      "conditionVariable": "springFrozen",
+      "conditionValue": true
+    },
+    "Spring_4_4_s4": {
+      "conditionVariable": "springFrozen",
+      "conditionValue": true
+    },
+    "Spring_5_4_s4": {
+      "conditionVariable": "springFrozen",
+      "conditionValue": true
+    },
+    "Spring_6_4_s4": {
+      "conditionVariable": "springFrozen",
+      "conditionValue": true
+    },
+    "Spring_5_2_s4_i15": {
+      "conditionVariable": "springFrozen",
+      "conditionValue": true
+    }
+  },
   "type": "map"
 }

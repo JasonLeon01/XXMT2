@@ -129,30 +129,30 @@
           0
         ],
         [
-          3,
-          3,
-          3,
-          3,
+          null,
+          null,
+          null,
+          null,
           0,
           0,
           0,
-          3,
-          3,
-          3,
-          3
+          null,
+          null,
+          null,
+          null
         ],
         [
-          3,
-          3,
-          3,
-          3,
-          3,
+          null,
+          null,
+          null,
+          null,
+          null,
           0,
-          3,
-          3,
-          3,
-          3,
-          3
+          null,
+          null,
+          null,
+          null,
+          null
         ]
       ],
       "autoTiles": [
@@ -274,30 +274,30 @@
           null
         ],
         [
+          "lava",
+          "lava",
+          "lava",
+          "lava",
           null,
           null,
           null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null
+          "lava",
+          "lava",
+          "lava",
+          "lava"
         ],
         [
+          "lava",
+          "lava",
+          "lava",
+          "lava",
+          "lava",
           null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null
+          "lava",
+          "lava",
+          "lava",
+          "lava",
+          "lava"
         ]
       ],
       "actors": []

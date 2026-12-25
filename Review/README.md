@@ -2,6 +2,14 @@
 
 打开 [macOS 试玩版](../dist/XXMT2-0.1.0.app)，选择「读档」。想直接体验特殊战斗，读 **479** 向下走。读 **488** 进入魔塔，读 **482** 对照放过入口史莱姆的分支。要从主塔走进魔塔，读 **496**。想先看[成就动画](Images/Achievement.mp4)，读 **490** 后向下和老人交谈。想看主塔最后一段，从 **493** 开始。
 
+## 随意门、动态墙壁和怪物头像
+
+[10 秒客户端演示](Images/Walls.mp4)按顺序展示拆墙取物、星空墙、水银人头像、水墙和无倒影的岩浆墙。为了看清头像，演示期间暂停了双方出招。视频无声。
+
+- 在密室 15 向右拆除第 11 列第 3 行的墙，对照[拆墙前](Images/PickaxeCovered.png)和[拆墙后](Images/PickaxeRevealed.png)。锄头仍需碰触拾取，存读档不会复生。
+- 读 473，检查[泉水](Images/SpringWater.png)和[结冰](Images/SpringIce.png)。结冰后才能使用随意门破冰。移动或原地转向时，只有正前方的墙能被选中。
+- 对照[水银人第一帧](Images/Mercury0.png)和[第二帧](Images/Mercury64.png)。[星空](Images/StarWall.png)、[水墙](Images/WaterWall.png)和[岩浆墙](Images/LavaWall.png)都使用 AutoTile。[专项验证记录](Tests/walls.txt)包括旧档恢复、遮挡、朝向、碰撞与动画。
+
 ## 传送点与史莱姆战斗
 
 [史莱姆王战斗演示](Images/SlimeKings.mp4)依次展示白银王的格挡失败、反击，黄金王的输入失误、滚动补位和整组消除。读 **478** 可在密室 7 挑战两位王。向上走可找到白银王，向左右两侧走可找到黄金王。
@@ -163,7 +171,7 @@ Ludork 引擎本地提交为 `b663829a` 和 `2a16ba1b`，三语文档提交为 `
 
 第 1 层的[铁门](Images/Gate.png)和第 2 层的[蓝门](Images/BlueDoor.png)都可直接查看开门过程。四类门各使用原作六帧横排图，按 26 帧每秒播放，末帧结束后移除碰撞并记录开门状态。门的音效取自原作开门事件。
 
-[随意门生成的黄门](Images/PortableDoor.png)与普通黄门共用同一蓝图。[守卫门](Images/GuardDoor.png)仍需两侧守卫消失后碰触才开。[专项测试](Tests/doors.txt)检查连续碰撞、钥匙扣除、无钥匙拦截、守卫条件、开门后通行及重读存档。
+[随意门揭开的黄门](Images/PortableDoor.png)与普通黄门共用同一蓝图。[守卫门](Images/GuardDoor.png)仍需两侧守卫消失后碰触才开。[专项测试](Tests/doors.txt)检查连续碰撞、钥匙扣除、无钥匙拦截、守卫条件、开门后通行及重读存档。
 
 ## 胜利结算与拾取提示
 
