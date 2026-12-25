@@ -8,12 +8,19 @@ function Tests.Run(scene, capture, touch, dismiss, mode)
         pause(.25)
         capture(name)
     end
-    if mode == "TestRooms" or mode == "TestSilver" or mode == "TestSideSaves" or mode == "TestMagicRoute"
-        or mode == "TestMagic" or mode == "TestMagicSaves" or mode == "TestLayout" or mode == "TestLayers"
-        or mode == "TestDragon" or mode == "TestStairs" or mode == "TestCheckpoints" or mode == "TestMain"
-        or mode == "TestStory" or mode == "TestUpper" or mode == "TestUnlock" or mode == "TestPointer"
-        or mode == "TestDetails" or mode == "TestDoors" or mode == "TestFeedback" or mode == "TestRegions"
-        or mode == "TestSaves" or mode == "TestKeys" or mode == "bench" or mode == "route" or mode == "systems"
+    if mode == "TestLava" or mode == "TestRooms"
+        or mode == "TestSilver" or mode == "TestSideSaves"
+        or mode == "TestMagicRoute" or mode == "TestMagic"
+        or mode == "TestMagicSaves" or mode == "TestLayout"
+        or mode == "TestLayers" or mode == "TestDragon"
+        or mode == "TestStairs" or mode == "TestCheckpoints"
+        or mode == "TestMain" or mode == "TestStory"
+        or mode == "TestUpper" or mode == "TestUnlock"
+        or mode == "TestPointer" or mode == "TestDetails"
+        or mode == "TestDoors" or mode == "TestFeedback"
+        or mode == "TestRegions" or mode == "TestSaves"
+        or mode == "TestKeys" or mode == "bench"
+        or mode == "route" or mode == "systems"
         or mode == "play" then
         local suite = require("Source.XX2." .. mode)
         return suite.Run(scene, capture, touch, dismiss)

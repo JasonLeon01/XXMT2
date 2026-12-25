@@ -177,13 +177,16 @@ def dragon_elder():
     return [node('Flag','dragonElder'),dict(yes=speech(again,'again'),no=[
         node('DragonReady'),dict(no=once+speech(dead,'dead'),yes=[
             node('LevelAtLeast',26),dict(yes=moved,no=speech(weak,'weak'))])])]
-def portal(name,target,x,y,code="f7",record=True):
-    target,x,y=destination(target,x,y)
-    # The stock MOTA overlap event checks MeetPlayer before requesting a
-    # transfer. Explicit positions keep the two towers in separate regions.
+def overlap(action,params):
+    # Use the MOTA MeetPlayer guard on the arrival event for all floor effects.
     graph=read('Data/Blueprints/Teleportations/BP_Upstair.json')['graph']
     step=next(n for n in graph['nodeGraph']['onOverlap']['nodes'] if n['nodeFunction']=='goUpstairs')
-    step.update(nodeFunction='goToMap',params=['self',target+'.json',[x,y],record])
+    step.update(nodeFunction=action,params=params)
+    return graph
+
+def portal(name,target,x,y,code="f7",record=True):
+    target,x,y=destination(target,x,y)
+    graph=overlap('goToMap',['self',target+'.json',[x,y],record])
     write('Data/Blueprints/XX2/Events/BP_'+name+'.json',dict(type='blueprint',
         parent='Source.MapActors.Teleporter.Teleporter',graph=graph,attrs=dict(
         texturePath=f'/Game/Assets/Characters/XX2/{code}.png',defaultRect=[[0,0,32,32]],
@@ -471,6 +474,11 @@ def generate():
         attrs=dict(collisionEnabled=False,animatable=False),graph=switch.graph('onCreate')))
     db['spawn']={'Down':'Events/BP_Stair_f1','Up':'Events/BP_Stair_f2','Elder17':'Events/BP_M17_6_1_h7','Elder25':'Events/BP_Elder25'}
     bp('Events/BP_Elder25','h2',npc('h2',25,5,3))
+    write('Data/Blueprints/XX2/Events/BP_Lava.json',dict(type='blueprint',
+        parent='Source.MapActors.ConditionalActor.ConditionalActor',
+        graph=overlap('GlobalFunctions.Tower.Lava',[]),attrs=dict(
+            texturePath='/Game/Assets/Characters/XX2/f4.png',defaultRect=[[0,0,32,32]],
+            collisionEnabled=False,animatable=True)))
     portal('Exit','R25',5,10)
     portal('ReturnPortal','M25',5,0)
     db['walls']={}
@@ -538,7 +546,6 @@ def generate():
                 bp(bpname,c,[])
             elif c=='f4':
                 bpname='Events/BP_Lava'
-                bp(bpname,c,[node('Lava')])
             elif c=='f14':
                 bpname='Events/BP_Fall_'+tag
                 portal('Fall_'+tag,'S'+str(f-1),x,y,c,False)

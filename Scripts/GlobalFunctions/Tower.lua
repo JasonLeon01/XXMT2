@@ -342,7 +342,6 @@ end
 function Tower.Lava()
     local current = scene()
     local cell = owner():getMapCell()
-    Tower.EnterTile(cell.x, cell.y)
     local player = current.player
     local icy = player.xx.eternalIce
     player:setAttr("HP", math.max(0, player.attributes.HP - (icy and 10 or 50)))

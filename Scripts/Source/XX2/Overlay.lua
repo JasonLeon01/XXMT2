@@ -532,7 +532,7 @@ function Controller:transfer(step, confirm)
     self:setText("TransferValue", tostring(v.princessHP))
     self.view:reflow()
 end
--- Both normal movement and collision-based lava steps count once.
+-- The player runs this once per completed step, after floor effects.
 function Controller:poisonStep()
     local player = self.model.player
     local v = player.xx
@@ -550,18 +550,14 @@ end
 function Controller:burn(cell)
     self.lavaTime = 0
     self:setProperty(
-        "Lava", "texture",
-        "/Game/Assets/System/XX2/" .. (self.model.player.xx.eternalIce and "Ice" or "Lava")
-            .. ".png"
+        "Lava", "texture", "/Game/Assets/System/XX2/" .. (self.model.player.xx.eternalIce and "Ice" or "Lava") .. ".png"
     )
     self.c.Lava:setTextureRect(sf.IntRect.new(0, 0, 44, 44))
     self.c.Lava:setPosition(
         self.model:getGameMap():worldToUIScreenPosition(sf.Vector2f.new(cell.x * 32 - 6, cell.y * 32 - 6))
     )
     self.c.Lava:setVisible(true)
-    if self.model.player.attributes.HP > 0 then
-        self:poisonStep()
-    else
+    if self.model.player.attributes.HP <= 0 then
         self:begin("Death")
         self.delay = 0.2
         Actions.Sound(3848)

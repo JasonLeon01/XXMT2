@@ -167,7 +167,7 @@ function Test.Run(s, cap, touch, dismiss)
     assert(p.xx.eternalIce)
     go("R23", 7, 0)
     local hp = p.attributes.HP
-    use("R23_9_1_f4")
+    assert(p:MapMove(sf.Vector2i.new(1, 0)))
     pause(.25)
     Log.info(
         "XX2 lava after ice, hp %d -> %d, terrain cleared %s", hp, p.attributes.HP, tostring(not actor("R23_9_1_f4"))
