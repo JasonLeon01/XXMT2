@@ -3,6 +3,7 @@ local GlobalCore = require("GlobalCore")
 local GameMap = require("Global.GameMap")
 local GameplayConfig = require("Source.Configs.Gameplay")
 local MainConfig = require("Source.Configs.Main")
+local Locale = require("Source.Locale.Core")
 
 local Display = GlobalCore.Display
 local ResourceFileConstants = Engine.ResourceFileConstants
@@ -66,7 +67,7 @@ function System.Init()
     local systemData = Engine.loadData("./Data/Configs/System.json")
     assert(Class.isInstance(systemData, "table"), "System configuration must be an object")
     ---@cast systemData Source.System.ConfigData
-    systemState.title = systemData.title.value
+    systemState.title = Locale.ApplyStringLocaleFormat(systemData.title.value)
     local size = systemData.gameSize.value
     local gameSize = sf.Vector2u.new(size[1], size[2])
     ---@cast gameSize sf.Vector2u
