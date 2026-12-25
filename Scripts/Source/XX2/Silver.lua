@@ -12,6 +12,7 @@ Trial.__index = Trial
 local keys = { "BoxKey", "WaveKey", "BallKey", "SwordKey", "BombKey", "RoadKey", "MagicKey", "GemKey" }
 ---@type integer[]
 local scores = { 500, 750, 1000, 250, 4000, 5000, 2000, 3000 }
+---@type string[]
 local recipe = { "210", "102", "003", "030", "111", "021", "300" }
 -- Width, height, X registration, added blade length, Y registration.
 ---@type [integer, integer, integer, integer, integer][]
@@ -68,7 +69,13 @@ function Trial:hurt(value)
     else
         self.flash = 12
         self.view:setText("HitRight", "-" .. value)
-        if self.kind~=4 then Actions.Sound(3919) end
+        if self.kind == 5 then
+            Actions.Sound("explode")
+        elseif self.kind == 6 or self.kind == 7 then
+            Actions.Sound("burn")
+        elseif self.kind == 8 then
+            Actions.Sound("gemHit")
+        end
     end
 end
 function Trial:hit()
@@ -78,8 +85,12 @@ function Trial:hit()
     b:refresh()
     if self.kind <= 4 then
         b:animate(self.kind == 4 and "g18" or self.kind == 2 and "g17" or "g15", true, false, damage)
+    elseif self.kind == 5 then
+        Actions.Sound("explode")
+    elseif self.kind == 8 then
+        Actions.Sound("gemHit")
     else
-        Actions.Sound(3915)
+        Actions.Sound("strike")
     end
 end
 function Trial:finish()
@@ -143,6 +154,10 @@ function Silver.Bind(view)
 end
 function Trial:steer(lane)
     if self.stun>0 or self.shooting>0 or self.impact>0 or lane==self.lane then return end
+    if self.kind == 6 then
+        if self.shield > 0 then Actions.Sound("shieldOff") end
+        Actions.Sound("runner")
+    end
     self.lane = lane
     self.shield = 0
     self:draw()
@@ -236,11 +251,13 @@ function Trial:press(value)
                 self.guide = nil
             end
         elseif self.shield == 0 then
+            Actions.Sound("shieldOn")
             self.shield = 8
         end
     elseif kind == 5 then
         for i, bomb in ipairs(self.objects) do
             if bomb.color == value then
+                Actions.Sound("blast")
                 bomb.count = bomb.count - 1
                 if bomb.count <= 0 then
                     table.remove(self.objects, i)
@@ -253,10 +270,12 @@ function Trial:press(value)
         self:hurt(self.damage)
     elseif kind == 7 then
         if self.cooldown <= 0 then
+            Actions.Sound("spell" .. value)
             table.insert(self.objects, { color = value, x = 450, speed = -338 })
             self.cooldown = 7
         end
     elseif kind == 8 then
+        Actions.Sound("slot")
         table.insert(self.combo, value)
         if #self.combo == 3 then
             ---@type integer[]
@@ -272,6 +291,10 @@ function Trial:press(value)
                     break
                 end
             end
+            -- A valid combination fires even if there is no matching target.
+            local valid = table.contains(recipe, code)
+            Actions.Sound(valid and "shoot" or "explode")
+            if valid then Actions.Sound("breakGem") end
             if match then
                 self:hit()
             else
@@ -329,7 +352,7 @@ function Trial:sword()
                 end
                 breakPart(self, obj.color, obj.lane, obj.y)
                 Actions.Play(self.c.Trial4, "SwordBreak", laneX(obj.lane) + .5, GRIP_Y - 109.5)
-                Actions.Sound(856)
+                Actions.Sound("shatter")
                 self.assembled, self.length, self.aim, self.stun = 0, 0, nil, 6
                 self.c.Aim:clearAnims()
                 self.guide = nil
@@ -338,12 +361,13 @@ function Trial:sword()
         elseif obj.y > GRIP_Y then
             table.remove(self.objects, i)
             breakPart(self, obj.color, obj.lane, obj.y)
-            Actions.Sound(856)
+            Actions.Sound("shatter")
             if obj.color~=0 then self:hurt(5) end
         end
     end
 end
 function Trial:road()
+    if self.shield == 1 then Actions.Sound("shieldOff") end
     self.shield = math.max(0, self.shield - 1)
     if self.wait <= 0 then
         self.wait = 10 + self:rand(30)
@@ -391,14 +415,18 @@ end
 function Trial:magic()
     self.cooldown = self.cooldown - 1
     if self.wait <= 0 then
-        table.insert(self.objects, { color = self:rand(3) + 1, x = 78, speed = 26 * (5 + self:rand(5)) })
+        local color = self:rand(3) + 1
+        Actions.Sound("cast" .. color)
+        table.insert(self.objects, { color = color, x = 78, speed = 26 * (5 + self:rand(5)) })
         self.wait = 25 + self:rand(20)
     end
     for _, ball in ipairs(self.objects) do
         if ball.speed < 0 then
             for _, other in ipairs(self.objects) do
                 if other.speed > 0 and not other.dead and other.x >= ball.x then
+                    Actions.Sound("counter" .. ball.color)
                     if other.color == ball.color then
+                        Actions.Sound("impact" .. other.color)
                         other.dead = true
                         self.wait = self.wait + 50
                     end
@@ -407,6 +435,7 @@ function Trial:magic()
                 end
             end
             if not ball.dead and ball.x <= 78 then
+                Actions.Sound("counter" .. ball.color)
                 if ball.color ~= 2 and ball.color ~= self.ward then
                     self:hit()
                 else
@@ -419,6 +448,7 @@ function Trial:magic()
     for i = #self.objects, 1, -1 do
         local obj = self.objects[i]
         if obj.x > 450 and not obj.dead then
+            Actions.Sound("impact" .. obj.color)
             self:hurt(self.damage)
             obj.dead = true
         end
@@ -446,6 +476,7 @@ local function timeline(self)
                 for _, obj in ipairs(self.objects) do
                     if math.abs(obj.x-x)<30 and math.abs(obj.y-y)<30 then return end
                 end
+                Actions.Sound("bomb")
                 table.insert(self.objects, {
                     x = x,
                     y = y,
@@ -475,6 +506,7 @@ local function timeline(self)
         for i = #self.objects, 1, -1 do
             local gem = self.objects[i]
             if gem.y >= 200 then
+                Actions.Sound("breakGem")
                 self:hurt(self.damage)
                 table.remove(self.objects, i)
             end

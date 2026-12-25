@@ -128,7 +128,7 @@
         32
       ]
     ],
-    "stairSE": "/Game/Assets/Sounds/XX2/3916.mp3",
+    "stairSE": "/Game/Assets/Sounds/XX2/3914.mp3",
     "collisionEnabled": false,
     "animatable": false
   },
@@ -147,7 +147,7 @@
       "    animatable = false,",
       "    collisionEnabled = false,",
       "    defaultRect = {{0, 0, 32, 32}},",
-      "    stairSE = \"/Game/Assets/Sounds/XX2/3916.mp3\",",
+      "    stairSE = \"/Game/Assets/Sounds/XX2/3914.mp3\",",
       "    texturePath = \"/Game/Assets/Characters/XX2/f11.png\",",
       "}",
       "",

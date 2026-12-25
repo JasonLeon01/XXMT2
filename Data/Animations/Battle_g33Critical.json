@@ -9,8 +9,10 @@
     "/Game/Assets/Animations/XX2/Images/2369.png",
     "/Game/Assets/Animations/XX2/Images/2371.png",
     "/Game/Assets/Animations/XX2/Images/2373.png",
-    "/Game/Assets/Sounds/XX2/1682.mp3",
-    "/Game/Assets/Sounds/XX2/1856.mp3"
+    "/Game/Assets/Sounds/XX2/1682_2186_4829.wav",
+    "/Game/Assets/Sounds/XX2/1856_800_17280.wav",
+    "/Game/Assets/Sounds/XX2/1856_600_17280.wav",
+    "/Game/Assets/Sounds/XX2/1856_700_17280.wav"
   ],
   "timeLines": [
     {
@@ -551,7 +553,7 @@
             ]
           },
           "endFrame": {
-            "time": 0.5224489795918368,
+            "time": 0.2397278911564626,
             "position": [
               0,
               0
@@ -562,7 +564,7 @@
               1
             ]
           },
-          "originalDuration": 0.5224489795918368
+          "originalDuration": 0.2397278911564626
         }
       ]
     },
@@ -584,7 +586,7 @@
             ]
           },
           "endFrame": {
-            "time": 0.42517006802721086,
+            "time": 0.4070294784580499,
             "position": [
               0,
               0
@@ -595,7 +597,7 @@
               1
             ]
           },
-          "originalDuration": 0.39183673469387753
+          "originalDuration": 0.37369614512471655
         }
       ]
     },
@@ -603,7 +605,7 @@
       "timeSegments": [
         {
           "type": "sound",
-          "asset": 7,
+          "asset": 8,
           "startFrame": {
             "time": 0.11666666666666667,
             "position": [
@@ -617,7 +619,7 @@
             ]
           },
           "endFrame": {
-            "time": 0.5085034013605442,
+            "time": 0.4948979591836735,
             "position": [
               0,
               0
@@ -628,7 +630,7 @@
               1
             ]
           },
-          "originalDuration": 0.39183673469387753
+          "originalDuration": 0.3782312925170068
         }
       ]
     },
@@ -636,7 +638,7 @@
       "timeSegments": [
         {
           "type": "sound",
-          "asset": 7,
+          "asset": 9,
           "startFrame": {
             "time": 0.23333333333333334,
             "position": [
@@ -650,7 +652,7 @@
             ]
           },
           "endFrame": {
-            "time": 0.6251700680272109,
+            "time": 0.6092970521541949,
             "position": [
               0,
               0
@@ -661,7 +663,7 @@
               1
             ]
           },
-          "originalDuration": 0.39183673469387753
+          "originalDuration": 0.37596371882086166
         }
       ]
     }

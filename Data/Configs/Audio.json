@@ -9,7 +9,7 @@
       ".aac",
       ".flac"
     ],
-    "value": "/Game/Assets/Sounds/XX2/3917.mp3"
+    "value": "/Game/Assets/Sounds/XX2/3917_1633_4283.wav"
   },
   "decisionSE": {
     "type": "file",
@@ -21,7 +21,7 @@
       ".aac",
       ".flac"
     ],
-    "value": "/Game/Assets/Sounds/XX2/3915.mp3"
+    "value": "/Game/Assets/Sounds/XX2/3915_1658_5217.wav"
   },
   "cancelSE": {
     "type": "file",
@@ -33,7 +33,7 @@
       ".aac",
       ".flac"
     ],
-    "value": "/Game/Assets/Sounds/XX2/3128.mp3"
+    "value": "/Game/Assets/Sounds/XX2/3128_3233_4808.wav"
   },
   "buzzerSE": {
     "type": "file",
@@ -45,7 +45,7 @@
       ".aac",
       ".flac"
     ],
-    "value": "/Game/Assets/Sounds/XX2/3919.mp3"
+    "value": "/Game/Assets/Sounds/XX2/3919_1633_4641.wav"
   },
   "shopSE": {
     "type": "file",
@@ -69,7 +69,7 @@
       ".aac",
       ".flac"
     ],
-    "value": "/Game/Assets/Sounds/save.ogg"
+    "value": "/Game/Assets/Sounds/XX2/157.mp3"
   },
   "loadSE": {
     "type": "file",
@@ -81,7 +81,7 @@
       ".aac",
       ".flac"
     ],
-    "value": "/Game/Assets/Sounds/load.ogg"
+    "value": "/Game/Assets/Sounds/XX2/157_75_4825.wav"
   },
   "gateSE": {
     "type": "file",
@@ -93,7 +93,7 @@
       ".aac",
       ".flac"
     ],
-    "value": "/Game/Assets/Sounds/XX2/3914.mp3"
+    "value": "/Game/Assets/Sounds/XX2/109_1658_4240.wav"
   },
   "stairSE": {
     "type": "file",
@@ -105,7 +105,7 @@
       ".aac",
       ".flac"
     ],
-    "value": "/Game/Assets/Sounds/XX2/3916.mp3"
+    "value": "/Game/Assets/Sounds/XX2/3914.mp3"
   },
   "getSE": {
     "type": "file",
@@ -129,7 +129,7 @@
       ".aac",
       ".flac"
     ],
-    "value": "/Game/Assets/Sounds/XX2/3915.mp3"
+    "value": "/Game/Assets/Sounds/XX2/3128_3233_4808.wav"
   },
   "titleBGM": {
     "type": "file",

@@ -4,6 +4,7 @@ from pathlib import Path as P
 from PIL import Image
 from openpyxl import load_workbook
 from swf import sprites,frames,u
+import sounds
 root=P('Reference/xxmt2_output')
 def read(p):return json.loads(P(p).read_text())
 def write(p,d):
@@ -193,13 +194,14 @@ def portal_graph(params):
     step.update(nodeFunction='goToMap',params=params)
     return graph
 
-def portal(name,target,x,y,code="f7",record=True):
+def portal(name,target,x,y,code="f7"):
     target,x,y=destination(target,x,y)
-    graph=portal_graph(['self',target+'.json',[x,y],record])
+    # A fall is not a stair. Suppress both departure and landing records.
+    graph=portal_graph(['self',target+'.json',[x,y],code!='f14'])
     write('Data/Blueprints/XX2/Events/BP_'+name+'.json',dict(type='blueprint',
         parent='Source.MapActors.Teleporter.Teleporter',graph=graph,attrs=dict(
         texturePath=f'/Game/Assets/Characters/XX2/{code}.png',defaultRect=[[0,0,32,32]],
-        stairSE='/Game/Assets/Sounds/XX2/3916.mp3',collisionEnabled=False,animatable=code=='f7')))
+        stairSE=sounds.transfer_sound(script(code)),collisionEnabled=False,animatable=code=='f7')))
 
 def face_book(key):
     # h11 keys refer to the source floor even when a room is part of a world.
@@ -222,7 +224,7 @@ def face_book(key):
         greeting=re.sub(r'想[^？]*分享[^？]*吗？$', '\n想前往盐铁桶子的空间吗？',greeting).lstrip()
         welcome=loc('XX_BOOK_'+key,greeting)
         source=source.replace('将你目前游戏状况分享至Facebook','带你前往盐铁桶子的空间').replace('每一个分享的讯息','每一个要说的话')
-    award=[node('Prize','n24')]+([node('Rescue')] if rescue else [])
+    award=[node('Prize','n24')]+([node('Rescue'),node('GlobalFunctions.Audio.PlaySound',sounds.paths['regen'],False)] if rescue else [])
     confirm=[node('FaceBook',welcome,rescue),
              node('Engine.OpenWebView','https://space.bilibili.com/8183775'),
              node('GlobalFunctions.Utils.IF',False),dict(yes=award,no=[
@@ -351,11 +353,9 @@ def generate_doors():
     for code in sorted(c for c in codes if c.startswith('d')):
         path='Assets/Characters/XX2/'+code+'.png'
         atlas([spr(code,i) for i in range(1,7)],6,path)
-        gate=next(u(body) for _,kind,body in frames(sprites[syms[code]]) if kind==15)
-        sound=f'Assets/Sounds/XX2/{gate}.mp3'
-        shutil.copyfile(root/f'sounds/{gate}.mp3',sound)
+        sound=sounds.export(sounds.timeline(syms[code])[2])
         attrs=dict(texturePath='/Game/'+path,defaultRect=[[0,0,32,32]],
-                   openInterval=1/26,gateSE='/Game/'+sound)
+                   openInterval=1/26,gateSE=sound)
         door=dict(type='blueprint',attrs=attrs)
         if code in parents:
             door['parent']='Data.Blueprints.Doors.BP_Door_'+parents[code]
@@ -424,10 +424,7 @@ def generate():
     patch('Data/Configs/System.json',gameSize=[570,460],titleBackgroundFile='/Game/Assets/System/XX2/Initial.png',startMap='M1.json',startPos=[5,10],title=words['XX_TITLE'])
     patch('Data/Configs/Gameplay.json',enemyDamageHintLevel=2,enemyDefeatShatterEffectEnabled=False,maxSaveSlots=500,enableShopRecord=True,hideDisconnectedRegions=True)
     for i in [3680,3681,3682,3683]:shutil.copyfile(root/f'sounds/{i}.mp3',f'Assets/Musics/{i}.mp3')
-    sounds={'cursorSE':3917,'decisionSE':3915,'cancelSE':3128,'buzzerSE':3919,'shopSE':3918,'gateSE':3914,'stairSE':3916,'getSE':157,'equipSE':3915}
-    for i in set(sounds.values())|{3634,1655,1644,3292,3920,2785,1632,1621,4010,3848}:
-        if (root/f'sounds/{i}.mp3').exists():shutil.copyfile(root/f'sounds/{i}.mp3',f'Assets/Sounds/XX2/{i}.mp3')
-    patch('Data/Configs/Audio.json',titleBGM='',**{k:f'/Game/Assets/Sounds/XX2/{i}.mp3' for k,i in sounds.items()})
+    sounds.generate(patch,sounds.timeline(syms['d1'])[2])
     p=read('Data/General/Player.json');p['members']['Bravor'].update(name=loc('XX_HERO','勇者'),MAXHP=99999999,HP=900,ATK=10,DEF=10,particleKey='')
     write('Data/General/Player.json',p)
     atlas([spr(4140,k+i) for k in [1,12,23,34] for i in [0,2,0,7]],4,'Assets/Characters/XX2/hero.png')
@@ -473,7 +470,7 @@ def generate():
     for field,default in [('chargeLimit',40),('strikeEffect','g2'),('stickyHit',False),('criticalPercent',200)]:
         monsters['params'][field]=dict(type={int:'int',str:'string',bool:'bool'}[type(default)],defaultValue=default,comment='XXMT2 '+field)
         for row in monsters['members'].values():row.setdefault(field,default)
-    db={'units':{},'stairs':{},'eyes':{},'shops':{}}
+    db={'units':{},'stairs':{},'eyes':{},'shops':{},'sfx':sounds.paths}
     for c in codes:
         if c.startswith('m'):
             vals=dict(re.findall(r'^(\w+) = (.*?);',script(c),re.M))
@@ -518,10 +515,15 @@ def generate():
                 effect=[node('Add','HP',heal),node('Clear',status)]
                 # Both inventory and the adventure bag activate the same player ability.
                 use=Graph()
-                use.chain([node('GlobalFunctions.Player.RemoveItem',item,1)]+effect)
+                use.chain([node('GlobalFunctions.Player.RemoveItem',item,1)]+effect+
+                          [node('GlobalFunctions.Audio.PlaySound',sounds.paths['regen'],False)])
+                graph=use.graph('onUse')
+                previous=items['members'].get(item,{}).get('_graph',{})
+                if {k:v for k,v in previous.items() if k!='compiledContent'}==graph:
+                    graph=previous
                 items['members'][item]=dict(name=loc('XX_ITEM_'+c+'_Name',name),
                     desc='{XX_BAG_HERB}' if c=='i28' else '{XX_BAG_TONIC}',usable=True,price=0,
-                    icon='/Game/Assets/Characters/XX2/'+c+'.png',cost=True,_graph=use.graph('onUse'))
+                    icon='/Game/Assets/Characters/XX2/'+c+'.png',cost=True,_graph=graph)
                 def notify(suffix,label):return [node('NotifyPickup',c+suffix,loc('XX_ITEM_'+c+suffix,label)),node('Remove')]
                 bp('Items/BP_'+c,c,[node('Flag','bag'),dict(
                     yes=[node('Give',item,1)]+notify('_Bag',bag),
@@ -551,7 +553,7 @@ def generate():
             parent='Data.Blueprints.Teleportations.BP_'+direction+'stair',graph=Graph().graph(),
             attrs=dict(texturePath=f'/Game/Assets/Characters/XX2/{code}.png',
                        defaultRect=[[0,0,32,32]],collisionEnabled=False,animatable=False,
-                       stairSE='/Game/Assets/Sounds/XX2/3914.mp3')))
+                       stairSE=sounds.transfer_sound(script(code)))))
     originals=read_tower()
     db['rebuild']={}
     db['dragon']=dragon_tiles()
@@ -640,7 +642,7 @@ def generate():
                 bpname='Events/BP_Lava'
             elif c=='f14':
                 bpname='Events/BP_Fall_'+tag
-                portal('Fall_'+tag,'S'+str(f-1),x,y,c,False)
+                portal('Fall_'+tag,'S'+str(f-1),x,y,c)
             elif c in ('f7','f10','f11','f12','f13'):
                 name='SideGate' if key=='R12' else 'ReturnPortal' if key=='R25' else 'Portal_'+tag
                 bpname='Events/BP_'+name

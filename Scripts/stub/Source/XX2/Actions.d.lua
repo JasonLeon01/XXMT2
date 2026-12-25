@@ -11,8 +11,8 @@ function Actions.Back() end
 ---@return integer
 function Actions.Step() end
 
----@param id integer
-function Actions.Sound(id) end
+---@param name string
+function Actions.Sound(name) end
 
 ---@param canvas Engine.Canvas
 ---@param name   string

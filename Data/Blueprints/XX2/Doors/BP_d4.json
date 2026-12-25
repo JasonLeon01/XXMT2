@@ -11,7 +11,7 @@
       ]
     ],
     "openInterval": 0.038461538461538464,
-    "gateSE": "/Game/Assets/Sounds/XX2/109.mp3",
+    "gateSE": "/Game/Assets/Sounds/XX2/109_1733_4240.wav",
     "scriptMixin": true
   },
   "parent": "Data.Blueprints.Doors.BP_Door_General",
@@ -23,7 +23,7 @@
       "",
       "local BP_d4 = {",
       "    defaultRect = {{0, 0, 32, 32}},",
-      "    gateSE = \"/Game/Assets/Sounds/XX2/109.mp3\",",
+      "    gateSE = \"/Game/Assets/Sounds/XX2/109_1733_4240.wav\",",
       "    openInterval = 0.038461538461538464,",
       "    scriptMixin = true,",
       "    texturePath = \"/Game/Assets/Characters/XX2/d4.png\",",

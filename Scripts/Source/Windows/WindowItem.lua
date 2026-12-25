@@ -2,6 +2,7 @@ local Engine = require("Engine")
 local WindowTransitionProfile = require("Enums.WindowTransitionProfile")
 local GameSystem = require("Source.System")
 local Data = require("Source.Data")
+local Item = require("Enums.GeneralData.Item")
 local LocaleCore = require("Source.Locale.Core")
 local IconTexture = require("Internal.UIBase.IconTexture")
 local Ui = require("Internal.UIBase.Ui")
@@ -174,8 +175,11 @@ function Controller:useSelectedItem()
     if not usable then
         return
     end
-    GameSystem.PlaySE(GameSystem.GetDecisionSE())
     local itemID = assert(self._itemList[self.host.index + 1])[1]
+    -- The herbs' onUse graphs play regen from either inventory.
+    if itemID ~= Item.Herb and itemID ~= Item.StrongHerb then
+        GameSystem.PlaySE(GameSystem.GetDecisionSE())
+    end
     local result = self:getPlayer():activateItem(itemID)
     assert(result.ok, "Item Ability failed: " .. tostring(result.code))
     self:close(self:bindCallback(Controller.onItemUsed))

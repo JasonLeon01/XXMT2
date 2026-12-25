@@ -196,7 +196,6 @@ function Controller:confirmSelectedTelepoint()
         GameSystem.PlaySE(GameSystem.GetBuzzerSE())
         return
     end
-    GameSystem.PlaySE(GameSystem.GetDecisionSE())
     self:close(function ()
         self:confirmTelepoint(mapKey, telepoint)
     end)

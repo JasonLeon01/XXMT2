@@ -77,7 +77,6 @@ function Windows:openSaveLoadUI(mode)
     if not self:canOpenMenu() then
         return false
     end
-    GameSystem.PlaySE(GameSystem.GetDecisionSE())
     self._pendingSaveLoadOpen = mode
     return true
 end

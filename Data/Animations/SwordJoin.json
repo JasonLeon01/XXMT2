@@ -9,7 +9,7 @@
     "/Game/Assets/Animations/XX2/Shapes/874_4.png",
     "/Game/Assets/Animations/XX2/Shapes/874_5.png",
     "/Game/Assets/Animations/XX2/Shapes/876_1.png",
-    "/Game/Assets/Sounds/XX2/875.mp3"
+    "/Game/Assets/Sounds/XX2/875_1633_8673.wav"
   ],
   "timeLines": [
     {
@@ -202,7 +202,7 @@
             ]
           },
           "endFrame": {
-            "time": 0.8881632653061224,
+            "time": 0.6385487528344671,
             "position": [
               0,
               0
@@ -213,7 +213,7 @@
               1
             ]
           },
-          "originalDuration": 0.8881632653061224
+          "originalDuration": 0.6385487528344671
         }
       ]
     }

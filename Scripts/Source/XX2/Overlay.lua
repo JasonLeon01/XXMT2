@@ -169,7 +169,7 @@ function Controller:showTip(text)
     self:setText("TipLabel", text)
 end
 function Controller:notice(text, itemID)
-    Actions.Sound(157)
+    Actions.Sound("message")
     self.model._playerHUD:refresh()
     if itemID then
         local inst = self.model.inst
@@ -312,7 +312,7 @@ function Controller:open(mode, back)
     local p = self.model.player
     if mode == "Bag" then
         if not v.bag then
-            Actions.Sound(3919)
+            Actions.Sound("error")
             return
         end
         self:begin("Bag", back)
@@ -323,7 +323,7 @@ function Controller:open(mode, back)
     end
     if mode == "Transfer" then
         if not v.converter or not v.princess then
-            Actions.Sound(3919)
+            Actions.Sound("error")
             return
         end
         self:begin(mode, back)
@@ -347,11 +347,12 @@ function Controller:open(mode, back)
     if mode == "Door" then
         local wall = frontWall(self.model)
         if not wall then
-            Actions.Sound(3919)
+            Actions.Sound("error")
             return
         end
         self:begin("Door", function (ok)
             if not ok or v.door <= 0 or frontWall(self.model) ~= wall then return end
+            Actions.Sound("ok")
             SceneNodes.RecordAndDestroyActor(wall)
             v.door = v.door - 1
             self.model:clearFloorMapPreviewCache()
@@ -441,7 +442,7 @@ function Controller:chooseSkill(command, ok)
     if selected and selected ~= self.skill then
         self.skill = selected
         self:renderSkill()
-        Actions.Sound(3917)
+        Actions.Sound("option")
         return
     end
     if not ok and not (selected and step==0) then return end
@@ -449,7 +450,7 @@ function Controller:chooseSkill(command, ok)
     local p = self.model.player
     local free = v.blessing == 3 or (m == "Blade" and v.blessing == 1) or (m == "Guard" and v.blessing == 2)
     if not entry or not v[entry.flag] or (not free and p.attributes.HP <= 50) or p.attributes.LEVEL < entry.level then
-        Actions.Sound(3919)
+        Actions.Sound("error")
         return
     end
     if Skills.equipped(v, m) ~= self.skill then
@@ -460,6 +461,7 @@ function Controller:chooseSkill(command, ok)
             v.guard = self.skill
         end
     end
+    Actions.Sound("cancel")
     self:finish()
 end
 function Controller:renderBag()
@@ -482,6 +484,7 @@ function Controller:renderBag()
 end
 function Controller:bagInput(command, ok, cancel)
     if cancel then
+        Actions.Sound("cancel")
         self:finish()
         return
     end
@@ -495,33 +498,36 @@ function Controller:bagInput(command, ok, cancel)
         self.bagTarget = command == "BagHero" and 1 or command == "BagPrincess" and 2 or 3
         ok = true
     elseif step ~= 0 then
+        local previous = self.bagTarget or self.bagItem
         if self.bagTarget then
             self.bagTarget = math.max(1, math.min(self.bagTarget + step, 3))
         else
             self.bagItem = math.max(1, math.min(self.bagItem + step, 2))
         end
-        Actions.Sound(3917)
+        if previous ~= (self.bagTarget or self.bagItem) then Actions.Sound("option") end
     end
     if ok then
         local player = self.model.player
         local item = self.bagItem == 1 and "Herb" or "StrongHerb"
         if self.bagTarget == 3 then
+            Actions.Sound("cancel")
             self.bagTarget = nil
         elseif not player:hasItem(item) or (self.bagTarget == 2 and not v.princess) then
-            Actions.Sound(3919)
+            Actions.Sound("error")
         elseif not self.bagTarget then
+            Actions.Sound("cancel")
             self.bagTarget = 1
         else
             if self.bagTarget == 2 then
                 if not player:removeItem(item, 1) then return end
                 v.princessHP = v.princessHP + (self.bagItem == 1 and 80 or 180)
+                Actions.Sound("regen")
             else
                 local result = player:activateItem(item)
                 if not result.ok then return end
             end
             if not player:hasItem(item) then self.bagTarget=nil end
             self.model._playerHUD:refresh()
-            Actions.Sound(3915)
         end
     end
     self:renderBag()
@@ -531,17 +537,18 @@ function Controller:transfer(step, confirm)
     local v = p.xx
     if confirm then
         if self.amount <= 0 or 2 * self.amount >= p.attributes.HP then
-            Actions.Sound(3919)
+            Actions.Sound("error")
             return
         end
         p:addAttr("HP", -2 * self.amount)
         v.princessHP = v.princessHP + self.amount
         self.amount = 0
         self.model._playerHUD:refresh()
-        Actions.Sound(3915)
+        Actions.Sound("regen")
     elseif step ~= 0 then
+        local previous = self.amount
         self.amount = math.max(0, math.min((p.attributes.HP - 1) // 100 * 50, self.amount - step * 50))
-        Actions.Sound(3917)
+        if self.amount ~= previous then Actions.Sound("option") end
     end
     self:setText("PrincessAmount", "+" .. self.amount)
     self:setText("HeroAmount", "-" .. (self.amount * 2))
@@ -560,7 +567,7 @@ function Controller:poisonStep()
     if player.attributes.HP <= 0 then
         self:begin("Death")
         self.delay = 0.2
-        Actions.Sound(3848)
+        Actions.Sound("defeat")
     end
 end
 function Controller:burn(cell)
@@ -569,7 +576,7 @@ function Controller:burn(cell)
     if self.model.player.attributes.HP <= 0 then
         self:begin("Death")
         self.delay = 0.2
-        Actions.Sound(3848)
+        Actions.Sound("defeat")
     end
 end
 function Controller:shop(actor, kind)
@@ -666,24 +673,31 @@ function Controller:input(command)
             ok = true
         elseif Actions.Step() ~= 0 then
             self.yes = not self.yes
+            if m == "Door" then Actions.Sound("option") end
             self:choiceLabels()
         end
         if m == "Door" and ok and self.yes and self.model.inst:getVariable("door") <= 0 then
-            Actions.Sound(3919)
+            Actions.Sound("error")
             return true
         end
-        if ok or cancel then self:finish(self.yes and not cancel) end
+        if ok or cancel then
+            if m == "Door" and (cancel or not self.yes) then Actions.Sound("cancel") end
+            self:finish(self.yes and not cancel)
+        end
     elseif m == "Trophy" then
         local diff = command == "Previous" and -1 or command == "Next" and 1 or Actions.Step()
         if diff ~= 0 then
+            local previous = self.index
             self.index = math.max(1, math.min(45, self.index + diff))
             self:renderMedal()
-            Actions.Sound(3917)
+            if self.index ~= previous then Actions.Sound("option") end
         elseif cancel or ok or pressed(K.P) then
+            Actions.Sound("cancel")
             self:finish()
         end
     elseif m == "Blade" or m == "Guard" then
         if cancel or pressed(m == "Blade" and K.W or K.H) then
+            Actions.Sound("cancel")
             self:finish()
         else
             self:chooseSkill(command, ok)
@@ -692,6 +706,7 @@ function Controller:input(command)
         self:bagInput(command, ok, cancel or pressed(K.B))
     elseif m == "Transfer" then
         if cancel or pressed(K.G) then
+            Actions.Sound("cancel")
             self:finish()
         else
             local diff = command == "Previous" and -1 or command == "Next" and 1 or Actions.Step()

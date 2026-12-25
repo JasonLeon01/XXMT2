@@ -9,6 +9,7 @@ local ConditionalActor = require("Source.MapActors.ConditionalActor")
 local MapClickAutoPath = require("Source.SceneComponents.MapClickAutoPath")
 local LiveDebug = require("Internal.LiveDebug")
 local MapSession = require("Source.Mota.MapSession")
+local Actions = require("Source.XX2.Actions")
 local Dialogue = require("Source.Scenes.SceneMap.Dialogue")
 local Windows = require("Source.Scenes.SceneMap.Windows")
 local RegionTitleController = require("Source.Scenes.SceneMap.RegionTitle.Controller")
@@ -175,6 +176,11 @@ function Scene:updatePrincess(dt)
         f.target, f.hero, f.elapsed = f.hero, hero, 0
     end
     if f.elapsed < .4 then
+        -- Sprite 4128 places the footfall four source frames into each walk.
+        local footfall = 4 / 26
+        if f.elapsed < footfall and f.elapsed + dt >= footfall and (f.x ~= f.target.x or f.y ~= f.target.y) then
+            Actions.Sound("princess")
+        end
         f.elapsed = f.elapsed + dt
         local a = math.min(1, f.elapsed * 5)
         f.actor:setMapPosition(sf.Vector2f.new(f.x + (f.target.x - f.x) * a, f.y + (f.target.y - f.y) * a))

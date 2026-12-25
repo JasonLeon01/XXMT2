@@ -11,7 +11,7 @@ local function startWave(t)
     t.pulse, t.waveClip = nil, nil
     t.c.Trial2:clearAnims()
     t.c.WaveArea:clearAnims()
-    Actions.Sound(2200)
+    Actions.Sound("wave")
 end
 local function answer(t, won)
     t.answer, t.won, t.wave = t.frame, won, nil
@@ -42,7 +42,7 @@ local function stepWave(t)
         t.wave = t:rand(3) + 1
         t.growth = (2 + math.ceil((t.b.unit.hp - t.b.hp) * 8 / t.b.unit.hp)) * 13
     elseif age == 17 then
-        Actions.Sound(3188)
+        Actions.Sound("pulse")
         t.waveClip = Actions.Play(t.c.WaveArea, "KingWave" .. t.wave, 116, 6)
         t.waveClip:setColor(sf.Color.new(255, 255, 255, 153))
     elseif t.power >= 100 then

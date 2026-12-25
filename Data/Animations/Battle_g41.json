@@ -11,7 +11,7 @@
     "/Game/Assets/Animations/XX2/Images/2673.png",
     "/Game/Assets/Animations/XX2/Images/2675.png",
     "/Game/Assets/Animations/XX2/Images/2677.png",
-    "/Game/Assets/Sounds/XX2/1315.mp3"
+    "/Game/Assets/Sounds/XX2/1315_1661_4829.wav"
   ],
   "timeLines": [
     {
@@ -952,7 +952,7 @@
             ]
           },
           "endFrame": {
-            "time": 0.6057823129251702,
+            "time": 0.3706802721088435,
             "position": [
               0,
               0
@@ -963,7 +963,36 @@
               1
             ]
           },
-          "originalDuration": 0.5224489795918368
+          "originalDuration": 0.2873469387755102
+        },
+        {
+          "type": "sound",
+          "asset": 8,
+          "startFrame": {
+            "time": 0.4666666666666667,
+            "position": [
+              0,
+              0
+            ],
+            "rotation": 0,
+            "scale": [
+              1,
+              1
+            ]
+          },
+          "endFrame": {
+            "time": 0.7540136054421769,
+            "position": [
+              0,
+              0
+            ],
+            "rotation": 0,
+            "scale": [
+              1,
+              1
+            ]
+          },
+          "originalDuration": 0.2873469387755102
         }
       ]
     },
@@ -985,7 +1014,7 @@
             ]
           },
           "endFrame": {
-            "time": 0.6724489795918368,
+            "time": 0.43734693877551023,
             "position": [
               0,
               0
@@ -996,7 +1025,7 @@
               1
             ]
           },
-          "originalDuration": 0.5224489795918368
+          "originalDuration": 0.2873469387755102
         }
       ]
     },
@@ -1018,7 +1047,7 @@
             ]
           },
           "endFrame": {
-            "time": 0.8224489795918368,
+            "time": 0.5873469387755101,
             "position": [
               0,
               0
@@ -1029,40 +1058,7 @@
               1
             ]
           },
-          "originalDuration": 0.5224489795918368
-        }
-      ]
-    },
-    {
-      "timeSegments": [
-        {
-          "type": "sound",
-          "asset": 8,
-          "startFrame": {
-            "time": 0.4666666666666667,
-            "position": [
-              0,
-              0
-            ],
-            "rotation": 0,
-            "scale": [
-              1,
-              1
-            ]
-          },
-          "endFrame": {
-            "time": 0.9891156462585035,
-            "position": [
-              0,
-              0
-            ],
-            "rotation": 0,
-            "scale": [
-              1,
-              1
-            ]
-          },
-          "originalDuration": 0.5224489795918368
+          "originalDuration": 0.2873469387755102
         }
       ]
     }

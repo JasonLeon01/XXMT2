@@ -68,6 +68,10 @@
 
 邪眼和魔神会同时封锁 F 和 V。清除这一层全部邪眼或击败魔神后解锁。魔塔第 1 层击败魔神后会出现回程楼梯和风之翼。
 
+### 通行和传送记录
+
+楼梯和半阴影通道播放脚步声，魔法阵和楼层传送器播放传送音。侧塔第 2～8 层的 10 个落穴播放下落音，出发格和落地格都不加入楼层传送器。正常楼梯仍会记录两端。[试听与复测](Review/README.md#音效与侧塔落穴)
+
 ## 工程组织
 
 - `Reference/xxmt2` 与 `Reference/xxmt2_output` 保存用户提供的 SWF 和解包资料。运行时不依赖 Flash，打包时不带参考目录。
@@ -99,6 +103,7 @@ tools="$LUDORK/.tools/Toolchain"
 ```sh
 python3 Tools/Tests/maps.py
 python3 Tools/Tests/animation_assets.py
+python3 Tools/Tests/audio.py
 Tools/Tests/run.sh
 Tools/package-macos.sh
 ```
@@ -112,6 +117,14 @@ Tools/package-macos.sh
 `Tools/Import` 中的 Python 脚本用于从参考资料重新生成初始编辑资源，依赖 Pillow、openpyxl 和 opencc-python-reimplemented。它们会重建同名地图、蓝图、界面和语言表，日常构建无需运行。新增标题图片字用 `swift Tools/Import/TitleInk.swift` 从随附的马善政字体子集生成，许可见 `Assets/Fonts/MaShanZheng-OFL.txt`。
 
 生成主塔和魔塔数据时依次运行 `tower.py`、`graphs.py`、`interface.py`，再用 Ludork 导出项目。`tower.py` 读取 [SilverStats.json](Tools/Import/SilverStats.json)，用补充工程 `project/enemys.js` 中特殊战斗 80～83 的数值覆盖 SWF 对应记录。重建 HUD、道具袋、计时条等静态底图时，先从项目根目录执行 `python3 Tools/Import/achievement.py /path/to/ffdec.jar`。
+
+## 音效资源
+
+[音效导入器](Tools/Import/sounds.py)读取原作的帧标签、起止采样点和 MP3 编码延迟。播放整段时复用解包 MP3，需要裁切时导出 PCM WAV，文件名依次为原作编号、起始采样点和结束采样点。相同片段只保存一份。存档成功使用完整的消息提示音，读档成功使用同一素材的短版 `ok`。
+
+[音频配置](Data/Configs/Audio.json)管理共用音效。传送和开门使用蓝图的 `stairSE`、`gateSE`，两种草药的 `onUse` 节点图负责播放恢复音。战斗和成就动画的声音跟随 Ludork 时间轴，窗口和特殊战斗按事件调用 `Actions.Sound`。
+
+重建时先运行 `python3 Tools/Import/tower.py` 和下方的动画导入命令，再从 Ludork 导出工程。导入和音效比对需要 FFmpeg。运行 `python3 Tools/Tests/audio.py` 核对音频内容、时间轴和蓝图，再运行 `Tools/Tests/run.sh TestAudio TestStairs` 检查游戏实际播放的音效和传送记录。
 
 ## 动画资源
 

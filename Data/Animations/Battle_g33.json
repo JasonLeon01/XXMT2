@@ -9,8 +9,8 @@
     "/Game/Assets/Animations/XX2/Images/2369.png",
     "/Game/Assets/Animations/XX2/Images/2371.png",
     "/Game/Assets/Animations/XX2/Images/2373.png",
-    "/Game/Assets/Sounds/XX2/1682.mp3",
-    "/Game/Assets/Sounds/XX2/1856.mp3"
+    "/Game/Assets/Sounds/XX2/1682_2211_4829.wav",
+    "/Game/Assets/Sounds/XX2/1856_900_17280.wav"
   ],
   "timeLines": [
     {
@@ -203,7 +203,7 @@
             ]
           },
           "endFrame": {
-            "time": 0.6057823129251702,
+            "time": 0.3207936507936508,
             "position": [
               0,
               0
@@ -214,7 +214,7 @@
               1
             ]
           },
-          "originalDuration": 0.5224489795918368
+          "originalDuration": 0.23746031746031745
         }
       ]
     },
@@ -236,7 +236,7 @@
             ]
           },
           "endFrame": {
-            "time": 0.5418367346938775,
+            "time": 0.5214285714285715,
             "position": [
               0,
               0
@@ -247,7 +247,7 @@
               1
             ]
           },
-          "originalDuration": 0.39183673469387753
+          "originalDuration": 0.37142857142857144
         }
       ]
     }

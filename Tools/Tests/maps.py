@@ -211,6 +211,8 @@ def verify_rooms(original,tilemap,enemies,raw):
                 path=owner[v]+'/_world' if v in owner else v
                 go,=[n for n in bp['graph']['nodeGraph']['onOverlap']['nodes'] if n['nodeFunction']=='goToMap']
                 assert go['params']==['self',path+'.json',[u,w],code!='f14'],tag
+                cue={'f14':3920,'f7':3916}.get(code,3914)
+                assert bp['attrs']['stairSE']==f'/Game/Assets/Sounds/XX2/{cue}.mp3',tag
             cells[i]=code
         expected=original[key.lower()].copy()
         for i,c in enumerate(expected):
@@ -353,7 +355,7 @@ def verify():
             if kind.startswith('d'):
                 assert bp['attrs']['defaultRect']==[[0,0,32,32]]
                 assert bp['attrs']['openInterval']==1/26
-                assert bp['attrs']['gateSE'].endswith('/109.mp3')
+                assert re.fullmatch(r'/Game/Assets/Sounds/XX2/109_\d+_\d+\.wav',bp['attrs']['gateSE'])
             if kind[0]=='m':
                 assert bp['parent']=='Source.MapActors.Enemy'
                 assert not bp['graph']['nodeGraph'].get('onCollision',{}).get('nodes')

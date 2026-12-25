@@ -1,6 +1,8 @@
 local Engine = require("Engine")
 local GlobalCore = require("GlobalCore")
 local Data = require("Global.Data")
+local System = require("Source.System")
+local sounds = require("Source.XX2.Catalog").sfx
 local Input = Engine.Input
 local Actions = {}
 function Actions.Confirm()
@@ -19,8 +21,8 @@ function Actions.Step()
     end
     return 0
 end
-function Actions.Sound(id)
-    GlobalCore.AudioManager.playSound("/Game/Assets/Sounds/XX2/" .. id .. ".mp3")
+function Actions.Sound(name)
+    System.PlaySE(assert(sounds[name], name))
 end
 -- The canvas owns playback, audio cues and retirement of finished clips.
 function Actions.Play(canvas, name, x, y)

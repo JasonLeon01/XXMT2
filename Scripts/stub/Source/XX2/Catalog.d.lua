@@ -21,6 +21,7 @@
 ---@field tire?   integer
 
 ---@class Source.XX2.Catalog
+---@field sfx     table<string, string | nil>
 ---@field units   table<string, Source.XX2.MonsterRules | nil>
 ---@field shops   table<string, string | nil>
 ---@field worlds  table<string, table<string, [integer, integer]>>

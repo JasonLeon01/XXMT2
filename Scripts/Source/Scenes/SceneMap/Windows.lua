@@ -494,8 +494,8 @@ local function updateQuickSave(windows, save)
         end
         slot = save.request:getSlot()
         save.request = nil
-        GameSystem.PlaySE(GameSystem.GetSaveSE())
         if not save.loadAfterCommit then
+            GameSystem.PlaySE(GameSystem.GetSaveSE())
             windows._quickSave = nil
             windows._scene.tower:saved(slot)
             return
@@ -541,11 +541,11 @@ function Windows:showEnemyBook()
 end
 
 function Windows:showFloorTeleporter()
-    if not TowerFlight.CanDepart(self._scene:getGameInstance()) then
-        GameSystem.PlaySE(GameSystem.GetBuzzerSE())
+    if not self:canOpenMenu() and not self:canOpenItemOverlay() then
         return false
     end
-    if (not self:canOpenMenu() and not self:canOpenItemOverlay()) or not self._scene:getPlayer():hasItem(Item.Teleport) then
+    if not TowerFlight.CanDepart(self._scene:getGameInstance()) or not self._scene:getPlayer():hasItem(Item.Teleport) then
+        GameSystem.PlaySE(GameSystem.GetBuzzerSE())
         return false
     end
     local window = self._windowFloorTeleporter:get()
@@ -779,6 +779,7 @@ function Windows:onFloorTeleporterConfirm(mapKey, telepoint)
     if window ~= nil then
         window:close()
     end
+    require("Source.XX2.Actions").Sound("tele")
     self._scene:gotoMapAndPos(targetMap, targetPosition)
     restoreMovement(self, self._floorTeleporterMovement, MAP_INPUT_BLOCK_FRAMES)
 end

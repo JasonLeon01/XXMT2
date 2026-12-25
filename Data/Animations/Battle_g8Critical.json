@@ -13,8 +13,9 @@
     "/Game/Assets/Animations/XX2/Images/1651.png",
     "/Game/Assets/Animations/XX2/Images/1660.png",
     "/Game/Assets/Animations/XX2/Images/1662.png",
-    "/Game/Assets/Sounds/XX2/1644.mp3",
-    "/Game/Assets/Sounds/XX2/1655.mp3"
+    "/Game/Assets/Sounds/XX2/1644_1200_12672.wav",
+    "/Game/Assets/Sounds/XX2/1655_1500_18432.wav",
+    "/Game/Assets/Sounds/XX2/1655_1400_18432.wav"
   ],
   "timeLines": [
     {
@@ -479,7 +480,7 @@
             ]
           },
           "endFrame": {
-            "time": 0.2873469387755102,
+            "time": 0.2601360544217687,
             "position": [
               0,
               0
@@ -490,7 +491,7 @@
               1
             ]
           },
-          "originalDuration": 0.2873469387755102
+          "originalDuration": 0.2601360544217687
         }
       ]
     },
@@ -512,7 +513,7 @@
             ]
           },
           "endFrame": {
-            "time": 0.45129251700680273,
+            "time": 0.4172789115646258,
             "position": [
               0,
               0
@@ -523,7 +524,7 @@
               1
             ]
           },
-          "originalDuration": 0.4179591836734694
+          "originalDuration": 0.3839455782312925
         }
       ]
     },
@@ -531,7 +532,7 @@
       "timeSegments": [
         {
           "type": "sound",
-          "asset": 11,
+          "asset": 12,
           "startFrame": {
             "time": 0.11666666666666667,
             "position": [
@@ -545,7 +546,7 @@
             ]
           },
           "endFrame": {
-            "time": 0.5346258503401361,
+            "time": 0.5028798185941044,
             "position": [
               0,
               0
@@ -556,7 +557,7 @@
               1
             ]
           },
-          "originalDuration": 0.4179591836734694
+          "originalDuration": 0.38621315192743766
         }
       ]
     }

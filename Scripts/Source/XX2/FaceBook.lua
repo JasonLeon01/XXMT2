@@ -71,6 +71,7 @@ end
 
 function Book.Input(view, command)
     if Actions.Back() then
+        Actions.Sound("cancel")
         view:finish(false)
         return
     end
@@ -81,13 +82,14 @@ function Book.Input(view, command)
     elseif step ~= 0 then
         local count = view.rescueBook and #rescueRows or #shareRows
         selectRow(view, (view.bookIndex - 1 + step) % count + 1)
-        Actions.Sound(3917)
+        Actions.Sound("option")
         return
     elseif not Actions.Confirm() then
         return
     end
     local index = view.bookIndex
     if not view.rescueBook or index == 3 then
+        Actions.Sound(index == 1 and "ok" or "cancel")
         view:finish(index == 1)
     elseif index == 1 and view.model.player.xx.rescues < 3 then
         view:finish(true)
@@ -95,7 +97,7 @@ function Book.Input(view, command)
         -- Single-player rescues resolve immediately, so no outstanding
         -- invitation can be checked or published to a wall.
         welcome(view, label(index == 1 and "EXHAUSTED" or "NO_REQUEST"))
-        Actions.Sound(index == 1 and 3919 or 3128)
+        Actions.Sound(index == 1 and "error" or "cancel")
     end
 end
 return Book

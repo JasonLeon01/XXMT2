@@ -1,9 +1,10 @@
 """Import the supplied display lists as editable Ludork animation timelines."""
 from functools import lru_cache
 from pathlib import Path
-import json, re, shutil, subprocess, sys, tempfile
+import json, re, subprocess, sys, tempfile
 from animation_layers import Layers
-from tower import root, script, frames, sprites, syms, codes, u, write
+import sounds as effects_audio
+from tower import root, script, frames, sprites, syms, codes, write
 
 SOURCE_RATE = 26
 OUTPUT = Path('Assets/Animations/XX2')
@@ -11,21 +12,14 @@ OUTPUT = Path('Assets/Animations/XX2')
 
 @lru_cache(None)
 def duration(sound):
-    path = root / 'sounds' / f'{sound}.mp3'
+    path = Path(effects_audio.path(sound).removeprefix('/Game/'))
     info = json.loads(subprocess.check_output([
         'ffprobe','-v','fatal','-select_streams','a:0','-show_entries',
         'stream=sample_rate:frame=nb_samples','-of','json',str(path)]))
     return sum(f['nb_samples'] for f in info['frames']) / int(info['streams'][0]['sample_rate'])
 
 
-def copy(source, target):
-    target.parent.mkdir(parents=True, exist_ok=True)
-    if not target.exists() or target.read_bytes()!=source.read_bytes():
-        shutil.copyfile(source, target)
-    return '/Game/'+target.as_posix()
-
-
-def clip(name, source, first, last, *, offset=(0,0), sounds=None, tags=None, hold=0, repeats=1, depths=None):
+def clip(name, source, first, last, *, offset=(0,0), audio_cues=False, tags=None, hold=0, repeats=1, depths=None):
     """Build one timeline per source depth, merging static holds."""
     # Quantize absolute source timestamps once. Rounding each individual
     # hold would shift the later cues and speed up long sequences.
@@ -60,9 +54,13 @@ def clip(name, source, first, last, *, offset=(0,0), sounds=None, tags=None, hol
             else:
                 track.append(seg)
     if not tracks:raise ValueError(name)
-    for tick,sound in sorted((sounds or {}).items()):
-        path=copy(root/f'sounds/{sound}.mp3',Path('Assets/Sounds/XX2')/f'{sound}.mp3')
-        start=stamp(tick)
+    # Import the source StartSound on the same frame as its visual effect.
+    # Only one owner plays sound when several canvases share a source sprite.
+    cues=effects_audio.timeline(idx) if audio_cues else {}
+    for frame,sound in sorted(cues.items()):
+        if not first <= frame <= last:continue
+        path=effects_audio.export(sound)
+        start=stamp(frame-first)
         length=duration(sound)
         seg=dict(type='sound',asset=index(path),startFrame=key(start),endFrame=key(start+length),originalDuration=length)
         track=next((t for t in audio if t[-1]['endFrame']['time']<=start),None)
@@ -85,10 +83,8 @@ def attacks():
         if code.startswith('gspecial'):continue
         count=sum(kind==1 for kind,_ in sprites[syms[code]])
         critical=count
-        sounds={}
         for n,k,d in frames(sprites[syms[code]]):
             if k==43 and d.startswith(b'cri'):critical=n
-            if k==15 and (root/f'sounds/{u(d)}.mp3').exists():sounds[n]=u(d)
         timeline=root/'scripts'/f'DefineSprite_{syms[code]}_{code}'
         stops=[int(f.parent.name.split('_')[-1]) for f in timeline.glob('frame_*/DoAction.as')
                if 'gotoAndStop("dis")' in f.read_text() or 'this.removeMovieClip()' in f.read_text()]
@@ -96,8 +92,7 @@ def attacks():
         spans=[('',1,min([critical,*stops]))]
         if critical<count:spans.append(('Critical',critical,count))
         for suffix,start,stop in spans:
-            clip('Battle_'+code+suffix,code,start,stop-1,
-                 sounds={n-start:s for n,s in sounds.items() if start<=n<stop})
+            clip('Battle_'+code+suffix,code,start,stop-1,audio_cues=True)
 
 
 def special():
@@ -105,29 +100,29 @@ def special():
         clip(f'KingWave{n}',symbol,1,2,repeats=52)
         clip(f'KingPulse{n}',3165+4*(n-1),2,9,repeats=10)
     clip('KingIntro',3177,1,10,offset=(0,58))
-    clip('KingBurst','special3ball',4,11,offset=(-20,-20),sounds={0:842})
+    clip('KingBurst','special3ball',4,11,offset=(-20,-20),audio_cues=True)
     clip('KingFlash',3208,2,11,offset=(-112,-64))
     clip('KingTimer',3204,1,31,offset=(-98.45,0))
     clip('BoxTrace',3121,1,24)
     clip('BoxTarget',3109,1,10,hold=22)
-    clip('BoxWin',3129,41,47,sounds={0:3128})
+    clip('BoxWin',3129,41,47,audio_cues=True)
     clip('BoxFlash',3155,2,11,offset=(-128,-64))
-    clip('SwordJoin','sword_effect',1,6,sounds={0:875})
+    clip('SwordJoin','sword_effect',1,6,audio_cues=True)
     clip('SwordFlash',3237,2,11,offset=(-80,-128))
     clip('SwordAim',3235,1,9,offset=(0,95))
     clip('SwordBreak',3229,4,9,offset=(-.5,109.5))
-    clip('SwordShoot',3229,10,23,offset=(-.5,109.5),sounds={0:1419},tags={'impact':14})
+    clip('SwordShoot',3229,10,23,offset=(-.5,109.5),audio_cues=True,tags={'impact':14})
     for i in range(5):
         clip('BreakPart'+str(i),'sword_p'+str(i) if i else 'sword_rubbish',4,9)
-    clip('FieldFire','gfire',1,13,sounds={2:2114})
-    clip('FieldIce','gice',1,13,sounds={2:1275})
+    clip('FieldFire','gfire',1,13,audio_cues=True)
+    clip('FieldIce','gice',1,13,audio_cues=True)
     clip('Opening',0,7,59,offset=(-285,-230))
     clip('Prologue',0,63,119,offset=(-285,-230))
-    clip('KingMiss',3195,23,40,offset=(-112.5,-4),depths={56,57},sounds={0:3190},tags={'impact':12})
-    clip('KingReturn',3195,42,58,offset=(-112.5,-4),depths={56,57},sounds={0:2129},tags={'impact':12})
-    clip('BoxOpen',3129,5,12,depths={3},sounds={0:1275})
+    clip('KingMiss',3195,23,40,offset=(-112.5,-4),depths={56,57},audio_cues=True,tags={'impact':12})
+    clip('KingReturn',3195,42,58,offset=(-112.5,-4),depths={56,57},audio_cues=True,tags={'impact':12})
+    clip('BoxOpen',3129,5,12,depths={3},audio_cues=True)
     # Depth 3 is the caption through 92, then the departing medal halo.
-    clip('UnlockBack',2976,1,103,depths=lambda f: {1,4} if f<93 else {1,3},offset=(-.5,-21),sounds={3:2858,19:2967},
+    clip('UnlockBack',2976,1,103,depths=lambda f: {1,4} if f<93 else {1,3},offset=(-.5,-21),audio_cues=True,
          tags={'show':18,'hide':92})
     clip('UnlockCaption',2976,1,92,depths={3},offset=(0,-22))
     clip('UnlockFront',2976,1,39,depths={7,8},offset=(0,-22))

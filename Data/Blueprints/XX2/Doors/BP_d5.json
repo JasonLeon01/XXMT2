@@ -11,7 +11,7 @@
       ]
     ],
     "openInterval": 0.038461538461538464,
-    "gateSE": "/Game/Assets/Sounds/XX2/109.mp3"
+    "gateSE": "/Game/Assets/Sounds/XX2/109_1633_4240.wav"
   },
   "parent": "Source.MapActors.DoorBase.DoorBase",
   "graph": {
@@ -61,7 +61,7 @@
       "",
       "local BP_d5 = {",
       "    defaultRect = {{0, 0, 32, 32}},",
-      "    gateSE = \"/Game/Assets/Sounds/XX2/109.mp3\",",
+      "    gateSE = \"/Game/Assets/Sounds/XX2/109_1633_4240.wav\",",
       "    openInterval = 0.038461538461538464,",
       "    texturePath = \"/Game/Assets/Characters/XX2/d5.png\",",
       "}",

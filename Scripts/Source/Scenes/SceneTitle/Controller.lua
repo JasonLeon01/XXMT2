@@ -27,7 +27,7 @@ end
 function Controller:select(index)
     if index == self.index then return end
     self.index = index
-    Actions.Sound(3917)
+    Actions.Sound("hover")
     self:refresh()
 end
 function Controller:refresh()
@@ -63,7 +63,7 @@ function Controller:confirm()
         self:refresh()
         self.model:startGame()
     elseif self.index == 1 then
-        Actions.Sound(3915)
+        Actions.Sound("start")
         self.story = true
         self.first = Actions.Play(self.ui.controls.Opening, "Prologue", 285, 230)
         self:refresh()
@@ -74,7 +74,7 @@ function Controller:confirm()
         self.model:toggleConfig()
         self:refresh()
     else
-        Actions.Sound(3919)
+        Actions.Sound("error")
     end
 end
 

@@ -171,7 +171,7 @@ function Battle:command(action)
     else
         return
     end
-    Actions.Sound(3128)
+    Actions.Sound("cancel")
     self:refresh()
 end
 -- Keep party damage and ailments local until the victory strip has completed.
@@ -182,10 +182,12 @@ function Battle:counterEffects(damage, critical)
         and not self.poison and (not rules.area or damage > 0)
         and self:roll() < rules.poison then
         self.poison = true
+        Actions.Sound("ailment")
     end
     if rules.weaken and not self.poison and self:roll() < rules.weaken then
         local n = rules.amount or 0
         self.weak = true
+        Actions.Sound("ailment")
         self.weakAtk = math.min(self.p.attributes.ATK, self.weakAtk + n)
         self.weakDef = math.min(self.p.attributes.DEF, self.weakDef + n)
     end
@@ -443,14 +445,14 @@ function Battle:tick(dt)
         self.state = "death"
         self.cooldown = 212 / 26
         self.view:display("Death")
-        Actions.Sound(3848)
+        Actions.Sound("defeat")
     elseif self.hp <= 0 then
         self.state = "win"
         self.cooldown = REWARD_HOLD_SECONDS
         self.c.Win:setVisible(true)
         self.view:setText("GainGold", tostring(self.actor.attributes.GOLD))
         self.view:setText("GainXP", tostring(self.actor.attributes.EXP))
-        Actions.Sound(3634)
+        Actions.Sound("victory")
     else
         self:strike()
     end
@@ -478,8 +480,6 @@ function Battle:finish(won)
         self.v.ki = self.ki
         self.v.charge = self.charge
         if self.life<200 or (self.v.princess and self.partyHP<50) then self.view:award("g2") end
-    else
-        Actions.Sound(3128)
     end
     self.view.fight = nil
     self.view:finish(won)

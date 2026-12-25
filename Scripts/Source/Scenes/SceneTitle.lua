@@ -82,8 +82,8 @@ function Scene:onCreate()
             function (reason)
                 self:_onSaveLoadClose(reason)
             end,
-            function (inst, cue)
-                self:_onSaveLoadLoaded(inst, cue)
+            function (inst)
+                self:_startMapEntry(inst)
             end
         )
         window:mount(assert(self:getUIManager()))
@@ -151,16 +151,6 @@ function Scene:_onSaveLoadClose(reason)
     self._ui:refresh()
 end
 
----@param inst Source.GameInstance.GameInstance
----@param cue  sf.Sound | nil
----@diagnostic disable-next-line: unused
-function Scene:_onSaveLoadLoaded(inst, cue)
-    if PLATFORM == "web" and cue ~= nil then
-        cue:stop()
-    end
-    self:_startMapEntry(inst)
-end
-
 function Scene:_stopTitleMusic()
     ManagerFunctions.stopMusic("BGM")
     self._titleBGM = nil
@@ -171,13 +161,11 @@ function Scene:_startMapEntry(inst)
     if self._mapEntryTask ~= nil then
         return
     end
-    local cue = inst == nil and SourceSystem.PlaySE(SourceSystem.GetDecisionSE()) or nil
     self:_stopTitleMusic()
     if PLATFORM ~= "web" then
         SceneManager.setScene(createMapScene(inst))
         return
     end
-    self._mapEntryCue = cue
     self._ui.active = false
     ---@async
     local function prepareEntry()
@@ -195,10 +183,6 @@ function Scene:_cancelMapEntry()
     if self._mapEntryTask ~= nil then
         asyncio.cancel_task(self._mapEntryTask)
         self._mapEntryTask = nil
-    end
-    if self._mapEntryCue ~= nil then
-        self._mapEntryCue:stop()
-        self._mapEntryCue = nil
     end
 end
 

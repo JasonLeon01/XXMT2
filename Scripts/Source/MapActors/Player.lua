@@ -13,6 +13,7 @@ local GameplayConstants = require("Source.Configs.GameplayConstants")
 local GeneralDataKey = require("Enums.GeneralDataKey")
 local PlayerNameValidationError = require("Enums.PlayerNameValidationError")
 local MotaActor = require("Source.MapActors.MotaActor")
+local Actions = require("Source.XX2.Actions")
 
 local GameplayEffectSpec = GlobalCore.GameplayEffectSpec
 local GameplayEventData = GlobalCore.GameplayEventData
@@ -152,7 +153,9 @@ function Player:MapMove(offset)
         return false
     end
     local moved = MotaActor.MapMove(self, offset)
-    if not moved then
+    if moved then
+        Actions.Sound(offset.x < 0 and "left" or offset.x > 0 and "right" or offset.y < 0 and "up" or "down")
+    else
         self:setMovementPresentation(self:isMoving(), sf.Vector2f.new(offset.x, offset.y))
     end
     return moved

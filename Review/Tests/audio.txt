@@ -1,0 +1,72 @@
+XXMT2 | Original sound effects and telepoints
+
+Tools/Tests/audio.py
+48 named effects, title, save/load, 5 doors, herbs and rescue verified.
+34 portals, 10 falls and 10 stair/passage blueprints verified with compiled Lua.
+121 native clips checked, 174 sound cues matched the source frames.
+133 distinct source effects/cuts verified.
+
+Tools/Tests/run.sh TestAudio TestStairs
+macOS Debug runtime, isolated XXMT2_Review profile. Normal MapMove from staged positions.
+The trace records playback requests while forwarding them to the audio manager.
+System sounds are checked for a decoded, non-empty buffer when sound is enabled.
+No recording of speaker output or subjective loudness comparison.
+
+Map transfers (zero-based destination coordinates, in playback order)
+Every fall preserved the full telepoint list, including all coordinates and tags.
+S2 0,10                        3292_2461_3536.wav,3914.mp3
+S2 -> S1 9,6                   3292_2461_3536.wav,3920.mp3 (no points recorded)
+S3 -> S2 3,0                   3292_2486_3511.wav,3920.mp3 (no points recorded)
+S4 -> S3 5,6                   3292_2461_3536.wav,3920.mp3 (no points recorded)
+S5 -> S4 8,8                   3292_2461_3536.wav,3920.mp3 (no points recorded)
+S6 -> S5 7,0                   3292_2486_3511.wav,3920.mp3 (no points recorded)
+S7 -> S6 5,4                   3292_2461_3536.wav,3920.mp3 (no points recorded)
+S8 -> S7 2,0                   3292_2486_3511.wav,3920.mp3 (no points recorded)
+S8 -> S7 8,0                   3292_2486_3511.wav,3920.mp3 (no points recorded)
+S8 -> S7 2,8                   3292_2461_3536.wav,3920.mp3 (no points recorded)
+S8 -> S7 8,8                   3292_2461_3536.wav,3920.mp3 (no points recorded)
+S2 2,10                        3292_2486_3511.wav,3916.mp3
+Vault8/_world 18,11            3292_2461_3611.wav,3914.mp3
+S2 -> S1 9,6                   3292_2486_3486.wav,3920.mp3 (no points recorded)
+
+Slot, inventory, movement and title actions
+LBracket                       (silent)
+save                           157.mp3
+RBracket                       (silent)
+change slot                    3917_1633_4283.wav
+empty slot                     3919_1633_4641.wav
+load                           157_75_4825.wav
+quick save                     157.mp3
+quick load                     157_75_4825.wav
+load during write              157_75_4825.wav
+M2 5,0                         3292_2486_3486.wav,3914.mp3
+no feather                     3919_1633_4641.wav
+flight window                  (silent)
+select floor                   3915_1658_5217.wav
+fly                            3916.mp3
+top of bag                     (silent)
+choose target                  3128_3233_4808.wav
+herb from bag                  2785_3358_13808.wav
+close bag                      3128_3233_4808.wav
+inventory                      3915_1658_5217.wav
+strong herb from inventory     2785_3358_13808.wav
+first achievement              (silent)
+next achievement               3917_1633_4283.wav
+close achievements             3128_3233_4808.wav
+decline portable door          3917_1633_4283.wav,3128_3233_4808.wav
+use portable door              157_75_4825.wav
+converter minimum              (silent)
+converter increment            3917_1633_4283.wav
+convert HP                     2785_3358_13808.wav
+close converter                3128_3233_4808.wav
+first step                     3292_2486_3511.wav
+companion follows              3292_2486_3511.wav,3292_2586_4253.wav
+title hover                    3915_1708_5217.wav
+title load menu                3915_1658_5217.wav
+title load                     157_75_4825.wav
+
+One retraversal of the S2 fall after visiting a regular portal and a passage.
+Manual, quick, queued and title loads retained the saved telepoint list.
+XX2 audio, 10 side falls and saved telepoints passed
+XX2 preview, labels and saved tags passed for 259 generated points
+XX2 individual stair points passed
