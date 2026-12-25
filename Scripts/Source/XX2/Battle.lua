@@ -80,11 +80,16 @@ function Battle:init(view, actor)
     view:setText("HitRight", "")
     self:refresh()
     view.view:reflow()
+    self:refreshBars()
 end
 local function commandState(controls, index, visible, available, queued)
     controls["Action" .. index]:setVisible(visible and not available and not queued)
     controls["Ready" .. index]:setVisible(visible and available and not queued)
     controls["OK" .. index]:setVisible(visible and queued)
+end
+function Battle:refreshBars()
+    Actions.ChargeBar(self.c.MonsterEnergy, self.energy, self.unit.limit, 5)
+    Actions.ChargeBar(self.c.HeroEnergy, self.charge, self.v.maxcharge, 2)
 end
 function Battle:refresh()
     for i, num in ipairs({ self.hp, self.unit.atk, self.unit.defense, self.tired }) do
@@ -95,8 +100,7 @@ function Battle:refresh()
     end
     self.c.P0:setColour(self.life <= 200 and sf.Color.new(255, 51, 51, 255) or self.life <= 600 and sf.Color.Yellow
             or sf.Color.White)
-    self.c.MonsterEnergy:setScale(sf.Vector2f.new(self.energy / self.unit.limit, 1))
-    self.c.HeroEnergy:setScale(sf.Vector2f.new(self.charge / self.v.maxcharge, 1))
+    self:refreshBars()
     for i = 1, 5 do
         self.c["Fire" .. i]:setVisible(self.ki >= i)
     end

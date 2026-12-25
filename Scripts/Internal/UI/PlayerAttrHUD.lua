@@ -14,7 +14,6 @@ function View:init(instance)
         Blue = assert(self.instance:requireControl("Blue")),
         Bottom = assert(self.instance:requireControl("Bottom")),
         Charge = assert(self.instance:requireControl("Charge")),
-        ChargeTrack = assert(self.instance:requireControl("ChargeTrack")),
         Defense = assert(self.instance:requireControl("Defense")),
         Floor = assert(self.instance:requireControl("Floor")),
         Gold = assert(self.instance:requireControl("Gold")),

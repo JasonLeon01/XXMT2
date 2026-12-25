@@ -21,4 +21,10 @@ function Actions.Sound(id) end
 ---@param hover? fun(owner: T)
 function Actions.BindButton(owner, name, click, hover) end
 
+---@param image  Engine.Image
+---@param value  number
+---@param limit  number
+---@param height integer
+function Actions.ChargeBar(image, value, limit, height) end
+
 return Actions

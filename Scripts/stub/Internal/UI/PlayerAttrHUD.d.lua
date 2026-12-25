@@ -5,8 +5,7 @@
 ---@field Attack         Engine.PlainText
 ---@field Blue           Engine.PlainText
 ---@field Bottom         Engine.Image
----@field Charge         Engine.SolidRect
----@field ChargeTrack    Engine.SolidRect
+---@field Charge         Engine.Image
 ---@field Defense        Engine.PlainText
 ---@field Floor          Engine.PlainText
 ---@field Gold           Engine.PlainText

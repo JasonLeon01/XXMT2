@@ -372,7 +372,7 @@
             }
           },
           {
-            "name": "NpcLine0",
+            "name": "NpcBody",
             "controlId": "Engine.PlainText",
             "properties": {
               "text": "",
@@ -400,126 +400,6 @@
               "offsets": {
                 "left": 12,
                 "top": 48,
-                "right": 0,
-                "bottom": 0
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": true,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "NpcLine1",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "text": "",
-              "characterSize": 14,
-              "colour": [
-                255,
-                255,
-                255,
-                255
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 12,
-                "top": 66,
-                "right": 0,
-                "bottom": 0
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": true,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "NpcLine2",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "text": "",
-              "characterSize": 14,
-              "colour": [
-                255,
-                255,
-                255,
-                255
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 12,
-                "top": 84,
-                "right": 0,
-                "bottom": 0
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": true,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "NpcLine3",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "text": "",
-              "characterSize": 14,
-              "colour": [
-                255,
-                255,
-                255,
-                255
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 12,
-                "top": 102,
                 "right": 0,
                 "bottom": 0
               },
@@ -721,7 +601,7 @@
             }
           },
           {
-            "name": "SelfLine0",
+            "name": "SelfBody",
             "controlId": "Engine.PlainText",
             "properties": {
               "text": "",
@@ -749,126 +629,6 @@
               "offsets": {
                 "left": 12,
                 "top": 48,
-                "right": 0,
-                "bottom": 0
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": true,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "SelfLine1",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "text": "",
-              "characterSize": 14,
-              "colour": [
-                255,
-                255,
-                255,
-                255
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 12,
-                "top": 66,
-                "right": 0,
-                "bottom": 0
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": true,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "SelfLine2",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "text": "",
-              "characterSize": 14,
-              "colour": [
-                255,
-                255,
-                255,
-                255
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 12,
-                "top": 84,
-                "right": 0,
-                "bottom": 0
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": true,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "SelfLine3",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "text": "",
-              "characterSize": 14,
-              "colour": [
-                255,
-                255,
-                255,
-                255
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 12,
-                "top": 102,
                 "right": 0,
                 "bottom": 0
               },
@@ -5369,7 +5129,8 @@
                 255,
                 255,
                 255
-              ]
+              ],
+              "lineAlignment": "right"
             },
             "editor": {},
             "children": [],
@@ -5409,7 +5170,8 @@
                 255,
                 255,
                 255
-              ]
+              ],
+              "lineAlignment": "right"
             },
             "editor": {},
             "children": [],
@@ -5519,17 +5281,14 @@
           },
           {
             "name": "MonsterEnergy",
-            "controlId": "Engine.SolidRect",
+            "controlId": "Engine.Image",
             "properties": {
-              "size": [
-                58,
-                4
-              ],
-              "fillColor": [
-                255,
-                147,
-                22,
-                255
+              "texture": "/Game/Assets/System/XX2/Charge.png",
+              "textureRect": [
+                0,
+                0,
+                60,
+                3
               ]
             },
             "editor": {},
@@ -5546,10 +5305,10 @@
                 ]
               },
               "offsets": {
-                "left": 48,
+                "left": 47,
                 "top": 141,
-                "right": 58,
-                "bottom": 4
+                "right": 60,
+                "bottom": 5
               },
               "alignment": [
                 0,
@@ -5561,17 +5320,14 @@
           },
           {
             "name": "HeroEnergy",
-            "controlId": "Engine.SolidRect",
+            "controlId": "Engine.Image",
             "properties": {
-              "size": [
-                58,
+              "texture": "/Game/Assets/System/XX2/Charge.png",
+              "textureRect": [
+                0,
+                0,
+                60,
                 3
-              ],
-              "fillColor": [
-                255,
-                196,
-                41,
-                255
               ]
             },
             "editor": {},
@@ -5588,10 +5344,10 @@
                 ]
               },
               "offsets": {
-                "left": 319,
-                "top": 146,
-                "right": 58,
-                "bottom": 3
+                "left": 318,
+                "top": 147,
+                "right": 60,
+                "bottom": 2
               },
               "alignment": [
                 0,
@@ -5927,7 +5683,8 @@
                 255,
                 255,
                 255
-              ]
+              ],
+              "lineAlignment": "right"
             },
             "editor": {},
             "children": [],
@@ -5967,7 +5724,8 @@
                 255,
                 255,
                 255
-              ]
+              ],
+              "lineAlignment": "right"
             },
             "editor": {},
             "children": [],
@@ -6007,7 +5765,8 @@
                 255,
                 255,
                 255
-              ]
+              ],
+              "lineAlignment": "right"
             },
             "editor": {},
             "children": [],
@@ -6047,7 +5806,8 @@
                 255,
                 255,
                 255
-              ]
+              ],
+              "lineAlignment": "right"
             },
             "editor": {},
             "children": [],

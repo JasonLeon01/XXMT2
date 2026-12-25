@@ -22,6 +22,7 @@ green=[117,255,162,255]
 red=[255,77,65,255]
 def text(name,x,y,size=15,colour=white,align=0):
     t=ui(name,'PlainText',x,y,0,0,text='',characterSize=size,colour=colour)
+    if align==1:t['properties']['lineAlignment']='right'
     t['slot']['alignment'][0]=align
     return t
 def panel(name,x,y,w,h,kids):return ui(name,'Canvas',x,y,w,h,kids,size=[w,h])
@@ -40,7 +41,7 @@ def hit(name,x,y,w,h):
     button=ui(name,'Button',x,y,w,h,texture='/Game/Assets/System/XX2/Hit.png')
     button['slot']['zOrder']=10
     return button
-for key,id in [('TitleSkin',60),('TitleBase',36),('Prologue',120),('HUD',150)]:asset(key,root/f'frames/{id}.png')
+for key,id in [('TitleSkin',60),('TitleBase',36),('Prologue',120)]:asset(key,root/f'frames/{id}.png')
 for key,id,n in [('Talk','talkbox',1),('Msg','msgbox',1),('Sword','wsword',1),('Shield','wshield',1),('Award','wachievement',1),('Victory','battlewin',18),('Dead','wgameover',60),('Panel',4145,1),('Command','wcommandlist',1),('Door','wop_door',1)]:
     asset(key,spr(id,n))
 asset('Stone',root/'images/79.png')
@@ -72,7 +73,7 @@ view('Title',t)
 hud=[pic('Top','HUD',0,0,570,32,[0,0,570,32]),pic('Left','HUD',0,32,192,352,[0,32,192,352]),pic('Right','HUD',544,32,26,352,[544,32,26,352]),
      pic('Bottom','HUD',0,384,570,76,[0,384,570,76]),stone('PartyEmpty',0,416,570,44),
      text('Floor',368,8,17,white,0.5),text('Status',113,61,15,white,0.5),
-     rect('ChargeTrack',87,215,58,3,[57,42,15,255]),rect('Charge',87,215,58,3,[255,180,25,255])]
+     pic('Charge','Charge',86,215,60,3,[0,0,60,3])]
 for i,(field,y) in enumerate(zip(['Lv','Health','Attack','Defense','Xp'],[88,111,134,157,180])):
     hud.append(text(field,148,y,16,white,1))
 for i,(field,y) in enumerate(zip(['Yellow','Blue','Red','Gold'],[265,297,329,361])):
@@ -80,12 +81,12 @@ for i,(field,y) in enumerate(zip(['Yellow','Blue','Red','Gold'],[265,297,329,361
 for i in range(5):
     hud.append(pic('Ki'+str(i+1),'Lamp'+str(i+1),85+i*12,199,12,15,[85,199,12,15]))
 hud.extend([hit('MenuButton',32,32,44,44),hit('HelpButton',466,384,104,32)])
-hud.append(panel('Princess',4,418,223,43,[pic('PartyArt','Party',0,0,223,43),text('PartyHP',88,2),text('PartyDEF',88,23),hit('TransferButton',0,0,223,43)]))
+hud.append(panel('Princess',4,418,223,43,[pic('PartyArt','Party',0,0,223,43),text('PartyHP',144,2,15,white,1),text('PartyDEF',144,23,15,white,1),hit('TransferButton',0,0,223,43)]))
 view('PlayerAttrHUD',hud)
 layers=[]
 for prefix,y in [('Npc',64),('Self',224)]:
-    layers.append(skin(prefix,256,y,259,131,[actor(prefix+'Face','hero',12,12),text(prefix+'Name',53,15,16,gold)]+
-        [text(prefix+'Line'+str(j),12,48+18*j,14) for j in range(4)],'Talk'))
+    layers.append(skin(prefix,256,y,259,131,[actor(prefix+'Face','hero',12,12),text(prefix+'Name',53,15,16,gold),
+        text(prefix+'Body',12,48,14)],'Talk'))
 layers += [skin('Tip',147,189,419,35,[text('TipLabel',9,6,15)],'Msg')]
 # The exported wop_door frames include the default 0. Cover it with the
 # same area of the adjacent stone tile so the actual inventory can be drawn.
@@ -124,7 +125,7 @@ layers.append(skin('Help',192,32,352,352,helpItems))
 layers.append(skin('Choice',217,159,302,102,[text('ChoiceText',151,16,16,white,.5),text('Yes',79,58,17,gold,.5),text('No',222,58,17,white,.5),
     hit('ConfirmYes',0,48,151,54),hit('ConfirmNo',151,48,151,54)]))
 battle=[stone('Solo',180,127,88,64),text('BattlePartyHP',183,147,13,white,1),text('BattlePartyDEF',183,169,13,white,1),actor('EnemyArt','m32',34,34),text('MonsterTitle',12,7,15),
-    rect('MonsterEnergy',48,141,58,4,[255,147,22,255]),rect('HeroEnergy',319,146,58,3,[255,196,41,255]),
+    pic('MonsterEnergy','Charge',47,141,60,5,[0,0,60,3]),pic('HeroEnergy','Charge',318,147,60,2,[0,0,60,3]),
     text('HitLeft',47,72,19,red,.5),text('HitRight',340,72,19,red,.5),text('Actions',105,161,13,gold)]
 for i in range(5):battle.append(pic('Fire'+str(i+1),'Lamp1',317+i*12,131,12,14,[85,199,12,14]))
 for field,x in [('M',164),('P',211)]:

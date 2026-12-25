@@ -40,4 +40,10 @@ function Actions.BindButton(owner, name, click, hover)
         button:addMouseMovedCallback(track)
     end
 end
+-- The SWF scales mybar in whole percentage points inside a fixed gold frame.
+function Actions.ChargeBar(image, value, limit, height)
+    local percent = math.clamp(math.floor(value * 100 / math.max(1, limit) + .5), 0, 100)
+    image:setVisible(percent > 0)
+    if percent > 0 then image:setScale(sf.Vector2f.new(percent / 100, height / 3)) end
+end
 return Actions

@@ -291,60 +291,15 @@
         }
       },
       {
-        "name": "ChargeTrack",
-        "controlId": "Engine.SolidRect",
-        "properties": {
-          "size": [
-            58,
-            3
-          ],
-          "fillColor": [
-            57,
-            42,
-            15,
-            255
-          ]
-        },
-        "editor": {},
-        "children": [],
-        "slot": {
-          "anchors": {
-            "min": [
-              0,
-              0
-            ],
-            "max": [
-              0,
-              0
-            ]
-          },
-          "offsets": {
-            "left": 87,
-            "top": 215,
-            "right": 58,
-            "bottom": 3
-          },
-          "alignment": [
-            0,
-            0
-          ],
-          "autoSize": false,
-          "zOrder": 0
-        }
-      },
-      {
         "name": "Charge",
-        "controlId": "Engine.SolidRect",
+        "controlId": "Engine.Image",
         "properties": {
-          "size": [
-            58,
+          "texture": "/Game/Assets/System/XX2/Charge.png",
+          "textureRect": [
+            0,
+            0,
+            60,
             3
-          ],
-          "fillColor": [
-            255,
-            180,
-            25,
-            255
           ]
         },
         "editor": {},
@@ -361,9 +316,9 @@
             ]
           },
           "offsets": {
-            "left": 87,
+            "left": 86,
             "top": 215,
-            "right": 58,
+            "right": 60,
             "bottom": 3
           },
           "alignment": [
@@ -385,7 +340,8 @@
             255,
             255,
             255
-          ]
+          ],
+          "lineAlignment": "right"
         },
         "editor": {},
         "children": [],
@@ -425,7 +381,8 @@
             255,
             255,
             255
-          ]
+          ],
+          "lineAlignment": "right"
         },
         "editor": {},
         "children": [],
@@ -465,7 +422,8 @@
             255,
             255,
             255
-          ]
+          ],
+          "lineAlignment": "right"
         },
         "editor": {},
         "children": [],
@@ -505,7 +463,8 @@
             255,
             255,
             255
-          ]
+          ],
+          "lineAlignment": "right"
         },
         "editor": {},
         "children": [],
@@ -545,7 +504,8 @@
             255,
             255,
             255
-          ]
+          ],
+          "lineAlignment": "right"
         },
         "editor": {},
         "children": [],
@@ -585,7 +545,8 @@
             255,
             255,
             255
-          ]
+          ],
+          "lineAlignment": "right"
         },
         "editor": {},
         "children": [],
@@ -625,7 +586,8 @@
             255,
             255,
             255
-          ]
+          ],
+          "lineAlignment": "right"
         },
         "editor": {},
         "children": [],
@@ -665,7 +627,8 @@
             255,
             255,
             255
-          ]
+          ],
+          "lineAlignment": "right"
         },
         "editor": {},
         "children": [],
@@ -705,7 +668,8 @@
             255,
             255,
             255
-          ]
+          ],
+          "lineAlignment": "right"
         },
         "editor": {},
         "children": [],
@@ -1050,7 +1014,8 @@
                 255,
                 255,
                 255
-              ]
+              ],
+              "lineAlignment": "right"
             },
             "editor": {},
             "children": [],
@@ -1066,13 +1031,13 @@
                 ]
               },
               "offsets": {
-                "left": 88,
+                "left": 144,
                 "top": 2,
                 "right": 0,
                 "bottom": 0
               },
               "alignment": [
-                0,
+                1,
                 0
               ],
               "autoSize": true,
@@ -1090,7 +1055,8 @@
                 255,
                 255,
                 255
-              ]
+              ],
+              "lineAlignment": "right"
             },
             "editor": {},
             "children": [],
@@ -1106,13 +1072,13 @@
                 ]
               },
               "offsets": {
-                "left": 88,
+                "left": 144,
                 "top": 23,
                 "right": 0,
                 "bottom": 0
               },
               "alignment": [
-                0,
+                1,
                 0
               ],
               "autoSize": true,

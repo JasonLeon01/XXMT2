@@ -13,6 +13,10 @@ def isolate(sprite, depths, path):
     # Preserve the ShowFrame tags and every transform of the selected objects.
     stream = bytearray(body[:(5+4*(body[0]>>3)+7)//8+4])
     for kind, payload in main:
+        # The shared charge bar's first depth is mybar (3572), scaled by
+        # gameplay. Keep the frame separate from the live gradient.
+        if kind==39 and u(payload)==3574:
+            payload=payload[:4]+b''.join(tag(k,d) for k,d in sprites[3574] if k!=26 or u(d,1)!=1)
         if kind == 39 and u(payload) == sprite:
             payload = payload[:4] + b''.join(tag(k,d) for k,d in sprites[sprite]
                 if k in (0,1) or k==26 and u(d,1) in depths or k==28 and u(d) in depths)
@@ -27,12 +31,17 @@ def export(jar, out):
         subprocess.run(['java','-Djava.awt.headless=true','-jar',jar,'-selectid',str(sprite),
             '-export','sprite',str(out/name),str(swf)],check=True)
 
+    subprocess.run(['java','-Djava.awt.headless=true','-jar',jar,'-select','150',
+        '-export','frame',str(out/'Hud'),str(out/'Battle.swf')],check=True)
+
 def pack(out):
     src = Path('Reference/xxmt2_output')
     dst = Path('Assets/System/XX2')
     # Bounds from each exported DefineSprite, in twips relative to (368,208).
     # The last empty frame is a real part of the playback cycle.
     shutil.copyfile(out/'Battle/DefineSprite_3645_battlewin/7.png',dst/'Fight.png')
+    shutil.copyfile(out/'Hud/150.png',dst/'HUD.png')
+    shutil.copyfile(src/'sprites/DefineSprite_3572/1.png',dst/'Charge.png')
     layers = {}
     for name, count, cols, x, y in [('Back',103,10,-2268,-973),('Front',39,6,-4115,-3235)]:
         path = out / name / 'DefineSprite_2976_gachievement'

@@ -141,15 +141,16 @@ function Controller:message(name, text, face)
     content = content:gsub("@(%a+)", function (field)
         return tostring(self.model.inst:getVariable(field))
     end)
-    self.lines = wrap(content, 32)
+    local body = self.c[prefix .. "Body"]
+    self.lines = string.split(Engine.TextLayout.wrapPlainText(content, 235, body), "\n")
     self.line = 1
     self:refreshMessage()
     return self.op
 end
 function Controller:refreshMessage()
-    for j = 0, 3 do
-        self:setText(self.mode .. "Line" .. j, self.lines[self.line + j] or "")
-    end
+    local last = math.min(#self.lines, self.line + 3)
+    self:setText(self.mode .. "Body", table.concat(self.lines, "\n", self.line, last))
+    self.view:reflow()
 end
 function Controller:showTip(text)
     self:begin("Tip")

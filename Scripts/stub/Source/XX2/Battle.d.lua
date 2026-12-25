@@ -46,6 +46,8 @@ local Battle = {}
 ---@param actor Source.MapActors.Enemy
 function Battle:init(view, actor) end
 
+function Battle:refreshBars() end
+
 function Battle:refresh() end
 
 ---@return integer

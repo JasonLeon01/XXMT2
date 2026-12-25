@@ -17,7 +17,7 @@ function Controller:init(inst, openMenuCallback, shortcutCallbacks)
 end
 function Controller:bind()
     Actions.BindButton(self, "TransferButton", function (owner)
-        local fn=owner._shortcutCallbacks.transfer
+        local fn = owner._shortcutCallbacks.transfer
         if fn then fn() end
     end)
     Actions.BindButton(self, "MenuButton", function (owner)
@@ -41,9 +41,9 @@ function Controller:refresh()
     if not self._inst then return end
     local player = self:getPlayer()
     local v = self._inst:getVariables()
-    self.ui.controls.Princess:setVisible(v.princess==true)
-    self:setText("PartyHP",v.princess and tostring(v.princessHP or 500) or "")
-    self:setText("PartyDEF",v.princess and "100" or "")
+    self.ui.controls.Princess:setVisible(v.princess == true)
+    self:setText("PartyHP", v.princess and tostring(v.princessHP or 500) or "")
+    self:setText("PartyDEF", v.princess and "100" or "")
     local a = player.attributes
     self:setText("Lv", tostring(a.LEVEL))
     self:setText("Health", tostring(a.HP))
@@ -53,8 +53,7 @@ function Controller:refresh()
     self:setText("Gold", tostring(a.GOLD))
     self:setText(
         "Status",
-        Locale.GetContent(v.weak and "XX_STATUS_WEAK" or v.poison and "XX_STATUS_POISON"
-                or "XX_STATUS_NORMAL")
+        Locale.GetContent(v.weak and "XX_STATUS_WEAK" or v.poison and "XX_STATUS_POISON" or "XX_STATUS_NORMAL")
     )
     self:setText("Yellow", tostring(player:getItemCount("KEY_Y")))
     self:setText("Blue", tostring(player:getItemCount("KEY_B")))
@@ -64,6 +63,8 @@ function Controller:refresh()
     for i = 1, 5 do
         self.ui.controls["Ki" .. i]:setVisible(v.ki >= i)
     end
-    self.ui.controls.Charge:setScale(sf.Vector2f.new(v.charge / v.maxcharge, 1))
+    -- Recompute right anchors whenever a counter gains or loses digits.
+    self.view:reflow()
+    Actions.ChargeBar(self.ui.controls.Charge, v.charge, v.maxcharge, 3)
 end
 return Ui.DefineWindow(View, Controller, Engine.Canvas)

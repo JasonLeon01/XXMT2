@@ -1,8 +1,8 @@
 {
   "type": "uiAsset",
   "designSize": {
-    "width": 640,
-    "height": 480
+    "width": 570,
+    "height": 460
   },
   "palette": {
     "exposed": true,
@@ -94,8 +94,8 @@
     "controlId": "Engine.Canvas",
     "properties": {
       "size": [
-        640,
-        480
+        570,
+        460
       ]
     },
     "editor": {},
@@ -105,8 +105,8 @@
         "controlId": "Engine.Window",
         "properties": {
           "size": [
-            640,
-            480
+            570,
+            460
           ],
           "windowSkin": "",
           "repeated": false
@@ -143,8 +143,8 @@
         "controlId": "Engine.Canvas",
         "properties": {
           "size": [
-            608,
-            448
+            538,
+            428
           ]
         },
         "slot": {
@@ -178,7 +178,7 @@
             "controlId": "Engine.CharacterView",
             "properties": {
               "size": [
-                608,
+                538,
                 32
               ],
               "texture": "/Game/Assets/Characters/enemies/classic-enemies-10-king-single.png",
@@ -209,7 +209,7 @@
                 ]
               },
               "offsets": {
-                "left": 304.0,
+                "left": 269,
                 "top": 0.0,
                 "right": 0.0,
                 "bottom": 0.0
@@ -229,7 +229,7 @@
             "controlId": "Engine.Canvas",
             "properties": {
               "size": [
-                608,
+                538,
                 28
               ]
             },
@@ -247,7 +247,7 @@
               "offsets": {
                 "left": 0,
                 "top": 40,
-                "right": 608,
+                "right": 538,
                 "bottom": 28
               },
               "alignment": [
@@ -278,7 +278,7 @@
                     ]
                   },
                   "offsets": {
-                    "left": 304,
+                    "left": 269,
                     "top": 0,
                     "right": 0,
                     "bottom": 0
@@ -302,7 +302,7 @@
             "controlId": "Engine.ListView",
             "properties": {
               "size": [
-                608,
+                538,
                 96
               ],
               "defaultItemHeight": 32,
@@ -323,7 +323,7 @@
               "offsets": {
                 "left": 0.0,
                 "top": 68.0,
-                "right": 608.0,
+                "right": 538,
                 "bottom": 96.0
               },
               "alignment": [
@@ -406,7 +406,7 @@
             "controlId": "Engine.Canvas",
             "properties": {
               "size": [
-                608,
+                538,
                 44
               ]
             },
@@ -424,7 +424,7 @@
               "offsets": {
                 "left": 0,
                 "top": 172,
-                "right": 608,
+                "right": 538,
                 "bottom": 44
               },
               "alignment": [
@@ -480,8 +480,8 @@
             "controlId": "Engine.ScrollBox",
             "properties": {
               "size": [
-                608,
-                216
+                538,
+                196
               ],
               "windowSkin": ""
             },
@@ -516,8 +516,8 @@
                 "controlId": "Engine.ListView",
                 "properties": {
                   "size": [
-                    608.0,
-                    216.0
+                    538,
+                    196
                   ],
                   "defaultItemHeight": 32,
                   "fixItemHeight": false,

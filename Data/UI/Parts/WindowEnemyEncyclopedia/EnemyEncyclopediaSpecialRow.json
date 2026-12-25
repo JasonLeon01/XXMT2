@@ -1,7 +1,7 @@
 {
   "type": "uiAsset",
   "designSize": {
-    "width": 608,
+    "width": 538,
     "height": 32
   },
   "palette": {
@@ -14,7 +14,7 @@
     "controlId": "Engine.Canvas",
     "properties": {
       "size": [
-        608,
+        538,
         32
       ]
     },
