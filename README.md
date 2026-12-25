@@ -32,6 +32,12 @@
 
 第 25 层的暗黑魔法师和返回第 1 层后出现的格勒第都能封锁传送器与快捷商店。击败对应首领后，两项功能同时恢复。
 
+### 熔岩与脸书
+
+走到熔岩格后，勇者失去 50 体力。持有永恒冰结晶时只损失 10 体力，并清除该格熔岩。中毒时按通常规则另扣 5 点。普通地板和熔岩的步速相同。
+
+主塔 3 层初见脸书时先对话。再次交谈，可选择「前往盐铁桶子的空间」。游戏内打开 [B 站个人空间](https://space.bilibili.com/8183775)，没有自订分享框和 Facebook 账号栏。魔塔 25 层救助中心提供三次救助，每次增加 1,000 体力。取消和打开请求被拒绝都不消耗次数。
+
 ## 从主塔进入魔塔
 
 第 25 层击败暗黑魔法师后会出现下楼梯。穿过熔岩救出公主，返回第 1 层击败魔王，再到第 25 层找老人。老人让路后打开守卫门，抵达通往魔塔的魔法阵。踏上魔法阵后到达魔塔第 25 层。原地离开再走回来可返回主塔。旧版主塔存档可以继续使用。
@@ -42,7 +48,7 @@
 
 从魔塔 12 层右上角进入侧塔。三件神器分布在侧塔 10 层的三个角落，要走不同的楼梯路线。集齐后，HUD 下方会亮起三枚印记。白银系战斗按 1、2、3 或方向键左、下、右操作。鼠标、触摸可以直接选轨道或点击图案，手柄可以用方向键和 A。Q 或返回键可撤退。
 
-20 间密室中，1～4、5～6、8～13、16～17 组成四张 Ludork 复合地图。只有原作中同一行或列、位于相对边界并且互相指向的出口才改成可步行的普通地板。其余房间和传送阵保留原作落点。密室内禁止飞行和快捷商店。详见[试玩路径](Review/README.md)。
+四组复合地图在游戏里统一显示为「密室」，独立房间继续显示编号。20 间密室中，1～4、5～6、8～13、16～17 组成四张 Ludork 复合地图。只有原作中同一行或列、位于相对边界并且互相指向的出口才改成可步行的普通地板。其余房间和传送阵保留原作落点。密室内禁止飞行和快捷商店。详见[试玩路径](Review/README.md)。
 
 魔塔第 23 层的妖精会给冒险袋。拿到之前，拾取草药精华和高级草药精华会立即使用。拿到之后，拾取时会放进背包。按 I 可直接给勇者用药，按 B 可选择勇者或公主，两处共用同一份库存。
 
@@ -82,10 +88,12 @@ Tools/Tests/run.sh
 Tools/package-macos.sh
 ```
 
+熔岩、自动镜头和脸书事件的回归测试运行 `Tools/Tests/run.sh TestLava TestCamera TestFaceBook`。默认使用模拟的网页打开结果，另可在本机运行 `XX2_TEST_WEB=live XX2_TEST=TestFaceBook XX2_OUT="$TMPDIR" ./bin/Debug/Main` 测试真实跳转。
+
 侧塔专项验证运行 `Tools/Tests/run.sh TestRooms TestSilver TestSideSaves`。前一项产生的测试档供后两项使用。
 
 实机测试用 `XXMT2_Review` 独立存档目录，默认把记录写入 `Intermediate/XXMT2Tests`。魔塔定点验证按顺序运行 `Tools/Tests/run.sh TestLayout TestMagicRoute TestMagic TestMagicSaves`，后两项从路线测试生成的存档开始。可单独运行 `Tools/Tests/run.sh TestLayers TestDragon TestStairs TestUnlock TestMain TestStory TestUpper`、`Tools/Tests/run.sh TestDoors`、`Tools/Tests/run.sh bench` 或 `Tools/Tests/run.sh play TestSaves`。打包脚本创建临时副本，剔除测试入口、手写 Lua 对照和测试路径，使用本机临时签名。
 
 `Tools/Import` 中的 Python 脚本用于从参考资料重新生成初始编辑资源，依赖 Pillow、openpyxl 和 opencc-python-reimplemented。它们会重建同名地图、蓝图、界面和语言表，日常构建无需运行。新增标题图片字用 `swift Tools/Import/TitleInk.swift` 从随附的马善政字体子集生成，许可见 `Assets/Fonts/MaShanZheng-OFL.txt`。
 
-生成主塔和魔塔数据时依次运行 `tower.py`、`graphs.py`、`interface.py`，再用 Ludork 导出项目。需要从原 SWF 重建成就光效、HUD、气息条、道具袋和无按钮战斗背景时，先从项目根目录执行 `python3 Tools/Import/achievement.py /path/to/ffdec.jar`。该脚本只在临时副本中分离显示层。
+生成主塔和魔塔数据时依次运行 `tower.py`、`graphs.py`、`interface.py`，再用 Ludork 导出项目。需要从原 SWF 重建成就光效、HUD、气息条、道具袋、脸书窗口和无按钮战斗背景时，先从项目根目录执行 `python3 Tools/Import/achievement.py /path/to/ffdec.jar`。该脚本只在临时副本中分离显示层。

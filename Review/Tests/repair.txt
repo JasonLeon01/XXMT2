@@ -1,0 +1,77 @@
+Baseline
+INFO:XX2 West hero=(10,14) camera=(4.50,8.50)
+INFO:XX2 Junction hero=(11,14) camera=(5.50,8.50)
+INFO:XX2 Centre hero=(16,14) camera=(10.50,8.50)
+INFO:XX2 North hero=(16,10) camera=(10.50,4.50)
+INFO:XX2 NorthWest hero=(12,3) camera=(6.50,0.00)
+INFO:XX2 NorthEast hero=(20,3) camera=(14.50,0.00)
+INFO:XX2 East hero=(22,15) camera=(16.50,9.50)
+INFO:XX2 R4 x=1 ticks at 60Hz 13,13,13
+INFO:XX2 R4 x=4 ticks at 60Hz 0,0,0
+
+Debug
+INFO:XX2 R4 x=1 ticks at 60Hz 13,13,13
+INFO:XX2 R4 x=4 ticks at 60Hz 13,13,13
+INFO:XX2 lava speed, overlap, poison, ice, persistence and death passed
+INFO:XX2 systems passed
+INFO:XX2 West hero=(10,14) camera=(4.50,11.00)
+INFO:XX2 Junction hero=(11,14) camera=(5.50,11.00)
+INFO:XX2 Centre hero=(16,14) camera=(11.00,8.50)
+INFO:XX2 North hero=(16,10) camera=(11.00,4.50)
+INFO:XX2 NorthWest hero=(12,3) camera=(11.00,0.00)
+INFO:XX2 NorthEast hero=(20,3) camera=(11.00,0.00)
+INFO:XX2 East hero=(22,15) camera=(16.50,11.00)
+INFO:XX2 camera bounds and movement passed
+INFO:XX2 book intro, save, floor message, space link and cancel passed
+INFO:XX2 book windows, decline, host failure, three rescues and cap passed
+INFO:XX2 spare, talk once, kill and legacy entrance slime branches passed
+INFO:XX2 inventory, cleanse, shared counts and legacy migration passed
+INFO:XX2 poison movement, lava and achievement passed
+INFO:XX2 party hit, retreat, bag and herb passed
+INFO:XX2 evil eye restrictions and shop rules passed
+INFO:XX2 both guard pairs, revivals and three doors passed
+INFO:XX2 magic events passed
+INFO:XX2 three side routes and all relics passed
+INFO:XX2 crystal identification, frozen fountain and eternal ice passed
+INFO:XX2 room routes and world saves passed
+INFO:XX2 book intro, save, floor message, space link and cancel passed
+INFO:XX2 live WebView requested
+INFO:XX2 book live launch passed
+
+Release
+INFO:XX2 West hero=(10,14) camera=(4.50,11.00)
+INFO:XX2 Junction hero=(11,14) camera=(5.50,11.00)
+INFO:XX2 Centre hero=(16,14) camera=(11.00,8.50)
+INFO:XX2 North hero=(16,10) camera=(11.00,4.50)
+INFO:XX2 NorthWest hero=(12,3) camera=(11.00,0.00)
+INFO:XX2 NorthEast hero=(20,3) camera=(11.00,0.00)
+INFO:XX2 East hero=(22,15) camera=(16.50,11.00)
+INFO:XX2 camera bounds and movement passed
+INFO:XX2 book intro, save, floor message, space link and cancel passed
+INFO:XX2 book windows, decline, host failure, three rescues and cap passed
+INFO:XX2 R4 x=1 ticks at 60Hz 13,13,13
+INFO:XX2 R4 x=4 ticks at 60Hz 13,13,13
+INFO:XX2 lava speed, overlap, poison, ice, persistence and death passed
+
+C++ geometry checks
+maximal cover vs brute-force: 5000 ok
+scan: 27945 clipped=0, invalid=0, maxStep=0.305556 at 20.75,9.75
+scan: 27945 clipped=0, invalid=0, maxStep=0.305556 at 16,16.75
+scan: 27945 clipped=0, invalid=0, maxStep=0.305557 at 22.375,8.625
+scan: 27945 clipped=0, invalid=0, maxStep=0.305557 at 8.625,22.375
+scan: 37017 clipped=0, invalid=0, maxStep=0.305557 at 9.375,19.875
+scan: 71280 clipped=0, invalid=0, maxStep=0.305557 at 38,5.75
+scan: 35201 clipped=0, invalid=0, maxStep=0.357144 at 23,16.125
+scan: 52049 clipped=0, invalid=0, maxStep=0.796604 at 11,24.75
+T 1M: 0.024248s checksum=3.51431e+08
+samples=223260, full=171515, fail=0, miss=0
+
+macOS WKWebView
+baseline https://www.bilibili.com/blackboard/fe/activity-CjJbuaD7Xw.html [complete] 浏览器下载建议
+baseline https://example.com/ [complete] Example Domain
+LudorkFinal https://space.bilibili.com/8183775 [complete] 盐铁桶子的个人空间-盐铁桶子个人主页-哔哩哔哩视频
+LudorkFinal https://example.com/ [complete] Example Domain
+xxmt2 https://space.bilibili.com/8183775 [complete] 盐铁桶子的个人空间-盐铁桶子个人主页-哔哩哔哩视频
+xxmt2 https://example.com/ [complete] Example Domain
+Early detach before and during UA setup passed
+Newest request preserved, parent close passed

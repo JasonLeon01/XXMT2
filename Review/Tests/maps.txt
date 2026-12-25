@@ -1,3 +1,4 @@
+Lava uses player-guarded overlap. All 23 h11 encounters and both locales verified.
 M1: 121 cells, 7 actors, 1 terrain component(s)
 M2: 121 cells, 31 actors, 2 terrain component(s)
 M3: 121 cells, 37 actors, 1 terrain component(s)
