@@ -60,11 +60,24 @@ class Graph:
                 self.links.append(link(prev,i,0,0,'Params'))
             prev=i;out=0;x+=1
     def graph(self,event='onCollision'):
-        return dict(nodeGraph={event:dict(nodes=self.nodes,links=self.links)},startNodes={event:0 if self.nodes else None})
+        start=0 if self.nodes else None
+        if event=='onOverlap':
+            # MOTA arrival guard. Keep a separate execution chain so condition
+            # branches and data links stay intact, including the spring query.
+            meet=self.add(node('GlobalFunctions.Player.MeetPlayer',[]),-3,1)
+            valid=self.add(node('GlobalFunctions.Utils.IsValidValue',None),-2,1)
+            start=self.add(node('GlobalFunctions.Utils.IF',False),-1,0)
+            self.links.extend([link('default_0',meet,kind='Params'),link(meet,valid,kind='Params'),
+                               link(valid,start,kind='Params'),link(start,0)])
+        return dict(nodeGraph={event:dict(nodes=self.nodes,links=self.links)},startNodes={event:start})
 def bp(name,c,cmds,parent='Source.MapActors.ConditionalActor.ConditionalActor',event='onCollision',**extras):
-    g=Graph();g.chain(cmds)
+    if isinstance(cmds,Graph):
+        g=cmds
+    else:
+        g=Graph();g.chain(cmds)
+    if c in ('f4','f5','f8','i14'):event='onOverlap'
     tex=f'/Game/Assets/Characters/XX2/{c}.png'
-    attrs=dict(texturePath=tex,defaultRect=[[0,0,32,32]],collisionEnabled=True,animatable=False,**extras)
+    attrs=dict(texturePath=tex,defaultRect=[[0,0,32,32]],collisionEnabled=event!='onOverlap',animatable=False,**extras)
     if c.startswith(('m','h')) or c in DRAGON or c in ('f4','f7'):
         attrs.update(animatable=True)
     write('Data/Blueprints/XX2/'+name+'.json',dict(type='blueprint',parent=parent,attrs=attrs,graph=g.graph(event)))
@@ -173,16 +186,16 @@ def dragon_elder():
     return [node('Flag','dragonElder'),dict(yes=speech(again,'again'),no=[
         node('DragonReady'),dict(no=once+speech(dead,'dead'),yes=[
             node('LevelAtLeast',26),dict(yes=moved,no=speech(weak,'weak'))])])]
-def overlap(action,params):
-    # Use the MOTA MeetPlayer guard on the arrival event for all floor effects.
+def portal_graph(params):
+    # Keep the standard MOTA teleporter graph and its player guard.
     graph=read('Data/Blueprints/Teleportations/BP_Upstair.json')['graph']
     step=next(n for n in graph['nodeGraph']['onOverlap']['nodes'] if n['nodeFunction']=='goUpstairs')
-    step.update(nodeFunction=action,params=params)
+    step.update(nodeFunction='goToMap',params=params)
     return graph
 
 def portal(name,target,x,y,code="f7",record=True):
     target,x,y=destination(target,x,y)
-    graph=overlap('goToMap',['self',target+'.json',[x,y],record])
+    graph=portal_graph(['self',target+'.json',[x,y],record])
     write('Data/Blueprints/XX2/Events/BP_'+name+'.json',dict(type='blueprint',
         parent='Source.MapActors.Teleporter.Teleporter',graph=graph,attrs=dict(
         texturePath=f'/Game/Assets/Characters/XX2/{code}.png',defaultRect=[[0,0,32,32]],
@@ -530,7 +543,7 @@ def generate():
     reunion=script('f5').split('mapkey == "r_25_1_4"')[1].split('else if(mapkey')[0]
     talk=lines(reunion,'redSlime','m33')+[node('RevealSlimeExit')]
     bp('Events/BP_RedSlime','m33',talk)
-    bp('Events/BP_SecretPath','f5',[node('EnterOwner'),node('SlimePresent'),dict(yes=talk,no=[node('Remove')])])
+    bp('Events/BP_SecretPath','f5',[node('SlimePresent'),dict(yes=talk,no=[node('Remove')])])
     # Keep the template's onOverlap graph and player check on the parent.
     # All four Flash stair symbols use the native MOTA transfer and recording path.
     for code,direction in [('f1','Down'),('f2','Up'),('f38','Down'),('f39','Up')]:
@@ -552,11 +565,7 @@ def generate():
         attrs=dict(collisionEnabled=False,animatable=False),graph=switch.graph('onCreate')))
     db['spawn']={'Down':'Events/BP_Stair_f1','Up':'Events/BP_Stair_f2','Elder17':'Events/BP_M17_6_1_h7','Elder25':'Events/BP_Elder25'}
     bp('Events/BP_Elder25','h2',npc('h2',25,5,3))
-    write('Data/Blueprints/XX2/Events/BP_Lava.json',dict(type='blueprint',
-        parent='Source.MapActors.ConditionalActor.ConditionalActor',
-        graph=overlap('GlobalFunctions.Tower.Lava',[]),attrs=dict(
-            texturePath='/Game/Assets/Characters/XX2/f4.png',defaultRect=[[0,0,32,32]],
-            collisionEnabled=False,animatable=True)))
+    bp('Events/BP_Lava','f4',[node('Lava')])
     portal('Exit','R25',5,10)
     portal('ReturnPortal','M25',5,0)
     db['worlds']={w+'/_world.json':{k:list(destination(k,0,0)[1:]) for k,(x,y) in ps.items()} for w,ps in worlds.items()}
@@ -567,24 +576,21 @@ def generate():
             portal('Secret_'+tag,*dest)
     frost=script('f5').split('mapkey == "x_14_6_5"')[1].split('else if(mapkey')[0]
     spring=Graph()
-    spring.chain([node('EnterTile',5,4),node('Flag','iceBlock'),dict(
+    spring.chain([node('Flag','iceBlock'),dict(
         yes=lines(frost,'fountain','h10')+[node('Clear','iceBlock'),
             node('GlobalFunctions.Scene.DestroyTerrainList','floor',[],0),
             node('SetFlag','springFrozen'),node('Remove')],no=[])])
     freeze=next(i for i,n in enumerate(spring.nodes) if n['nodeFunction'].endswith('.DestroyTerrainList'))
     water=spring.add(node('GlobalFunctions.Scene.GetTerrainTilePositions','floor','XX2Water'),freeze-1,1)
     spring.links.append(link(water,freeze,0,1,'Params'))
-    write('Data/Blueprints/XX2/Events/BP_Fountain.json',dict(type='blueprint',
-        parent='Source.MapActors.ConditionalActor.ConditionalActor',graph=spring.graph(),
-        attrs=dict(texturePath='/Game/Assets/Characters/XX2/f5.png',defaultRect=[[0,0,32,32]],
-                   collisionEnabled=True,animatable=False)))
-    bp('Events/BP_Forge','f8',[node('EnterOwner'),node('Flag','pickaxe'),dict(
+    bp('Events/BP_Fountain','f5',spring)
+    bp('Events/BP_Forge','f8',[node('Flag','pickaxe'),dict(
         yes=lines(script('f8'),'forge','h10')+[node('Forge')],no=[])])
     loc('XX_END','取得风之翼。')
     boss=script('f5').split('mapkey == "r_1_6_2"')[1].split('else if(mapkey')[0]
-    bp('Events/BP_DemonIntro','f5',[node('EnterTile',5,1)]+lines(boss,'demonIntro','m62')+[node('Remove')])
+    bp('Events/BP_DemonIntro','f5',lines(boss,'demonIntro','m62')+[node('Remove')])
     s=script('f5').split('else if(_root.triggerEvent("mapevent",1))')[1].split('else if(mapkey')[0]
-    bp('Events/BP_Return','f5',[node('EnterTile',5,9)]+lines(s,'returnStart','m42')+[node('Remove')])
+    bp('Events/BP_Return','f5',lines(s,'returnStart','m42')+[node('Remove')])
     for key,cells in returns.items():
         if key=='M1':continue
         assert len(cells)==121
@@ -647,7 +653,7 @@ def generate():
                 bpname='Events/BP_DragonPath'
                 message=lines(dragon_event(),'goldDragon','m2')
                 transform=[node('Clear','gemPickaxe'),node('SetFlag','dragonTransformed')]+message+[node('DragonTiles','gold')]
-                bp(bpname,c,[node('EnterTile',x,y),node('Flag','gemPickaxe'),dict(no=[],yes=[
+                bp(bpname,c,[node('Flag','gemPickaxe'),dict(no=[],yes=[
                     node('DragonReady'),dict(no=[],yes=transform)])])
             elif tag=='M1_4_2_m32':bpname='Enemies/BP_EntranceSlime'
             elif tag=='R25_1_3_m33':bpname='Events/BP_RedSlime'
@@ -666,7 +672,7 @@ def generate():
                 if c=='h11':cmd=face_book(key)
                 elif key in side|hidden:cmd=extra_npc(c,key,x+1,y+1)
                 elif c.startswith('h'):cmd=(magic_npc if is_magic else npc)(c,f,x+1,y+1)
-                elif c=='f5':cmd=[node('EnterTile',x,y)]+dialog(c,f,x+1,y+1)+[node('Remove')]
+                elif c=='f5':cmd=dialog(c,f,x+1,y+1)+[node('Remove')]
                 else:raise ValueError(tag)
                 for kind in shops(cmd):db['shops'][tag]=kind.upper()
                 bp(bpname,c,cmd)

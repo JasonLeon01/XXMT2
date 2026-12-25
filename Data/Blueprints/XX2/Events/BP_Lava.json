@@ -1,35 +1,28 @@
 {
   "type": "blueprint",
   "parent": "Source.MapActors.ConditionalActor.ConditionalActor",
+  "attrs": {
+    "texturePath": "/Game/Assets/Characters/XX2/f4.png",
+    "defaultRect": [
+      [
+        0,
+        0,
+        32,
+        32
+      ]
+    ],
+    "collisionEnabled": false,
+    "animatable": true
+  },
   "graph": {
     "nodeGraph": {
-      "onCollision": {
-        "nodes": [],
-        "links": []
-      },
-      "onCreate": {
-        "nodes": [],
-        "links": []
-      },
-      "onDestroy": {
-        "nodes": [],
-        "links": []
-      },
-      "onFixedTick": {
-        "nodes": [],
-        "links": []
-      },
-      "onLateTick": {
-        "nodes": [],
-        "links": []
-      },
       "onOverlap": {
         "nodes": [
           {
             "nodeFunction": "GlobalFunctions.Tower.Lava",
             "params": [],
             "pos": [
-              720,
+              0,
               0
             ]
           },
@@ -44,23 +37,23 @@
             ]
           },
           {
-            "nodeFunction": "GlobalFunctions.Utils.IF",
-            "params": [
-              false
-            ],
-            "pos": [
-              0,
-              0
-            ]
-          },
-          {
             "nodeFunction": "GlobalFunctions.Utils.IsValidValue",
             "params": [
               null
             ],
             "pos": [
-              -720,
+              -960,
               320
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Utils.IF",
+            "params": [
+              false
+            ],
+            "pos": [
+              -480,
+              0
             ]
           }
         ],
@@ -73,55 +66,32 @@
             "linkType": "Params"
           },
           {
-            "left": 3,
+            "left": 1,
             "right": 2,
             "leftOutPin": 0,
             "rightInPin": 0,
             "linkType": "Params"
           },
           {
-            "left": 1,
+            "left": 2,
             "right": 3,
             "leftOutPin": 0,
             "rightInPin": 0,
             "linkType": "Params"
           },
           {
-            "left": 2,
+            "left": 3,
             "right": 0,
             "leftOutPin": 0,
             "rightInPin": 0,
             "linkType": "Exec"
           }
         ]
-      },
-      "onTick": {
-        "nodes": [],
-        "links": []
       }
     },
     "startNodes": {
-      "onCollision": null,
-      "onCreate": null,
-      "onDestroy": null,
-      "onFixedTick": null,
-      "onLateTick": null,
-      "onOverlap": 2,
-      "onTick": null
+      "onOverlap": 3
     }
-  },
-  "attrs": {
-    "texturePath": "/Game/Assets/Characters/XX2/f4.png",
-    "defaultRect": [
-      [
-        0,
-        0,
-        32,
-        32
-      ]
-    ],
-    "collisionEnabled": false,
-    "animatable": true
   },
   "compiledContent": {
     "lua": [

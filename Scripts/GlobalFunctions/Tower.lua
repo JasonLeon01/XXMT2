@@ -177,10 +177,6 @@ function Tower.RevealSlimeExit()
     floorAt(0, 1, 0)
     place("Events/BP_SlimeExit", "R25_1_1_f10", 0, 0)
 end
-function Tower.EnterOwner()
-    local pos = owner():getMapCell()
-    Tower.EnterTile(pos.x, pos.y)
-end
 function Tower.HolyWater()
     local player = scene().player
     player:addAttr("HP", math.floor((player.attributes.HP + 1) / 2))
@@ -315,11 +311,6 @@ function Tower.GuardsCleared()
         end
     end
     return 0
-end
-function Tower.EnterTile(x, y)
-    local player = scene().player
-    player:setMapPosition(sf.Vector2f.new(x, y))
-    scene():getGameMap():updateActorOccupancy(player)
 end
 function Tower.RemoveOnMap(mapPath, tag)
     local current = scene()

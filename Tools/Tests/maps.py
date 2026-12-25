@@ -242,12 +242,27 @@ def verify_rooms(original,tilemap,enemies,raw):
 
 
 def verify_events():
-    lava=read('Data/Blueprints/XX2/Events/BP_Lava.json')
-    assert not lava['attrs']['collisionEnabled']
-    events=lava['graph']['nodeGraph']
-    assert not events['onCollision']['nodes']
-    functions={n['nodeFunction'] for n in events['onOverlap']['nodes']}
-    assert {'GlobalFunctions.Player.MeetPlayer','GlobalFunctions.Tower.Lava'}<=functions
+    arrivals=set()
+    for path in Path('Data/Blueprints/XX2').rglob('*.json'):
+        bp=read(path)
+        events=bp.get('graph',{}).get('nodeGraph',{})
+        for block in events.values():
+            assert all(n['nodeFunction'].split('.')[-1] not in ('EnterTile','EnterOwner') for n in block['nodes']),path
+        art=Path(bp.get('attrs',{}).get('texturePath','')).stem
+        if art not in ('f4','f5','f8','i14'):continue
+        assert not bp['attrs']['collisionEnabled'] and not events.get('onCollision',{}).get('nodes'),path
+        overlap=events['onOverlap']
+        names=[n['nodeFunction'] for n in overlap['nodes']]
+        start=bp['graph']['startNodes']['onOverlap']
+        assert names[start]=='GlobalFunctions.Utils.IF'
+        meet=names.index('GlobalFunctions.Player.MeetPlayer')
+        valid=names.index('GlobalFunctions.Utils.IsValidValue')
+        links={(l['left'],l['right'],l['leftOutPin'],l['linkType']) for l in overlap['links']}
+        assert {('default_0',meet,0,'Params'),(meet,valid,0,'Params'),(valid,start,0,'Params'),
+                (start,0,0,'Exec')}<=links,path
+        if art=='f4':assert 'GlobalFunctions.Tower.Lava' in names
+        arrivals.add(path.stem)
+    assert len(arrivals)==10,arrivals
     book_maps=set()
     for path in Path('Data/Maps').rglob('*.json'):
         if path.name.startswith('_'):continue
@@ -274,7 +289,7 @@ def verify_events():
         assert 'Facebook' not in labels and 'XX_BOOK_ACCOUNT' not in labels
     overlay=Path('Data/UI/TowerOverlay.json').read_text()
     assert all(name not in overlay for name in ('BookEdit','BookMessage','BookDraft','BookAccount','BookProfile'))
-    print('Lava uses player-guarded overlap. All 23 h11 encounters and both locales verified.')
+    print('10 player-only arrival blueprints checked. All 23 h11 encounters and both locales verified.')
 
 
 def verify():

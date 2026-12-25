@@ -2,7 +2,7 @@
 from tower import Graph,meta,node,link,write,P
 signatures={
 'IceReward':('',),'ClearPoisonDragon':('',),'Spread':('code:string',),'Relic':('id:int',),'Attune':('kind:int',),'HolyWater':('',),'Orb':('kind:int',),
-'SlimePresent':('','fork'),'RevealSlimeExit':('',),'Forge':('',),'EnterOwner':('',),
+'SlimePresent':('','fork'),'RevealSlimeExit':('',),'Forge':('',),
 'Flag':('key:string','fork'),'SetFlag':('key:string',),'Give':('item:string count:int',),
 'Add':('field:string delta:int',),'Say':('speaker:string text:string face:string','wait'),
 'MessageBox':('text:string','wait'),
@@ -12,7 +12,7 @@ signatures={
 'Place':('kind:string x:int y:int',),'Rebuild':('map:string',),'Lava':('',),'ClearDragon':('',),
 'FaceBook':('welcome:string rescue:bool','wait'),'Rescue':('',),'ClearOctopus':('',),'Drop':('code:string',),
 'JoinPrincess':('',),'DragonReady':('','fork'),'DragonTiles':('phase:string',),
-'EnterTile':('x:int y:int',),'Remove':('',),'RemoveOnMap':('mapPath:string tag:string',),'Shop':('kind:string','wait'),
+'Remove':('',),'RemoveOnMap':('mapPath:string tag:string',),'Shop':('kind:string','wait'),
 'Field':('key:string','int'),'Store':('key:string value:int',),
 'Less':('a:int b:int','bool'),'Pick':('test:bool yes:int no:int','int'),
 'CeilDiv':('a:int b:int','int'),'Plus':('a:int b:int','int'),'Minus':('a:int b:int','int'),

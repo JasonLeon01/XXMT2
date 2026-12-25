@@ -1,6 +1,6 @@
 # 新新魔塔2 · 主塔、魔塔、侧塔与密室
 
-本地单机试玩工程采用 Ludork MOTA C++ Source 模板。用编辑器打开 `Main.proj`，或在本机直接打开 [macOS 客户端](dist/XXMT2-0.1.0.app)。[试玩说明与验证记录](Review/README.md) 包含存档位置、路线和蓝图性能测试。
+本地单机试玩工程采用 Ludork MOTA C++ Source 模板。用 Ludork 编辑器打开 [Main.proj](Main.proj) 并运行当前源码。[试玩说明与验证记录](Review/README.md) 包含存档位置、路线和蓝图性能测试。
 
 ## 操作
 
@@ -31,6 +31,10 @@
 成就解锁沿用原作的入场、展示、淡出节奏和两段音效。战斗、对白及其他窗口关闭后，待播成就依次显示。[查看动画](Review/Images/Achievement.mp4)
 
 第 25 层的暗黑魔法师和返回第 1 层后出现的格勒第都能封锁传送器与快捷商店。击败对应首领后，两项功能同时恢复。
+
+### 踩格事件
+
+入塔对白、红史莱姆密道、魔神登场、妖精之泉、锻造魔法阵、宝石锄头拾取和恶龙变身都和熔岩一样使用 `onOverlap`。勇者按正常步速走到目标格后，由蓝图的 `MeetPlayer` 检查触发者，再执行剧情条件。没有对应道具时可正常通过，之后带着道具重新进入即可触发。[查看锻造、拾取与恶龙变身](Review/Images/Arrival.mp4)
 
 ### 熔岩与脸书
 
@@ -99,7 +103,7 @@ Tools/Tests/run.sh
 Tools/package-macos.sh
 ```
 
-熔岩、自动镜头和脸书事件的回归测试运行 `Tools/Tests/run.sh TestLava TestCamera TestFaceBook`。默认使用模拟的网页打开结果，另可在本机运行 `XX2_TEST_WEB=live XX2_TEST=TestFaceBook XX2_OUT="$TMPDIR" ./bin/Debug/Main` 测试真实跳转。
+踩格事件、熔岩、自动镜头和脸书事件的回归测试运行 `Tools/Tests/run.sh TestArrival TestLava TestCamera TestFaceBook`。默认使用模拟的网页打开结果，另可在本机运行 `XX2_TEST_WEB=live XX2_TEST=TestFaceBook XX2_OUT="$TMPDIR" ./bin/Debug/Main` 测试真实跳转。
 
 侧塔专项验证运行 `Tools/Tests/run.sh TestRooms TestSilver TestSideSaves`。前一项产生的测试档供后两项使用。
 

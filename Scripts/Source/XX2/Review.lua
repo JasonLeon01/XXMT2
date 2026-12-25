@@ -1,6 +1,5 @@
 -- Explicit opt-in test entry. Isolated from normal launches.
 local Engine = require("Engine")
-local Teleporter = require("Source.MapActors.Teleporter")
 local Logging = require("Global.Utils.Logging")
 local function expect(actual, expected, label)
     assert(actual == expected, string.format("%s expected %s, got %s", label, tostring(expected), tostring(actual)))
@@ -11,7 +10,7 @@ local function actor(scene, tag)
 end
 local function touch(scene, tag)
     local target = actor(scene, tag)
-    local event = Class.isInstance(target, Teleporter) and "onOverlap" or "onCollision"
+    local event = target:getCollisionEnabled() and "onCollision" or "onOverlap"
     Engine.Actor.BlueprintEvent(target, Engine.Actor, event, { other = { scene.player } })
 end
 local function dismiss(scene)

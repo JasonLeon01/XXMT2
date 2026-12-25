@@ -68,7 +68,7 @@ function Play.Run(scene, cap, _touch, dismiss)
                 local start = p:getMapCell()
                 untilTrue(function () return not p:isMoving() and p:getMoveEnabled() end, issue(i, cmd))
                 local success = p:MapMove(sf.Vector2i.new(v[1], v[2]))
-                if j < #steps or kind == "f3" or kind == "f6" then
+                if j < #steps or kind == "f3" or kind == "f6" or kind == "f5" then
                     assert(success, issue(i, cmd) .. " move #" .. j)
                     untilTrue(function () return not p:isMoving() end, issue(i, cmd))
                     local dest = p:getMapCell()

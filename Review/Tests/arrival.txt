@@ -1,0 +1,45 @@
+XXMT2 | native movement and arrival events
+Each TestArrival step uses MapMove and 60 Hz fixed updates. Non-player overlap is checked before entry.
+The movement flag includes the final presentation tick. Tests check the step origin until arrival.
+The recording uses staged starting points and a supplied pickaxe. The actual approach is normal movement.
+
+10 player-only arrival blueprints checked. All 23 h11 encounters and both locales verified.
+
+TestArrival
+floor arrived after 13 ticks at 60 Hz, dialogue nil
+floor arrived after 13 ticks at 60 Hz, dialogue nil
+M1_6_10_f5 arrived after 13 ticks at 60 Hz, dialogue Self
+M1_5_2_f5 arrived after 13 ticks at 60 Hz, dialogue Npc
+M1_return_6_10_f5 arrived after 13 ticks at 60 Hz, dialogue Self
+R25_1_4_f5 arrived after 13 ticks at 60 Hz, dialogue Npc
+R1_6_2_f5 arrived after 13 ticks at 60 Hz, dialogue Npc
+X14_6_5_f5 arrived after 13 ticks at 60 Hz, dialogue nil
+floor arrived after 13 ticks at 60 Hz, dialogue nil
+X14_6_5_f5 arrived after 13 ticks at 60 Hz, dialogue Self
+M17_3_6_f5 arrived after 13 ticks at 60 Hz, dialogue nil
+floor arrived after 13 ticks at 60 Hz, dialogue nil
+X16_6_1_f8 arrived after 13 ticks at 60 Hz, dialogue nil
+floor arrived after 13 ticks at 60 Hz, dialogue nil
+X16_6_1_f8 arrived after 13 ticks at 60 Hz, dialogue Self
+X16_2_6_i14 arrived after 13 ticks at 60 Hz, dialogue Tip
+M17_3_6_f5 arrived after 13 ticks at 60 Hz, dialogue Self
+floor arrived after 13 ticks at 60 Hz, dialogue nil
+M17_3_6_f5 arrived after 13 ticks at 60 Hz, dialogue nil
+player-only floor events, forge and transformation passed
+
+TestLava
+R4 x=1 ticks at 60Hz 13,13,13
+R4 x=4 ticks at 60Hz 13,13,13
+lava speed, overlap, poison, ice, persistence and death passed
+
+TestLayers
+native layer toggles, gate, overlap, terrain and visibility passed
+retreat after damage and victory-only settlement passed
+shop and flight locks, mage switch and legacy saves passed
+
+TestDragon
+golden dragon branch passed
+
+TestStory
+lava HP 1970 pos 5,8
+main tower finale passed
