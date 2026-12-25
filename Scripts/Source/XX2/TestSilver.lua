@@ -67,7 +67,7 @@ function Test.Run(s, cap, touch, dismiss)
     local p = load("Trinity")
     local bag = s._playerHUD.ui.controls.BagButton
     assert(bag:getVisible())
-    if s.tower.unlock then s.tower:updateUnlock(4) end
+    if s.tower.unlock then pause(4) end
     pause(.1)
     cap("TrinityHUD")
     mouse(bag, true)
@@ -102,7 +102,19 @@ function Test.Run(s, cap, touch, dismiss)
         end
         trial:draw()
     end
+    local function effect(fight)
+        return assert(fight.fx).name
+    end
+    local function smooth(trial, object, key, speed)
+        for _, rate in ipairs({ 30, 60, 120, 144 }) do
+            local initial = object[key]
+            trial:tick(1 / rate)
+            assert(math.abs(object[key] - initial - speed / rate) < .0001, key .. " motion at " .. rate)
+        end
+    end
     local function oneDrop(trial, color, track, y)
+        trial.elapsed = 0
+        trial.frame = trial.frame - trial.frame % 2
         trial.wait = 80
         trial.objects = { { lane = track, color = color, y = y } }
         stepFrames(trial, 2)
@@ -113,7 +125,8 @@ function Test.Run(s, cap, touch, dismiss)
     expectHealth(b, 2)
     oneDrop(t, 1, 4, 40)
     stepFrames(t, 26)
-    assert(t.objects[1].y == 96, "drop cadence")
+    assert(math.abs(t.objects[1].y - 96) < .001, "drop cadence")
+    smooth(t, t.objects[1], "y", 52)
     oneDrop(t, 1, 4, 191)
     expect(b.life, before - 5)
     expect(t.stun, 0)
@@ -126,16 +139,16 @@ function Test.Run(s, cap, touch, dismiss)
     pause(.12)
     cap("SwordJoin")
     oneDrop(t, 3, 2, 181)
-    assert(b.life == before - 55 and t.stun > 0 and c.SwordFlash:getVisible())
+    assert(b.life == before - 55 and t.stun > 0 and #c.Trial4:getAnims() > 0)
     pause(.15)
     cap("SwordBreak")
-    assert(c.Fxg27:getVisible() and c.TrialDamage:getString() == "-50")
+    assert(effect(b) == "Battle_g27" and c.TrialDamage:getString() == "-50")
     pause(.49)
-    assert(not c.Fxg27:getVisible() and not c.SwordFlash:getVisible())
+    assert(#c.TrialStrikes:getAnims() == 0 and not b.fx)
     oneDrop(t, 0, 2, 189)
     assert(b.life == before - 105)
     Keys.Send("Q")
-    assert(p.attributes.HP == before and actor("R4_9_4_m36") and not c.Fxg27:getVisible())
+    assert(p.attributes.HP == before and actor("R4_9_4_m36") and #c.TrialStrikes:getAnims() == 0)
     Log.info("XX2 missed piece -5, missed ice 0, broken sword -50, ice collision -50 and retreat passed")
     start("R4_9_4_m36")
     mouse(c.Retreat, true)
@@ -182,15 +195,15 @@ function Test.Run(s, cap, touch, dismiss)
     end
     expectHealth(b, 1)
     pause(.22)
-    assert(c.Fxg18:getVisible() and c.TrialDamage:getString() == "-1")
+    assert(effect(b) == "Battle_g18" and c.TrialDamage:getString() == "-1")
     cap("SwordHit")
     pause(.55)
-    assert(not c.Fxg18:getVisible() and not c.Win:getVisible() and t.assembled == 0 and not t.aim)
+    assert(#c.TrialStrikes:getAnims() == 0 and not c.Win:getVisible() and t.assembled == 0 and not t.aim)
     build(t)
     tap(c.SwordKey2)
     b:tick(.6)
     expectHealth(b, 0)
-    assert(b.state == "playing" and c.Fxg18:getVisible() and not c.Win:getVisible())
+    assert(b.state == "playing" and effect(b) == "Battle_g18" and not c.Win:getVisible())
     win(t, b)
     Log.info("XX2 two successful shots 2 -> 1 -> 0, beam and impact before victory passed")
     assert(actor("R4_9_4_m36_i43"))
@@ -210,6 +223,7 @@ function Test.Run(s, cap, touch, dismiss)
     t:draw()
     pause(.05)
     cap("GoldThree")
+    smooth(t, t.objects[2], "size", -39)
     setBox(t, 1, 79, 25)
     local old = p.attributes.HP
     tap(c.BoxKey1)
@@ -249,7 +263,7 @@ function Test.Run(s, cap, touch, dismiss)
     mouse(c.BoxKey2, true)
     expectHealth(b, 8)
     cap("GoldMatch")
-    assert(c.Fxg15:getVisible())
+    assert(effect(b) == "Battle_g15")
     for _ = 1, 8 do
         setBox(t, 1, 39, 39)
         tap(c.BoxKey1)
@@ -257,33 +271,84 @@ function Test.Run(s, cap, touch, dismiss)
     win(t, b)
     assert(actor("R4_7_2_m37_i44"))
     go("X7", 5, 5)
-    t, b = start("X7_6_3_m60")
-    for _ = 1, 26 do
-        t:step()
-    end
-    t:draw()
-    pause(.04)
-    cap("SilverKing")
-    Keys.Send(t.wave == 1 and "Left" or t.wave == 2 and "Down" or "Right")
-    expectHealth(b, 6)
-    for _ = 1, 6 do
-        for _ = 1, 40 do
-            if t.wave then break end
-            t:step()
+    local function wave(trial, minimum)
+        for _ = 1, 140 do
+            if trial.wave and trial.power>=minimum then return trial.wave end
+            trial:step()
         end
-        t:press(assert(t.wave))
+        error("missing king wave")
+    end
+    local health = p.attributes.HP
+    t, b = start("X7_6_3_m60")
+    local wrong = wave(t, 40) % 3 + 1
+    t:press(wrong)
+    stepFrames(t, 11)
+    assert(b.life == health and b.hp == 7)
+    stepFrames(t, 1)
+    assert(b.life == health - 150 and effect(b) == "Battle_g17")
+    pause(.15)
+    cap("WaveMiss")
+    wave(t, 10)
+    stepFrames(t, 110)
+    assert(b.life == health - 300)
+    Keys.Send("Q")
+    assert(p.attributes.HP == health and #c.WaveArea:getAnims() == 0)
+    t, b = start("X7_6_3_m60")
+    cap("WaveIntro")
+    local key = wave(t, 58)
+    smooth(t, t, "power", 26)
+    t:draw()
+    pause(.12)
+    cap("SilverKing")
+    Keys.Send(key == 1 and "Left" or key == 2 and "Down" or "Right")
+    cap("WaveCounter")
+    pause(.32)
+    expectHealth(b, 6)
+    assert(effect(b) == "Battle_g17")
+    cap("WaveImpact")
+    for n = 6, 1, -1 do
+        local value = wave(t, 35)
+        t:press(value)
+        t:press(value)
+        expectHealth(b, n)
+        stepFrames(t, 12)
+        expectHealth(b, n - 1)
     end
     win(t, b)
     assert(actor("X7_6_3_m60_i45"))
+    Log.info("XX2 wave charge, delayed hit, wrong choice, timeout and seven parries passed")
+    health = p.attributes.HP
     t, b = start("X7_2_6_m61")
-    stepFrames(t, 180)
-    pause(.04)
-    assert(c.Time:getScale().x < .75)
+    assert(#t.balls == 5 and #t.reserve == #t.objects - 5 and t.timeLimit == 1200)
+    local command = t.objects[1]
+    tap(c["BallKey" .. (command % 3 + 1)])
+    assert(b.life == health - 200 and t.objects[1] == command and effect(b) == "Battle_g16")
+    pause(.21)
+    cap("QueueMiss")
+    t.wait = 1
+    stepFrames(t, 1)
+    assert(b.life == health - 400 and t.wait == 1200)
+    Keys.Send("Q")
+    assert(p.attributes.HP == health and #c.BallPool:getAnims() == 0)
+    t, b = start("X7_2_6_m61")
+    stepFrames(t, 360)
+    pause(.1)
+    assert(t.timer and t.timer:getScale().x < .75)
     cap("GoldKing")
+    local nextBall = t.balls[2]
+    tap(c["BallKey" .. t.objects[1]])
+    assert(t.balls[1] == nextBall and #c.BallPool:getAnims() > 0)
+    local prior = nextBall.x
+    t:tick(1 / 144)
+    assert(nextBall.x < prior and nextBall.x > 0)
+    pause(.13)
+    cap("QueueBurst")
+    Log.info("XX2 rolling queue, reserve, timer, damage and retreat passed")
     for n = 7, 1, -1 do
         expectHealth(b, n)
         local count = #t.objects
-        assert(count >= 7 and count <= 13)
+        assert(count >= (n == 7 and 6 or 7) and count <= 13)
+        assert(t.timeLimit == 2 * math.max(100, math.floor(600 * n / 7)))
         for _ = 1, count do
             tap(c["BallKey" .. t.objects[1]])
         end
@@ -299,6 +364,7 @@ function Test.Run(s, cap, touch, dismiss)
         if t.kind == 7 then
             pause(.04)
             cap("MageTrial")
+            smooth(t, t.objects[1], "x", t.objects[1].speed)
             t:press(t.objects[1].color)
             t:press(2)
             for _ = 1, 32 do
@@ -314,6 +380,7 @@ function Test.Run(s, cap, touch, dismiss)
             end
             ---@type string[]
             local recipes = { "112", "133", "333", "222", "123", "223", "111" }
+            smooth(t, t.objects[1], "y", 52)
             local seq = assert(recipes[t.objects[1].color])
             for i = 1, 3 do
                 t:press(tonumber(string.sub(seq, i, i)))
@@ -365,6 +432,7 @@ function Test.Run(s, cap, touch, dismiss)
     t:press(1)
     win(t, b)
     Log.info("XX2 strong sword charm defeated full HP 2 and 9 in one hit")
+    Log.info("XX2 motion deltas checked at 30, 60, 120 and 144 Hz")
     Log.info("XX2 silver battles passed")
 end
 return Test

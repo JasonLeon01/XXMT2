@@ -10,6 +10,8 @@
 ---@field Label2      Engine.Image
 ---@field Label3      Engine.Image
 ---@field Logo        Engine.Image
+---@field Opening     Engine.Canvas
+---@field OpeningBase Engine.Image
 ---@field Option1     Engine.Image
 ---@field Option2     Engine.Image
 ---@field Option3     Engine.Image

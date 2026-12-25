@@ -1,0 +1,74 @@
+XXMT2 | macOS arm64 Release | Ludork animation playback
+Rates from Editor/Controls/AnimationEditor.cs (fpsBox). Times converted from SWF source ticks.
+The two pre-existing water effects remain at 30 FPS.
+
+Rates for all animation assets: {60: 119, 30: 4}
+60 FPS: 4505 timestamps checked, max drift 7.694 ms.
+30 FPS: 1182 timestamps checked, max drift 15.385 ms.
+SwordShoot tags: [('impact', 32)]
+KingReturn tags: [('impact', 28)]
+KingMiss tags: [('impact', 28)]
+UnlockBack tags: [('show', 42), ('hide', 212)]
+Battle_g3 2 visual tracks
+Battle_g17 8 visual tracks
+KingReturn 2 visual tracks
+KingMiss 2 visual tracks
+SwordShoot 3 visual tracks
+UnlockBack 4 visual tracks
+UnlockCaption 1 visual tracks
+UnlockFront 2 visual tracks
+121 native clips, 566 original bitmaps matched byte for byte, 588 shape variants. No overlapping visual segments or orphan textures.
+All 123 runtime cache entries match their source frame rates.
+The extracted signed client matches all 121 imported animation files and referenced assets.
+Lua workspace diagnostics: 779 files checked, no diagnostics.
+Recordings use scripted controls in a QA copy of the client. The output is silent at 60 FPS.
+During the settled achievement display (2.60-3.47s), the largest adjacent change in mean RGB
+was 0.51/255 or less in the central 111x89 px area over 77 captured samples.
+Achievement log frame numbers are in original time units. Touch uses native callbacks.
+
+TestSilver
+HUD bag mouse and touch access passed
+missed piece -5, missed ice 0, broken sword -50, ice collision -50 and retreat passed
+special 4 victory
+two successful shots 2 -> 1 -> 0, beam and impact before victory passed
+early input, timeout and retreat passed
+special 1 victory
+special 2 victory
+wave charge, delayed hit, wrong choice, timeout and seven parries passed
+rolling queue, reserve, timer, damage and retreat passed
+special 3 victory
+special 7 victory
+special 8 victory
+special 5 victory
+special 6 victory
+special 4 victory
+special 1 victory
+strong sword charm defeated full HP 2 and 9 in one hit
+motion deltas checked at 30, 60, 120 and 144 Hz
+silver battles passed
+
+TestUnlock
+g2 frame 12 Flash
+g2 frame 27 Rays
+g2 frame 60 Medal
+g2 frame 97 Fade
+n26 frame 52 Sword
+n18 frame 55 Flight
+n26 frame 44 Restore
+achievement timeline passed
+
+TestFeedback
+slash / pause / counter / normal after critical OK
+pickup and battle transitions passed
+
+TestPointer
+2.0x load bounds 302.0 726.0 256.0 64.0
+1.0x load bounds 151.0 363.0 128.0 32.0
+1.5x load bounds 226.5 544.5 192.0 48.0
+native title buttons passed
+native button checks passed
+
+TestLava
+R4 x=1 ticks at 60Hz 13,13,13
+R4 x=4 ticks at 60Hz 13,13,13
+lava speed, overlap, poison, ice, persistence and death passed

@@ -1,0 +1,733 @@
+{
+  "type": "animation",
+  "name": "Battle_g15",
+  "frameRate": 60,
+  "assets": [
+    "/Game/Assets/Animations/XX2/Images/1938.png",
+    "/Game/Assets/Animations/XX2/Images/1940.png",
+    "/Game/Assets/Animations/XX2/Images/1942.png",
+    "/Game/Assets/Animations/XX2/Images/1945.png",
+    "/Game/Assets/Animations/XX2/Images/1947.png",
+    "/Game/Assets/Animations/XX2/Images/1949.png",
+    "/Game/Assets/Animations/XX2/Images/1951.png",
+    "/Game/Assets/Animations/XX2/Images/1953.png",
+    "/Game/Assets/Animations/XX2/Images/1955.png",
+    "/Game/Assets/Animations/XX2/Images/1958.png",
+    "/Game/Assets/Animations/XX2/Images/1960.png",
+    "/Game/Assets/Animations/XX2/Images/1962.png",
+    "/Game/Assets/Animations/XX2/Images/1964.png",
+    "/Game/Assets/Animations/XX2/Images/1966.png",
+    "/Game/Assets/Animations/XX2/Images/1968.png",
+    "/Game/Assets/Animations/XX2/Images/1970.png",
+    "/Game/Assets/Animations/XX2/Images/1973.png",
+    "/Game/Assets/Sounds/XX2/842.mp3",
+    "/Game/Assets/Sounds/XX2/1944.mp3",
+    "/Game/Assets/Sounds/XX2/1957.mp3"
+  ],
+  "timeLines": [
+    {
+      "timeSegments": [
+        {
+          "type": "frame",
+          "asset": 0,
+          "startFrame": {
+            "time": 0.08333333333333333,
+            "position": [
+              0.35,
+              -2.0
+            ],
+            "rotation": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "endFrame": {
+            "time": 0.14999833333333332,
+            "position": [
+              0.35,
+              -2.0
+            ],
+            "rotation": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "type": "frame",
+          "asset": 1,
+          "startFrame": {
+            "time": 0.15,
+            "position": [
+              3.35,
+              -7.65
+            ],
+            "rotation": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "endFrame": {
+            "time": 0.23333166666666666,
+            "position": [
+              3.35,
+              -7.65
+            ],
+            "rotation": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "type": "frame",
+          "asset": 3,
+          "startFrame": {
+            "time": 0.23333333333333334,
+            "position": [
+              -5.65,
+              -5.0
+            ],
+            "rotation": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "endFrame": {
+            "time": 0.2999983333333333,
+            "position": [
+              -5.65,
+              -5.0
+            ],
+            "rotation": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "type": "frame",
+          "asset": 5,
+          "startFrame": {
+            "time": 0.3,
+            "position": [
+              -6.65,
+              -4.65
+            ],
+            "rotation": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "endFrame": {
+            "time": 0.3833316666666667,
+            "position": [
+              -6.65,
+              -4.65
+            ],
+            "rotation": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "type": "frame",
+          "asset": 7,
+          "startFrame": {
+            "time": 0.38333333333333336,
+            "position": [
+              -12.65,
+              -1.65
+            ],
+            "rotation": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "endFrame": {
+            "time": 0.416665,
+            "position": [
+              -12.65,
+              -1.65
+            ],
+            "rotation": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "type": "frame",
+          "asset": 9,
+          "startFrame": {
+            "time": 0.4166666666666667,
+            "position": [
+              -1.0,
+              -1.0
+            ],
+            "rotation": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "endFrame": {
+            "time": 0.4999983333333333,
+            "position": [
+              -1.0,
+              -1.0
+            ],
+            "rotation": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "type": "frame",
+          "asset": 11,
+          "startFrame": {
+            "time": 0.5,
+            "position": [
+              0.0,
+              0.35
+            ],
+            "rotation": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "endFrame": {
+            "time": 0.5833316666666667,
+            "position": [
+              0.0,
+              0.35
+            ],
+            "rotation": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "type": "frame",
+          "asset": 13,
+          "startFrame": {
+            "time": 0.5833333333333334,
+            "position": [
+              -1.0,
+              -0.65
+            ],
+            "rotation": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "endFrame": {
+            "time": 0.6499983333333333,
+            "position": [
+              -1.0,
+              -0.65
+            ],
+            "rotation": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "type": "frame",
+          "asset": 15,
+          "startFrame": {
+            "time": 0.65,
+            "position": [
+              -1.0,
+              -1.0
+            ],
+            "rotation": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "endFrame": {
+            "time": 0.7333316666666666,
+            "position": [
+              -1.0,
+              -1.0
+            ],
+            "rotation": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "type": "frame",
+          "asset": 16,
+          "startFrame": {
+            "time": 0.7333333333333333,
+            "position": [
+              -1.65,
+              -0.65
+            ],
+            "rotation": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "endFrame": {
+            "time": 0.766665,
+            "position": [
+              -1.65,
+              -0.65
+            ],
+            "rotation": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "timeSegments": [
+        {
+          "type": "frame",
+          "asset": 2,
+          "startFrame": {
+            "time": 0.2,
+            "position": [
+              0.35,
+              0.35
+            ],
+            "rotation": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "endFrame": {
+            "time": 0.266665,
+            "position": [
+              0.35,
+              0.35
+            ],
+            "rotation": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "type": "frame",
+          "asset": 4,
+          "startFrame": {
+            "time": 0.26666666666666666,
+            "position": [
+              0.0,
+              0.0
+            ],
+            "rotation": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "endFrame": {
+            "time": 0.3499983333333333,
+            "position": [
+              0.0,
+              0.0
+            ],
+            "rotation": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "type": "frame",
+          "asset": 6,
+          "startFrame": {
+            "time": 0.35,
+            "position": [
+              -1.0,
+              0.35
+            ],
+            "rotation": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "endFrame": {
+            "time": 0.416665,
+            "position": [
+              -1.0,
+              0.35
+            ],
+            "rotation": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "type": "frame",
+          "asset": 14,
+          "startFrame": {
+            "time": 0.7,
+            "position": [
+              28.35,
+              10.85
+            ],
+            "rotation": -0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "endFrame": {
+            "time": 0.766665,
+            "position": [
+              28.35,
+              10.85
+            ],
+            "rotation": -0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "flipX": true
+        }
+      ]
+    },
+    {
+      "timeSegments": [
+        {
+          "type": "frame",
+          "asset": 8,
+          "startFrame": {
+            "time": 0.38333333333333336,
+            "position": [
+              -10.65,
+              -10.65
+            ],
+            "rotation": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "endFrame": {
+            "time": 0.466665,
+            "position": [
+              -10.65,
+              -10.65
+            ],
+            "rotation": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "type": "frame",
+          "asset": 10,
+          "startFrame": {
+            "time": 0.4666666666666667,
+            "position": [
+              -9.65,
+              -10.65
+            ],
+            "rotation": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "endFrame": {
+            "time": 0.5333316666666666,
+            "position": [
+              -9.65,
+              -10.65
+            ],
+            "rotation": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "type": "frame",
+          "asset": 12,
+          "startFrame": {
+            "time": 0.5333333333333333,
+            "position": [
+              -8.65,
+              -7.65
+            ],
+            "rotation": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "endFrame": {
+            "time": 0.616665,
+            "position": [
+              -8.65,
+              -7.65
+            ],
+            "rotation": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "type": "frame",
+          "asset": 14,
+          "startFrame": {
+            "time": 0.6166666666666667,
+            "position": [
+              -10.0,
+              -10.0
+            ],
+            "rotation": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "endFrame": {
+            "time": 0.6999983333333333,
+            "position": [
+              -10.0,
+              -10.0
+            ],
+            "rotation": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "timeSegments": [
+        {
+          "type": "frame",
+          "asset": 8,
+          "startFrame": {
+            "time": 0.4666666666666667,
+            "position": [
+              28.3,
+              9.35
+            ],
+            "rotation": -0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "endFrame": {
+            "time": 0.5333316666666666,
+            "position": [
+              28.3,
+              9.35
+            ],
+            "rotation": -0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "flipX": true
+        },
+        {
+          "type": "frame",
+          "asset": 10,
+          "startFrame": {
+            "time": 0.5333333333333333,
+            "position": [
+              27.8,
+              9.85
+            ],
+            "rotation": -0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "endFrame": {
+            "time": 0.616665,
+            "position": [
+              27.8,
+              9.85
+            ],
+            "rotation": -0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "flipX": true
+        },
+        {
+          "type": "frame",
+          "asset": 12,
+          "startFrame": {
+            "time": 0.6166666666666667,
+            "position": [
+              27.35,
+              13.35
+            ],
+            "rotation": -0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "endFrame": {
+            "time": 0.6999983333333333,
+            "position": [
+              27.35,
+              13.35
+            ],
+            "rotation": -0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "flipX": true
+        }
+      ]
+    },
+    {
+      "timeSegments": [
+        {
+          "type": "sound",
+          "asset": 17,
+          "startFrame": {
+            "time": 0.08333333333333333,
+            "position": [
+              0,
+              0
+            ],
+            "rotation": 0,
+            "scale": [
+              1,
+              1
+            ]
+          },
+          "endFrame": {
+            "time": 0.3445578231292517,
+            "position": [
+              0,
+              0
+            ],
+            "rotation": 0,
+            "scale": [
+              1,
+              1
+            ]
+          },
+          "originalDuration": 0.2612244897959184
+        },
+        {
+          "type": "sound",
+          "asset": 19,
+          "startFrame": {
+            "time": 0.38333333333333336,
+            "position": [
+              0,
+              0
+            ],
+            "rotation": 0,
+            "scale": [
+              1,
+              1
+            ]
+          },
+          "endFrame": {
+            "time": 1.2976190476190477,
+            "position": [
+              0,
+              0
+            ],
+            "rotation": 0,
+            "scale": [
+              1,
+              1
+            ]
+          },
+          "originalDuration": 0.9142857142857143
+        }
+      ]
+    },
+    {
+      "timeSegments": [
+        {
+          "type": "sound",
+          "asset": 18,
+          "startFrame": {
+            "time": 0.2,
+            "position": [
+              0,
+              0
+            ],
+            "rotation": 0,
+            "scale": [
+              1,
+              1
+            ]
+          },
+          "endFrame": {
+            "time": 1.4016326530612244,
+            "position": [
+              0,
+              0
+            ],
+            "rotation": 0,
+            "scale": [
+              1,
+              1
+            ]
+          },
+          "originalDuration": 1.2016326530612245
+        }
+      ]
+    }
+  ],
+  "timeTags": []
+}

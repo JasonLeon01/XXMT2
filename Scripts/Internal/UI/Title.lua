@@ -18,6 +18,8 @@ function View:init(instance)
         Label2 = assert(self.instance:requireControl("Label2")),
         Label3 = assert(self.instance:requireControl("Label3")),
         Logo = assert(self.instance:requireControl("Logo")),
+        Opening = assert(self.instance:requireControl("Opening")),
+        OpeningBase = assert(self.instance:requireControl("OpeningBase")),
         Option1 = assert(self.instance:requireControl("Option1")),
         Option2 = assert(self.instance:requireControl("Option2")),
         Option3 = assert(self.instance:requireControl("Option3")),

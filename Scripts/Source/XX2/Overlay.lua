@@ -67,7 +67,6 @@ function Controller:bind()
     require("Source.XX2.Silver").Bind(self)
     FaceBook.Bind(self)
     self.c.Unlock:setVisible(false)
-    self.c.Lava:setVisible(false)
     local function bind(name, command)
         Actions.BindButton(self, name, function (owner) owner:input(command) end)
     end
@@ -219,17 +218,11 @@ function Controller:award(key)
     v.pendingAwards[#v.pendingAwards + 1] = key
 end
 
-local unlockFrames = require("Source.XX2.UnlockFrames")
-local function showLayer(image, cfg, frame)
-    image:setVisible(frame <= cfg.count)
-    if frame > cfg.count then return end
-    local index = frame - 1
-    image:setTextureRect(sf.IntRect.new(index % cfg.cols * cfg.w, index // cfg.cols * cfg.h, cfg.w, cfg.h))
-end
-
-function Controller:updateUnlock(dt)
+function Controller:updateUnlock()
     local inst = self.model.inst
     if self.unlockOwner ~= inst then
+        self.c.UnlockBack:clearAnims()
+        self.c.UnlockFront:clearAnims()
         self.unlockOwner = inst
         self.unlock = nil
         self.c.Unlock:setVisible(false)
@@ -248,27 +241,31 @@ function Controller:updateUnlock(dt)
         local slot = #queue
         local key = assert(queue[slot])
         local icon = assert(tonumber(key:sub(2))) + (key:sub(1, 1) == "g" and 1 or 7)
-        self.unlock = { frame = 0, elapsed = 0, slot = slot, key = key }
+        local back, rate = Actions.Play(self.c.UnlockBack, "UnlockBack", 368.5, 229)
+        -- Keep light transparent independently of the caption and medal.
+        back:setColor(sf.Color.new(255, 255, 255, 166))
+        Actions.Play(self.c.UnlockBack, "UnlockCaption", 368, 230)
+        local front = Actions.Play(self.c.UnlockFront, "UnlockFront", 368, 230)
+        front:setColor(sf.Color.new(255, 255, 255, 128))
+        self.unlock = {
+            slot = slot,
+            key = key,
+            animation = back,
+            rate = rate,
+            show = math.floor(Actions.Tag(back, "show") * rate + .5),
+            hide = math.floor(Actions.Tag(back, "hide") * rate + .5),
+        }
         self:setProperty("UnlockBadge", "texture", "/Game/Assets/System/XX2/Achievement" .. icon .. ".png")
         self:setText("UnlockName", "「" .. achievement(key, false) .. "」")
         self.view:reflow()
         self.c.Unlock:setVisible(true)
     end
     local anim = self.unlock
-    anim.elapsed = anim.elapsed + dt
-    local frame = math.min(103, 1 + math.floor(anim.elapsed * 26))
-    if frame == anim.frame then return end
-    for n = anim.frame + 1, frame do
-        local id = unlockFrames.sounds[tostring(n)]
-        if id then Actions.Sound(id) end
-    end
-    anim.frame = frame
-    local visible = frame >= 19 and frame < 93
+    local frame = anim.animation:getFrameIndex()
+    local visible = frame >= anim.show and frame < anim.hide
     self.c.UnlockName:setVisible(visible)
     self.c.UnlockBadge:setVisible(visible)
-    showLayer(self.c.UnlockBack, unlockFrames.layers.Back, frame)
-    showLayer(self.c.UnlockFront, unlockFrames.layers.Front, frame)
-    if frame == 103 then
+    if anim.animation:isFinished() then
         self.c.Unlock:setVisible(false)
         table.remove(queue, anim.slot)
         self.unlock = nil
@@ -554,15 +551,8 @@ function Controller:poisonStep()
     end
 end
 function Controller:burn(cell)
-    self.lavaTime = 0
-    self:setProperty(
-        "Lava", "texture", "/Game/Assets/System/XX2/" .. (self.model.player.xx.eternalIce and "Ice" or "Lava") .. ".png"
-    )
-    self.c.Lava:setTextureRect(sf.IntRect.new(0, 0, 44, 44))
-    self.c.Lava:setPosition(
-        self.model:getGameMap():worldToUIScreenPosition(sf.Vector2f.new(cell.x * 32 - 6, cell.y * 32 - 6))
-    )
-    self.c.Lava:setVisible(true)
+    local pos = self.model:getGameMap():worldToUIScreenPosition(sf.Vector2f.new(cell.x * 32 + 16, cell.y * 32 + 16))
+    Actions.Play(self.c.FieldEffects, self.model.player.xx.eternalIce and "FieldIce" or "FieldFire", pos.x, pos.y)
     if self.model.player.attributes.HP <= 0 then
         self:begin("Death")
         self.delay = 0.2
@@ -742,17 +732,7 @@ function Controller:update(dt)
         if p:getItemCount("KEY_R")>9 then self:award("n10") end
         if p.xx.kills>1200 then self:award("n36") end
     end
-    self:updateUnlock(dt)
-    if self.lavaTime then
-        self.lavaTime = self.lavaTime + dt
-        local i = math.floor(self.lavaTime * 26)
-        if i < 13 then
-            self.c.Lava:setTextureRect(sf.IntRect.new(i * 44, 0, 44, 44))
-        else
-            self.c.Lava:setVisible(false)
-            self.lavaTime = nil
-        end
-    end
+    self:updateUnlock()
     if self.fight then self.fight:tick(dt) end
 end
 return Ui.Define(View, Controller)

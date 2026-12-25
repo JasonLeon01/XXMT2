@@ -1,13 +1,12 @@
 ---@meta Source.XX2.Battle
 
 ---@class Source.XX2.StrikeEffect
----@field sprite Engine.Image
----@field config Source.XX2.Effect
----@field first  integer
----@field last   integer
----@field frame  integer
----@field time   number
----@field left   boolean
+---@field animation GlobalCore.Animation
+---@field canvas    Engine.Canvas
+---@field name      string
+---@field duration  number
+---@field time      number
+---@field left      boolean
 
 --- State for one fight. The enemy owns victory rewards and removal.
 ---@class Source.XX2.Battle

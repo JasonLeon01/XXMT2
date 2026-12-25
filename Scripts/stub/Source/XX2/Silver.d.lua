@@ -2,36 +2,46 @@
 
 --- One fixed-step challenge. The parent battle owns all damage until it resolves.
 ---@class Source.XX2.Trial
----@field b           Source.XX2.Battle
----@field c           Internal.UIBase.GeneratedControls.TowerOverlay
----@field view        Source.XX2.Overlay
----@field textures    table<string, string | nil>
----@field kind        integer
----@field frame       integer
----@field wait        number
----@field elapsed     number
----@field bonus       integer
----@field flash       integer
----@field damage      integer
----@field stun        number
----@field lane        number
----@field impact      number
----@field brokenParts number
----@field join?       { frame: integer, x: number, y: number }
----@field hitFrame    integer
----@field timeLimit   number
----@field shooting    number
----@field length      number
----@field assembled   number
----@field nextPart    integer
----@field shield      number
----@field cooldown    number
----@field wave?       integer
----@field power       number
----@field aim?        number
----@field ward        number
----@field combo       integer[]
----@field objects     table<integer, any>
+---@field b         Source.XX2.Battle
+---@field c         Internal.UIBase.GeneratedControls.TowerOverlay
+---@field view      Source.XX2.Overlay
+---@field textures  table<string, string | nil>
+---@field kind      integer
+---@field frame     integer
+---@field wait      number
+---@field elapsed   number
+---@field bonus     integer
+---@field flash     integer
+---@field damage    integer
+---@field stun      number
+---@field lane      number
+---@field impact    number
+---@field guide?    GlobalCore.Animation
+---@field timer?    GlobalCore.Animation
+---@field waveClip? GlobalCore.Animation
+---@field pulse?    GlobalCore.Animation
+---@field strikeAt  integer
+---@field restartAt integer
+---@field timeLimit number
+---@field shooting  number
+---@field length    number
+---@field assembled number
+---@field nextPart  integer
+---@field shield    number
+---@field cooldown  number
+---@field wave?     integer
+---@field power     number
+---@field waveStart integer
+---@field answer?   integer
+---@field won       boolean
+---@field growth    number
+---@field balls     table<integer, any>
+---@field reserve   table<integer, any>
+---@field leaving   table<integer, any>
+---@field aim?      number
+---@field ward      number
+---@field combo     integer[]
+---@field objects   table<integer, any>
 local Trial = {}
 function Trial:finish() end
 function Trial:input(ok) end
@@ -45,7 +55,6 @@ function Trial:hurt(value) end
 ---@return integer
 function Trial:rand(n) end
 function Trial:rune(name, color, x, y, size) end
-function Trial:sequence() end
 function Trial:sword() end
 function Trial:road() end
 function Trial:magic() end

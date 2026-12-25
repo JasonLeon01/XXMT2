@@ -1,5 +1,6 @@
 local Engine = require("Engine")
 local GlobalCore = require("GlobalCore")
+local Data = require("Global.Data")
 local Input = Engine.Input
 local Actions = {}
 function Actions.Confirm()
@@ -20,6 +21,20 @@ function Actions.Step()
 end
 function Actions.Sound(id)
     GlobalCore.AudioManager.playSound("/Game/Assets/Sounds/XX2/" .. id .. ".mp3")
+end
+-- The canvas owns playback, audio cues and retirement of finished clips.
+function Actions.Play(canvas, name, x, y)
+    local data = Data.GetAnimation(name)
+    local animation = GlobalCore.Animation.new(data, false)
+    animation:setPosition(sf.Vector2f.new(x, y))
+    canvas:addAnim(animation)
+    return animation, data.frameRate
+end
+function Actions.Tag(animation, name)
+    for _, cue in ipairs(animation:getAllTimeTags()) do
+        if cue.tag==name then return cue.time end
+    end
+    error("Missing animation tag: " .. name)
 end
 -- Ludork resolves the authored button bounds, touch capture and release.
 -- Directional input stays on the same selection as pointer input.

@@ -6,10 +6,7 @@
 ---@field refreshEvents string[]
 ---@field active        boolean
 ---@field index         integer
----@field time          number
----@field first         integer?
----@field last          integer
----@field frame         integer?
+---@field first         GlobalCore.Animation | nil
 ---@field story         boolean
 ---@field new           fun(model: Source.Scenes.SceneTitle): Source.Scenes.SceneTitle.Controller
 local SceneTitleController = {}
@@ -18,8 +15,8 @@ function SceneTitleController:bind() end
 
 function SceneTitleController:refresh() end
 
----@param dt number
-function SceneTitleController:advance(dt) end
+function SceneTitleController:skip() end
+function SceneTitleController:advance() end
 
 ---@param index integer
 function SceneTitleController:select(index) end

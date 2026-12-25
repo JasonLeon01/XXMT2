@@ -6,7 +6,6 @@ local Locale = require("Source.Locale.Core")
 local Ability = require("Source.Gameplay.MotaBattleAbility")
 local Skills = require("Source.XX2.Skills")
 local Catalog = require("Source.XX2.Catalog")
-local Effects = require("Source.XX2.Effects")
 local Actions = require("Source.XX2.Actions")
 local Seeds = require("Source.XX2.Seeds")
 
@@ -15,18 +14,6 @@ local Battle = {}
 local REWARD_HOLD_SECONDS = 0.3
 local FLASH_FPS = 26
 
----@param effect Source.XX2.StrikeEffect
----@param frame  integer
-local function showFrame(effect, frame)
-    local cfg = effect.config
-    for i = effect.frame + 1, frame do
-        local sound = cfg.sounds[tostring(i)]
-        if sound then Actions.Sound(sound) end
-    end
-    local i = frame - 1
-    effect.sprite:setTextureRect(sf.IntRect.new(i % cfg.cols * cfg.w, i // cfg.cols * cfg.h, cfg.w, cfg.h))
-    effect.frame = frame
-end
 local function round(value)
     return math.floor(value + 0.5)
 end
@@ -74,9 +61,8 @@ function Battle:init(view, actor)
     self.cooldown = 6 / 26
     self.state = "playing"
     self.c = view.c
-    for name in pairs(Effects) do
-        self.c["Fx" .. name]:setVisible(false)
-    end
+    self.c.Strikes:clearAnims()
+    self.c.TrialStrikes:clearAnims()
     self.c.Win:setVisible(false)
     self.c.Solo:setVisible(not self.v.princess)
     view:setText("BattlePartyDEF", self.v.princess and tostring(self.v.princessDef) or "")
@@ -380,31 +366,21 @@ function Battle:strike()
     self:refresh()
 end
 function Battle:animate(name, left, critical, damage)
+    local canvas = self.trial and self.c.TrialStrikes or self.c.Strikes
     if self.fx then
-        self.fx.sprite:setVisible(false)
         self.view:setText(self.fx.left and "HitLeft" or "HitRight", "")
+        canvas:clearAnims()
     end
-    local cfg = Effects[name]
-    local first = critical and math.min(cfg.crit, cfg.count) or 1
-    local last = (critical and cfg.count or cfg.normalStop) - 1
-    local sprite = self.view:requireControl("Fx" .. name)
-    ---@cast sprite Engine.Image
     local party = not left and self.rules.archer and self.v.princess
-    -- The registration point of g18 is at the impact ring near the bottom.
-    local ox = name == "g18" and 108 or name == "g27" and 62 or cfg.w / 2
-    local oy = name == "g18" and 150 or name == "g27" and 69 or cfg.h / 2
-    local x, y = (left and 49 or party and 246 or 338) - ox, (party and 151 or 49) - oy
-    -- Special attacks use the full game canvas so beams can extend outside
-    -- the combat frame. The local attack anchors stay the same.
+    local x, y = left and 49 or party and 246 or 338, party and 151 or 49
     if self.trial then
         x, y = x + 175, y + 100
     end
-    sprite:setPosition(sf.Vector2f.new(x, y))
-    self.fx = { sprite = sprite, config = cfg, first = first, last = last, frame = first - 1, time = 0, left = left }
-    -- The same control may still point at the last normal or critical frame.
-    showFrame(self.fx, first)
-    sprite:setVisible(true)
-    self.cooldown = (last - first + 3) / FLASH_FPS
+    local clip = "Battle_" .. name .. (critical and name ~= "gcanthit" and "Critical" or "")
+    local anim = Actions.Play(canvas, clip, x, y)
+    local duration = anim:getVisualDuration()
+    self.fx = { animation = anim, canvas = canvas, name = clip, duration = duration, time = 0, left = left }
+    self.cooldown = (math.floor(duration * FLASH_FPS + .5) + 2) / FLASH_FPS
     if self.trial then
         self.view:setText("TrialDamage", "-" .. damage)
         self.view:setText("DamageShadow", "-" .. damage)
@@ -432,10 +408,8 @@ function Battle:tick(dt)
     local fx = self.fx
     if fx then
         fx.time = fx.time + dt
-        local frame = fx.first + math.floor(fx.time * FLASH_FPS)
-        if frame > fx.last then
-            -- The pause between turns must not hold the final texture.
-            fx.sprite:setVisible(false)
+        if fx.time + 1e-6 >= fx.duration then
+            fx.canvas:clearAnims()
             self.fx = nil
             if self.trial then
                 self.view:setText("TrialDamage", "")
@@ -444,7 +418,6 @@ function Battle:tick(dt)
                 self.view:setText(fx.left and "HitLeft" or "HitRight", "")
             end
         else
-            if frame ~= fx.frame then showFrame(fx, frame) end
             local y = 67 - 17 * math.sin(math.min(fx.time * 7, math.pi))
             if self.trial then
                 local px = fx.left and 213 or 500
@@ -486,7 +459,7 @@ function Battle:finish(won)
     self.state = "done"
     if self.trial then self.trial:finish() end
     if self.fx then
-        self.fx.sprite:setVisible(false)
+        self.fx.canvas:clearAnims()
         self.fx = nil
     end
     if won then

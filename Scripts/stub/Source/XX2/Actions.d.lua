@@ -14,6 +14,18 @@ function Actions.Step() end
 ---@param id integer
 function Actions.Sound(id) end
 
+---@param canvas Engine.Canvas
+---@param name   string
+---@param x      number
+---@param y      number
+---@return GlobalCore.Animation, integer
+function Actions.Play(canvas, name, x, y) end
+
+---@param animation GlobalCore.Animation
+---@param name      string
+---@return number
+function Actions.Tag(animation, name) end
+
 ---@generic T: Internal.UIBase.UiController
 ---@param owner  T
 ---@param name   string

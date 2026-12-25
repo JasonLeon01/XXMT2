@@ -28,7 +28,7 @@
 
 战斗胜利后，金币和经验栏显示 0.3 秒，随后自动结算并返回地图。撤退会保留战前的 HP、状态、气息格和充能进度，也不会提交战斗期间的成就。同一局内每种地图道具仅在首次拾取时弹窗。重复拾取仍会播放音效并应用道具效果。
 
-成就解锁使用原作 103 帧动画与两段音效。战斗、对白及其他窗口关闭后，待播成就依次显示。[查看动画](Review/Images/Achievement.mp4)
+成就解锁沿用原作的入场、展示、淡出节奏和两段音效。战斗、对白及其他窗口关闭后，待播成就依次显示。[查看动画](Review/Images/Achievement.mp4)
 
 第 25 层的暗黑魔法师和返回第 1 层后出现的格勒第都能封锁传送器与快捷商店。击败对应首领后，两项功能同时恢复。
 
@@ -50,6 +50,8 @@
 
 挑战白银史莱姆时，按顺序接齐四段剑身，进入光柱后按 2 发射。挑战黄金史莱姆时，等金边浅蓝色外框缩到与内框接近再按对应数字。两种战斗每次命中扣 1 HP，拿到强剑之首饰后一次命中即可击败敌人。[查看拼剑和方框判定演示](Review/Images/SlimeTrials.mp4)
 
+[白银史莱姆王和黄金史莱姆王演示](Review/Images/SlimeKings.mp4)中，白银王的波形展开到约三成时，对应印记开始发光。及时按下印记即可反击。黄金王显示五颗大球，下面的小点表示待补位的球。从最左端开始按图案输入。输错会受伤，超时会重置这一组。两位王均有 7 点体力。
+
 四组复合地图在游戏里统一显示为「密室」，独立房间继续显示编号。20 间密室中，1～4、5～6、8～13、16～17 组成四张 Ludork 复合地图。只有原作中同一行或列、位于相对边界并且互相指向的出口才改成可步行的普通地板。其余房间和传送阵保留原作落点。密室内禁止飞行和快捷商店。详见[试玩路径](Review/README.md)。
 
 魔塔第 23 层的妖精会给冒险袋。拿到之前，拾取草药精华和高级草药精华会立即使用。拿到之后，拾取时会放进背包。按 I 可直接给勇者用药，按 B 或点击 [Press L 下方的空白处](Review/Images/TrinityHUD.png)可选择勇者或公主，两处共用同一份库存。
@@ -64,7 +66,7 @@
 - 魔塔地图为 `Data/Maps/R25.json` 至 `R1.json`，独立区域为 `Magic`。两种药品在 `Data/General/Item.json` 中使用 `onUse` 节点图，商人和拾取事件都把药品加入玩家物品栏。
 - 第 17 层恶龙下方的触发点由 `BP_DragonPath` 管理。取得宝石锄头的道具蓝图是 `BP_i14`，条件成立后消耗一次，黄金龙击败事件负责掉落与成就。
 - `Data/General/Enemy.json` 管理属性、经验、金币和攻击表现。普通敌人继承 `Source.MapActors.Enemy`，胜利后统一结算。独有事件可使用 `onDefeat`。
-- `Data/Blueprints/XX2` 管理入口、对白、物品、门和商店事件。两份 `Data/CommonFunctions/XX2*.json` 计算预估与单次交锋。窗口控制、输入和战斗动画计时在项目 Lua 侧。
+- `Data/Blueprints/XX2` 管理入口、对白、物品、门和商店事件。两份 `Data/CommonFunctions/XX2*.json` 计算预估与单次交锋。Lua 处理窗口、输入和战斗判定，画布负责帧动画播放。
 - 黄门、蓝门和铁门直接继承模板的 `BP_Door_Y`、`BP_Door_B`、`BP_Door_General`，复用模板的门脚本。守卫门由条件节点调用 `DoorBase.openDoor`，随意门改造墙壁后生成同一份黄门蓝图。
 - `Data/UI` 保存界面。`Data/Locale/Locale.xlsx` 管理运行时文案。默认简体中文，设置内的「臸娥语」模拟 XXMT1 的特定动态文本错码。原图上的繁体字保留。
 - 原始模板来自 Ludork `a2ff3d7b`，已同步 `8a4ed084` 的区域显示与传送预览修复和 `d6f26ad1` 的运行时图层显隐。参考目录和用户编辑器设置应保留。
@@ -86,6 +88,7 @@ tools="$LUDORK/.tools/Toolchain"
 
 ```sh
 python3 Tools/Tests/maps.py
+python3 Tools/Tests/animation_assets.py
 Tools/Tests/run.sh
 Tools/package-macos.sh
 ```
@@ -98,4 +101,12 @@ Tools/package-macos.sh
 
 `Tools/Import` 中的 Python 脚本用于从参考资料重新生成初始编辑资源，依赖 Pillow、openpyxl 和 opencc-python-reimplemented。它们会重建同名地图、蓝图、界面和语言表，日常构建无需运行。新增标题图片字用 `swift Tools/Import/TitleInk.swift` 从随附的马善政字体子集生成，许可见 `Assets/Fonts/MaShanZheng-OFL.txt`。
 
-生成主塔和魔塔数据时依次运行 `tower.py`、`graphs.py`、`interface.py`，再用 Ludork 导出项目。`tower.py` 读取 [SilverStats.json](Tools/Import/SilverStats.json)，用补充工程 `project/enemys.js` 中特殊战斗 80～83 的数值覆盖 SWF 对应记录。需要从原 SWF 重建成就光效、HUD、气息条、道具袋、脸书窗口、黄金史莱姆起始光圈和战斗背景时，先从项目根目录执行 `python3 Tools/Import/achievement.py /path/to/ffdec.jar`。该脚本只在临时副本中分离显示层，保留黄金史莱姆王计时条和牧师赛道的空底图。运行时由独立控件绘制进度和角色。
+生成主塔和魔塔数据时依次运行 `tower.py`、`graphs.py`、`interface.py`，再用 Ludork 导出项目。`tower.py` 读取 [SilverStats.json](Tools/Import/SilverStats.json)，用补充工程 `project/enemys.js` 中特殊战斗 80～83 的数值覆盖 SWF 对应记录。重建 HUD、道具袋、计时条等静态底图时，先从项目根目录执行 `python3 Tools/Import/achievement.py /path/to/ffdec.jar`。
+
+## 动画资源
+
+战斗、成就、熔岩和冰块采用 60 FPS，标题与序章采用 30 FPS。原作每秒 26 个时间单位只用于还原动作节奏。导入器按绝对时间换算画面、音效和事件标签，避免逐帧四舍五入累积误差。下落、收缩、波形扩张、彩球滚动和投射物根据实际经过时间更新。
+
+用 Ludork 打开 [Battle_g17](Data/Animations/Battle_g17.json) 可查看多层受击动画。[KingReturn](Data/Animations/KingReturn.json)、[KingMiss](Data/Animations/KingMiss.json) 和 [SwordShoot](Data/Animations/SwordShoot.json) 的 `impact` 标签控制伤害时点。[UnlockBack](Data/Animations/UnlockBack.json) 的 `show` 和 `hide` 控制成就名称与徽章的可见时间。UI 通过 `GlobalCore.Animation` 和画布的 `addAnim` 播放。
+
+在工程根目录运行 `python3 Tools/Import/animations.py /path/to/ffdec.jar` 重建动画，然后运行 `python3 Tools/Tests/animation_assets.py` 检查资源，再通过 Ludork 导出。导入时需要 Java、FFDec 和 ffprobe。位图从解包的 `images` 直接复用，子元件按深度、位移、缩放和旋转生成轨道。对时间轴无法表达的矢量形状、渐变形变和颜色变换，FFDec 单独导出元件的相应状态。相邻画面段的结束点提前万分之一帧，避开渲染器同时采样前后两段的边界。

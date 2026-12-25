@@ -23,10 +23,9 @@
 ---@field fight            Source.XX2.Battle | nil
 ---@field check            number | nil
 ---@field unlockOwner      Source.GameInstance.GameInstance | nil
----@field unlock           { frame: integer, elapsed: number, slot: integer, key: string } | nil
+---@field unlock           { animation: GlobalCore.Animation, rate: integer, show: integer, hide: integer, slot: integer, key: string } | nil
 ---@field skill            integer
 ---@field amount           integer
----@field lavaTime         number | nil
 ---@field bagItem          integer
 ---@field bagTarget        integer | nil
 local Controller = {}
@@ -46,8 +45,7 @@ function Controller:poisonStep() end
 ---@param cell sf.Vector2i
 function Controller:burn(cell) end
 
----@param dt number
-function Controller:updateUnlock(dt) end
+function Controller:updateUnlock() end
 
 function Controller:bind() end
 

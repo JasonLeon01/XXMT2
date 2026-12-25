@@ -2,6 +2,7 @@
 -- encounter, including its random stream and provisional damage.
 local Engine = require("Engine")
 local Actions = require("Source.XX2.Actions")
+local Kings = require("Source.XX2.SlimeKings")
 local Input = Engine.Input
 local K = sf.Keyboard.Key
 local Silver = {}
@@ -12,15 +13,15 @@ local keys = { "BoxKey", "WaveKey", "BallKey", "SwordKey", "BombKey", "RoadKey",
 ---@type integer[]
 local scores = { 500, 750, 1000, 250, 4000, 5000, 2000, 3000 }
 local recipe = { "210", "102", "003", "030", "111", "021", "300" }
--- Strip width, height, X registration, added blade length, Y registration.
+-- Width, height, X registration, added blade length, Y registration.
 ---@type [integer, integer, integer, integer, integer][]
-local parts = { { 15, 15, 4, 10, 11 }, { 14, 14, 6, 10, 12 }, { 14, 14, 6, 10, 12 }, { 11, 10, 5, 5, 7 } }
-local ice = { 45, 46, 10, 37, 38 }
+local parts = { { 9, 10, 4, 10, 10 }, { 9, 10, 4, 10, 10 }, { 9, 10, 4, 10, 10 }, { 9, 5, 4, 5, 5 } }
+local ice = { 21, 37, 10, 37, 37 }
 -- Native bounds of the seven transparent gem symbols (recipe order).
 ---@type [integer, integer][]
 local gemSize = { { 18, 18 }, { 15, 16 }, { 15, 15 }, { 17, 17 }, { 19, 18 }, { 15, 15 }, { 19, 19 } }
 local function move(c, x, y)
-    c:setPosition(sf.Vector2f.new(math.floor(x + .5), math.floor(y + .5)))
+    c:setPosition(sf.Vector2f.new(x, y))
 end
 local function scale(c, factor)
     c:setScale(sf.Vector2f.new(factor, factor))
@@ -54,10 +55,16 @@ function Trial:hurt(value)
     self.bonus = self.bonus - value
     b.life = math.max(0, b.life - value)
     b:refresh()
-    if self.kind == 1 or self.kind == 4 and value == self.damage then
-        self.hitFrame = self.frame
+    if self.kind <= 3 or self.kind == 4 and value == self.damage then
+        if self.kind == 1 then
+            Actions.Play(self.c.Trial1, "BoxFlash", 130, 66)
+        elseif self.kind == 3 then
+            Actions.Play(self.c.Trial3, "KingFlash", 113.5, 65)
+        elseif self.kind == 4 then
+            Actions.Play(self.c.Trial4, "SwordFlash", 82, 130.5)
+        end
         self.flash = 0
-        b:animate(self.kind == 1 and "g17" or "g27", false, false, value)
+        b:animate(self.kind == 4 and "g27" or self.kind == 3 and "g16" or "g17", false, false, value)
     else
         self.flash = 12
         self.view:setText("HitRight", "-" .. value)
@@ -69,14 +76,20 @@ function Trial:hit()
     local damage = b.v.swordCharm and b.hp or 1
     b.hp = math.max(0, b.hp - damage)
     b:refresh()
-    if self.kind == 1 or self.kind == 4 then
-        b:animate(self.kind == 1 and "g15" or "g18", true, false, damage)
+    if self.kind <= 4 then
+        b:animate(self.kind == 4 and "g18" or self.kind == 2 and "g17" or "g15", true, false, damage)
     else
         Actions.Sound(3915)
     end
 end
 function Trial:finish()
-    self.c["Trial" .. self.kind]:setVisible(false)
+    local canvas = self.view:requireControl("Trial" .. self.kind)
+    ---@cast canvas Engine.Canvas
+    canvas:clearAnims()
+    self.c.Aim:clearAnims()
+    self.c.WaveArea:clearAnims()
+    self.c.BallPool:clearAnims()
+    canvas:setVisible(false)
     self.c.TrialEffects:setVisible(false)
     self.view:setText("HitLeft", "")
     self.view:setText("HitRight", "")
@@ -164,7 +177,7 @@ local function resolveBox(trial, box)
     box.ready, box.size, box.target = nil, nil, nil
     if won then
         box.success = trial.frame
-        Actions.Sound(3128)
+        Actions.Play(trial.c.Trial1, "BoxWin", box.x, 52)
         trial:hit()
     else
         trial:hurt(trial.damage)
@@ -176,26 +189,32 @@ local function updateBoxes(t)
         if box.success then
             if t.frame-box.success>=7 then box.success=nil end
         elseif box.size then
-            -- Frames 39 and 40 alternate. The source checks for timeout
-            -- before subtracting the next three pixels.
-            if (t.frame - box.ready) % 2 == 0 then
-                if box.size > 10 then
-                    box.size = box.size - 3
-                else
-                    box.ready, box.target, box.size = nil, nil, nil
-                    t:hurt(t.damage)
-                end
+            if box.size <= 10 then
+                box.ready, box.target, box.size = nil, nil, nil
+                t:hurt(t.damage)
             end
         elseif box.ready then
             local age = t.frame - box.ready
-            if age==2 then box.target=20+t:rand(40) end
+            if age == 2 then
+                box.target = 20 + t:rand(40)
+                local target = Actions.Play(t.c.Trial1, "BoxTarget", box.x, 52)
+                target:setColor(sf.Color.new(255, 255, 255, 102))
+                scale(target, box.target / 61)
+            elseif age == 8 then
+                Actions.Play(t.c.Trial1, "BoxTrace", box.x, 52)
+            end
             if age==33 then box.size=81 end
         elseif t.frame % 2 == 1 and t:rand(100) < 3 + 17 * t.b.hp / t.b.unit.hp then
             box.ready = t.frame
-            Actions.Sound(1275)
+            Actions.Play(t.c.Trial1, "BoxOpen", box.x, 52)
         end
         if t.b.life<=0 then break end
     end
+end
+
+local GRIP_Y = 192
+local function laneX(lane)
+    return 20 + 20 * (lane - 1)
 end
 
 function Trial:press(value)
@@ -204,34 +223,17 @@ function Trial:press(value)
     if kind == 1 then
         local box = self.objects[value]
         if box.size then resolveBox(self,box) end
-    elseif kind == 2 then
-        if self.wave then
-            if self.wave == value then
-                self:hit()
-            else
-                self:hurt(self.damage)
-            end
-            self.wave = nil
-            self.wait = 19
-        end
-    elseif kind == 3 then
-        if self.objects[1] == value then
-            table.remove(self.objects, 1)
-            if #self.objects == 0 then
-                self:hit()
-                if self.b.hp>0 then self:sequence() end
-            end
-        else
-            self:hurt(self.damage)
-        end
+    elseif kind == 2 or kind == 3 then
+        Kings.press(self, value)
     elseif kind == 4 or kind == 6 then
         if value ~= 2 then
             self:steer(math.max(1, math.min(self.lane + value - 2, kind == 4 and 5 or 3)))
         elseif kind == 4 then
             if self.aim == self.lane and self.shooting == 0 then
-                self.shooting = 14
-                self.join = nil
-                Actions.Sound(1419)
+                local beam = Actions.Play(self.c.Trial4, "SwordShoot", laneX(self.lane) + .5, GRIP_Y - 109.5)
+                self.shooting = math.floor(Actions.Tag(beam, "impact") * 26 + .5)
+                self.c.Aim:clearAnims()
+                self.guide = nil
             end
         elseif self.shield == 0 then
             self.shield = 8
@@ -251,7 +253,7 @@ function Trial:press(value)
         self:hurt(self.damage)
     elseif kind == 7 then
         if self.cooldown <= 0 then
-            table.insert(self.objects, { color = value, x = 450, speed = -13 })
+            table.insert(self.objects, { color = value, x = 450, speed = -338 })
             self.cooldown = 7
         end
     elseif kind == 8 then
@@ -280,24 +282,8 @@ function Trial:press(value)
     end
     self:draw()
 end
-function Trial:sequence()
-    self.objects = {}
-    for i = 1, 7 + self:rand(7) do
-        self.objects[i] = self:rand(3) + 1
-    end
-    self.timeLimit = math.max(100, math.floor(600 * self.b.hp / self.b.unit.hp))
-    self.wait = self.timeLimit
-end
--- The panel and the falling clips advance on frames 2 and 3 of their own
--- loops. Keep the 26 fps effect clock and advance a drop 4 px per pair.
-local GRIP_Y = 192
-local function laneX(lane)
-    return 20 + 20 * (lane - 1)
-end
-
-local function breakPart(t, obj)
-    obj.broken = t.frame
-    Actions.Sound(856)
+local function breakPart(t, color, lane, y)
+    Actions.Play(t.c.Trial4, "BreakPart" .. color, laneX(lane), y)
 end
 
 function Trial:sword()
@@ -315,46 +301,45 @@ function Trial:sword()
         self.impact = self.impact - 1
         return
     end
-    -- Particles use the full frame rate even during the falling loop.
-    for i = #self.objects, 1, -1 do
-        local obj = self.objects[i]
-        if obj.broken and self.frame-obj.broken>=5 then table.remove(self.objects,i) end
-    end
-    if self.frame%2~=0 then return end
-    self.wait = self.wait - 1
+    if self.frame%2==0 then self.wait=self.wait-1 end
     if self.wait <= 0 then
         local part = 0
         if self:rand(100) < 50 then
             part = self.nextPart
             self.nextPart = math.floor(self.nextPart % 4) + 1
         end
-        table.insert(self.objects, { color = part, lane = self:rand(5) + 1, y = GRIP_Y - 200 })
+        table.insert(self.objects, { color = part, lane = self:rand(5) + 1, y = GRIP_Y - 196 })
         self.wait = 16 + self:rand(20)
     end
     for i = #self.objects, 1, -1 do
         local obj = self.objects[i]
-        if not obj.broken then
-            local top = GRIP_Y - self.length
-            obj.y = obj.y + 4
-            if self.lane == obj.lane and self.stun == 0 and obj.y >= top then
-                if obj.color == self.assembled + 1 and obj.y - top <= 5 then
-                    self.assembled = obj.color
-                    self.length = self.length + assert(parts[obj.color])[4]
-                    self.join = { frame = self.frame, x = laneX(obj.lane), y = top }
-                    table.remove(self.objects, i)
-                    if self.assembled==4 then self.aim=self:rand(5)+1 end
-                    Actions.Sound(875)
-                else
-                    self.brokenParts = self.assembled
-                    self.assembled, self.length, self.aim, self.stun = 0, 0, nil, 6
-                    self.join = nil
-                    breakPart(self, obj)
-                    self:hurt(self.damage)
+        local top = GRIP_Y - self.length
+        if self.lane == obj.lane and self.stun == 0 and obj.y >= top then
+            table.remove(self.objects, i)
+            if obj.color == self.assembled + 1 and obj.y - top <= 5 then
+                self.assembled = obj.color
+                self.length = self.length + assert(parts[obj.color])[4]
+                Actions.Play(self.c.Trial4, "SwordJoin", laneX(obj.lane), top)
+                if self.assembled==4 then self.aim=self:rand(5)+1 end
+            else
+                local y = GRIP_Y
+                for n = 1, self.assembled do
+                    breakPart(self, n, obj.lane, y)
+                    y = y - assert(parts[n])[4]
                 end
-            elseif obj.y > GRIP_Y then
-                breakPart(self, obj)
-                if obj.color~=0 then self:hurt(5) end
+                breakPart(self, obj.color, obj.lane, obj.y)
+                Actions.Play(self.c.Trial4, "SwordBreak", laneX(obj.lane) + .5, GRIP_Y - 109.5)
+                Actions.Sound(856)
+                self.assembled, self.length, self.aim, self.stun = 0, 0, nil, 6
+                self.c.Aim:clearAnims()
+                self.guide = nil
+                self:hurt(self.damage)
             end
+        elseif obj.y > GRIP_Y then
+            table.remove(self.objects, i)
+            breakPart(self, obj.color, obj.lane, obj.y)
+            Actions.Sound(856)
+            if obj.color~=0 then self:hurt(5) end
         end
     end
 end
@@ -387,7 +372,6 @@ function Trial:road()
     end
     for i = #self.objects, 1, -1 do
         local o = self.objects[i]
-        o.y = o.y + 5
         if o.y >= 202 and o.y <= 234 and (o.lane == 0 or o.lane == self.lane) then
             if o.lane == 0 then
                 if self.shield==0 then self:hurt(self.damage) end
@@ -407,11 +391,8 @@ end
 function Trial:magic()
     self.cooldown = self.cooldown - 1
     if self.wait <= 0 then
-        table.insert(self.objects, { color = self:rand(3) + 1, x = 78, speed = 5 + self:rand(5) })
+        table.insert(self.objects, { color = self:rand(3) + 1, x = 78, speed = 26 * (5 + self:rand(5)) })
         self.wait = 25 + self:rand(20)
-    end
-    for _, ball in ipairs(self.objects) do
-        ball.x = ball.x + ball.speed
     end
     for _, ball in ipairs(self.objects) do
         if ball.speed < 0 then
@@ -444,7 +425,7 @@ function Trial:magic()
         if obj.dead then table.remove(self.objects,i) end
     end
 end
-function Trial:step()
+local function timeline(self)
     self.frame = self.frame + 1
     if self.kind~=4 then self.wait=self.wait-1 end
     if self.flash > 0 then
@@ -453,23 +434,8 @@ function Trial:step()
     end
     if self.kind == 1 then
         updateBoxes(self)
-    elseif self.kind == 2 then
-        if self.wave then
-            self.power = self.power + 2 + math.ceil((self.b.unit.hp - self.b.hp) * 8 / self.b.unit.hp)
-            if self.power >= 100 then
-                self.wave = nil
-                self:hurt(self.damage)
-                self.wait = 19
-            end
-        elseif self.wait <= 0 then
-            self.power = 0
-            self.wave = self:rand(3) + 1
-        end
-    elseif self.kind == 3 then
-        if self.wait <= 0 then
-            self:hurt(self.damage)
-            self:sequence()
-        end
+    elseif self.kind == 2 or self.kind == 3 then
+        Kings.step(self)
     elseif self.kind == 4 then
         self:sword()
     elseif self.kind == 5 then
@@ -508,7 +474,6 @@ function Trial:step()
         end
         for i = #self.objects, 1, -1 do
             local gem = self.objects[i]
-            gem.y = gem.y + 2
             if gem.y >= 200 then
                 self:hurt(self.damage)
                 table.remove(self.objects, i)
@@ -516,105 +481,114 @@ function Trial:step()
         end
     end
 end
-function Trial:tick(dt)
-    self.elapsed = self.elapsed + dt * 26
-    local redraw = false
-    while self.elapsed >= 1 do
-        self.elapsed = self.elapsed - 1
-        if self.b.hp > 0 and self.b.life > 0 then
-            self:step()
-        else
-            -- Finish the last burst without accepting further input or damage.
-            self.frame = self.frame + 1
+-- Position and scale are continuous. Split long updates at the original
+-- timeline boundaries so slow frames cannot skip a collision or spawn.
+local LOGIC_RATE = 26
+local function advance(t, dt)
+    if t.b.hp<=0 or t.b.life<=0 then return end
+    local kind = t.kind
+    if kind == 1 then
+        for _, box in ipairs(t.objects) do
+            if box.size then box.size=box.size-39*dt end
         end
-        redraw = true
+    elseif kind == 2 or kind == 3 then
+        Kings.advance(t, dt)
+    elseif kind == 4 then
+        if t.shooting>0 or t.impact>0 then return end
+        for _, piece in ipairs(t.objects) do
+            piece.y = piece.y + 52 * dt
+        end
+    elseif kind == 6 or kind == 8 then
+        local speed = kind == 6 and 130 or 52
+        for _, item in ipairs(t.objects) do
+            item.y = item.y + speed * dt
+        end
+    elseif kind == 7 then
+        for _, shot in ipairs(t.objects) do
+            shot.x = shot.x + shot.speed * dt
+        end
     end
-    if redraw then self:draw() end
+end
+local function update(t, dt)
+    local remaining = dt * LOGIC_RATE
+    while remaining + t.elapsed >= 1 - 1e-9 do
+        local toFrame = 1 - t.elapsed
+        advance(t, toFrame / LOGIC_RATE)
+        remaining = remaining - toFrame
+        t.elapsed = 0
+        if t.b.hp > 0 and t.b.life > 0 then
+            timeline(t)
+        else
+            t.frame = t.frame + 1
+        end
+    end
+    if remaining > 1e-9 then
+        advance(t, remaining / LOGIC_RATE)
+        t.elapsed = t.elapsed + remaining
+    end
+end
+function Trial:step()
+    update(self, 1 / LOGIC_RATE)
+end
+function Trial:tick(dt)
+    update(self, dt)
+    self:draw()
 end
 local function hideTail(c, prefix, n, last)
     for i = n + 1, last do
         c[prefix .. i]:setVisible(false)
     end
 end
--- Flash origin, strip frame size and surviving part height are distinct.
--- Frame 4 starts the break, 10 starts the shot, and 24 applies damage.
 local function drawSword(t)
     local c = t.c
     local x = laneX(t.lane)
-    local gripFrame = t.shooting > 0 and 24 - t.shooting or t.stun > 0 and 10 - t.stun or 1
-    clip(c.Grip, (gripFrame - 1) * 153, 0, 153, 323)
-    move(c.Grip, x - 76, GRIP_Y - 271)
+    c.Grip:setVisible(t.stun == 0 and t.shooting == 0)
+    move(c.Grip, x - 13, GRIP_Y - 2)
     c.Aim:setVisible(t.aim ~= nil and t.shooting == 0)
-    if t.aim then
-        clip(c.Aim, (t.frame % 9) * 27, 0, 27, 190)
+    if t.aim and t.shooting == 0 then
         move(c.Aim, laneX(t.aim) - 13, 17)
+        if not t.guide or t.guide:isFinished() then
+            t.guide = Actions.Play(c.Aim, "SwordAim", 13.5, 95)
+        end
     end
     local height = 0
-    local visible = t.stun > 0 and t.brokenParts or t.assembled
+    local visible = t.assembled
     for i, shape in ipairs(parts) do
         local part = t.view:requireControl("Joined" .. i)
         ---@cast part Engine.Image
-        local frame = t.stun > 0 and 10 - t.stun or 1
         part:setVisible(i <= visible and t.shooting == 0)
         if i <= visible then
-            clip(part, (frame - 1) * shape[1], 0, shape[1], shape[2])
             move(part, x - shape[3], GRIP_Y - height - shape[5])
             height = height + shape[4]
         end
     end
     for i, obj in ipairs(t.objects) do
         local shape = parts[obj.color] or ice
-        local frame = obj.broken and 4 + t.frame - obj.broken or 1
         local offset = math.max(0, math.ceil(shape[5] - obj.y + 2))
-        if offset < shape[2] and frame <= 9 then
-            local part = t:art(
-                "Drop" .. i, "Part" .. obj.color, (frame - 1) * shape[1], offset, shape[1], shape[2] - offset
-            )
+        if offset < shape[2] then
+            local part = t:art("Drop" .. i, "Part" .. obj.color, 0, offset, shape[1], shape[2] - offset)
             move(part, laneX(obj.lane) - shape[3], obj.y - shape[5] + offset)
         else
             t.view:requireControl("Drop" .. i):setVisible(false)
         end
     end
     hideTail(c, "Drop", #t.objects, 5)
-    local join = t.join
-    c.SwordJoin:setVisible(join ~= nil and t.frame - join.frame < 6)
-    if join and t.frame - join.frame < 6 then
-        clip(c.SwordJoin, (t.frame - join.frame) * 85, 0, 85, 85)
-        move(c.SwordJoin, join.x - 42, join.y - 42)
-    end
-    local hit = t.frame - t.hitFrame
-    c.SwordFlash:setVisible(hit < 10)
-    if hit<10 then clip(c.SwordFlash,hit*160,0,160,257) end
 end
+
 local function drawBoxes(t)
     for i, box in ipairs(t.objects) do
-        local x = 59 + (i - 1) * 70
-        local age = box.ready and t.frame - box.ready or -1
-        local function layer(name, width, frame, size)
-            local image = t.view:requireControl(name .. i)
-            ---@cast image Engine.Image
-            image:setVisible(frame ~= nil)
-            if frame==nil then return end
-            clip(image, frame * width, 0, width, width)
-            if size then
-                scale(image, size / width)
-                move(image, x - size / 2, 52 - size / 2)
-            end
-            return image
+        local target = t.c["Target" .. i]
+        local outer = t.c["Box" .. i]
+        target:setVisible(box.size ~= nil)
+        outer:setVisible(box.size ~= nil)
+        if box.size then
+            scale(target, box.target / 61)
+            target:setColour(sf.Color.new(255, 255, 255, 102))
+            move(target, box.x - box.target / 2, 52 - box.target / 2)
+            scale(outer, box.size / 81)
+            move(outer, box.x - box.size / 2, 52 - box.size / 2)
         end
-        -- Original innerbox has a 40% alpha multiplier, even after its
-        -- 10-frame white-to-orange tween has stopped.
-        local inner = layer("Target", 61, box.target and math.min(9, age - 2), box.target)
-        if inner then inner:setColour(sf.Color.new(255,255,255,102)) end
-        layer("Open", 115, age >= 0 and age < 8 and age or nil)
-        layer("Trace", 81, age >= 8 and age < 33 and math.min(23, age - 8) or nil)
-        layer("Box", 81, box.size and 0, box.size)
-        local elapsed = box.success and t.frame - box.success
-        layer("Pop", 115, elapsed and elapsed < 7 and elapsed or nil)
     end
-    local f = t.frame - t.hitFrame
-    t.c.BoxFlash:setVisible(f < 10)
-    if f<10 then clip(t.c.BoxFlash,f*256,0,256,128) end
 end
 
 function Trial:draw()
@@ -622,23 +596,8 @@ function Trial:draw()
     local kind = self.kind
     if kind == 1 then
         drawBoxes(self)
-    elseif kind == 2 then
-        for i = 1, 3 do
-            local wave = self.view:requireControl("Wave" .. i)
-            wave:setVisible(i == self.wave)
-            if i == self.wave then
-                local factor = math.max(.1, self.power / 100)
-                scale(wave, factor)
-                move(wave, 113 - 112 * factor, 47 - 54 * factor)
-            end
-        end
-    elseif kind == 3 then
-        for i, color in ipairs(self.objects) do
-            local size = i == 1 and 34 or 16
-            self:rune("Ball" .. i, color, i == 1 and 22 or 48 + ((i - 2) % 6) * 29, i <= 7 and 25 or 55, size)
-        end
-        hideTail(c, "Ball", #self.objects, 13)
-        c.Time:setScale(sf.Vector2f.new(self.wait / self.timeLimit, 1))
+    elseif kind == 2 or kind == 3 then
+        Kings.draw(self)
     elseif kind == 4 then
         drawSword(self)
     elseif kind == 5 then
@@ -710,8 +669,6 @@ function Silver.Begin(b)
         stun = 0,
         shooting = 0,
         impact = 0,
-        brokenParts = 0,
-        hitFrame = -10,
         timeLimit = 600,
         lane = kind == 6 and 2 or 1,
         length = 0,
@@ -721,15 +678,15 @@ function Silver.Begin(b)
         cooldown = 0,
     }, Trial)
     if kind == 1 then
-        game.objects = { {}, {}, {} }
-    elseif kind == 3 then
-        game:sequence()
+        game.objects = { { x = 59 }, { x = 129 }, { x = 199 } }
+    elseif kind == 2 or kind == 3 then
+        Kings.begin(game)
     elseif kind == 7 then
         game.ward = game:rand(2) == 0 and 1 or 3
         game.wait = 1
     end
     b.c["Trial" .. kind]:setVisible(true)
-    b.c.TrialEffects:setVisible(kind == 1 or kind == 4)
+    b.c.TrialEffects:setVisible(kind <= 4)
     b.view:setText("DamageShadow", "")
     b.view:setText("TrialDamage", "")
     if kind == 4 then

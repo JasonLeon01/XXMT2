@@ -110,7 +110,7 @@ function Scene:onCreate()
 end
 
 function Scene:onTick(dt)
-    self._ui:advance(dt)
+    self._ui:advance()
     return super(Scene, self).onTick(dt)
 end
 

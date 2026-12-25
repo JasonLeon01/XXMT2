@@ -41,7 +41,7 @@
     "type": "file",
     "base": "System",
     "ext": ".png",
-    "value": "/Game/Assets/System/XX2/Opening/7.png"
+    "value": "/Game/Assets/System/XX2/Initial.png"
   },
   "windowskinName": {
     "type": "file",

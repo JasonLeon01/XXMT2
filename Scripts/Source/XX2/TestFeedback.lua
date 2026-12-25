@@ -13,31 +13,32 @@ function Test.Run(scene, capture, touch, dismiss)
     touch(scene, "M1_4_2_m32")
     local fight = assert(tower.fight)
     fight:tick(6 / 26)
-    local slash = tower.c.Fxg3
-    fight:tick(0.5 / 26)
-    -- Sample each frame before, at and after the SWF's scripted exit.
-    for i = 1, 12 do
-        if i>1 then fight:tick(1/26) end
-        expect(slash:getVisible(), i <= 10, "slash visibility frame " .. i)
-        if i <= 10 then
-            expect(slash:getTextureRect().position.x, (i - 1) * 81, "normal strike frame")
-        end
+    local function check(f, name)
+        local fx = assert(f.fx)
+        expect(fx.name, name, "current clip")
+        assert(#tower.c.Strikes:getAnims() == 1)
+        expect(fx.animation:getFrameIndex(), 0, "first native frame")
+        return fx.duration
     end
-    fight:tick(1 / 26)
-    expect(slash:getVisible(), false, "hero hidden during counter")
-    expect(tower.c.Fxg2:getVisible(), true, "counter starts after pause")
+    local duration = check(fight, "Battle_g3")
+    assert(math.abs(duration - 10 / 26) <= .5 / 60)
+    fight:tick(duration + .001)
+    expect(#tower.c.Strikes:getAnims(), 0, "slash hidden before counter")
     fight:tick(1)
-    assert(slash:getVisible() and slash:getTextureRect().position.x == 0)
+    check(fight, "Battle_g2")
+    fight:tick(1)
+    check(fight, "Battle_g3")
     fight:finish(false)
+    assert(#tower.c.Strikes:getAnims() == 0)
     player.xx.ki = 1
     touch(scene, "M1_4_2_m32")
     fight = assert(tower.fight)
     fight:command(1)
     fight:tick(6 / 26)
-    expect(slash:getTextureRect().position.x, 13 * 81, "critical starts on frame 14")
+    check(fight, "Battle_g3Critical")
     fight:tick(1)
     fight:tick(1)
-    expect(slash:getTextureRect().position.x, 0, "normal restarts on frame 1")
+    check(fight, "Battle_g3")
     fight:finish(false)
     expect(player.attributes.EXP, 0, "retreat")
     Log.info("XX2 slash / pause / counter / normal after critical OK")

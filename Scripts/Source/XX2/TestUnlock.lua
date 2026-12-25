@@ -5,15 +5,17 @@ function Test.Run(scene, cap)
     local t = scene.tower
     local pause = asyncio.sleep
     local function sample(key, frame, name)
-        for _ = 1, 420 do
+        -- Sample by elapsed time so a 120 or 144 Hz display cannot exhaust the wait early.
+        for _ = 1, 400 do
             local anim = t.unlock
-            if anim and anim.key == key and anim.frame >= frame then
-                assert(anim.frame < frame + 6)
+            local current = anim and math.floor(anim.animation:getFrameIndex() * 26 / anim.rate + .5) + 1 or 0
+            if anim and anim.key == key and current >= frame then
+                assert(current < frame + 6)
                 cap(name)
-                Log.info("XX2 %s frame %d %s", key, anim.frame, name)
+                Log.info("XX2 %s frame %d %s", key, current, name)
                 return
             end
-            pause(0)
+            pause(.02)
         end
         error(name)
     end
