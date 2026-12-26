@@ -1,3 +1,4 @@
+Historical capture before the UI track migration. See Review/README.md for the current UI and Silver trial checks.
 XXMT2 | macOS arm64 Release | Ludork animation playback
 Rates from Editor/Controls/AnimationEditor.cs (fpsBox). Times converted from SWF source ticks.
 The two pre-existing water effects remain at 30 FPS.

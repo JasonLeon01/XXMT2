@@ -95,6 +95,17 @@ Debug 客户端在普通或特殊战斗中按一次 Space 即可保持 10 倍速
 - 两种模式共用随机生成的 11×11 单通路地图。上层失血情况影响下一层伤药的出现概率。楼层传送器和快捷商店均不可用，落穴不记录传送点。存读档只在独立挑战的休息室开放，包括普通和快速存读档。
 - 按 P 或从菜单进入「成就」。独立挑战显示 6 项通用成就和 5 项专属成就，主线仍有 45 项。向导菜单可以用方向键和确认键、手柄十字键和 A，或直接点击、轻触选项。按 Esc 或手柄 B 取消。
 
+#### 白银之间专属战斗
+
+这四种敌人从独立挑战第 6 层起有机会出现。战斗使用原作每秒 26 个逻辑帧的节奏。下表按本工程的 5 HP 计算，生成判定有机会落空，实际间隔会更长。
+
+| 敌人 | 出招规律 | 应对 |
+| --- | --- | --- |
+| 白银史莱姆法师 | 最快每 11 帧发一球，弹速每秒 130～234 像素 | 同色球可抵消来球。抵消紫球可延长敌人冷却，趁机用与护盾相反的火球或冰球攻击。 |
+| 黄金史莱姆战士 | 满血时每 26 帧判定一次，剩 1 HP 时缩短至 10 帧。宝石下落速度始终是每秒 52 像素 | 按右侧配方输入三色组合，先处理最早落下的宝石。 |
+| 白银史莱姆爆弹 | 每 11 帧判定一次。剩 3～5 HP 时需按 1～2 次，剩 1～2 HP 时需按 3～4 次，引信也更短 | 等数字出现后按对应颜色。没有该色目标时按键会受伤。 |
+| 黄金史莱姆牧师 | 每 11～40 帧判定一次。跑道初速每秒约 130 像素，随后逐渐加快，有些排会留空 | 接石头攻击，接药瓶回复体力，火墙到达前开冰盾。换道会解除冰盾。 |
+
 ### 通行和传送记录
 
 楼梯、落穴、魔法阵和羽根传送共用[「魔塔」过场](Data/UI/RegionTitle.json)。画面盖住地图后切换落点，原有 HUD 保持可见。直接步行穿过接缝时不播放过场。
@@ -144,17 +155,25 @@ tools="$LUDORK/.tools/Toolchain"
 
 [音效导入器](Tools/Import/sounds.py)读取原作的帧标签、起止采样点和 MP3 编码延迟。播放整段时复用解包 MP3，需要裁切时导出 PCM WAV，文件名依次为原作编号、起始采样点和结束采样点。相同片段只保存一份。存档成功使用完整的消息提示音，读档成功使用同一素材的短版 `ok`。
 
-[音频配置](Data/Configs/Audio.json)管理共用音效。传送和开门使用蓝图的 `stairSE`、`gateSE`，两种草药的 `onUse` 节点图负责播放恢复音。战斗和成就动画的声音跟随 Ludork 时间轴，窗口和特殊战斗按事件调用 `Actions.Sound`。
+[音频配置](Data/Configs/Audio.json)管理共用音效。传送和开门使用蓝图的 `stairSE`、`gateSE`，两种草药的 `onUse` 节点图负责播放恢复音。战斗特效的声音跟随 Ludork 动画时间轴。成就和通关演出的音效由 UI 动画完成回调触发，跳过片尾时会停止放电循环。
 
 重建时先运行 `python3 Tools/Import/tower.py` 和下方的动画导入命令，再从 Ludork 导出工程。导入音效需要 FFmpeg。
 
 ## 动画资源
 
 [中毒、衰弱和属性上升](Review/Images/BattleStatus.mp4)使用 `Battle_gpoison`、`Battle_gweak`、`Battle_gupstat`。战斗窗口的 `StatusEffects` 画布与 `Strikes` 分开播放，受击动作与状态效果可以同时显示。状态仍在胜利后写入角色。
-战斗、成就、熔岩和冰块采用 60 FPS，标题、序章和结局采用 30 FPS。原作每秒 26 个时间单位只用于还原动作节奏。导入器按绝对时间换算画面、音效和事件标签，避免逐帧四舍五入累积误差。下落、收缩、波形扩张、彩球滚动和投射物根据实际经过时间更新。
 
-用 Ludork 打开 [Battle_g17](Data/Animations/Battle_g17.json) 可查看多层受击动画。[KingReturn](Data/Animations/KingReturn.json)、[KingMiss](Data/Animations/KingMiss.json) 和 [SwordShoot](Data/Animations/SwordShoot.json) 的 `impact` 标签控制伤害时点。[UnlockBack](Data/Animations/UnlockBack.json) 的 `show` 和 `hide` 控制成就名称与徽章的可见时间。UI 通过 `GlobalCore.Animation` 和画布的 `addAnim` 播放。
+在 Ludork 的 UI 编辑器中可直接调整以下动画。各轨道按秒插值，控制器只负责播放、跳过、音效和结束后的操作。
+
+| UI 资产 | 动画与目标 |
+| --- | --- |
+| [Title](Data/UI/Title.json) | `Opening` 控制森林渐显和题字滑入，`Prologue` 控制卷起背景与序章淡入。 |
+| [TowerOverlay](Data/UI/TowerOverlay.json) | `Victory` 展开胜利条，显示金币和经验 0.3 秒后自动结束。`Award` 控制成就的光晕、徽章、标题和名称。 |
+| [TrialFlash](Data/UI/Parts/TowerOverlay/TrialFlash.json) | 七个特殊战斗面板共用 `Hurt` 颜色轨道，法师的紫球抵消使用 `Delay`。 |
+| [Ending](Data/UI/Ending.json) | `Finale` 控制裂纹、放电、明暗过渡和剑的静画，随后依次播放 `Roll` 与 `Close`。 |
+
+战斗、熔岩和冰块的帧动画采用 60 FPS。用 Ludork 打开 [Battle_g17](Data/Animations/Battle_g17.json) 可查看多层受击动画。[KingReturn](Data/Animations/KingReturn.json)、[KingMiss](Data/Animations/KingMiss.json) 和 [SwordShoot](Data/Animations/SwordShoot.json) 的 `impact` 标签控制伤害时点。
 
 [SilverElite.lua](Scripts/Source/XX2/SilverElite.lua) 控制四种专属战斗的输入、移动和碰撞。法师施法、弹道和抵消分别使用原作元件的时间轴。牧师跑道用独立的滚动背景和遮罩，角色、火墙和护盾的绘制顺序固定。爆弹按剩余次数更新数字，战士的第三个槽位亮起后按 `release` 标签发射宝石。
 
-在工程根目录运行 `python3 Tools/Import/animations.py /path/to/ffdec.jar` 重建动画，再通过 Ludork 导出。导入时需要 Java、FFDec 和 ffprobe。位图从解包的 `images` 直接复用，子元件按深度、位移、缩放和旋转生成轨道。对时间轴无法表达的矢量形状、渐变形变和颜色变换，FFDec 单独导出元件的相应状态。相邻画面段的结束点提前万分之一帧，避开渲染器同时采样前后两段的边界。
+在工程根目录运行 `python3 Tools/Import/animations.py /path/to/ffdec.jar` 重建战斗动画和 UI 的独立元件图，再运行 `python3 Tools/Import/interface.py` 写入 [UI 轨道](Tools/Import/ui_tracks.py)，最后通过 Ludork 导出。导入时需要 Java、FFDec 和 ffprobe。战斗动画按绝对时间换算画面、音效和标签。相邻画面段的结束点提前万分之一帧，避开渲染器同时采样前后两段的边界。
