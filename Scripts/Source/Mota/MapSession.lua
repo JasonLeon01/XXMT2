@@ -1,5 +1,5 @@
 local ConditionalActor = require("Source.MapActors.ConditionalActor")
-local GlobalCore = require("GlobalCore")
+local Catalog = require("Source.XX2.Catalog")
 local StairDirection = require("Enums.StairDirection")
 local RegionDict = require("Source.Configs.RegionDict")
 local GameSystem = require("Source.System")
@@ -9,14 +9,14 @@ local MapConstants = require("Source.Configs.MapConstants")
 local Base = require("Source.Scenes.SceneMap.MapSession")
 local MapBuilder = require("Source.Mota.MapBuilder")
 
-local Transition = GlobalCore.Transition
 local MAP_TRANSFER_WORK_SECONDS = 0.004
 
 ---@class (partial) Source.Mota.MapSession
 local MapSession = {}
 
-function MapSession:init(scene, environment, preparedEntry)
+function MapSession:init(scene, environment, cover, preparedEntry)
     Base.init(self, scene, environment, preparedEntry, MapBuilder.new())
+    self._cover = cover
     self._pendingTeleporterTransfer = nil
     self._currentRegion = nil
 end
@@ -36,15 +36,11 @@ function MapSession:cancelPendingTransfers()
     end
 end
 
-function MapSession:processPendingTransfers()
-    if self._pendingTeleporterTransfer ~= nil and Transition.isTransitionBackgroundFrozen() then
-        if self._pendingTeleporterTransfer.preparation ~= nil then
-            self._mapTransferInProgress = true
-            return
-        end
-        self:_processTeleporterTransfer(self._pendingTeleporterTransfer)
-    end
-    Base.processPendingTransfers(self)
+function MapSession:processCoveredTransfer()
+    -- The scene calls this after presenting the opaque cover to the window.
+    local pending = self._pendingTeleporterTransfer
+    if not pending or not pending.covered or pending.preparation then return false end
+    return self:_processTeleporterTransfer(pending)
 end
 
 function MapSession:updateRegion()
@@ -55,13 +51,6 @@ function MapSession:updateRegion()
     end
     self._currentRegion = region
     return region
-end
-
-function MapSession:freezeTeleporterDepartureFrame()
-    if self._pendingTeleporterTransfer ~= nil and not Transition.isTransitionBackgroundFrozen()
-        and not Transition.isTransitionBackgroundFreezePending() then
-        Transition.freezeTransitionBackground()
-    end
 end
 
 function MapSession:resolveRegionMapPath(mapKey)
@@ -170,21 +159,31 @@ function MapSession:_startTeleporterTransfer(
     assert(player ~= nil, "Teleporter transfer requires a player")
     ---@cast player Source.MapActors.Player.Player
     local moveEnabled = player:getMoveEnabled()
-    player:setMoveEnabled(false)
     if not self:requestTeleporterTransfer(
         targetMap, targetPosition, moveEnabled, findNearest, record, targetStairDirection
     ) then
-        player:setMoveEnabled(moveEnabled)
         return false
     end
-    if record then
+    local sourceMap = assert(self._mapFile)
+    if record and not Catalog.vaultPoints[sourceMap] then
         local sourcePosition = teleporter:getTeleportPosition()
         local sourceTelepoint = sf.Vector2u.new(sourcePosition.x, sourcePosition.y)
         ---@cast sourceTelepoint sf.Vector2u
-        self._scene:getGameInstance():recordTelepoint(assert(self._mapFile), sourceTelepoint, teleporter:getMapTag())
+        self._scene:getGameInstance():recordTelepoint(sourceMap, sourceTelepoint, teleporter:getMapTag())
     end
     GameSystem.PlaySE(teleporter.stairSE)
     return true
+end
+
+function MapSession:gotoMapAndPos(mapPath, pos, blockTransition)
+    -- Scripted travel uses the same cover. Initial placement and loading a save
+    -- have no outgoing map and keep the normal scene lifecycle.
+    if not blockTransition and self._mapFile and pos and bool(mapPath) then
+        local target, cell = self._mapBuilder:resolveMapDestination(mapPath, self:getCurrentRegionMap(), pos)
+        self:requestTeleporterTransfer(target, assert(cell), self._scene:getPlayer():getMoveEnabled(), false, false)
+        return
+    end
+    Base.gotoMapAndPos(self, mapPath, pos, blockTransition)
 end
 
 function MapSession:requestTeleporterTransfer(
@@ -203,9 +202,13 @@ function MapSession:requestTeleporterTransfer(
         moveEnabled = moveEnabled,
         findNearest = findNearest,
         record = record,
+        covered = false,
         targetStairDirection = targetStairDirection,
     }
     self._pendingTeleporterTransfer = pending
+    self._mapTransferInProgress = true
+    pending.player:setMoveEnabled(false)
+    self._cover:showDeparture(function () pending.covered = true end)
     if not prepared and PLATFORM == "web" and targetMap ~= self._mapFile
         and os.path.basename(targetMap) ~= MapConstants.WORLD_MANIFEST_FILE then
         ---@async
@@ -219,8 +222,7 @@ function MapSession:requestTeleporterTransfer(
 end
 
 function MapSession:_processTeleporterTransfer(transferData)
-    self._pendingTeleporterTransfer = nil
-    self._mapTransferInProgress = true
+    transferData.covered = false
     local targetMap = transferData.targetMap
     local targetPos = transferData.targetPosition
     local moveEnabled = bool(transferData.moveEnabled)
@@ -235,8 +237,7 @@ function MapSession:_processTeleporterTransfer(transferData)
     local targetPlayer = targetGameMap:getPlayer()
     if targetPlayer == nil then
         self:_cancelTeleporterTransfer(transferData.player, moveEnabled)
-        self._mapTransferInProgress = false
-        return
+        return false
     end
 
     local targetTag = ""
@@ -246,21 +247,27 @@ function MapSession:_processTeleporterTransfer(transferData)
         )
         if targetTeleporter == nil then
             self:_cancelTeleporterTransfer(transferData.player, moveEnabled)
-            self._mapTransferInProgress = false
-            return
+            return false
         end
         targetPos = targetTeleporter:getTeleportPosition()
         targetTag = targetTeleporter:getMapTag()
+        self:gotoMapAndPos(targetMap, targetPos, true)
     end
-    self:gotoMapAndPos(targetMap, targetPos)
-    if transferData.record and self._mapFile ~= nil then
+    targetGameMap:updateActorOccupancy(targetPlayer)
+    if transferData.record and self._mapFile ~= nil and not Catalog.vaultPoints[self._mapFile] then
         local savedTelepoint = sf.Vector2u.new(targetPos.x, targetPos.y)
         ---@cast savedTelepoint sf.Vector2u
         self._scene:getGameInstance():recordTelepoint(self._mapFile, savedTelepoint, targetTag)
     end
     ---@cast targetPlayer Source.MapActors.Player.Player
-    targetPlayer:setMoveEnabled(moveEnabled)
-    self._mapTransferInProgress = false
+    self._cover:showArrival(function ()
+        if self._pendingTeleporterTransfer ~= transferData then return end
+        self._pendingTeleporterTransfer = nil
+        self._mapTransferInProgress = false
+        targetPlayer:setMoveEnabled(moveEnabled)
+        self._scene:blockMapInput(2)
+    end)
+    return true
 end
 
 function MapSession:_cancelTeleporterTransfer(player, moveEnabled)
@@ -276,8 +283,7 @@ function MapSession:_cancelTeleporterTransfer(player, moveEnabled)
     if not player:isDestroyed() then
         player:setMoveEnabled(moveEnabled)
     end
-    Transition.cancelTransitionBackgroundFreeze()
-    Transition.cancelPendingTransition()
+    self._cover:cancel()
 end
 
 function MapSession:tryCenterSymmetricTeleport()

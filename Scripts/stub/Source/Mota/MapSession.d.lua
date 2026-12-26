@@ -9,9 +9,11 @@
 ---@field moveEnabled          boolean
 ---@field findNearest          boolean
 ---@field record               boolean
+---@field covered              boolean
 ---@field targetStairDirection Enums.StairDirection | nil
 
 ---@class Source.Mota.MapSession: Source.Scenes.SceneMap.MapSession
+---@field private _cover                     Source.Scenes.SceneMap.RegionTitle.Controller
 ---@field private _currentRegion             string | nil
 ---@field private _previewPaths              { mapKey: string, currentMap: string, mapPath: string, currentPath: string } | nil
 ---@field private _pendingTeleporterTransfer Source.Mota.MapSession.PendingTeleporterTransfer | nil
@@ -20,16 +22,18 @@ local MapSession = {}
 
 ---@param scene          Source.Scenes.SceneMap.SceneMap
 ---@param environment    Source.Scenes.SceneMap.Environment
+---@param cover          Source.Scenes.SceneMap.RegionTitle.Controller
 ---@param preparedEntry? Source.SceneComponents.SceneMapBuilder.PreparedEntry
 ---@return Source.Mota.MapSession
-function MapSession.new(scene, environment, preparedEntry) end
+function MapSession.new(scene, environment, cover, preparedEntry) end
 
 --- Update the instance region and return a newly entered named region for its title.
 ---@return string | nil
 function MapSession:updateRegion() end
 
---- Capture the outgoing map and its overlays during this frame's composition.
-function MapSession:freezeTeleporterDepartureFrame() end
+--- Switch maps after the outgoing cover has reached the screen.
+---@return boolean arrived
+function MapSession:processCoveredTransfer() end
 
 ---@param mapKey string
 ---@return string
@@ -100,6 +104,7 @@ function MapSession:requestTeleporterTransfer(
 
 ---@private
 ---@param transferData Source.Mota.MapSession.PendingTeleporterTransfer
+---@return boolean arrived
 function MapSession:_processTeleporterTransfer(transferData) end
 
 ---@private

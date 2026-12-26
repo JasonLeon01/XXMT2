@@ -17,6 +17,30 @@ def joined(a,b,exits):
     return (room!=other and room[0]==other[0] and exits.get(b)==a
             and (abs(x-u),abs(y-v)) in ((10,0),(0,10)))
 
+# Names follow the physical layout, not the order in which rooms are visited.
+VAULT_ROUTES={
+    ('X1','X3'):'北侧水道', ('X2','X3'):'西侧水道', ('X3','X4'):'东侧水道',
+    ('X5','X6'):'毒龙通道',
+    ('X8','X9'):'西北通道', ('X9','X10'):'东北通道', ('X10','X13'):'东侧通道',
+    ('X12','X13'):'东南通道', ('X11','X12'):'西南通道', ('X8','X11'):'西侧通道',
+    ('X17','X16'):'锻造通道',
+}
+
+def vault_points(exits,owners):
+    points={}
+    for start,end in exits.items():
+        a,x,y=start
+        b,u,v=end
+        if not a.startswith('X') or not joined(start,end,exits):continue
+        # Use exactly one of the two original tiles, never a filler cell.
+        # The west/north room owns its east/south exit, even with a shared rim.
+        if x<u or y<v:continue
+        assert owners[a]==owners[b]
+        tag='Vault_'+a+'_'+b
+        points[start]=(tag,VAULT_ROUTES[a,b])
+    assert len({tag for tag,_ in points.values()})==len(points)==len(VAULT_ROUTES)
+    return points
+
 def layout(exits):
     edges=defaultdict(list)
     for (a,x,y),(b,u,v) in exits.items():

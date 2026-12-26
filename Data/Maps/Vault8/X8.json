@@ -113,7 +113,7 @@
           null,
           0,
           null,
-          0,
+          53,
           0
         ],
         [
@@ -181,7 +181,7 @@
           0,
           0,
           0,
-          0,
+          53,
           null,
           0,
           0,
@@ -1016,6 +1016,14 @@
         ]
       },
       {
+        "bp": "Data.Blueprints.XX2.Events.BP_VaultPoint",
+        "tag": "Vault_X8_X9",
+        "position": [
+          11,
+          6
+        ]
+      },
+      {
         "bp": "Data.Blueprints.XX2.Events.BP_Lava",
         "tag": "X8_2_7_f4",
         "position": [
@@ -1156,6 +1164,14 @@
         "tag": "X8_3_11_d1",
         "position": [
           3,
+          11
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Events.BP_VaultPoint",
+        "tag": "Vault_X8_X11",
+        "position": [
+          4,
           11
         ]
       },

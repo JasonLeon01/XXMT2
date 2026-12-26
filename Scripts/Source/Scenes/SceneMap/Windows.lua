@@ -768,23 +768,25 @@ end
 
 function Windows:onFloorTeleporterClose()
     restoreMovement(self, self._floorTeleporterMovement, WINDOW_CLOSE_INPUT_BLOCK_FRAMES)
+    self._floorTeleporterMovement = nil
 end
 
 function Windows:onFloorTeleporterConfirm(mapKey, telepoint)
-    if not TowerFlight.CanDepart(self._scene:getGameInstance()) then
+    local movement = self._floorTeleporterMovement
+    if not movement or movement.player ~= self._scene:getPlayer() or not movement.player:hasItem(Item.Teleport)
+        or not TowerFlight.CanLand(self._scene:getGameInstance(), mapKey, telepoint) then
         self:onFloorTeleporterClose()
         return
     end
     local targetMap = self._scene:resolveRegionMapPath(mapKey)
     local targetPosition = sf.Vector2i.new(telepoint.x, telepoint.y)
     ---@cast targetPosition sf.Vector2i
-    local window = self._windowFloorTeleporter:peek()
-    if window ~= nil then
-        window:close()
+    if not self._scene:requestTeleporterTransfer(targetMap, targetPosition, movement.enabled, false, false) then
+        self:onFloorTeleporterClose()
+        return
     end
+    self._floorTeleporterMovement = nil
     require("Source.XX2.Actions").Sound("tele")
-    self._scene:gotoMapAndPos(targetMap, targetPosition)
-    restoreMovement(self, self._floorTeleporterMovement, MAP_INPUT_BLOCK_FRAMES)
 end
 
 function Windows:showSaveLoad(mode)

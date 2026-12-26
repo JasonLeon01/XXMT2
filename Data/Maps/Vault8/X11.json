@@ -38,7 +38,7 @@
           null,
           0,
           null,
-          0,
+          53,
           0
         ],
         [
@@ -824,6 +824,14 @@
         "tag": "X11_9_2_d1",
         "position": [
           9,
+          1
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Events.BP_VaultPoint",
+        "tag": "Vault_X11_X12",
+        "position": [
+          11,
           1
         ]
       },

@@ -19,6 +19,7 @@ local pages = {
     "Npc",
     "Self",
     "Tip",
+    "VaultNotice",
     "Door",
     "Blade",
     "Guard",
@@ -128,7 +129,9 @@ function Controller:display(mode)
     for _, name in ipairs(pages) do
         self.c[name]:setVisible(name == mode)
     end
-    self.c.Continue:setVisible(mode == "Npc" or mode == "Self" or mode == "Tip" or mode == "Death")
+    self.c.Continue:setVisible(
+        mode == "Npc" or mode == "Self" or mode == "Tip" or mode == "VaultNotice" or mode == "Death"
+    )
     self.mode = mode
 end
 function Controller:begin(mode, back)
@@ -176,6 +179,14 @@ end
 function Controller:showTip(text)
     self:begin("Tip")
     self:setText("TipLabel", text)
+end
+function Controller:showVaultNotice(cell)
+    self:begin("VaultNotice")
+    self:setText("VaultMessage", loc("VAULT_HINT"))
+    self.view:reflow()
+    -- Keep the first point's animation visible, even at the lower edge of the map.
+    local pos = self.model:getGameMap():worldToUIScreenPosition(sf.Vector2f.new(cell.x * 32 + 16, cell.y * 32 + 16))
+    self.c.VaultNotice:setPosition(sf.Vector2f.new(195, pos.y > 275 and 48 or 310))
 end
 function Controller:notice(text, itemID)
     Actions.Sound("message")
@@ -413,8 +424,11 @@ function Controller:open(mode, back, slot)
             self:setText("HelpLine" .. i, rows[i + 1] or "")
         end
         local keys = gamepad and { "X", "Y", "LB", "RB" } or { "D", "F", "V", "T" }
-        local flight = p:hasItem("Teleport") and TowerFlight.CanDepart(self.model.inst)
-        local available = { p:hasItem("EnemyBook"), flight, flight and #self.model.inst:getShops() > 0, p:hasItem(Item.TowerDoorSpell) }
+        local inst = self.model.inst
+        local here = inst:getCurrentMapPath()
+        local unlocked = p:hasItem("Teleport") and TowerFlight.CanDepart(inst)
+        local flight = unlocked and (not here or not Catalog.vaultPoints[here] or #TowerFlight.GetPoints(inst, here) > 0)
+        local available = { p:hasItem("EnemyBook"), flight, unlocked and #inst:getShops() > 0, p:hasItem(Item.TowerDoorSpell) }
         local i = 0
         for label in loc("SHORTCUTS"):gmatch("[^|]+") do
             local enabled = available[i + 1]

@@ -71,7 +71,6 @@ local function travel(scene, target, sound)
         position = sf.Vector2i.new(5, 10)
     end
     if scene:requestTeleporterTransfer(target, position, true, false, false, nil, entry) then
-        scene.player:setMoveEnabled(false)
         Actions.Sound(sound)
     end
 end

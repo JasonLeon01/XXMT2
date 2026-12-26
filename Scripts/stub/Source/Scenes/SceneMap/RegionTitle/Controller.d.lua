@@ -1,37 +1,37 @@
 ---@meta Source.Scenes.SceneMap.RegionTitle.Controller
 
 ---@class Source.Scenes.SceneMap.RegionTitle.Controller: Internal.UIBase.UiController
----@field ui            Internal.UI.RegionTitle
----@field new           fun(logicalSize: sf.Vector2u): Source.Scenes.SceneMap.RegionTitle.Controller
----@field Publish       fun(payload: table)
----@field refreshEvents string[]
----@field _logicalSize  sf.Vector2u
----@field _region       string | nil
----@field _showing      boolean
-local RegionTitleController = {}
+---@field ui           Internal.UI.RegionTitle
+---@field root         Engine.Canvas
+---@field new          fun(logicalSize: sf.Vector2u): Source.Scenes.SceneMap.RegionTitle.Controller
+---@field _logicalSize sf.Vector2u
+---@field _showing     boolean
+---@field _firstArrivalFrame? boolean
+local Controller = {}
 
 ---@param logicalSize sf.Vector2u
-function RegionTitleController:init(logicalSize) end
+function Controller:init(logicalSize) end
 
-function RegionTitleController:bind() end
+function Controller:refresh() end
 
-function RegionTitleController:refresh() end
-
----@param logicalSize sf.Vector2u | nil
+---@param logicalSize? sf.Vector2u
 ---@return Engine.Canvas
-function RegionTitleController:prepare(logicalSize) end
+function Controller:prepare(logicalSize) end
 
-function RegionTitleController:onViewUpdate(payload) end
+---@param onCovered fun()
+function Controller:showDeparture(onCovered) end
+
+---@param onRevealed fun()
+function Controller:showArrival(onRevealed) end
+
+function Controller:cancel() end
 
 ---@param deltaTime number
-function RegionTitleController:update(deltaTime) end
+function Controller:update(deltaTime) end
 
 ---@return boolean
-function RegionTitleController:getVisible() end
+function Controller:getVisible() end
 
----@return Engine.PlainText
-function RegionTitleController:getText() end
+function Controller:draw() end
 
-function RegionTitleController:draw() end
-
-return RegionTitleController
+return Controller

@@ -391,6 +391,11 @@
 ---@field UnlockBadge     Engine.Image
 ---@field UnlockFront     Engine.Canvas
 ---@field UnlockName      Engine.PlainText
+---@field VaultContinue   Engine.Image
+---@field VaultMessage    Engine.PlainText
+---@field VaultNotice     Engine.Canvas
+---@field VaultNoticeBG   Engine.Image
+---@field VaultNoticeRim  Engine.SolidRect
 ---@field WaveArea        Engine.Canvas
 ---@field WaveKey1        Engine.Button
 ---@field WaveKey2        Engine.Button

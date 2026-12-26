@@ -32,9 +32,20 @@ def spr(c,n=1):
 def atlas(images,cols,dest):
     pic=Image.new('RGBA',(cols*32,32*math.ceil(len(images)/cols)))
     for i,f in enumerate(images):
-        t=Image.open(f).convert('RGBA')
+        t=f if isinstance(f,Image.Image) else Image.open(f).convert('RGBA')
         pic.paste(t,(32*(i%cols),32*(i//cols)))
     pic.save(dest)
+def active_waypoint_tile():
+    # f6 and f29 use the identical rock mask. Only the three warm tones
+    # change for the active tile, preserving the original stone background.
+    tile=Image.open(spr('f6')).convert('RGBA')
+    palette={(118,68,33,255):(189,137,28,255),(152,102,67,255):(242,196,52,255),
+             (186,136,101,255):(255,238,134,255)}
+    for y in range(tile.height):
+        for x in range(tile.width):
+            pixel=tile.getpixel((x,y))
+            if pixel in palette:tile.putpixel((x,y),palette[pixel])
+    return tile
 def meta(fn,params,ret='none'):
     p=[x.split(':') for x in params.split()]
     r='{}, ExecSplit={"default",default="nil"}'
@@ -155,6 +166,7 @@ syms={v:int(i) for i,v in csv.reader((root/'symbolClass/symbols.csv').open(),del
 source=(root/'scripts/frame_131/DoAction.as').read_text()
 exits={a:b for a,b in rooms.links(source).items() if a[0] in maps and b[0] in maps}
 worlds,owner=rooms.layout(exits)
+waypoints=rooms.vault_points(exits,owner)
 borders=rooms.boundaries(worlds,maps)
 # Do not connect across an unpaired entrance or pad the palace's existing walls.
 assert owner.keys() & palace == palace-{'P15'}
@@ -599,7 +611,8 @@ def generate():
         atlas([spr(symbol,f) for row in range(4) for f in (1,5) for col in range(3)],6,path)
         write('Data/AutoTiles/'+key+'.json',dict(type='autoTile',name=key,fileName='/Game/'+path,
             passable=False,material=''))
-    atlas([spr(c) for c in ground],len(ground),'Assets/Tilesets/XX2.png')
+    ground.append('fVaultActive')
+    atlas([spr(c) for c in ground[:-1]]+[active_waypoint_tile()],len(ground),'Assets/Tilesets/XX2.png')
     write('Data/Tilesets/XX2.json',dict(type='tileset',name='XX2',dir4=[[True]*4 for c in ground],passable=[c.startswith('f') for c in ground],fileName='/Game/Assets/Tilesets/XX2.png',materials={},surfaceProperties={},materialParameters={}))
     items=read('Data/General/Item.json')
     def item_graph(item,commands):
@@ -623,6 +636,7 @@ def generate():
         for row in monsters['members'].values():row.setdefault(field,default)
     db={'units':{},'stairs':{},'eyes':{},'shops':{},'sfx':sounds.paths}
     db['legacyItems']=inventory.LEGACY
+    db['vaultPoints']={}
     db['tokenHP']=token_hp
     db['noSave']={key+'.json':True for key,cells in maps.items() if 'f37' in cells}
     db['noSave']['Z.json']=True
@@ -780,6 +794,17 @@ def generate():
                 yield from shops(cmd['no'])
             elif cmd[0]=='Shop':yield cmd[1][0]
     children={}
+    # The single-use white overlap Actor covers a walkable gold floor.
+    # World streaming and map previews already honour recorded removals.
+    shutil.copyfile(spr('f29'),'Assets/Characters/XX2/f29.png')
+    marker=Graph()
+    marker.chain([node('ActivateVaultPoint'),node('GlobalFunctions.Utils.AddAnimOn','VaultUnlock','',0.0,[1,1]),
+                  node('Remove')])
+    tag_node=len(marker.nodes)
+    marker.nodes.append(dict(nodeFunction='getMapTag',params=['self'],pos=[0,320]))
+    marker.links.append(link(tag_node,1,0,1,'Params'))
+    bp('Events/BP_VaultPoint','f29',marker,event='onOverlap')
+    loc('XX_VAULT_HINT','已激活密室内传送点。\n可以使用黄金色羽根传送到去过的传送点。')
     # The rubble marker shares f6's art. Its travel restrictions follow the
     # destination map, including X22's deliberate use of the regular f6.
     assert spr('f37').read_bytes()==spr('f6').read_bytes()
@@ -807,6 +832,15 @@ def generate():
             dest=exits.get((key,x,y))
             seam=(dest and c in ('f10','f11','f12','f13') and key in owner
                   and owner.get(dest[0])==owner[key] and rooms.joined((key,x,y),dest,exits))
+            if (key,x,y) in waypoints:
+                assert seam
+                tag,label=waypoints[key,x,y]
+                world=owner[key]+'/_world.json'
+                db['vaultPoints'].setdefault(world,{})[tag]=loc('XX_'+tag,label)
+                m['layers']['floor']['tiles'][y][x]=ground.index('fVaultActive')
+                m['actors']['default'].append(dict(bp='Data.Blueprints.XX2.Events.BP_VaultPoint',
+                                                   tag=tag,position=[x,y]))
+                continue
             if seam:c="f3"  # seamless passages no longer need directional shadows
             terrain=c in ground and not c.startswith('s') and c not in passages and c!='f8'
             m['layers']['floor']['tiles'][y][x]=ground.index(c) if terrain else 0

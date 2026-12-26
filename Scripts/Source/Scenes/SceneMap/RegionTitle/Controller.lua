@@ -1,77 +1,65 @@
 local GlobalCore = require("GlobalCore")
-local EventKey = require("Enums.EventKey")
-local Locale = require("Source.Locale.Core")
 local Ui = require("Internal.UIBase.Ui")
 local View = require("Internal.UI.RegionTitle")
 
-local Graphics = GlobalCore.Graphics
-local Transition = GlobalCore.Transition
----@type fun(value: string): string
-local LOC = Locale.ApplyStringLocaleFormat
-
 ---@class Source.Scenes.SceneMap.RegionTitle.Controller: Internal.UIBase.UiController
-local RegionTitleController = {}
+local Controller = {}
 
-RegionTitleController.refreshEvents = { EventKey.LocaleChanged }
-
-function RegionTitleController:init(logicalSize)
+function Controller:init(logicalSize)
     self._logicalSize = logicalSize
-    self._region = nil
     self._showing = false
-    super(RegionTitleController, self).init(nil, nil)
+    super(Controller, self).init(nil, nil)
 end
 
-function RegionTitleController:refresh()
-    if self._region == nil then
-        self:setText("RegionTitle", "")
-        self:setProperty("RegionTitle", "visible", false)
-        return
-    end
-    ---@cast self._region string
-    self:setText("RegionTitle", LOC(self._region))
-    self:setProperty("RegionTitle", "visible", self._showing)
+function Controller:prepare(logicalSize)
+    return super(Controller, self).prepare(logicalSize or self._logicalSize)
 end
 
-function RegionTitleController:prepare(logicalSize)
-    if logicalSize ~= nil then
-        self._logicalSize = logicalSize
-    end
-    return super(RegionTitleController, self).prepare(self._logicalSize)
+function Controller:refresh()
+    self.ui.controls.Cover:setVisible(self._showing)
 end
 
-function RegionTitleController:onViewUpdate(payload)
-    if payload.region == nil then
-        return
-    end
-    self._region = payload.region
+function Controller:showDeparture(onCovered)
     self._showing = true
-    self:playAnimation("Display", "RegionTitle", function ()
+    self.ui.controls.Cover:setVisible(true)
+    self:playAnimation("Departure", "Cover", onCovered)
+end
+
+function Controller:showArrival(onRevealed)
+    self._firstArrivalFrame = true
+    self:playAnimation("Display", "Cover", function ()
         self._showing = false
-        self:setProperty("RegionTitle", "visible", false)
+        self.ui.controls.Cover:setVisible(false)
+        onRevealed()
     end)
 end
 
-function RegionTitleController:update(deltaTime)
-    if not self.ui.controls["RegionTitle"]:getVisible() or Transition.isTransitionPending()
-        or Transition.isInTransition() then
+function Controller:cancel()
+    self:stopAnimation("Departure", "Cover")
+    self:stopAnimation("Display", "Cover")
+    self._showing = false
+    self._firstArrivalFrame = false
+    self.ui.controls.Cover:setVisible(false)
+end
+
+function Controller:update(deltaTime)
+    if not self._showing then return end
+    -- The first delta includes the cost of loading the destination world.
+    -- Present its first frame fully covered before starting the reveal.
+    if self._firstArrivalFrame then
+        self._firstArrivalFrame = false
         return
     end
-    ---@cast self.root Engine.Canvas
     self.root:update(deltaTime)
 end
 
-function RegionTitleController:getVisible()
-    return self.ui.controls["RegionTitle"]:getVisible()
+function Controller:getVisible()
+    return self._showing
 end
 
-function RegionTitleController:getText()
-    return self.ui.controls["RegionTitle"]
-end
-
-function RegionTitleController:draw()
-    ---@cast self.root Engine.Canvas
+function Controller:draw()
     self.root:render()
-    Graphics.draw(self.root)
+    GlobalCore.Graphics.draw(self.root)
 end
 
-return Ui.Define(View, RegionTitleController)
+return Ui.Define(View, Controller)

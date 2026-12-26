@@ -183,7 +183,7 @@
           null,
           0,
           null,
-          0,
+          53,
           null,
           0,
           0,
@@ -1149,6 +1149,14 @@
         "tag": "X5_2_11_i4",
         "position": [
           2,
+          11
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Events.BP_VaultPoint",
+        "tag": "Vault_X5_X6",
+        "position": [
+          6,
           11
         ]
       }

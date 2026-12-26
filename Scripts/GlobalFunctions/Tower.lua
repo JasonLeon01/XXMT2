@@ -340,6 +340,19 @@ function Tower.Remove()
     scene():recordDestroyedActor(owner())
     owner():destroy()
 end
+function Tower.ActivateVaultPoint()
+    local current, marker = scene(), owner()
+    local inst, cell = current.inst, marker:getMapCell()
+    local position = sf.Vector2u.new(cell.x, cell.y)
+    ---@cast position sf.Vector2u
+    inst:recordTelepoint(assert(inst:getCurrentMapPath()), position, assert(marker:getMapTag()))
+    current:clearFloorMapPreviewCache()
+    if not inst:hasTriggeredTutorial("VaultPoint") then
+        inst:recordTriggeredTutorial("VaultPoint")
+        current:cancelAutoPath()
+        current.tower:showVaultNotice(cell)
+    end
+end
 function Tower.Lava()
     local current = scene()
     local cell = owner():getMapCell()

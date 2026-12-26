@@ -275,9 +275,6 @@ function Scene.FindRegionForMap(mapFile) end
 ---@return string
 function Scene.NormaliseRegionMapName(mapPath) end
 
----@param region string
-function Scene.ShowRegionTitle(region) end
-
 ---@return boolean
 function Scene.IsMenuOpenTriggered() end
 

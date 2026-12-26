@@ -70,6 +70,9 @@ function Controller:refreshMessage() end
 ---@param text string
 function Controller:showTip(text) end
 
+---@param cell sf.Vector2i
+function Controller:showVaultNotice(cell) end
+
 ---@param text    string
 ---@param itemID? string Stable first-acquisition key. Non-pickup messages omit it.
 ---@return Engine.AsyncOperation | nil

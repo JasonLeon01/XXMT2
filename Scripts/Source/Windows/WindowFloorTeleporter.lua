@@ -193,7 +193,7 @@ end
 function Controller:confirmSelectedTelepoint()
     local mapKey = self:getCommandWindow():getCurrentMapKey()
     local telepoint = self:getCurrentTelepoint()
-    if mapKey == nil or telepoint == nil or not TowerFlight.CanDepart(self:getGameInstance()) then
+    if mapKey == nil or telepoint == nil or not TowerFlight.CanLand(self:getGameInstance(), mapKey, telepoint) then
         GameSystem.PlaySE(GameSystem.GetBuzzerSE())
         return
     end
@@ -304,7 +304,7 @@ function Controller:getVisitedRegionEntries()
 end
 
 function Controller:getTelepointsForMap(mapKey)
-    return self:getGameInstance():getTelepointsForMap(mapKey)
+    return TowerFlight.GetPoints(self:getGameInstance(), mapKey)
 end
 
 function Controller:getTelepointEntries(mapKey, telepoints)

@@ -2,7 +2,7 @@
 from functools import lru_cache
 from pathlib import Path
 import json, re, subprocess, sys, tempfile
-from animation_layers import Layers
+from animation_layers import Layers, PLAIN
 import sounds as effects_audio
 from tower import root, script, frames, sprites, syms, codes, write
 
@@ -19,7 +19,7 @@ def duration(sound):
     return sum(f['nb_samples'] for f in info['frames']) / int(info['streams'][0]['sample_rate'])
 
 
-def clip(name, source, first, last, *, offset=(0,0), audio_cues=False, sound_track=None, tags=None, hold=0, repeats=1, depths=None, sustain=0, symbols=None):
+def clip(name, source, first, last, *, offset=(0,0), audio_cues=False, sound_track=None, tags=None, hold=0, repeats=1, depths=None, sustain=0, symbols=None, tint=PLAIN):
     """Build one timeline per source depth, merging static holds."""
     # Quantize absolute source timestamps once. Rounding each individual
     # hold would shift the later cues and speed up long sequences.
@@ -43,7 +43,7 @@ def clip(name, source, first, last, *, offset=(0,0), audio_cues=False, sound_tra
         child_age=max(0,i-(last-first)) if sustain else 0
         source_frame=first-1+(i-child_age)%(last-first+1)
         selected=depths(source_frame+1) if callable(depths) else depths
-        for depth,asset,pose in layers.visit(idx,source_frame,selected,child_age=child_age,symbols=symbols):
+        for depth,asset,pose in layers.visit(idx,source_frame,selected,cx=tint,child_age=child_age,symbols=symbols):
             x,y,angle,sx,sy,flip=pose
             path='/Game/'+(OUTPUT/asset).as_posix()
             track=tracks.setdefault(depth,[])
@@ -230,4 +230,7 @@ if __name__=='__main__':
         special()
         finale()
         silver_trials()
+        # Reuse the Battle_gpoison morph, without the hit sound. A warm
+        # ivory centre fades into a pale gold rim at 80% of its source alpha.
+        clip('VaultUnlock','gpoison',1,12,tint=(30,140,142,205,242,112,97,0))
         layers.export(jar,temp)

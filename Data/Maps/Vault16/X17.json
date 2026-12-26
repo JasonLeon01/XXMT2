@@ -113,7 +113,7 @@
           0,
           0,
           0,
-          0,
+          53,
           0
         ],
         [
@@ -1037,6 +1037,14 @@
         "tag": "X17_10_6_m15",
         "position": [
           10,
+          6
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Events.BP_VaultPoint",
+        "tag": "Vault_X17_X16",
+        "position": [
+          11,
           6
         ]
       },

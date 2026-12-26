@@ -32,6 +32,7 @@
 ---@field units       table<string, Source.XX2.MonsterRules | nil>
 ---@field shops       table<string, string | nil>
 ---@field travelNames table<string, string | nil>
+---@field vaultPoints table<string, table<string, string | nil> | nil>
 ---@field worlds      table<string, table<string, [integer, integer]> | nil>
 ---@field eyes        table<string, string[]>
 ---@field stairs      table<string, Source.XX2.Stair[]>

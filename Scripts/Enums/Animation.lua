@@ -218,6 +218,7 @@ local Animation = {
     UnlockBack = "UnlockBack",
     UnlockCaption = "UnlockCaption",
     UnlockFront = "UnlockFront",
+    VaultUnlock = "VaultUnlock",
     watershot = "watershot",
     waterspread = "waterspread",
 }

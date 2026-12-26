@@ -1,5 +1,6 @@
 """Generate editable Ludork UI hierarchies with original, unscaled symbol layers."""
 from tower import *
+from swf import main
 import xml.etree.ElementTree as ET
 D=P('Assets/System/XX2')
 def asset(name,file):
@@ -84,6 +85,25 @@ ending['animations']=[
     ending_track('Roll','Credits',1200/26,'translation',[0,0],[0,-892]),
     ending_track('Close','Fade',20/26,'colour',[255,255,255,0],[255]*4)]
 write('Data/UI/Ending.json',ending)
+# Flash depth 258 covers only the map. Fade to full opacity before loading
+# a destination, then play the original reveal on the newly prepared map.
+asset('MapCover',spr(3689))
+view('RegionTitle',[pic('Cover','MapCover',192,32,352,352)])
+cover=read('Data/UI/RegionTitle.json')
+cover['palette'].update(displayName='Map Transfer',category='Scenes')
+def cover_track(name,first,last,initial,final):
+    keys=[dict(time=0.0,value=[255,255,255,initial])]
+    for n,k,d in frames(main):
+        if not (first<n<last and k==26 and u(d,1)==258):continue
+        # PlaceObject2 with an identity RGB transform and 10-bit alpha.
+        assert d[3:7]==bytes.fromhex('69004010')
+        opacity=(int.from_bytes(d[-2:],'big')>>2)&1023
+        keys.append(dict(time=(n-first)/26,value=[255,255,255,round(255*opacity/256)]))
+    assert len(keys)==last-first
+    keys.append(dict(time=(last-first)/26,value=[255,255,255,final]))
+    return dict(name=name,target='Cover',duration=(last-first)/26,pivot=[.5,.5],tracks=dict(colour=keys))
+cover['animations']=[cover_track('Departure',152,170,0,255),cover_track('Display',132,150,255,0)]
+write('Data/UI/RegionTitle.json',cover)
 # Frame 150 is the static Flash skin. Leave the map viewport completely open.
 hud=[pic('Top','HUD',0,0,570,32,[0,0,570,32]),pic('Left','HUD',0,32,192,352,[0,32,192,352]),pic('Right','HUD',544,32,26,352,[544,32,26,352]),
      pic('Bottom','HUD',0,384,570,76,[0,384,570,76]),stone('PartyEmpty',0,416,570,44),
@@ -106,6 +126,8 @@ for prefix,y in [('Npc',64),('Self',224)]:
     layers.append(skin(prefix,256,y,259,131,[actor(prefix+'Face','hero',12,12),text(prefix+'Name',53,15,16,gold),
         text(prefix+'Body',12,48,14)],'Talk'))
 layers += [skin('Tip',147,189,419,35,[text('TipLabel',9,6,15)],'Msg')]
+layers.append(skin('VaultNotice',195,310,346,65,[text('VaultMessage',12,10,14),
+    pic('VaultContinue','Msg',274,43,65,19,[350,8,65,19])]))
 # The exported wop_door frames include the default 0. Cover it with the
 # same area of the adjacent stone tile so the actual inventory can be drawn.
 layers.append(skin('Door',292,265,195,99,[

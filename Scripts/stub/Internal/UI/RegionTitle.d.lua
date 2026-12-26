@@ -2,8 +2,8 @@
 ---@meta Internal.UI.RegionTitle
 
 ---@class Internal.UIBase.GeneratedControls.RegionTitle
----@field RegionTitle Engine.PlainText
----@field Root        Engine.Canvas
+---@field Cover Engine.Image
+---@field Root  Engine.Canvas
 
 ---@class Internal.UIBase.GeneratedAssets.RegionTitle
 

@@ -5,12 +5,12 @@ local UiView = require("Internal.UIBase.UiView")
 local View = {}
 
 View.assetKey = "RegionTitle"
-View.designSize = sf.Vector2f.new(640, 480)
+View.designSize = sf.Vector2f.new(570, 460)
 
 function View:init(instance)
     UiView.init(self, instance)
     local controls = {
-        RegionTitle = assert(self.instance:requireControl("RegionTitle")),
+        Cover = assert(self.instance:requireControl("Cover")),
         Root = assert(self.instance:requireControl("Root")),
     }
     ---@cast controls Internal.UIBase.GeneratedControls.RegionTitle

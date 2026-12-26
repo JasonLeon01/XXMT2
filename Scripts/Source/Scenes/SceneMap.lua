@@ -38,7 +38,9 @@ local Scene = {}
 function Scene:_createMapServices()
     self._gameOverRequest = nil
     self._mapClickMoveBlockedUntilLateTick = false
-    self._maps = MapSession.new(self, self._environment, self._preparedEntry)
+    self._regionTitleUI = RegionTitleController.new(Display.getGameSize())
+    self._regionTitleUI:prepare()
+    self._maps = MapSession.new(self, self._environment, self._regionTitleUI, self._preparedEntry)
     self._dialogue = Dialogue.new(self)
     self._windows = Windows.new(self)
     self._tutorials = TutorialController.new(self)
@@ -73,8 +75,6 @@ function Scene:_createMapServices()
             end),
         }
     )
-    self._regionTitleUI = RegionTitleController.new(Display.getGameSize())
-    self._regionTitleUI:prepare()
     self._playerHUD:mount(assert(self:getUIManager()))
     local Overlay = require("Source.XX2.Overlay")
     self.tower = Overlay.new(self)
@@ -114,9 +114,10 @@ end
 
 function Scene:_disposeMapServices()
     self._tutorials:dispose()
-    self._maps:dispose()
     self._dialogue:dispose()
+    -- An open feather selector may query the map as it releases focus.
     self._windows:dispose()
+    self._maps:dispose()
     self.tower:dispose()
     self._playerHUD:dispose()
     self._regionTitleUI:dispose()
@@ -144,6 +145,7 @@ end
 
 function Scene:_tickMap(deltaTime)
     self._dialogue:update()
+    self._regionTitleUI:update(deltaTime)
     if LUDORK_ENABLE_VIRTUAL_JOYSTICK then
         self._playerHUD:setVirtualJoystickBounds(Input.getVirtualJoystickBounds())
     end
@@ -155,7 +157,6 @@ function Scene:_tickMap(deltaTime)
     self:_updateVirtualJoystickMovement(not self._mapClickMoveBlockedUntilLateTick)
     MapSceneBase._tickMap(self, deltaTime)
     self:updatePrincess(deltaTime)
-    self._regionTitleUI:update(deltaTime)
     if self._windows:canOpenMenu() and Scene.IsMenuOpenTriggered() then
         self:openMenu()
     end
@@ -201,6 +202,15 @@ end
 
 function Scene:onLateTick(deltaTime)
     if self._maps:isTransferInProgress() then
+        if self._maps:processCoveredTransfer() and self.companion then
+            -- A same-world jump keeps the companion alive. Move her under
+            -- the cover, before the first frame of the destination is shown.
+            local f, hero = self.companion, self.player:getMapCell()
+            f.hero, f.target, f.x, f.y, f.elapsed = hero, hero, hero.x, hero.y, 1
+            f.actor:setMapPosition(sf.Vector2f.new(hero.x, hero.y))
+            self:getGameMap():updateActorOccupancy(f.actor)
+            f.actor:setTextureRect(sf.IntRect.new(0, f.row * 32, 32, 32))
+        end
         return super(Scene, self).onLateTick(deltaTime)
     end
     if self._mapClickMoveBlockedUntilLateTick or self:_isMapClickMoveBlocked() then
@@ -229,7 +239,6 @@ end
 function Scene:_renderMap(deltaTime)
     self._tutorials:updateUI(deltaTime)
     MapSceneBase._renderMap(self, deltaTime)
-    self._maps:freezeTeleporterDepartureFrame()
 end
 
 function Scene:_bindPlayer()
@@ -284,7 +293,8 @@ function Scene:isTutorialBlocking()
 end
 
 function Scene:isDialogueBlocking()
-    return (self.tower ~= nil and self.tower.mode ~= nil) or self._gameClear ~= nil or self._dialogue:isBlocking()
+    return self._maps:isTransferInProgress() or (self.tower ~= nil and self.tower.mode ~= nil)
+        or self._gameClear ~= nil or self._dialogue:isBlocking()
 end
 
 function Scene:canSubmitScore()
@@ -435,6 +445,7 @@ function Scene:clearFloorMapPreviewCache()
 end
 
 function Scene:onInput()
+    if self._maps:isTransferInProgress() then return end
     -- Resolve context-specific keys before a modal can consume Confirm.
     if self.tower and self.tower.mode == "Combat" and self:_dispatchHotKeys("battle") then
         return
@@ -507,12 +518,6 @@ end
 
 function Scene.NormaliseRegionMapName(mapPath)
     return MapSession.NormaliseRegionMapName(mapPath)
-end
-
-function Scene.ShowRegionTitle(region)
-    RegionTitleController.Publish({
-        region = region,
-    })
 end
 
 return class(Scene, GameplayScene)

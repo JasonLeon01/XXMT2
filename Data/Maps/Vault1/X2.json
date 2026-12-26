@@ -61,7 +61,7 @@
           0,
           0,
           17,
-          0
+          53
         ],
         [
           null,
@@ -684,6 +684,14 @@
         "tag": "X2_9_4_m23",
         "position": [
           8,
+          3
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Events.BP_VaultPoint",
+        "tag": "Vault_X2_X3",
+        "position": [
+          10,
           3
         ]
       },
