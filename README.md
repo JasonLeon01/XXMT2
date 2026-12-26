@@ -22,7 +22,7 @@ Debug 客户端在普通或特殊战斗中按一次 Space 即可保持 10 倍速
 
 鼠标和触摸都可直接选择标题选项。点击地图左上角的勇者头像打开菜单，点击右下角的 Press L 查看当前设备的操作说明。指令表下方可直接选择心镜、楼层传送器、快捷商店和随意门。战斗中可点右侧技能图标或左下角的撤退。
 
-按 F 选择楼层，再选择走过的[楼梯点位](Review/Images/StairPoints.png)。同层的不同楼梯可分别选择，往返同一座楼梯不会重复记点。自动记录的楼梯、回程法阵和[随意门揭开的暗道](Review/Images/HiddenPortal.png)统一按点位编号显示。旧存档无需转换。
+按 F 选择楼层，再选择走过的[楼梯点位](Review/Images/StairPoints.png)。同层的不同楼梯可分别选择，往返同一座楼梯不会重复记点。自动记录的楼梯、回程法阵和[随意门揭开的暗道](Review/Images/HiddenPortal.png)统一按点位编号显示。
 
 **从背包使用道具**。点击左上角勇者头像，打开「物品道具」，也可以在地图上按 I。触摸时先选中道具，再轻触一次确认。随意门排在常用道具的最前面，使用前先面向目标墙。选择冒险袋、能量转换器或技能书会打开相应窗口，技能书直接定位到对应技能。
 
@@ -48,15 +48,15 @@ Debug 客户端在普通或特殊战斗中按一次 Space 即可保持 10 倍速
 
 ### 随意门和隐藏内容
 
-在编辑器里关闭 `default` 层可检查 `floor` 层的黄门、传送阵和道具。比如[密室 15](Data/Maps/X15.json)的 (10, 2)，上层是可移除的墙，下层是锄头。墙体蓝图统一继承 `BP_PortableWall`。操作时通过 Ludork 的 `GetPlayerFrontPosition` 和碰撞查询选取当前朝向的最上层墙，确认时复查，仅记录墙的销毁。密室 14 的泉水事件由[蓝图](Data/Blueprints/XX2/Events/BP_Fountain.json)查找并替换水墙，`springFrozen` 控制冰墙和结晶显隐。旧存档沿用原来的 Actor 标签。
+在编辑器里关闭 `default` 层可检查 `floor` 层的黄门、传送阵和道具。比如[密室 15](Data/Maps/X15.json)的 (10, 2)，上层是可移除的墙，下层是锄头。墙体蓝图统一继承 `BP_PortableWall`。操作时通过 Ludork 的 `GetPlayerFrontPosition` 和碰撞查询选取当前朝向的最上层墙，确认时复查，仅记录墙的销毁。密室 14 的泉水事件由[蓝图](Data/Blueprints/XX2/Events/BP_Fountain.json)查找并替换水墙，`springFrozen` 控制冰墙和结晶显隐。
 
 [星空墙](Data/AutoTiles/XX2Stars.json)和[水墙](Data/AutoTiles/XX2Water.json)用解包的两帧图案。岩浆墙复用 MOTA 的 [lava](Data/AutoTiles/lava.json) 和四帧纹理，本项目将倒影材质留空。三种墙都由引擎同步播放并阻挡通行。战斗窗口的 `EnemyArt` 使用 `CharacterView` 播放敌人的角色纹理。[查看实机演示](Review/Images/Walls.mp4)
 
 ## 从主塔进入魔塔
 
-第 25 层击败暗黑魔法师后会出现下楼梯。穿过熔岩救出公主，返回第 1 层击败魔王，再到第 25 层找老人。老人让路后打开守卫门，抵达通往魔塔的魔法阵。踏上魔法阵后到达魔塔第 25 层。原地离开再走回来可返回主塔。旧版主塔存档可以继续使用。
+第 25 层击败暗黑魔法师后会出现下楼梯。穿过熔岩救出公主，返回第 1 层击败魔王，再到第 25 层找老人。老人让路后打开守卫门，抵达通往魔塔的魔法阵。踏上魔法阵后到达魔塔第 25 层。原地离开再走回来可返回主塔。
 
-主塔入口的史莱姆若被击败，魔塔第 25 层的红色史莱姆就不会出现。放过它时可以在魔塔左上角与它交谈一次。对话后左上方打开密道，通往密室 15。曾在旧版本完成这段对话的存档会在加载时补上入口。
+主塔入口的史莱姆若被击败，魔塔第 25 层的红色史莱姆就不会出现。放过它时可以在魔塔左上角与它交谈一次。对话后左上方打开密道，通往密室 15。
 
 ## 侧塔与密室
 
@@ -106,8 +106,9 @@ Debug 客户端在普通或特殊战斗中按一次 Space 即可保持 10 倍速
 - `Data/Maps/M1.json` 至 `M25.json` 是实际楼层。第 6～9 层和第 21～23 层各一张图，Ludork 用 `hideDisconnectedRegions` 按地形分隔显示。楼梯继承 Ludork 的 `BP_Upstair` 和 `BP_Downstair` 蓝图，每次通行时按楼层和坐标记录两端的传送点。第 1 层的 `normal`、`gledi` 和 `departure` 图层分别保存初始场景、格勒第和离塔场景。常驻的无纹理 Actor `BP_Entrance` 在 `onCreate` 中读取 `mageDead` 与 `flightReady`，用 Ludork 的 `SetLayerVisible` 节点切换。第 25 层的后续变化使用持久化地形与 Actor 记录。
 - `Tools/Import/rooms.py` 从原作传送表计算拼接坐标。密室与皇宫分别在 `Data/Maps/Vault*/_world.json` 和 `Data/Maps/Palace*/_world.json` 记录子图位置。特殊战斗共用 `Scripts/Source/XX2/Silver.lua`，战斗胜利后由敌人蓝图处理掉落。
 - 魔塔地图为 `Data/Maps/R25.json` 至 `R1.json`，独立区域为 `Magic`。
+- [RegionDict](Scripts/Source/Configs/RegionDict.lua) 把四组拼合密室分别列为 `Vault1`、`Vault5`、`Vault8` 和 `Vault16`。每个区域只包含自己的世界地图。共用的[接缝蓝图](Data/Blueprints/XX2/Events/BP_VaultPoint.json)通过 `Mota.RecordTelepoint` 记录世界坐标及地块标签，传送器按模板规则列出当前区域的点位。
 - [道具表](Data/General/Item.json)管理随意门、冒险袋、能量转换器、技能书、三件神器、剧情道具和兑换物等。可主动使用的道具由 `onUse` 节点图接入现有窗口。地图事件通过 `Player.AddItem`、`Player.HasItem` 和 `Player.RemoveItem` 节点读写库存。商店、快捷键与背包共用这份库存。
-- [道具导入表](Tools/Import/inventory.py)同时记录旧版存档的字段名。[库存迁移](Scripts/Source/XX2/Inventory.lua)在读档时转换旧数量和持有标记，保留角色属性、已装备的技能和已经生效的祝福。
+- [道具导入表](Tools/Import/inventory.py)把原作道具映射到 Ludork 物品 ID。存档直接保存物品数量和已装备的技能。
 - 第 17 层恶龙下方的触发点由 `BP_DragonPath` 管理。取得宝石锄头的道具蓝图是 `BP_i14`，条件成立后消耗一次，黄金龙击败事件负责掉落与成就。
 - `Data/General/Enemy.json` 管理属性、经验、金币和攻击表现。普通敌人继承 `Source.MapActors.Enemy`，胜利后统一结算。独有事件可使用 `onDefeat`。
 - `Data/Maps/X21.json` 至 `X24.json` 为白银挑战的起点、休息室和两处奖励室。[SilverMaze.lua](Scripts/Source/XX2/SilverMaze.lua) 在每次进入 [Z.json](Data/Maps/Z.json) 时生成一层，沿用普通敌人、伤药和落穴蓝图。上一层的临时 Actor 记录在离开时清理。

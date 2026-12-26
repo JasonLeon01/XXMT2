@@ -424,11 +424,11 @@ function Controller:open(mode, back, slot)
             self:setText("HelpLine" .. i, rows[i + 1] or "")
         end
         local keys = gamepad and { "X", "Y", "LB", "RB" } or { "D", "F", "V", "T" }
-        local inst = self.model.inst
-        local here = inst:getCurrentMapPath()
-        local unlocked = p:hasItem("Teleport") and TowerFlight.CanDepart(inst)
-        local flight = unlocked and (not here or not Catalog.vaultPoints[here] or #TowerFlight.GetPoints(inst, here) > 0)
-        local available = { p:hasItem("EnemyBook"), flight, unlocked and #inst:getShops() > 0, p:hasItem(Item.TowerDoorSpell) }
+        local flight = p:hasItem(Item.Teleport) and TowerFlight.CanDepart(self.model.inst)
+        local available = {
+            p:hasItem(Item.EnemyBook), flight, flight and #self.model.inst:getShops() > 0,
+            p:hasItem(Item.TowerDoorSpell),
+        }
         local i = 0
         for label in loc("SHORTCUTS"):gmatch("[^|]+") do
             local enabled = available[i + 1]

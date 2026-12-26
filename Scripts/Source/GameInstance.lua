@@ -3,23 +3,11 @@ local MotaEventKey = require("Enums.MotaEventKey")
 local MapGameInstance = require("Source.MapGameInstance")
 local GameInstanceShops = require("Source.Utils.GameInstance.Shops")
 local MapPath = require("Global.Utils.MapPath")
----@type string[]
-local palaceMaps = require("Source.Configs.RegionDict").Palace
 
 ---@class (partial) Source.GameInstance.GameInstance
 local GameInstance = {
     EnableShopRecord = true,
 }
-
-local function initMagic(v)
-    v.princessDef = v.princessDef or 100
-    v.MagicPrice = v.MagicPrice or 50
-    v.rescues = v.rescues or 0
-    -- Actor conditions require a definite boolean, including on pre-palace saves.
-    v.westGuard = v.westGuard or false
-    v.eastGuard = v.eastGuard or false
-    v.palaceCleared = v.palaceCleared or false
-end
 
 function GameInstance:init(skipDefaultPlayer)
     MapGameInstance.init(self, skipDefaultPlayer)
@@ -33,7 +21,7 @@ function GameInstance:init(skipDefaultPlayer)
         v.seedtimes, v.addseed, v.kills = 0, math.random(0, 999), 0
         v.maxtired = 20
         v.journeySeconds = 0
-        initMagic(v)
+        v.princessDef, v.MagicPrice, v.rescues = 100, 50, 0
         v.achievements = {}
         local player = self:getPlayer()
         player.xx = v
@@ -63,50 +51,15 @@ local function appendUniqueTelepoint(points, position, tag)
     points[#points + 1] = { position = position:copy(), tag = tag }
 end
 
--- Earlier XX2 saves kept one arrival per visible area, with "1"/"2" as
--- the tag. A single connection between two visited floors proves both ends.
--- When several stairs fit the same history, retain only the stored coordinates.
-local function recoverStairs(points, areas)
-    local stairs = require("Source.XX2.Catalog").stairs
-    for from, visited in pairs(areas) do
-        ---@type Source.XX2.Stair | nil
-        local only
-        for _, stair in ipairs(stairs[from] or {}) do
-            local other = areas[stair.target]
-            if stair.up and visited[stair.side] and other and other[stair.targetSide] then
-                if only then
-                    only = nil
-                    break
-                end
-                only = stair
-            end
-        end
-        if only then
-            local pos = sf.Vector2u.new(only.x, only.y)
-            appendUniqueTelepoint(points[from .. ".json"], pos, only.tag)
-            appendUniqueTelepoint(points[only.target .. ".json"], pos, "")
-        end
-    end
-end
-
 local function normaliseTelepoints(telepoints)
-    local result, areas = {}, {}
+    local result = {}
     for mapPath, points in pairs(telepoints) do
         local bucket = {}
-        local path = MapPath.Normalise(mapPath)
-        result[path] = bucket
+        result[MapPath.Normalise(mapPath)] = bucket
         for _, point in ipairs(points) do
-            local tag = point.tag
-            if (tag == "1" or tag == "2") and path:match("^M%d+%.json$") then
-                local key = MapPath.WithoutExtension(path)
-                areas[key] = areas[key] or {}
-                areas[key][tonumber(tag)] = true
-                tag = ""
-            end
-            appendUniqueTelepoint(bucket, savedVector2u(point.position), tag)
+            appendUniqueTelepoint(bucket, savedVector2u(point.position), point.tag)
         end
     end
-    if next(areas) then recoverStairs(result, areas) end
     return result
 end
 
@@ -184,77 +137,10 @@ end
 
 function GameInstance:restoreFromData(data)
     MapGameInstance.restoreFromData(self, data)
-    local v = self:getVariables()
-    -- Older saves spawned these actors when a wall was removed. The maps
-    -- now own the same tags, including streamed regions. Keep destruction records.
-    if v.springFrozen == nil then
-        v.springFrozen = table.contains(self:getDestroyedActors("X14.json"), "X14_6_5_f5")
-        for _, records in pairs(self._cachedAddedActors) do
-            for i = #records, 1, -1 do
-                local tag = records[i].tag
-                if tag:match("_s[1-8]_f7$") or tag:match("_s[1-8]_d1$")
-                    or tag:match("_s1_i13$") or tag:match("^Spring_%d+_%d+_s4") then
-                    table.remove(records, i)
-                end
-            end
-        end
-        -- The earliest pilot recorded a flag instead of destroying the cover.
-        for tag, used in pairs(v) do
-            local map = type(tag) == "string" and tag:match("^(M%d+)_%d+_%d+_s1$")
-            if used and map then self:recordDestroyedActorTag(map .. ".json", tag) end
-        end
-    end
-    -- Pre-layer saves carry a full M1 replacement. The authored layer uses
-    -- those same actor tags, so keep the destruction history and dynamic stair.
-    local added = self._cachedAddedActors["M1.json"]
-    if v.mageDead and added then
-        for i = #added, 1, -1 do
-            if added[i].tag:match("^M1_return_") then table.remove(added, i) end
-        end
-        self:getTerrainDestructions("M1.json").floor = nil
-    end
-    v.maxtired = v.maxtired or 20
-    initMagic(v)
-    local player = self:getPlayer()
-    player.xx = v
-    require("Source.XX2.Inventory").Migrate(player)
-    -- The preview stored both potions as counters. Move them exactly once.
-    if (v.herb or 0) > 0 then player:addItem("Herb", v.herb) end
-    if (v.tonic or 0) > 0 then player:addItem("StrongHerb", v.tonic) end
-    v.herb, v.tonic = nil, nil
-    -- Saves made before the entrance slime had an onDefeat graph.
-    if table.contains(self:getDestroyedActors("M1.json"), "M1_4_2_m32") then
-        self:recordDestroyedActorTag("R25.json", "R25_1_3_m33")
-        self:recordDestroyedActorTag("R25.json", "R25_1_4_f5")
-    elseif table.contains(self:getDestroyedActors("R25.json"), "R25_1_3_m33")
-        and not table.contains(self:getDestroyedActors("R25.json"), "R25_1_4_f5") then
-        -- In the earlier build this conversation ended before the exit was placed.
-        local Data = require("Global.Data")
-        local portal = assert(Data.GenActorFromClassPath("Data.Blueprints.XX2.Events.BP_SlimeExit", "R25_1_1_f10"))
-        portal:setMapPosition(sf.Vector2f.new(0, 0))
-        self:recordDestroyedActorTag("R25.json", "R25_1_4_f5")
-        self:recordTerrainDestruction("R25.json", "floor", sf.Vector2i.new(0, 0), 0)
-        self:recordTerrainDestruction("R25.json", "floor", sf.Vector2i.new(0, 1), 0)
-        self:recordAddedActor("R25.json", portal, "default")
-    end
+    self:getPlayer().xx = self:getVariables()
     self._cachedNewItem = normaliseObtainedItems(data.obtainedItems)
-    -- Earlier pilot saves recorded consumed map actors but no pickup flags.
-    for _, tags in pairs(data.destroyedActors) do
-        for _, tag in ipairs(tags) do
-            local code = tag:match("^[MR]%d+_%d+_%d+_(i%d+)$")
-            if code then self:setCachedNewItem("XX2." .. code) end
-        end
-    end
     self._cachedTelepoints = normaliseTelepoints(data.telepoints)
     self._shops = GameInstanceShops.Decode(data.shops)
-    -- Earlier saves carried tower shortcuts across the one-way flight.
-    -- Keep shops already visited in the outskirts and palace, in visit order.
-    if self:getCurrentRegion() == "Palace" or (v.silver and not v.silver.standalone) then
-        for i = #self._shops, 1, -1 do
-            local mapKey = MapPath.WithoutExtension(self._shops[i][1])
-            if not table.contains(palaceMaps, mapKey) then table.remove(self._shops, i) end
-        end
-    end
     self._triggeredTutorials = normaliseTriggeredTutorials(data.triggeredTutorials)
 end
 

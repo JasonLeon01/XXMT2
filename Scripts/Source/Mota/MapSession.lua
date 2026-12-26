@@ -1,5 +1,4 @@
 local ConditionalActor = require("Source.MapActors.ConditionalActor")
-local Catalog = require("Source.XX2.Catalog")
 local StairDirection = require("Enums.StairDirection")
 local RegionDict = require("Source.Configs.RegionDict")
 local GameSystem = require("Source.System")
@@ -164,12 +163,11 @@ function MapSession:_startTeleporterTransfer(
     ) then
         return false
     end
-    local sourceMap = assert(self._mapFile)
-    if record and not Catalog.vaultPoints[sourceMap] then
+    if record then
         local sourcePosition = teleporter:getTeleportPosition()
         local sourceTelepoint = sf.Vector2u.new(sourcePosition.x, sourcePosition.y)
         ---@cast sourceTelepoint sf.Vector2u
-        self._scene:getGameInstance():recordTelepoint(sourceMap, sourceTelepoint, teleporter:getMapTag())
+        self._scene:getGameInstance():recordTelepoint(assert(self._mapFile), sourceTelepoint, teleporter:getMapTag())
     end
     GameSystem.PlaySE(teleporter.stairSE)
     return true
@@ -254,7 +252,7 @@ function MapSession:_processTeleporterTransfer(transferData)
         self:gotoMapAndPos(targetMap, targetPos, true)
     end
     targetGameMap:updateActorOccupancy(targetPlayer)
-    if transferData.record and self._mapFile ~= nil and not Catalog.vaultPoints[self._mapFile] then
+    if transferData.record and self._mapFile ~= nil then
         local savedTelepoint = sf.Vector2u.new(targetPos.x, targetPos.y)
         ---@cast savedTelepoint sf.Vector2u
         self._scene:getGameInstance():recordTelepoint(self._mapFile, savedTelepoint, targetTag)

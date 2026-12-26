@@ -34,8 +34,6 @@
 ---@field rescues            integer
 ---@field MagicPrice         integer
 ---@field poisonLoss?        integer
----@field herb?              integer
----@field tonic?             integer
 ---@field flightReady?       boolean
 ---@field westGuard          boolean
 ---@field eastGuard          boolean
@@ -46,9 +44,7 @@
 ---@field herbsSold?         boolean
 ---@field bonus?             integer
 ---@field frozenDrop?        string
----@field hasRelic?          boolean
 ---@field blessing?          integer
----@field trinity?           boolean
 ---@field dragonDead?        boolean
 ---@field dragonTransformed? boolean
 ---@field mageDead?          boolean

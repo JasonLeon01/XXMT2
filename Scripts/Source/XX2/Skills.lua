@@ -1,5 +1,5 @@
 local Item = require("Enums.GeneralData.Item")
--- Indices follow the original book slots. Old saves used a single equipped flag.
+-- Indices follow the original book slots.
 local Skills = {
     Blade = {
         { item = Item.BasicBook, key = "BLADE", level = 1, ki = 1, fatigue = 10 },
@@ -25,7 +25,7 @@ function Skills.books(mode)
 end
 function Skills.equipped(v, mode)
     if mode == "Guard" then return v.guard end
-    return v.blade or (v.equipped and 1 or nil)
+    return v.blade
 end
 function Skills.next(player, mode, index, step)
     local list = Skills.books(mode)

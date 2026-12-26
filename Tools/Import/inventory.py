@@ -1,8 +1,8 @@
-"""Persistent XXMT2 items. The original flag names are used only when loading older saves."""
+"""Map the original XXMT2 item symbols to Ludork inventory IDs at import time."""
 from pathlib import Path
 import shutil
 
-# legacy field, Ludork ID, icon/symbol, inventory name, description
+# Source field, Ludork ID, icon/symbol, inventory name, description
 HELD = [
     ('door', 'TowerDoorSpell', 'DoorSpell', '随意门', '面向可变化的墙壁使用。确认后消耗一个，露出墙后的通路、门或道具。'),
     ('bag', 'AdventureBag', 'AdventureBag', '冒险袋', '存放两种草药精华。打开后可选择让勇者或公主使用。'),
@@ -40,7 +40,7 @@ for panel, entries in BOOKS.items():
         HELD.append((flag, name+'Book', 'i'+str(first+slot-1), label+'之'+suffix,
                      '打开'+kind+'面板，查看或装备「'+label+'」。'))
         TOOLS[flag] = (panel,slot)
-LEGACY = {flag:item for flag,item,*_ in HELD}
+BY_FLAG = {flag:item for flag,item,*_ in HELD}
 BY_CODE = {code:item for flag,item,code,*_ in HELD if flag not in ('door','bag','converter')}
 
 

@@ -54,7 +54,7 @@ end
 
 function Shops.Append(shops, mapPath, mapTag)
     mapPath = normaliseKey(mapPath, mapTag)
-    -- Decode uses Append too, so single-use merchants disappear from old records.
+    -- One-time offers cannot be reopened remotely.
     if singleUse[Catalog.shops[mapTag] or ""] then return false end
     if findRecord(shops, mapPath, mapTag) ~= nil then
         return false

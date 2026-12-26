@@ -1,5 +1,4 @@
 local Engine = require("Engine")
-local TowerFlight = require("Source.Configs.TowerFlight")
 local Catalog = require("Source.XX2.Catalog")
 local RegionDict = require("Source.Configs.RegionDict")
 local LocaleCore = require("Source.Locale.Core")
@@ -21,11 +20,9 @@ local LOC = LocaleCore.ApplyStringLocaleFormat
 local function formatTelepointName(tag, index)
     -- Imported stairs, return portals and gates uncovered by a portable door
     -- all end in a floor symbol. The intermediate segments are save identities.
-    local isDefaultTag = bool(
-        tag:match("^.+_default_%-?%d+_%-?%d+$") or tag:match("^.+_default_%-?%d+_%-?%d+_%d+$")
-            or tag:match("^.+%.runtime_default_%d+$") or tag:match("^[MRSXOP]%d+_.+_f%d+$") or tag:match("^%d+$")
-            or tag == "XX2_Up" or tag == "XX2_Down"
-    )
+    local isDefaultTag = bool(tag:match("^.+_default_%-?%d+_%-?%d+$") or tag:match("^.+_default_%-?%d+_%-?%d+_%d+$")
+            or tag:match("^.+%.runtime_default_%d+$") or tag:match("^[MRSXOP]%d+_.+_f%d+$")
+            or tag == "XX2_Up" or tag == "XX2_Down")
     if bool(tag) and not isDefaultTag then
         return LOC(tag)
     end
@@ -81,7 +78,6 @@ function Controller:open(inst)
     if inst ~= nil then
         self._inst = inst
     end
-    if not TowerFlight.CanDepart(self:getGameInstance()) then return false end
     local entries = self:getVisitedRegionEntries()
     if not bool(entries) then
         GameSystem.PlaySE(GameSystem.GetBuzzerSE())
@@ -193,7 +189,7 @@ end
 function Controller:confirmSelectedTelepoint()
     local mapKey = self:getCommandWindow():getCurrentMapKey()
     local telepoint = self:getCurrentTelepoint()
-    if mapKey == nil or telepoint == nil or not TowerFlight.CanLand(self:getGameInstance(), mapKey, telepoint) then
+    if mapKey == nil or telepoint == nil then
         GameSystem.PlaySE(GameSystem.GetBuzzerSE())
         return
     end
@@ -304,7 +300,7 @@ function Controller:getVisitedRegionEntries()
 end
 
 function Controller:getTelepointsForMap(mapKey)
-    return TowerFlight.GetPoints(self:getGameInstance(), mapKey)
+    return self:getGameInstance():getTelepointsForMap(mapKey)
 end
 
 function Controller:getTelepointEntries(mapKey, telepoints)

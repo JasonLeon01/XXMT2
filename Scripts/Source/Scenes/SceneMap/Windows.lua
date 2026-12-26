@@ -773,8 +773,8 @@ end
 
 function Windows:onFloorTeleporterConfirm(mapKey, telepoint)
     local movement = self._floorTeleporterMovement
-    if not movement or movement.player ~= self._scene:getPlayer() or not movement.player:hasItem(Item.Teleport)
-        or not TowerFlight.CanLand(self._scene:getGameInstance(), mapKey, telepoint) then
+    if not movement or movement.player ~= self._scene:getPlayer()
+        or not movement.player:hasItem(Item.Teleport) or not TowerFlight.CanDepart(self._scene:getGameInstance()) then
         self:onFloorTeleporterClose()
         return
     end

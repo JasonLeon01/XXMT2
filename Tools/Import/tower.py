@@ -57,11 +57,11 @@ def meta(fn,params,ret='none'):
     return fn+'={type="function",parameters={'+''.join(luastr(k)+',' for k,v in p)+''.join(k+'='+luastr(v)+',' for k,v in p)+'},["return"]='+r+'},\n'
 def node(fn,*args):return (fn,list(args))
 def owned(key):
-    return node('HasItem',inventory.LEGACY[key])
+    return node('HasItem',inventory.BY_FLAG[key])
 def grant(key,count=1):
-    return node('GlobalFunctions.Player.AddItem',inventory.LEGACY[key],count)
+    return node('GlobalFunctions.Player.AddItem',inventory.BY_FLAG[key],count)
 def consume(key):
-    return node('GlobalFunctions.Player.RemoveItem',inventory.LEGACY[key],1)
+    return node('GlobalFunctions.Player.RemoveItem',inventory.BY_FLAG[key],1)
 def link(i,j,outp=0,inp=0,kind='Exec'):
     return dict(left=i,right=j,leftOutPin=outp,rightInPin=inp,linkType=kind)
 class Graph:
@@ -233,14 +233,47 @@ def portal_graph(params):
     step.update(nodeFunction='goToMap',params=params)
     return graph
 
-def portal(name,target,x,y,code="f7",record=True):
+def portal(name,target,x,y,code="f7",record=True,source=None):
+    # Only white markers record destinations in a vault. At an external
+    # entrance keep the ordinary floor's endpoint with the MOTA node.
+    record = record and code!='f14'
+    from_vault = source is not None and owner.get(source[0],'').startswith('Vault')
+    to_vault = owner.get(target,'').startswith('Vault')
     target,x,y=destination(target,x,y)
-    # A fall is not a stair. Suppress both departure and landing records.
-    graph=portal_graph(['self',target+'.json',[x,y],record and code!='f14'])
+    graph=portal_graph(['self',target+'.json',[x,y],record and not (from_vault or to_vault)])
+    if record and from_vault != to_vault:
+        key,u,v,tag = (target,x,y,'') if from_vault else source
+        overlap=graph['nodeGraph']['onOverlap']
+        step=next(i for i,n in enumerate(overlap['nodes']) if n['nodeFunction']=='goToMap')
+        overlap['links'].append(link(step,len(overlap['nodes'])))
+        overlap['nodes'].append(dict(nodeFunction='GlobalFunctions.Mota.RecordTelepoint',
+                                     params=[key+'.json',u,v,tag],pos=[1440,0]))
     write('Data/Blueprints/XX2/Events/BP_'+name+'.json',dict(type='blueprint',
         parent='Source.MapActors.Teleporter.Teleporter',graph=graph,attrs=dict(
         texturePath=f'/Game/Assets/Characters/XX2/{code}.png',defaultRect=[[0,0,32,32]],
         stairSE=sounds.transfer_sound(script(code)),collisionEnabled=False,animatable=code=='f7')))
+
+def vault_marker():
+    # Each vault region is named after its world directory. All markers
+    # share this graph and read their own world cell and localisable map tag.
+    shutil.copyfile(spr('f29'),'Assets/Characters/XX2/f29.png')
+    graph=Graph()
+    graph.chain([node('GlobalFunctions.Mota.RecordTelepoint','',0,0,''),
+                 node('GlobalFunctions.Utils.AddAnimOn','VaultUnlock','',0.0,[1,1]),
+                 node('ShowVaultHint'),node('GlobalFunctions.Scene.SelfRecordAndDestroy')])
+    region=graph.add(node('GlobalFunctions.Mota.GetCurrentRegion'),-2,-2)
+    path=graph.add(node('GlobalFunctions.String.StringConcat','','/_world.json'),-1,-2)
+    cell=len(graph.nodes)
+    graph.nodes.append(dict(nodeFunction='getMapCell',params=['self'],pos=[-960,-320]))
+    x=graph.add(node('GlobalFunctions.Utils.GetAttr',None,'x'),-1,-1.25)
+    y=graph.add(node('GlobalFunctions.Utils.GetAttr',None,'y'),-1,-.65)
+    tag=len(graph.nodes)
+    graph.nodes.append(dict(nodeFunction='getMapTag',params=['self'],pos=[-480,320]))
+    for src,dst,pin in [(region,path,0),(cell,x,0),(cell,y,0),(path,0,0),
+                        (x,0,1),(y,0,2),(tag,0,3),(tag,1,1)]:
+        graph.links.append(link(src,dst,0,pin,'Params'))
+    bp('Events/BP_VaultPoint','f29',graph,event='onOverlap')
+    loc('XX_VAULT_HINT','已激活密室内传送点。\n可以使用黄金色羽根传送到去过的传送点。')
 
 def face_book(key,rescue=None):
     # h11 keys refer to the source floor even when a room is part of a world.
@@ -408,8 +441,7 @@ def npc(c,f,x,y):
             for i in (3,2,1):
                 unlock=branch(f'if(_root.balleffect == {i})','_root.balleffect = 4;',f'crystal{i}')
                 repeat=[owned('orb'+str(i)),dict(no=repeat,yes=unlock+[consume('orb'+str(i)),node('Attune',i)])]
-        # Both positions use BP_Elder25, including the older save's dynamically
-        # placed elder. He moves to the entrance only after the wings are found.
+        # Both positions use BP_Elder25. The elder moves once the wings are found.
         wings=script('h2').split('if(_root.checkEvent("itemlist",13))')[1].split('else if(mapkey')[0]
         escort=lines(wings,'wingsElder','h2','识别老人')+[node('SetFlag','flightReady'),node('Remove')]
         g=Graph()
@@ -599,7 +631,7 @@ def generate():
         else:shutil.copyfile(spr(c),dst)
     ground=['f3','f6','w1','w2','w3','w30','w31','w32','w33','w34','w35']
     ground+=['w4','w5']
-    # Append new indices so old saves retain the original tile numbers.
+    # Keep the tile indices used by terrain destruction records stable.
     ground+=['s3','s5','s6','w36','f9','f10','f11','f12','f13','f8']
     ground+=late_tiles
     ground+=['w45','w46']
@@ -634,9 +666,7 @@ def generate():
     for field,default in [('chargeLimit',40),('strikeEffect','g2'),('stickyHit',False),('criticalPercent',200)]:
         monsters['params'][field]=dict(type={int:'int',str:'string',bool:'bool'}[type(default)],defaultValue=default,comment='XXMT2 '+field)
         for row in monsters['members'].values():row.setdefault(field,default)
-    db={'units':{},'stairs':{},'eyes':{},'shops':{},'sfx':sounds.paths}
-    db['legacyItems']=inventory.LEGACY
-    db['vaultPoints']={}
+    db={'units':{},'eyes':{},'shops':{},'sfx':sounds.paths}
     db['tokenHP']=token_hp
     db['noSave']={key+'.json':True for key,cells in maps.items() if 'f37' in cells}
     db['noSave']['Z.json']=True
@@ -682,8 +712,7 @@ def generate():
         elif c.startswith('i'):
             effects={'i1':[('GlobalFunctions.Player.AddItem','KEY_Y',1)],'i2':[('GlobalFunctions.Player.AddItem','KEY_B',1)],'i3':[('GlobalFunctions.Player.AddItem','KEY_R',1)],'i4':[('Add','ATK',2)],'i5':[('Add','DEF',2)],'i6':[('Add','maxcharge',-1)],'i7':[('Add','HP',150)],'i8':[('Add','HP',400)],'i9':[('Clear','weak')],'i10':[('Clear','poison')],'i11':[('Add','GOLD',200)],'i18':[('Add','LEVEL',1),('Add','HP',400),('Add','ATK',5),('Add','DEF',5)],'i24':[('Add','EXP',5)],'i35':[('Add','ATK',5),('Add','criatk',6),('SetFlag','book'),('Prize','n26')],'i41':[('Add','regen',2)]}
             effects.update(i17=[('Add','princessDef',5)],i19=[('HolyWater',)],i47=[('SpiritFlame',)])
-            # Add real inventory items before running acquisition effects. The
-            # effects are never replayed when converting an older save.
+            # Grant the inventory item before running its acquisition effects.
             for code,item_id in inventory.BY_CODE.items():
                 effects[code]=[('GlobalFunctions.Player.AddItem',item_id,1)]
             for code,award in [('i13','n16'),('i14','n13'),('i15','n0'),('i16','n4'),('i40','n5'),('i48','g0')]:
@@ -731,7 +760,6 @@ def generate():
             attrs=dict(texturePath=f'/Game/Assets/Characters/XX2/{code}.png',
                        defaultRect=[[0,0,32,32]],collisionEnabled=False,animatable=False,
                        stairSE=sounds.transfer_sound(script(code)))))
-    originals=read_tower()
     db['rebuild']={}
     db['dragon']=dragon_tiles()
     for code in sorted(GOLD_PARTS):bp('Events/BP_'+code,code,[])
@@ -749,12 +777,11 @@ def generate():
     bp('Events/BP_Lava','f4',[node('Lava')])
     portal('Exit','R25',5,10)
     portal('ReturnPortal','M25',5,0)
-    db['worlds']={w+'/_world.json':{k:list(destination(k,0,0)[1:]) for k,(x,y) in ps.items()} for w,ps in worlds.items()}
     portal('SlimeExit','X15',0,10,'f10')
     for (key,x,y),dest in exits.items():
         if maps[key][x+y*11].startswith('s'):
             tag=f'{key}_{x+1}_{y+1}_'+maps[key][x+y*11]
-            portal('Secret_'+tag,*dest)
+            portal('Secret_'+tag,*dest,source=(key,x,y,tag+'_f7'))
     frost=script('f5').split('mapkey == "x_14_6_5"')[1].split('else if(mapkey')[0]
     spring=Graph()
     spring.chain([owned('iceBlock'),dict(
@@ -794,17 +821,7 @@ def generate():
                 yield from shops(cmd['no'])
             elif cmd[0]=='Shop':yield cmd[1][0]
     children={}
-    # The single-use white overlap Actor covers a walkable gold floor.
-    # World streaming and map previews already honour recorded removals.
-    shutil.copyfile(spr('f29'),'Assets/Characters/XX2/f29.png')
-    marker=Graph()
-    marker.chain([node('ActivateVaultPoint'),node('GlobalFunctions.Utils.AddAnimOn','VaultUnlock','',0.0,[1,1]),
-                  node('Remove')])
-    tag_node=len(marker.nodes)
-    marker.nodes.append(dict(nodeFunction='getMapTag',params=['self'],pos=[0,320]))
-    marker.links.append(link(tag_node,1,0,1,'Params'))
-    bp('Events/BP_VaultPoint','f29',marker,event='onOverlap')
-    loc('XX_VAULT_HINT','已激活密室内传送点。\n可以使用黄金色羽根传送到去过的传送点。')
+    vault_marker()
     # The rubble marker shares f6's art. Its travel restrictions follow the
     # destination map, including X22's deliberate use of the regular f6.
     assert spr('f37').read_bytes()==spr('f6').read_bytes()
@@ -825,7 +842,6 @@ def generate():
             m['bgm']='/Game/Assets/Musics/3684.mp3' if key in palace else ''
         def empty():return [[None]*11 for _ in range(11)]
         for layer in m['layerOrder']:m['layers'][layer]=dict(layerName=layer,layerTileset='XX2',tiles=empty(),autoTiles=empty(),actors=[])
-        db['stairs'][key]=[]
         for pos,c in enumerate(cells):
             x,y=pos%11,pos//11
             if c=='f37':c='f6'
@@ -835,8 +851,7 @@ def generate():
             if (key,x,y) in waypoints:
                 assert seam
                 tag,label=waypoints[key,x,y]
-                world=owner[key]+'/_world.json'
-                db['vaultPoints'].setdefault(world,{})[tag]=loc('XX_'+tag,label)
+                loc(tag,label)
                 m['layers']['floor']['tiles'][y][x]=ground.index('fVaultActive')
                 m['actors']['default'].append(dict(bp='Data.Blueprints.XX2.Events.BP_VaultPoint',
                                                    tag=tag,position=[x,y]))
@@ -886,7 +901,7 @@ def generate():
             elif c in passages:
                 name='SideGate' if key=='R12' else 'ReturnPortal' if key=='R25' else 'Portal_'+tag
                 bpname='Events/BP_'+name
-                portal(name,*dest,c)
+                portal(name,*dest,c,source=(key,x,y,tag))
             elif c=='f5' and key=='R25':bpname='Events/BP_SecretPath'
             elif c=='f5' and key=='X14':bpname='Events/BP_Fountain'
             elif c=='f8':bpname='Events/BP_Forge'
@@ -901,13 +916,6 @@ def generate():
             elif tag=='R25_1_3_m33':bpname='Events/BP_RedSlime'
             elif path:bpname=path+'/BP_'+c
             elif c in ('f1','f2','f38','f39'):
-                up=c in ('f2','f39')
-                branch=2 if key.startswith('M') and f in SPLIT and originals[key+'_1'][pos]==c else 1
-                target=key[0]+str(f+(1 if up else -1))
-                # Legacy saves only identified visited areas, not every staircase.
-                other=originals.get(target+'_1')
-                targetSide=2 if other and other[pos] in ('f1','f2','f38','f39') else 1
-                db['stairs'][key].append(dict(x=x,y=y,target=target,up=up,side=branch,targetSide=targetSide,tag=tag))
                 bpname='Events/BP_Stair_'+c
             else:
                 bpname='Events/BP_'+tag
@@ -951,7 +959,13 @@ def generate():
     after_towers=[k for k in maps if k in outside]+[w for w in worlds if w.startswith('Palace')]+['P15']
     silver_maps=sorted(challenge)+['Z']
     write('Data/Maps/_info.json',dict(order=old_maps+after_towers+silver_maps))
-    P('Scripts/Source/Configs/RegionDict.lua').write_text('return { Mota = '+lua([k for k in maps if k.startswith('M')])+', Magic = '+lua(list(reversed(magic)))+', Side = '+lua([k for k in maps if k in side])+', Secret = '+lua([k for k in maps if k in hidden-owner.keys()]+[w+'/_world' for w in worlds if w.startswith('Vault')])+', Palace = '+lua([k+'/_world' if k in worlds else k for k in after_towers])+', Silver = '+lua(silver_maps)+' }\n')
+    regions={'Mota':[k for k in maps if k.startswith('M')], 'Magic':list(reversed(magic)),
+             'Side':[k for k in maps if k in side], 'Secret':[k for k in maps if k in hidden-owner.keys()]}
+    regions.update({w:[w+'/_world'] for w in worlds if w.startswith('Vault')})
+    regions['Palace']=[k+'/_world' if k in worlds else k for k in after_towers]
+    regions['Silver']=silver_maps
+    P('Scripts/Source/Configs/RegionDict.lua').write_text('---@type table<string, string[]>\nreturn {\n'+
+        ''.join(f'    {name} = {lua(entries)},\n' for name,entries in regions.items())+'}\n')
     for k,i,v in re.findall(r'\b([gnb]achievement(?:_desc)?)\[(\d+)\] = "([^"]*)";',source):loc('XX_'+k+'_'+i,v)
     P('Scripts/Source/XX2/Catalog.lua').write_text('-- Source tables from mting.swf. Rebuild via Tools/Import/tower.py.\nreturn '+lua(db).replace('},[','},\n[')+'\n')
 def workbook():

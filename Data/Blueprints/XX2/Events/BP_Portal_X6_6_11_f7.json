@@ -34,7 +34,7 @@
                 14,
                 20
               ],
-              true
+              false
             ],
             "pos": [
               720,
@@ -161,7 +161,7 @@
       "        if not Runtime.Step() then",
       "            return",
       "        end",
-      "        self:goToMap(\"Vault1/_world.json\", constants.onOverlap_goToMap_0_2:copy(), true)",
+      "        self:goToMap(\"Vault1/_world.json\", constants.onOverlap_goToMap_0_2:copy(), false)",
       "    end",
       "end",
       "",

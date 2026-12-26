@@ -1,7 +1,5 @@
 -- Project-specific pins shared by the tower event graphs. No per-actor mixins.
 local Tower = {}
-local Item = require("Enums.GeneralData.Item")
-local Inventory = require("Source.XX2.Inventory")
 
 local function context()
     return require("GlobalFunctions.Context")
@@ -188,9 +186,11 @@ function Tower.HolyWater()
     Tower.Prize(state().achievements.n28 and "n29" or "n28")
 end
 function Tower.CheckRelics(complete)
+    local Inventory = require("Source.XX2.Inventory")
     return Inventory.HasRelics(scene().player, complete) and 0 or 1
 end
 function Tower.Relic()
+    local Inventory = require("Source.XX2.Inventory")
     if Inventory.HasRelics(scene().player, true) then Tower.Prize("n6") end
 end
 function Tower.Attune(kind)
@@ -340,20 +340,15 @@ function Tower.Remove()
     scene():recordDestroyedActor(owner())
     owner():destroy()
 end
-function Tower.ActivateVaultPoint()
-    local current, marker = scene(), owner()
-    local inst, cell = current.inst, marker:getMapCell()
-    local position = sf.Vector2u.new(cell.x, cell.y)
-    ---@cast position sf.Vector2u
-    inst:recordTelepoint(assert(inst:getCurrentMapPath()), position, assert(marker:getMapTag()))
-    current:clearFloorMapPreviewCache()
-    if not inst:hasTriggeredTutorial("VaultPoint") then
-        inst:recordTriggeredTutorial("VaultPoint")
-        current:cancelAutoPath()
-        current.tower:showVaultNotice(cell)
-    end
+function Tower.ShowVaultHint()
+    local current = scene()
+    if current.inst:hasTriggeredTutorial("VaultPoint") then return end
+    current.inst:recordTriggeredTutorial("VaultPoint")
+    current:cancelAutoPath()
+    current.tower:showVaultNotice(owner():getMapCell())
 end
 function Tower.Lava()
+    local Item = require("Enums.GeneralData.Item")
     local current = scene()
     local cell = owner():getMapCell()
     local player = current.player
@@ -380,6 +375,7 @@ function Tower.NotifyPickup(itemID, text)
     scene().tower:notice(text, "XX2." .. itemID)
 end
 function Tower.FlightSupplies()
+    local Item = require("Enums.GeneralData.Item")
     local player = scene().player
     return player:getItemCount(Item.KEY_B) >= 3 and player:getItemCount(Item.TowerDoorSpell) >= 4 and 0 or 1
 end

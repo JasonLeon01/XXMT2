@@ -1,5 +1,4 @@
 local Item = require("Enums.GeneralData.Item")
-local Catalog = require("Source.XX2.Catalog")
 local Inventory = {}
 
 -- Order of the three seals on the HUD.
@@ -52,27 +51,6 @@ function Inventory.CanUse(player, id)
     if id == Item.TowerDoorSpell then return Inventory.FrontWall(player) ~= nil end
     if id == Item.LifeConverter then return player.xx.princess == true end
     return true
-end
-
--- Older saves stored quantities and ownership in variables. Do not replay
--- the original pickups: their stat increases and awards have already applied.
----@param player Source.MapActors.Player.Player
-function Inventory.Migrate(player)
-    local v = player.xx
-    for key, id in pairs(Catalog.legacyItems) do
-        local value = v[key]
-        if value ~= nil then
-            local count = value == true and 1 or type(value) == "number" and math.floor(value) or 0
-            if count > 0 and not player:hasItem(id) then player:addItem(id, count) end
-            v[key] = nil
-        end
-    end
-    if v.trinity then
-        for _, id in ipairs(Inventory.Relics) do
-            if not player:hasItem(id) then player:addItem(id) end
-        end
-    end
-    v.trinity, v.hasRelic = nil, nil
 end
 
 return Inventory
