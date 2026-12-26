@@ -166,7 +166,7 @@ syms={v:int(i) for i,v in csv.reader((root/'symbolClass/symbols.csv').open(),del
 source=(root/'scripts/frame_131/DoAction.as').read_text()
 exits={a:b for a,b in rooms.links(source).items() if a[0] in maps and b[0] in maps}
 worlds,owner=rooms.layout(exits)
-waypoints=rooms.vault_points(exits,owner)
+waypoints=rooms.seam_points(exits,owner)
 borders=rooms.boundaries(worlds,maps)
 # Do not connect across an unpaired entrance or pad the palace's existing walls.
 assert owner.keys() & palace == palace-{'P15'}
@@ -254,26 +254,25 @@ def portal(name,target,x,y,code="f7",record=True,source=None):
         stairSE=sounds.transfer_sound(script(code)),collisionEnabled=False,animatable=code=='f7')))
 
 def vault_marker():
-    # Each vault region is named after its world directory. All markers
-    # share this graph and read their own world cell and localisable map tag.
+    # Several worlds can share one region. Record the loaded map path
+    # together with the marker's world cell and localisable tag.
     shutil.copyfile(spr('f29'),'Assets/Characters/XX2/f29.png')
     graph=Graph()
     graph.chain([node('GlobalFunctions.Mota.RecordTelepoint','',0,0,''),
                  node('GlobalFunctions.Utils.AddAnimOn','VaultUnlock','',0.0,[1,1]),
                  node('ShowVaultHint'),node('GlobalFunctions.Scene.SelfRecordAndDestroy')])
-    region=graph.add(node('GlobalFunctions.Mota.GetCurrentRegion'),-2,-2)
-    path=graph.add(node('GlobalFunctions.String.StringConcat','','/_world.json'),-1,-2)
+    path=graph.add(node('CurrentMapPath'),-1,-2)
     cell=len(graph.nodes)
     graph.nodes.append(dict(nodeFunction='getMapCell',params=['self'],pos=[-960,-320]))
     x=graph.add(node('GlobalFunctions.Utils.GetAttr',None,'x'),-1,-1.25)
     y=graph.add(node('GlobalFunctions.Utils.GetAttr',None,'y'),-1,-.65)
     tag=len(graph.nodes)
     graph.nodes.append(dict(nodeFunction='getMapTag',params=['self'],pos=[-480,320]))
-    for src,dst,pin in [(region,path,0),(cell,x,0),(cell,y,0),(path,0,0),
+    for src,dst,pin in [(cell,x,0),(cell,y,0),(path,0,0),
                         (x,0,1),(y,0,2),(tag,0,3),(tag,1,1)]:
         graph.links.append(link(src,dst,0,pin,'Params'))
     bp('Events/BP_VaultPoint','f29',graph,event='onOverlap')
-    loc('XX_VAULT_HINT','已激活密室内传送点。\n可以使用黄金色羽根传送到去过的传送点。')
+    loc('XX_VAULT_HINT','已激活%s内传送点。\n可以使用黄金色羽根传送到去过的传送点。')
 
 def face_book(key,rescue=None):
     # h11 keys refer to the source floor even when a room is part of a world.

@@ -48,7 +48,7 @@
           0,
           43,
           0,
-          0
+          53
         ],
         [
           25,
@@ -147,7 +147,7 @@
           26,
           25,
           26,
-          0,
+          53,
           26,
           26,
           25,
@@ -672,6 +672,14 @@
         ]
       },
       {
+        "bp": "Data.Blueprints.XX2.Events.BP_VaultPoint",
+        "tag": "Palace_P2_P3",
+        "position": [
+          10,
+          2
+        ]
+      },
+      {
         "bp": "Data.Blueprints.XX2.Doors.BP_d2",
         "tag": "P2_4_4_d2",
         "position": [
@@ -901,6 +909,14 @@
         "position": [
           8,
           9
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Events.BP_VaultPoint",
+        "tag": "Palace_P2_P1",
+        "position": [
+          5,
+          10
         ]
       }
     ]

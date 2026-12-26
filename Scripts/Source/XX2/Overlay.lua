@@ -182,10 +182,11 @@ function Controller:showTip(text)
 end
 function Controller:showVaultNotice(cell)
     self:begin("VaultNotice")
-    self:setText("VaultMessage", loc("VAULT_HINT"))
+    local map = self.model:getGameMap()
+    self:setText("VaultMessage", string.format(loc("VAULT_HINT"), tr(map.mapName)))
     self.view:reflow()
     -- Keep the first point's animation visible, even at the lower edge of the map.
-    local pos = self.model:getGameMap():worldToUIScreenPosition(sf.Vector2f.new(cell.x * 32 + 16, cell.y * 32 + 16))
+    local pos = map:worldToUIScreenPosition(sf.Vector2f.new(cell.x * 32 + 16, cell.y * 32 + 16))
     self.c.VaultNotice:setPosition(sf.Vector2f.new(195, pos.y > 275 and 48 or 310))
 end
 function Controller:notice(text, itemID)

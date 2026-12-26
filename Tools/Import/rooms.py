@@ -18,27 +18,31 @@ def joined(a,b,exits):
             and (abs(x-u),abs(y-v)) in ((10,0),(0,10)))
 
 # Names follow the physical layout, not the order in which rooms are visited.
-VAULT_ROUTES={
+SEAM_NAMES={
     ('X1','X3'):'北侧水道', ('X2','X3'):'西侧水道', ('X3','X4'):'东侧水道',
     ('X5','X6'):'毒龙通道',
     ('X8','X9'):'西北通道', ('X9','X10'):'东北通道', ('X10','X13'):'东侧通道',
     ('X12','X13'):'东南通道', ('X11','X12'):'西南通道', ('X8','X11'):'西侧通道',
     ('X17','X16'):'锻造通道',
+    ('P2','P1'):'南门通道', ('P2','P3'):'东翼入口', ('P4','P3'):'东北回廊',
+    ('P9','P2'):'西翼入口', ('P9','P6'):'西南回廊', ('P7','P9'):'西翼长廊',
+    ('P7','P8'):'西北回廊', ('P14','P8'):'王座前廊', ('P13','P14'):'北侧长廊',
+    ('P10','P5'):'地下南廊', ('P11','P10'):'地下中廊', ('P12','P11'):'地下北廊',
 }
 
-def vault_points(exits,owners):
+def seam_points(exits,owners):
     points={}
     for start,end in exits.items():
         a,x,y=start
         b,u,v=end
-        if not a.startswith('X') or not joined(start,end,exits):continue
+        if a not in owners or not joined(start,end,exits):continue
         # Use exactly one of the two original tiles, never a filler cell.
         # The west/north room owns its east/south exit, even with a shared rim.
         if x<u or y<v:continue
         assert owners[a]==owners[b]
-        tag='Vault_'+a+'_'+b
-        points[start]=(tag,VAULT_ROUTES[a,b])
-    assert len({tag for tag,_ in points.values()})==len(points)==len(VAULT_ROUTES)
+        tag=('Palace' if a.startswith('P') else 'Vault')+'_'+a+'_'+b
+        points[start]=(tag,SEAM_NAMES[a,b])
+    assert len({tag for tag,_ in points.values()})==len(points)==len(SEAM_NAMES)
     return points
 
 def layout(exits):

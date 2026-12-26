@@ -340,6 +340,9 @@ function Tower.Remove()
     scene():recordDestroyedActor(owner())
     owner():destroy()
 end
+function Tower.CurrentMapPath()
+    return assert(context().RequireGameInstance():getCurrentMapPath())
+end
 function Tower.ShowVaultHint()
     local current = scene()
     if current.inst:hasTriggeredTutorial("VaultPoint") then return end

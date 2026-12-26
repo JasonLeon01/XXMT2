@@ -145,7 +145,7 @@
           10,
           10,
           10,
-          0,
+          53,
           10,
           10,
           10,
@@ -901,6 +901,14 @@
         "position": [
           9,
           9
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Events.BP_VaultPoint",
+        "tag": "Palace_P11_P10",
+        "position": [
+          3,
+          10
         ]
       }
     ]

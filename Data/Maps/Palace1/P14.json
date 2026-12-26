@@ -149,7 +149,7 @@
           28,
           28,
           28,
-          0,
+          53,
           28,
           28,
           28
@@ -685,6 +685,14 @@
         "position": [
           6,
           9
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Events.BP_VaultPoint",
+        "tag": "Palace_P14_P8",
+        "position": [
+          7,
+          10
         ]
       }
     ]

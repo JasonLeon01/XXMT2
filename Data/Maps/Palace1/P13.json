@@ -87,7 +87,7 @@
           0,
           25,
           0,
-          0
+          53
         ],
         [
           28,
@@ -764,6 +764,14 @@
         "tag": "P13_10_6_m80",
         "position": [
           9,
+          5
+        ]
+      },
+      {
+        "bp": "Data.Blueprints.XX2.Events.BP_VaultPoint",
+        "tag": "Palace_P13_P14",
+        "position": [
+          10,
           5
         ]
       },
