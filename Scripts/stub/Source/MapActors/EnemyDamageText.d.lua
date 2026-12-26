@@ -2,7 +2,7 @@
 
 ---@brief Text-only child actor showing enemy damage against the player.
 ---
---- `EnemyDamageHintLevel` defaults to `Enums.DamageHintLevel.BATTLE`. `NONE` hides expected-damage hints,
+--- `EnemyDamageHintLevel` defaults to `Enums.DamageHintLevel.MAP`. `NONE` hides expected-damage hints,
 --- `BATTLE` shows enemy battle readouts, and `MAP` additionally shows movement-danger cell totals.
 --- The configured `requiredItemID` remains a prerequisite at every visible level. Actual damage
 --- particles shown after HP loss are not hints and are not suppressed by this setting.
@@ -28,6 +28,7 @@
 ---@field _currentBattlers                    table<integer, Source.Battler.Battler>
 ---@field _currentParentRevision              integer | nil
 ---@field _currentPlayerRevision              integer | nil
+---@field _forecastInputs                     table<string, integer | boolean>
 ---@field _currentOffsetX                     number | nil
 ---@field _currentOffsetY                     number | nil
 ---@field _overlayVisible                     boolean

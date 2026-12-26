@@ -42,6 +42,21 @@ local scratchRenderTexture = nil
 local scratchWidth = 0
 local scratchHeight = 0
 
+-- The XXMT2 forecast also reads progress that does not change the player's
+-- ability-system revision (for example, curing weakness on an item tile).
+local forecastFields = { "weakAtk", "weakDef", "criatk", "cridef", "princess", "princessDef", "princessHP" }
+
+---@param cached   table<string, integer | boolean>
+---@param progress Source.XX2.Progress
+local function sameForecastInputs(cached, progress)
+    for _, key in ipairs(forecastFields) do
+        if cached[key] ~= progress[key] then
+            return false
+        end
+    end
+    return true
+end
+
 function EnemyDamageText:_syncTextDisplayScale()
     local displayScale = math.max(Engine.GetScale(), Engine.DisplayScaleLimits.MINIMUM_INVERTIBLE_SCALE)
     if self._textDisplayScale == displayScale then
@@ -73,6 +88,7 @@ function EnemyDamageText:init(_texture, _rect, tag)
     })
     self._currentParentRevision = nil
     self._currentPlayerRevision = nil
+    self._forecastInputs = {}
     self._currentOffsetX = nil
     self._currentOffsetY = nil
     self._overlayVisible = false
@@ -122,7 +138,7 @@ function EnemyDamageText:_refreshOverlay()
     if not self._renderDirty and rawequal(parent, self._currentBattlers[1])
         and rawequal(player, self._currentBattlers[2]) and parentRevision == self._currentParentRevision
         and playerRevision == self._currentPlayerRevision and width == self._currentOverlayWidth
-        and height == self._currentOverlayHeight then
+        and height == self._currentOverlayHeight and sameForecastInputs(self._forecastInputs, player.xx) then
         return
     end
     self:_ensureText()
@@ -143,6 +159,9 @@ function EnemyDamageText:_refreshOverlay()
         self._currentBattlers[2] = player
         self._currentParentRevision = parentRevision
         self._currentPlayerRevision = playerRevision
+        for _, key in ipairs(forecastFields) do
+            self._forecastInputs[key] = player.xx[key]
+        end
     end
 end
 
