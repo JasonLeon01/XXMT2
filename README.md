@@ -113,10 +113,12 @@ Debug 客户端在普通或特殊战斗中按一次 Space 即可保持 10 倍速
 - [道具导入表](Tools/Import/inventory.py)把原作道具映射到 Ludork 物品 ID。存档直接保存物品数量和已装备的技能。
 - 第 17 层恶龙下方的触发点由 `BP_DragonPath` 管理。取得宝石锄头的道具蓝图是 `BP_i14`，条件成立后消耗一次，黄金龙击败事件负责掉落与成就。
 - `Data/General/Enemy.json` 管理属性、经验、金币和攻击表现。普通敌人继承 `Source.MapActors.Enemy`，胜利后统一结算。独有事件可使用 `onDefeat`。
+- [怪物特性](Data/General/Special.json)由[导入表](Tools/Import/specials.py)把原作的 `special` 和 `effect` 拆成可复用的条目。心镜列表优先使用图标，详细分析按条目显示名称和说明。二代怪物保留原来的魔攻和连击注册，状态、技能与重生分别由战斗脚本和击败事件结算。
+- 地图上的[伤害提示](Scripts/Source/MapActors/EnemyDamageText.lua)跟随怪物一起休眠和唤醒。除了角色与怪物的属性版本，二代还检查衰弱减值、破防参数和公主状态。[皇宫实机对照](Review/README.md#地图伤害与心镜)记录了两种刷新问题。
 - `Data/Maps/X21.json` 至 `X24.json` 为白银挑战的起点、休息室和两处奖励室。[SilverMaze.lua](Scripts/Source/XX2/SilverMaze.lua) 在每次进入 [Z.json](Data/Maps/Z.json) 时生成一层，沿用普通敌人、伤药和落穴蓝图。上一层的临时 Actor 记录在离开时清理。
 - `Data/Blueprints/XX2` 管理入口、对白、物品、门和商店事件。两份 `Data/CommonFunctions/XX2*.json` 计算预估与单次交锋。Lua 处理窗口、输入和战斗判定，画布负责帧动画播放。
 - 黄门、蓝门和铁门直接继承模板的 `BP_Door_Y`、`BP_Door_B`、`BP_Door_General`，复用模板的门脚本。守卫门由条件节点调用 `DoorBase.openDoor`。
-- `Data/UI` 保存界面。`Data/Locale/Locale.xlsx` 管理运行时文案。默认简体中文，设置内的「臸娥语」模拟 XXMT1 的特定动态文本错码。原图上的繁体字保留。
+- `Data/UI` 保存界面。[Locale.xlsx](Data/Locale/Locale.xlsx) 管理运行时文案。设置中的「臸娥语」沿用 XXMT1 对 Big5 字节的错读方式，覆盖地图标题、怪物与特性、状态、道具、技能和成就的动态文字。图片、剧情对白、商店、复刻版教程与新增传送名称保留原貌。
 - 编辑器打开「独立窗口」和「实时调试」后，运行时加载 `LudorkLiveDebug` 原生模块。实时移动勇士会取消自动寻路，修改 Actor 条件后立即刷新条件监听。
 
 ## 构建与运行
