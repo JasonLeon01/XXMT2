@@ -33,4 +33,7 @@ function Window:open(rect, text) end
 ---@param text string
 function Window:refreshText(text) end
 
+---@param deltaTime number
+function Window:update(deltaTime) end
+
 return Window

@@ -5,18 +5,22 @@ local UiView = require("Internal.UIBase.UiView")
 local View = {}
 
 View.assetKey = "WindowTutorial"
-View.designSize = sf.Vector2f.new(640, 480)
+View.designSize = sf.Vector2f.new(570, 460)
 
 function View:init(instance)
     UiView.init(self, instance)
     local controls = {
         Border = assert(self.instance:requireControl("Border")),
         BottomCurtain = assert(self.instance:requireControl("BottomCurtain")),
+        BottomLeftCurtain = assert(self.instance:requireControl("BottomLeftCurtain")),
+        BottomRightCurtain = assert(self.instance:requireControl("BottomRightCurtain")),
         Explanation = assert(self.instance:requireControl("Explanation")),
         LeftCurtain = assert(self.instance:requireControl("LeftCurtain")),
         RightCurtain = assert(self.instance:requireControl("RightCurtain")),
         Root = assert(self.instance:requireControl("Root")),
         TopCurtain = assert(self.instance:requireControl("TopCurtain")),
+        TopLeftCurtain = assert(self.instance:requireControl("TopLeftCurtain")),
+        TopRightCurtain = assert(self.instance:requireControl("TopRightCurtain")),
     }
     ---@cast controls Internal.UIBase.GeneratedControls.WindowTutorial
     self.controls = controls

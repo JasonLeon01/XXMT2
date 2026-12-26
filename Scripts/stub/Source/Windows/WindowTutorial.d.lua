@@ -7,7 +7,6 @@
 ---@field SHRINK_DURATION                         number
 ---@field _capture                                Engine.InputCapture | nil
 ---@field _rect                                   sf.IntRect | nil
----@field _elapsed                                number
 ---@field _ready                                  boolean
 ---@field _finished                               boolean
 ---@field private _EXPLANATION_HORIZONTAL_PADDING integer
@@ -25,8 +24,10 @@ function Controller:open(rect, text) end
 function Controller:refreshText(text) end
 
 ---@private
----@param alpha number
-function Controller:_layoutOpening(alpha) end
+function Controller:_layoutOpening() end
+
+---@param deltaTime number
+function Controller:update(deltaTime) end
 
 ---@param deltaTime number
 function Controller:onTick(deltaTime) end

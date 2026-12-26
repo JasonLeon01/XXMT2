@@ -1,8 +1,8 @@
 {
   "type": "uiAsset",
   "designSize": {
-    "width": 640,
-    "height": 480
+    "width": 570,
+    "height": 460
   },
   "palette": {
     "exposed": true,
@@ -45,6 +45,222 @@
           }
         ]
       }
+    },
+    {
+      "name": "Open",
+      "target": "TopCurtain",
+      "duration": 0.25,
+      "pivot": [
+        0,
+        0
+      ],
+      "tracks": {
+        "scale": [
+          {
+            "time": 0,
+            "value": [
+              1,
+              0
+            ]
+          },
+          {
+            "time": 0.25,
+            "value": [
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Open",
+      "target": "BottomCurtain",
+      "duration": 0.25,
+      "pivot": [
+        0,
+        1
+      ],
+      "tracks": {
+        "scale": [
+          {
+            "time": 0,
+            "value": [
+              1,
+              0
+            ]
+          },
+          {
+            "time": 0.25,
+            "value": [
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Open",
+      "target": "LeftCurtain",
+      "duration": 0.25,
+      "pivot": [
+        0,
+        0
+      ],
+      "tracks": {
+        "scale": [
+          {
+            "time": 0,
+            "value": [
+              0,
+              1
+            ]
+          },
+          {
+            "time": 0.25,
+            "value": [
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Open",
+      "target": "RightCurtain",
+      "duration": 0.25,
+      "pivot": [
+        1,
+        0
+      ],
+      "tracks": {
+        "scale": [
+          {
+            "time": 0,
+            "value": [
+              0,
+              1
+            ]
+          },
+          {
+            "time": 0.25,
+            "value": [
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Open",
+      "target": "TopLeftCurtain",
+      "duration": 0.25,
+      "pivot": [
+        0,
+        1
+      ],
+      "tracks": {
+        "scale": [
+          {
+            "time": 0,
+            "value": [
+              0,
+              1
+            ]
+          },
+          {
+            "time": 0.25,
+            "value": [
+              1,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Open",
+      "target": "TopRightCurtain",
+      "duration": 0.25,
+      "pivot": [
+        1,
+        1
+      ],
+      "tracks": {
+        "scale": [
+          {
+            "time": 0,
+            "value": [
+              0,
+              1
+            ]
+          },
+          {
+            "time": 0.25,
+            "value": [
+              1,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Open",
+      "target": "BottomLeftCurtain",
+      "duration": 0.25,
+      "pivot": [
+        0,
+        0
+      ],
+      "tracks": {
+        "scale": [
+          {
+            "time": 0,
+            "value": [
+              0,
+              1
+            ]
+          },
+          {
+            "time": 0.25,
+            "value": [
+              1,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Open",
+      "target": "BottomRightCurtain",
+      "duration": 0.25,
+      "pivot": [
+        1,
+        0
+      ],
+      "tracks": {
+        "scale": [
+          {
+            "time": 0,
+            "value": [
+              0,
+              1
+            ]
+          },
+          {
+            "time": 0.25,
+            "value": [
+              1,
+              0
+            ]
+          }
+        ]
+      }
     }
   ],
   "root": {
@@ -52,8 +268,8 @@
     "controlId": "Engine.Canvas",
     "properties": {
       "size": [
-        640,
-        480
+        570,
+        460
       ]
     },
     "editor": {},
@@ -186,6 +402,174 @@
       },
       {
         "name": "RightCurtain",
+        "controlId": "Engine.SolidRect",
+        "properties": {
+          "size": [
+            0,
+            0
+          ],
+          "fillColor": [
+            128,
+            128,
+            128,
+            102
+          ]
+        },
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": true,
+          "zOrder": 0
+        },
+        "editor": {},
+        "children": []
+      },
+      {
+        "name": "TopLeftCurtain",
+        "controlId": "Engine.SolidRect",
+        "properties": {
+          "size": [
+            0,
+            0
+          ],
+          "fillColor": [
+            128,
+            128,
+            128,
+            102
+          ]
+        },
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": true,
+          "zOrder": 0
+        },
+        "editor": {},
+        "children": []
+      },
+      {
+        "name": "TopRightCurtain",
+        "controlId": "Engine.SolidRect",
+        "properties": {
+          "size": [
+            0,
+            0
+          ],
+          "fillColor": [
+            128,
+            128,
+            128,
+            102
+          ]
+        },
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": true,
+          "zOrder": 0
+        },
+        "editor": {},
+        "children": []
+      },
+      {
+        "name": "BottomLeftCurtain",
+        "controlId": "Engine.SolidRect",
+        "properties": {
+          "size": [
+            0,
+            0
+          ],
+          "fillColor": [
+            128,
+            128,
+            128,
+            102
+          ]
+        },
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": true,
+          "zOrder": 0
+        },
+        "editor": {},
+        "children": []
+      },
+      {
+        "name": "BottomRightCurtain",
         "controlId": "Engine.SolidRect",
         "properties": {
           "size": [

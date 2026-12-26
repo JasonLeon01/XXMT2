@@ -2,13 +2,17 @@
 ---@meta Internal.UI.WindowTutorial
 
 ---@class Internal.UIBase.GeneratedControls.WindowTutorial
----@field Border        Engine.SolidRect
----@field BottomCurtain Engine.SolidRect
----@field Explanation   Engine.PlainText
----@field LeftCurtain   Engine.SolidRect
----@field RightCurtain  Engine.SolidRect
----@field Root          Engine.Canvas
----@field TopCurtain    Engine.SolidRect
+---@field Border             Engine.SolidRect
+---@field BottomCurtain      Engine.SolidRect
+---@field BottomLeftCurtain  Engine.SolidRect
+---@field BottomRightCurtain Engine.SolidRect
+---@field Explanation        Engine.PlainText
+---@field LeftCurtain        Engine.SolidRect
+---@field RightCurtain       Engine.SolidRect
+---@field Root               Engine.Canvas
+---@field TopCurtain         Engine.SolidRect
+---@field TopLeftCurtain     Engine.SolidRect
+---@field TopRightCurtain    Engine.SolidRect
 
 ---@class Internal.UIBase.GeneratedAssets.WindowTutorial
 
