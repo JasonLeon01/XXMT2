@@ -1,4 +1,7 @@
 local _METADATA = { Tower = {attrs={},
+FlightSupplies={type="function",parameters={},["return"]={"result",result="int"},ExecSplit={"Yes","No",Yes={0},No={1}}},
+SpiritFlame={type="function",parameters={},["return"]={}, ExecSplit={"default",default="nil"}},
+Ending={type="function",parameters={},["return"]={}, ExecSplit={"default",default="nil"}},
 IceReward={type="function",parameters={},["return"]={}, ExecSplit={"default",default="nil"}},
 ClearPoisonDragon={type="function",parameters={},["return"]={}, ExecSplit={"default",default="nil"}},
 Spread={type="function",parameters={"code",code="string",},["return"]={}, ExecSplit={"default",default="nil"}},

@@ -29,6 +29,11 @@
 ---@field goldCoin           integer
 ---@field bag?               boolean
 ---@field wings?             boolean
+---@field flightReady?       boolean
+---@field westGuard          boolean
+---@field eastGuard          boolean
+---@field palaceCleared      boolean
+---@field journeySeconds?    number
 ---@field reflect?           boolean
 ---@field spirit?            boolean
 ---@field demonDead?         boolean

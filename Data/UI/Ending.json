@@ -1,0 +1,416 @@
+{
+  "type": "uiAsset",
+  "designSize": {
+    "width": 570,
+    "height": 460
+  },
+  "palette": {
+    "exposed": true,
+    "displayName": "Ending",
+    "category": "Windows"
+  },
+  "root": {
+    "name": "Root",
+    "controlId": "Engine.Canvas",
+    "properties": {
+      "size": [
+        570,
+        460
+      ]
+    },
+    "editor": {},
+    "children": [
+      {
+        "name": "Background",
+        "controlId": "Engine.SolidRect",
+        "properties": {
+          "size": [
+            570,
+            460
+          ],
+          "fillColor": [
+            0,
+            0,
+            0,
+            255
+          ]
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 570,
+            "bottom": 460
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 0
+        }
+      },
+      {
+        "name": "Finale",
+        "controlId": "Engine.Canvas",
+        "properties": {
+          "size": [
+            570,
+            460
+          ]
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 570,
+            "bottom": 460
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 0
+        }
+      },
+      {
+        "name": "Aftermath",
+        "controlId": "Engine.Canvas",
+        "properties": {
+          "size": [
+            570,
+            460
+          ]
+        },
+        "editor": {},
+        "children": [
+          {
+            "name": "Tableau",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/Animations/XX2/Shapes/4180_1.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 10,
+                "top": 125,
+                "right": 300,
+                "bottom": 288
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "Shade",
+            "controlId": "Engine.SolidRect",
+            "properties": {
+              "size": [
+                570,
+                460
+              ],
+              "fillColor": [
+                0,
+                0,
+                0,
+                102
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 0,
+                "top": 0,
+                "right": 570,
+                "bottom": 460
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "Credits",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/Animations/XX2/Shapes/4181_1.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 172,
+                "top": 466,
+                "right": 380,
+                "bottom": 420
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "Fade",
+            "controlId": "Engine.SolidRect",
+            "properties": {
+              "size": [
+                570,
+                460
+              ],
+              "fillColor": [
+                0,
+                0,
+                0,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 0,
+                "top": 0,
+                "right": 570,
+                "bottom": 460
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          }
+        ],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 570,
+            "bottom": 460
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 0
+        }
+      },
+      {
+        "name": "SkipLabel",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/XX2/EndingSkip.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 520,
+            "top": 428,
+            "right": 48,
+            "bottom": 23
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 0
+        }
+      },
+      {
+        "name": "Skip",
+        "controlId": "Engine.Button",
+        "properties": {
+          "texture": "/Game/Assets/System/XX2/Hit.png"
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 500,
+            "top": 411,
+            "right": 70,
+            "bottom": 49
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 10
+        }
+      }
+    ]
+  },
+  "animations": [
+    {
+      "name": "Roll",
+      "target": "Credits",
+      "duration": 46.15384615384615,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "translation": [
+          {
+            "time": 0.0,
+            "value": [
+              0,
+              0
+            ]
+          },
+          {
+            "time": 46.15384615384615,
+            "value": [
+              0,
+              -892
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Close",
+      "target": "Fade",
+      "duration": 0.7692307692307693,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "colour": [
+          {
+            "time": 0.0,
+            "value": [
+              255,
+              255,
+              255,
+              0
+            ]
+          },
+          {
+            "time": 0.7692307692307693,
+            "value": [
+              255,
+              255,
+              255,
+              255
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

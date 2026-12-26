@@ -1,0 +1,407 @@
+{
+  "type": "blueprint",
+  "parent": "Source.MapActors.ConditionalActor.ConditionalActor",
+  "attrs": {
+    "texturePath": "/Game/Assets/Characters/XX2/h11.png",
+    "defaultRect": [
+      [
+        0,
+        0,
+        32,
+        32
+      ]
+    ],
+    "collisionEnabled": true,
+    "animatable": true
+  },
+  "graph": {
+    "nodeGraph": {
+      "onCollision": {
+        "nodes": [
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Flag",
+            "params": [
+              "rescueMet"
+            ],
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.FaceBook",
+            "params": [
+              "{XX_BOOK_HELP}",
+              true
+            ],
+            "pos": [
+              480,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "Engine.OpenWebView",
+            "params": [
+              "https://space.bilibili.com/8183775"
+            ],
+            "pos": [
+              960,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Utils.IF",
+            "params": [
+              false
+            ],
+            "pos": [
+              1440,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Prize",
+            "params": [
+              "n24"
+            ],
+            "pos": [
+              1920,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Rescue",
+            "params": [],
+            "pos": [
+              2400,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Audio.PlaySound",
+            "params": [
+              "/Game/Assets/Sounds/XX2/2785_3358_13808.wav",
+              false
+            ],
+            "pos": [
+              2880,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.MessageBox",
+            "params": [
+              "{XX_BOOK_FAILURE}"
+            ],
+            "pos": [
+              1920,
+              320
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.SetFlag",
+            "params": [
+              "rescueMet"
+            ],
+            "pos": [
+              480,
+              320
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_r_25_8_10_0_Name}",
+              "{XX_r_25_8_10_0}",
+              "h11"
+            ],
+            "pos": [
+              960,
+              320
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_r_25_8_10_1_Name}",
+              "{XX_r_25_8_10_1}",
+              "h11"
+            ],
+            "pos": [
+              1440,
+              320
+            ]
+          }
+        ],
+        "links": [
+          {
+            "left": 0,
+            "right": 1,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 1,
+            "right": 2,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 2,
+            "right": 3,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 2,
+            "right": 3,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Params"
+          },
+          {
+            "left": 3,
+            "right": 4,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 4,
+            "right": 5,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 5,
+            "right": 6,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 3,
+            "right": 7,
+            "leftOutPin": 1,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 0,
+            "right": 8,
+            "leftOutPin": 1,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 8,
+            "right": 9,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 9,
+            "right": 10,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          }
+        ]
+      }
+    },
+    "startNodes": {
+      "onCollision": 0
+    }
+  },
+  "compiledContent": {
+    "lua": [
+      "-- AUTO-GENERATED by Ludork Blueprint Compiler. DO NOT EDIT.",
+      "",
+      "local Runtime, metadata = ...",
+      "local Engine = require(\"Engine\")",
+      "local Audio = require(\"GlobalFunctions.Audio\")",
+      "local Tower = require(\"GlobalFunctions.Tower\")",
+      "local Utils = require(\"GlobalFunctions.Utils\")",
+      "",
+      "local BP_O3_2_2_h11 = {",
+      "    animatable = true,",
+      "    collisionEnabled = true,",
+      "    defaultRect = {{0, 0, 32, 32}},",
+      "    texturePath = \"/Game/Assets/Characters/XX2/h11.png\",",
+      "}",
+      "",
+      "do",
+      "    local flow = {}",
+      "    function flow.run_Flag_0(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.Flag_0 == nil then",
+      "            cache.Flag_0 = table.pack(Tower.Flag(\"rescueMet\"))",
+      "        end",
+      "        local result = cache.Flag_0",
+      "        for index = 1, result.n == 0 and 1 or result.n do",
+      "            if result[index] == 0 then",
+      "                return flow.run_FaceBook_1(cache, self, other)",
+      "            end",
+      "            if result[index] == 1 then",
+      "                return flow.run_SetFlag_8(cache, self, other)",
+      "            end",
+      "        end",
+      "        return table.unpack(result, 1, result.n)",
+      "    end",
+      "    function flow.run_FaceBook_1(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.FaceBook_1 == nil then",
+      "            cache.FaceBook_1 = table.pack(Tower.FaceBook(\"{XX_BOOK_HELP}\", true))",
+      "        end",
+      "        local result = cache.FaceBook_1",
+      "        return Runtime.Watch(result[1], function(state)",
+      "            if state == true then",
+      "                flow.run_OpenWebView_2(cache, self, other)",
+      "            end",
+      "        end)",
+      "    end",
+      "    function flow.read_OpenWebView_2(cache, self, other)",
+      "        if cache.OpenWebView_2 == nil then",
+      "            cache.OpenWebView_2 = table.pack(Engine.OpenWebView(\"https://space.bilibili.com/8183775\"))",
+      "        end",
+      "        return cache.OpenWebView_2",
+      "    end",
+      "    function flow.run_OpenWebView_2(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        local result = flow.read_OpenWebView_2(cache, self, other)",
+      "        return flow.run_IF_3(cache, self, other)",
+      "    end",
+      "    function flow.run_IF_3(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.IF_3 == nil then",
+      "            flow.read_OpenWebView_2(cache, self, other)",
+      "            cache.IF_3 = table.pack(Utils.IF(Runtime.Input(cache.OpenWebView_2[1], \"bool\", \"GlobalFunctions.Utils\", false)))",
+      "        end",
+      "        local result = cache.IF_3",
+      "        for index = 1, result.n == 0 and 1 or result.n do",
+      "            if result[index] == 0 then",
+      "                return flow.run_Prize_4(cache, self, other)",
+      "            end",
+      "            if result[index] == 1 then",
+      "                return flow.run_MessageBox_7(cache, self, other)",
+      "            end",
+      "        end",
+      "        return table.unpack(result, 1, result.n)",
+      "    end",
+      "    function flow.run_Prize_4(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.Prize_4 == nil then",
+      "            cache.Prize_4 = table.pack(Tower.Prize(\"n24\"))",
+      "        end",
+      "        local result = cache.Prize_4",
+      "        return flow.run_Rescue_5(cache, self, other)",
+      "    end",
+      "    function flow.run_Rescue_5(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.Rescue_5 == nil then",
+      "            cache.Rescue_5 = table.pack(Tower.Rescue())",
+      "        end",
+      "        local result = cache.Rescue_5",
+      "        return flow.run_PlaySound_6(cache, self, other)",
+      "    end",
+      "    function flow.run_PlaySound_6(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.PlaySound_6 == nil then",
+      "            cache.PlaySound_6 = table.pack(Audio.PlaySound(\"/Game/Assets/Sounds/XX2/2785_3358_13808.wav\", false))",
+      "        end",
+      "        local result = cache.PlaySound_6",
+      "        return table.unpack(result, 1, result.n)",
+      "    end",
+      "    function flow.run_MessageBox_7(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.MessageBox_7 == nil then",
+      "            cache.MessageBox_7 = table.pack(Tower.MessageBox(\"{XX_BOOK_FAILURE}\"))",
+      "        end",
+      "        local result = cache.MessageBox_7",
+      "        return Runtime.Watch(result[1], function() end)",
+      "    end",
+      "    function flow.run_SetFlag_8(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.SetFlag_8 == nil then",
+      "            cache.SetFlag_8 = table.pack(Tower.SetFlag(\"rescueMet\"))",
+      "        end",
+      "        local result = cache.SetFlag_8",
+      "        return flow.run_Say_9(cache, self, other)",
+      "    end",
+      "    function flow.run_Say_9(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.Say_9 == nil then",
+      "            cache.Say_9 = table.pack(Tower.Say(\"{XX_r_25_8_10_0_Name}\", \"{XX_r_25_8_10_0}\", \"h11\"))",
+      "        end",
+      "        local result = cache.Say_9",
+      "        return Runtime.Watch(result[1], function(state)",
+      "            if state == true then",
+      "                flow.run_Say_10(cache, self, other)",
+      "            end",
+      "        end)",
+      "    end",
+      "    function flow.run_Say_10(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.Say_10 == nil then",
+      "            cache.Say_10 = table.pack(Tower.Say(\"{XX_r_25_8_10_1_Name}\", \"{XX_r_25_8_10_1}\", \"h11\"))",
+      "        end",
+      "        local result = cache.Say_10",
+      "        return Runtime.Watch(result[1], function() end)",
+      "    end",
+      "    function BP_O3_2_2_h11:onCollision(other)",
+      "        return flow.run_Flag_0({}, self, other)",
+      "    end",
+      "end",
+      "",
+      "return Runtime.DefineClass(BP_O3_2_2_h11, metadata)",
+      ""
+    ],
+    "meta": [
+      "-- AUTO-GENERATED by Ludork Blueprint Compiler. DO NOT EDIT.",
+      "",
+      "local _METADATA = {",
+      "    BP_O3_2_2_h11 = {",
+      "        moduleReturn = true,",
+      "        bases = {{\"Source.MapActors.ConditionalActor\", \"ConditionalActor\"}},",
+      "        attrs = {},",
+      "        onCollision = {",
+      "            type = \"event\",",
+      "            parameters = {\"other\", other = { list = {\"Engine\", \"Actor\"} }},",
+      "            [\"return\"] = {},",
+      "            ExecSplit = { \"default\", default = \"nil\" },",
+      "        },",
+      "    },",
+      "}",
+      "",
+      "return _METADATA",
+      ""
+    ]
+  }
+}

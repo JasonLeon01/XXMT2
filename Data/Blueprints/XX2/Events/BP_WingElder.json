@@ -1,0 +1,1661 @@
+{
+  "type": "blueprint",
+  "parent": "Source.MapActors.ConditionalActor.ConditionalActor",
+  "attrs": {
+    "texturePath": "/Game/Assets/Characters/XX2/h2.png",
+    "defaultRect": [
+      [
+        0,
+        0,
+        32,
+        32
+      ]
+    ],
+    "collisionEnabled": true,
+    "animatable": true
+  },
+  "graph": {
+    "nodeGraph": {
+      "onCollision": {
+        "nodes": [
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Flag",
+            "params": [
+              "flightBriefed"
+            ],
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.SetFlag",
+            "params": [
+              "flightBriefed"
+            ],
+            "pos": [
+              480,
+              640
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_wingsIntro_0_Name}",
+              "{XX_wingsIntro_0}",
+              "h2"
+            ],
+            "pos": [
+              960,
+              640
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_wingsIntro_1_Name}",
+              "{XX_wingsIntro_1}",
+              "hero"
+            ],
+            "pos": [
+              1440,
+              640
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_wingsIntro_2_Name}",
+              "{XX_wingsIntro_2}",
+              "h2"
+            ],
+            "pos": [
+              1920,
+              640
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_wingsIntro_3_Name}",
+              "{XX_wingsIntro_3}",
+              "h2"
+            ],
+            "pos": [
+              2400,
+              640
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_wingsIntro_4_Name}",
+              "{XX_wingsIntro_4}",
+              "hero"
+            ],
+            "pos": [
+              2880,
+              640
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Flag",
+            "params": [
+              "orb1"
+            ],
+            "pos": [
+              480,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_departureOrb1_0_Name}",
+              "{XX_departureOrb1_0}",
+              "h2"
+            ],
+            "pos": [
+              960,
+              -320
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_departureOrb1_1_Name}",
+              "{XX_departureOrb1_1}",
+              "hero"
+            ],
+            "pos": [
+              1440,
+              -320
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_departureOrb1_2_Name}",
+              "{XX_departureOrb1_2}",
+              "h2"
+            ],
+            "pos": [
+              1920,
+              -320
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_departureOrb1_3_Name}",
+              "{XX_departureOrb1_3}",
+              "h2"
+            ],
+            "pos": [
+              2400,
+              -320
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_departureOrb1_4_Name}",
+              "{XX_departureOrb1_4}",
+              "h2"
+            ],
+            "pos": [
+              2880,
+              -320
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_departureOrb1_5_Name}",
+              "{XX_departureOrb1_5}",
+              "hero"
+            ],
+            "pos": [
+              3360,
+              -320
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_departureOrb1_6_Name}",
+              "{XX_departureOrb1_6}",
+              "h2"
+            ],
+            "pos": [
+              3840,
+              -320
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.MessageBox",
+            "params": [
+              "{XX_departureOrb1_7}"
+            ],
+            "pos": [
+              4320,
+              -320
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Attune",
+            "params": [
+              1
+            ],
+            "pos": [
+              4800,
+              -320
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Flag",
+            "params": [
+              "orb2"
+            ],
+            "pos": [
+              960,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_departureOrb2_0_Name}",
+              "{XX_departureOrb2_0}",
+              "h2"
+            ],
+            "pos": [
+              1440,
+              -640
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_departureOrb2_1_Name}",
+              "{XX_departureOrb2_1}",
+              "hero"
+            ],
+            "pos": [
+              1920,
+              -640
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_departureOrb2_2_Name}",
+              "{XX_departureOrb2_2}",
+              "h2"
+            ],
+            "pos": [
+              2400,
+              -640
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_departureOrb2_3_Name}",
+              "{XX_departureOrb2_3}",
+              "h2"
+            ],
+            "pos": [
+              2880,
+              -640
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_departureOrb2_4_Name}",
+              "{XX_departureOrb2_4}",
+              "h2"
+            ],
+            "pos": [
+              3360,
+              -640
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_departureOrb2_5_Name}",
+              "{XX_departureOrb2_5}",
+              "hero"
+            ],
+            "pos": [
+              3840,
+              -640
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_departureOrb2_6_Name}",
+              "{XX_departureOrb2_6}",
+              "h2"
+            ],
+            "pos": [
+              4320,
+              -640
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.MessageBox",
+            "params": [
+              "{XX_departureOrb2_7}"
+            ],
+            "pos": [
+              4800,
+              -640
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Attune",
+            "params": [
+              2
+            ],
+            "pos": [
+              5280,
+              -640
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Flag",
+            "params": [
+              "orb3"
+            ],
+            "pos": [
+              1440,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_departureOrb3_0_Name}",
+              "{XX_departureOrb3_0}",
+              "h2"
+            ],
+            "pos": [
+              1920,
+              -960
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_departureOrb3_1_Name}",
+              "{XX_departureOrb3_1}",
+              "hero"
+            ],
+            "pos": [
+              2400,
+              -960
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_departureOrb3_2_Name}",
+              "{XX_departureOrb3_2}",
+              "h2"
+            ],
+            "pos": [
+              2880,
+              -960
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_departureOrb3_3_Name}",
+              "{XX_departureOrb3_3}",
+              "h2"
+            ],
+            "pos": [
+              3360,
+              -960
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_departureOrb3_4_Name}",
+              "{XX_departureOrb3_4}",
+              "h2"
+            ],
+            "pos": [
+              3840,
+              -960
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_departureOrb3_5_Name}",
+              "{XX_departureOrb3_5}",
+              "hero"
+            ],
+            "pos": [
+              4320,
+              -960
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_departureOrb3_6_Name}",
+              "{XX_departureOrb3_6}",
+              "h2"
+            ],
+            "pos": [
+              4800,
+              -960
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.MessageBox",
+            "params": [
+              "{XX_departureOrb3_7}"
+            ],
+            "pos": [
+              5280,
+              -960
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Attune",
+            "params": [
+              3
+            ],
+            "pos": [
+              5760,
+              -960
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.FlightSupplies",
+            "params": [],
+            "pos": [
+              1920,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Ask",
+            "params": [
+              "{XX_LEAVE_TOWER}"
+            ],
+            "pos": [
+              2400,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Ask",
+            "params": [
+              "{XX_LEAVE_SUPPLIES}"
+            ],
+            "pos": [
+              2400,
+              320
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_wingsFlight_0_Name}",
+              "{XX_wingsFlight_0}",
+              "h2"
+            ],
+            "pos": [
+              2880,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_wingsFlight_1_Name}",
+              "{XX_wingsFlight_1}",
+              "h2"
+            ],
+            "pos": [
+              3360,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_wingsFlight_2_Name}",
+              "{XX_wingsFlight_2}",
+              "hero"
+            ],
+            "pos": [
+              3840,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_wingsFlight_3_Name}",
+              "{XX_wingsFlight_3}",
+              "i23"
+            ],
+            "pos": [
+              4320,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_wingsFlight_4_Name}",
+              "{XX_wingsFlight_4}",
+              "h2"
+            ],
+            "pos": [
+              4800,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_wingsFlight_5_Name}",
+              "{XX_wingsFlight_5}",
+              "hero"
+            ],
+            "pos": [
+              5280,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_wingsFlight_6_Name}",
+              "{XX_wingsFlight_6}",
+              "h2"
+            ],
+            "pos": [
+              5760,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Audio.PlaySound",
+            "params": [
+              "/Game/Assets/Sounds/XX2/3920.mp3",
+              false
+            ],
+            "pos": [
+              6240,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Scene.GotoMap",
+            "params": [
+              "O1.json",
+              false,
+              [
+                5,
+                2
+              ]
+            ],
+            "pos": [
+              6720,
+              0
+            ]
+          }
+        ],
+        "links": [
+          {
+            "left": 0,
+            "right": 1,
+            "leftOutPin": 1,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 1,
+            "right": 2,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 2,
+            "right": 3,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 3,
+            "right": 4,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 4,
+            "right": 5,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 5,
+            "right": 6,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 0,
+            "right": 7,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 7,
+            "right": 8,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 8,
+            "right": 9,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 9,
+            "right": 10,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 10,
+            "right": 11,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 11,
+            "right": 12,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 12,
+            "right": 13,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 13,
+            "right": 14,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 14,
+            "right": 15,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 15,
+            "right": 16,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 7,
+            "right": 17,
+            "leftOutPin": 1,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 17,
+            "right": 18,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 18,
+            "right": 19,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 19,
+            "right": 20,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 20,
+            "right": 21,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 21,
+            "right": 22,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 22,
+            "right": 23,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 23,
+            "right": 24,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 24,
+            "right": 25,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 25,
+            "right": 26,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 17,
+            "right": 27,
+            "leftOutPin": 1,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 27,
+            "right": 28,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 28,
+            "right": 29,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 29,
+            "right": 30,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 30,
+            "right": 31,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 31,
+            "right": 32,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 32,
+            "right": 33,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 33,
+            "right": 34,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 34,
+            "right": 35,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 35,
+            "right": 36,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 27,
+            "right": 37,
+            "leftOutPin": 1,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 37,
+            "right": 38,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 37,
+            "right": 39,
+            "leftOutPin": 1,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 38,
+            "right": 40,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 40,
+            "right": 41,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 41,
+            "right": 42,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 42,
+            "right": 43,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 43,
+            "right": 44,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 44,
+            "right": 45,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 45,
+            "right": 46,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 46,
+            "right": 47,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 47,
+            "right": 48,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 39,
+            "right": 40,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          }
+        ]
+      }
+    },
+    "startNodes": {
+      "onCollision": 0
+    }
+  },
+  "compiledContent": {
+    "lua": [
+      "-- AUTO-GENERATED by Ludork Blueprint Compiler. DO NOT EDIT.",
+      "",
+      "local Runtime, metadata = ...",
+      "local Audio = require(\"GlobalFunctions.Audio\")",
+      "local Scene = require(\"GlobalFunctions.Scene\")",
+      "local Tower = require(\"GlobalFunctions.Tower\")",
+      "",
+      "local constants = {}",
+      "constants.onCollision_GotoMap_48_2 = Runtime.Literal({5, 2}, \"sf.Vector2i\", \"GlobalFunctions.Scene\")",
+      "",
+      "local BP_WingElder = {",
+      "    animatable = true,",
+      "    collisionEnabled = true,",
+      "    defaultRect = {{0, 0, 32, 32}},",
+      "    texturePath = \"/Game/Assets/Characters/XX2/h2.png\",",
+      "}",
+      "",
+      "do",
+      "    local flow = {}",
+      "    function flow.run_Flag_0(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.Flag_0 == nil then",
+      "            cache.Flag_0 = table.pack(Tower.Flag(\"flightBriefed\"))",
+      "        end",
+      "        local result = cache.Flag_0",
+      "        for index = 1, result.n == 0 and 1 or result.n do",
+      "            if result[index] == 0 then",
+      "                return flow.run_Flag_7(cache, self, other)",
+      "            end",
+      "            if result[index] == 1 then",
+      "                return flow.run_SetFlag_1(cache, self, other)",
+      "            end",
+      "        end",
+      "        return table.unpack(result, 1, result.n)",
+      "    end",
+      "    function flow.run_SetFlag_1(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.SetFlag_1 == nil then",
+      "            cache.SetFlag_1 = table.pack(Tower.SetFlag(\"flightBriefed\"))",
+      "        end",
+      "        local result = cache.SetFlag_1",
+      "        return flow.run_Say_2(cache, self, other)",
+      "    end",
+      "    function flow.run_Say_2(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.Say_2 == nil then",
+      "            cache.Say_2 = table.pack(Tower.Say(\"{XX_wingsIntro_0_Name}\", \"{XX_wingsIntro_0}\", \"h2\"))",
+      "        end",
+      "        local result = cache.Say_2",
+      "        return Runtime.Watch(result[1], function(state)",
+      "            if state == true then",
+      "                flow.run_Say_3(cache, self, other)",
+      "            end",
+      "        end)",
+      "    end",
+      "    function flow.run_Say_3(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.Say_3 == nil then",
+      "            cache.Say_3 = table.pack(Tower.Say(\"{XX_wingsIntro_1_Name}\", \"{XX_wingsIntro_1}\", \"hero\"))",
+      "        end",
+      "        local result = cache.Say_3",
+      "        return Runtime.Watch(result[1], function(state)",
+      "            if state == true then",
+      "                flow.run_Say_4(cache, self, other)",
+      "            end",
+      "        end)",
+      "    end",
+      "    function flow.run_Say_4(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.Say_4 == nil then",
+      "            cache.Say_4 = table.pack(Tower.Say(\"{XX_wingsIntro_2_Name}\", \"{XX_wingsIntro_2}\", \"h2\"))",
+      "        end",
+      "        local result = cache.Say_4",
+      "        return Runtime.Watch(result[1], function(state)",
+      "            if state == true then",
+      "                flow.run_Say_5(cache, self, other)",
+      "            end",
+      "        end)",
+      "    end",
+      "    function flow.run_Say_5(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.Say_5 == nil then",
+      "            cache.Say_5 = table.pack(Tower.Say(\"{XX_wingsIntro_3_Name}\", \"{XX_wingsIntro_3}\", \"h2\"))",
+      "        end",
+      "        local result = cache.Say_5",
+      "        return Runtime.Watch(result[1], function(state)",
+      "            if state == true then",
+      "                flow.run_Say_6(cache, self, other)",
+      "            end",
+      "        end)",
+      "    end",
+      "    function flow.run_Say_6(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.Say_6 == nil then",
+      "            cache.Say_6 = table.pack(Tower.Say(\"{XX_wingsIntro_4_Name}\", \"{XX_wingsIntro_4}\", \"hero\"))",
+      "        end",
+      "        local result = cache.Say_6",
+      "        return Runtime.Watch(result[1], function() end)",
+      "    end",
+      "    function flow.run_Flag_7(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.Flag_7 == nil then",
+      "            cache.Flag_7 = table.pack(Tower.Flag(\"orb1\"))",
+      "        end",
+      "        local result = cache.Flag_7",
+      "        for index = 1, result.n == 0 and 1 or result.n do",
+      "            if result[index] == 0 then",
+      "                return flow.run_Say_8(cache, self, other)",
+      "            end",
+      "            if result[index] == 1 then",
+      "                return flow.run_Flag_17(cache, self, other)",
+      "            end",
+      "        end",
+      "        return table.unpack(result, 1, result.n)",
+      "    end",
+      "    function flow.run_Say_8(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.Say_8 == nil then",
+      "            cache.Say_8 = table.pack(Tower.Say(\"{XX_departureOrb1_0_Name}\", \"{XX_departureOrb1_0}\", \"h2\"))",
+      "        end",
+      "        local result = cache.Say_8",
+      "        return Runtime.Watch(result[1], function(state)",
+      "            if state == true then",
+      "                flow.run_Say_9(cache, self, other)",
+      "            end",
+      "        end)",
+      "    end",
+      "    function flow.run_Say_9(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.Say_9 == nil then",
+      "            cache.Say_9 = table.pack(Tower.Say(\"{XX_departureOrb1_1_Name}\", \"{XX_departureOrb1_1}\", \"hero\"))",
+      "        end",
+      "        local result = cache.Say_9",
+      "        return Runtime.Watch(result[1], function(state)",
+      "            if state == true then",
+      "                flow.run_Say_10(cache, self, other)",
+      "            end",
+      "        end)",
+      "    end",
+      "    function flow.run_Say_10(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.Say_10 == nil then",
+      "            cache.Say_10 = table.pack(Tower.Say(\"{XX_departureOrb1_2_Name}\", \"{XX_departureOrb1_2}\", \"h2\"))",
+      "        end",
+      "        local result = cache.Say_10",
+      "        return Runtime.Watch(result[1], function(state)",
+      "            if state == true then",
+      "                flow.run_Say_11(cache, self, other)",
+      "            end",
+      "        end)",
+      "    end",
+      "    function flow.run_Say_11(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.Say_11 == nil then",
+      "            cache.Say_11 = table.pack(Tower.Say(\"{XX_departureOrb1_3_Name}\", \"{XX_departureOrb1_3}\", \"h2\"))",
+      "        end",
+      "        local result = cache.Say_11",
+      "        return Runtime.Watch(result[1], function(state)",
+      "            if state == true then",
+      "                flow.run_Say_12(cache, self, other)",
+      "            end",
+      "        end)",
+      "    end",
+      "    function flow.run_Say_12(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.Say_12 == nil then",
+      "            cache.Say_12 = table.pack(Tower.Say(\"{XX_departureOrb1_4_Name}\", \"{XX_departureOrb1_4}\", \"h2\"))",
+      "        end",
+      "        local result = cache.Say_12",
+      "        return Runtime.Watch(result[1], function(state)",
+      "            if state == true then",
+      "                flow.run_Say_13(cache, self, other)",
+      "            end",
+      "        end)",
+      "    end",
+      "    function flow.run_Say_13(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.Say_13 == nil then",
+      "            cache.Say_13 = table.pack(Tower.Say(\"{XX_departureOrb1_5_Name}\", \"{XX_departureOrb1_5}\", \"hero\"))",
+      "        end",
+      "        local result = cache.Say_13",
+      "        return Runtime.Watch(result[1], function(state)",
+      "            if state == true then",
+      "                flow.run_Say_14(cache, self, other)",
+      "            end",
+      "        end)",
+      "    end",
+      "    function flow.run_Say_14(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.Say_14 == nil then",
+      "            cache.Say_14 = table.pack(Tower.Say(\"{XX_departureOrb1_6_Name}\", \"{XX_departureOrb1_6}\", \"h2\"))",
+      "        end",
+      "        local result = cache.Say_14",
+      "        return Runtime.Watch(result[1], function(state)",
+      "            if state == true then",
+      "                flow.run_MessageBox_15(cache, self, other)",
+      "            end",
+      "        end)",
+      "    end",
+      "    function flow.run_MessageBox_15(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.MessageBox_15 == nil then",
+      "            cache.MessageBox_15 = table.pack(Tower.MessageBox(\"{XX_departureOrb1_7}\"))",
+      "        end",
+      "        local result = cache.MessageBox_15",
+      "        return Runtime.Watch(result[1], function(state)",
+      "            if state == true then",
+      "                flow.run_Attune_16(cache, self, other)",
+      "            end",
+      "        end)",
+      "    end",
+      "    function flow.run_Attune_16(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.Attune_16 == nil then",
+      "            cache.Attune_16 = table.pack(Tower.Attune(1))",
+      "        end",
+      "        local result = cache.Attune_16",
+      "        return table.unpack(result, 1, result.n)",
+      "    end",
+      "    function flow.run_Flag_17(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.Flag_17 == nil then",
+      "            cache.Flag_17 = table.pack(Tower.Flag(\"orb2\"))",
+      "        end",
+      "        local result = cache.Flag_17",
+      "        for index = 1, result.n == 0 and 1 or result.n do",
+      "            if result[index] == 0 then",
+      "                return flow.run_Say_18(cache, self, other)",
+      "            end",
+      "            if result[index] == 1 then",
+      "                return flow.run_Flag_27(cache, self, other)",
+      "            end",
+      "        end",
+      "        return table.unpack(result, 1, result.n)",
+      "    end",
+      "    function flow.run_Say_18(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.Say_18 == nil then",
+      "            cache.Say_18 = table.pack(Tower.Say(\"{XX_departureOrb2_0_Name}\", \"{XX_departureOrb2_0}\", \"h2\"))",
+      "        end",
+      "        local result = cache.Say_18",
+      "        return Runtime.Watch(result[1], function(state)",
+      "            if state == true then",
+      "                flow.run_Say_19(cache, self, other)",
+      "            end",
+      "        end)",
+      "    end",
+      "    function flow.run_Say_19(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.Say_19 == nil then",
+      "            cache.Say_19 = table.pack(Tower.Say(\"{XX_departureOrb2_1_Name}\", \"{XX_departureOrb2_1}\", \"hero\"))",
+      "        end",
+      "        local result = cache.Say_19",
+      "        return Runtime.Watch(result[1], function(state)",
+      "            if state == true then",
+      "                flow.run_Say_20(cache, self, other)",
+      "            end",
+      "        end)",
+      "    end",
+      "    function flow.run_Say_20(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.Say_20 == nil then",
+      "            cache.Say_20 = table.pack(Tower.Say(\"{XX_departureOrb2_2_Name}\", \"{XX_departureOrb2_2}\", \"h2\"))",
+      "        end",
+      "        local result = cache.Say_20",
+      "        return Runtime.Watch(result[1], function(state)",
+      "            if state == true then",
+      "                flow.run_Say_21(cache, self, other)",
+      "            end",
+      "        end)",
+      "    end",
+      "    function flow.run_Say_21(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.Say_21 == nil then",
+      "            cache.Say_21 = table.pack(Tower.Say(\"{XX_departureOrb2_3_Name}\", \"{XX_departureOrb2_3}\", \"h2\"))",
+      "        end",
+      "        local result = cache.Say_21",
+      "        return Runtime.Watch(result[1], function(state)",
+      "            if state == true then",
+      "                flow.run_Say_22(cache, self, other)",
+      "            end",
+      "        end)",
+      "    end",
+      "    function flow.run_Say_22(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.Say_22 == nil then",
+      "            cache.Say_22 = table.pack(Tower.Say(\"{XX_departureOrb2_4_Name}\", \"{XX_departureOrb2_4}\", \"h2\"))",
+      "        end",
+      "        local result = cache.Say_22",
+      "        return Runtime.Watch(result[1], function(state)",
+      "            if state == true then",
+      "                flow.run_Say_23(cache, self, other)",
+      "            end",
+      "        end)",
+      "    end",
+      "    function flow.run_Say_23(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.Say_23 == nil then",
+      "            cache.Say_23 = table.pack(Tower.Say(\"{XX_departureOrb2_5_Name}\", \"{XX_departureOrb2_5}\", \"hero\"))",
+      "        end",
+      "        local result = cache.Say_23",
+      "        return Runtime.Watch(result[1], function(state)",
+      "            if state == true then",
+      "                flow.run_Say_24(cache, self, other)",
+      "            end",
+      "        end)",
+      "    end",
+      "    function flow.run_Say_24(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.Say_24 == nil then",
+      "            cache.Say_24 = table.pack(Tower.Say(\"{XX_departureOrb2_6_Name}\", \"{XX_departureOrb2_6}\", \"h2\"))",
+      "        end",
+      "        local result = cache.Say_24",
+      "        return Runtime.Watch(result[1], function(state)",
+      "            if state == true then",
+      "                flow.run_MessageBox_25(cache, self, other)",
+      "            end",
+      "        end)",
+      "    end",
+      "    function flow.run_MessageBox_25(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.MessageBox_25 == nil then",
+      "            cache.MessageBox_25 = table.pack(Tower.MessageBox(\"{XX_departureOrb2_7}\"))",
+      "        end",
+      "        local result = cache.MessageBox_25",
+      "        return Runtime.Watch(result[1], function(state)",
+      "            if state == true then",
+      "                flow.run_Attune_26(cache, self, other)",
+      "            end",
+      "        end)",
+      "    end",
+      "    function flow.run_Attune_26(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.Attune_26 == nil then",
+      "            cache.Attune_26 = table.pack(Tower.Attune(2))",
+      "        end",
+      "        local result = cache.Attune_26",
+      "        return table.unpack(result, 1, result.n)",
+      "    end",
+      "    function flow.run_Flag_27(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.Flag_27 == nil then",
+      "            cache.Flag_27 = table.pack(Tower.Flag(\"orb3\"))",
+      "        end",
+      "        local result = cache.Flag_27",
+      "        for index = 1, result.n == 0 and 1 or result.n do",
+      "            if result[index] == 0 then",
+      "                return flow.run_Say_28(cache, self, other)",
+      "            end",
+      "            if result[index] == 1 then",
+      "                return flow.run_FlightSupplies_37(cache, self, other)",
+      "            end",
+      "        end",
+      "        return table.unpack(result, 1, result.n)",
+      "    end",
+      "    function flow.run_Say_28(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.Say_28 == nil then",
+      "            cache.Say_28 = table.pack(Tower.Say(\"{XX_departureOrb3_0_Name}\", \"{XX_departureOrb3_0}\", \"h2\"))",
+      "        end",
+      "        local result = cache.Say_28",
+      "        return Runtime.Watch(result[1], function(state)",
+      "            if state == true then",
+      "                flow.run_Say_29(cache, self, other)",
+      "            end",
+      "        end)",
+      "    end",
+      "    function flow.run_Say_29(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.Say_29 == nil then",
+      "            cache.Say_29 = table.pack(Tower.Say(\"{XX_departureOrb3_1_Name}\", \"{XX_departureOrb3_1}\", \"hero\"))",
+      "        end",
+      "        local result = cache.Say_29",
+      "        return Runtime.Watch(result[1], function(state)",
+      "            if state == true then",
+      "                flow.run_Say_30(cache, self, other)",
+      "            end",
+      "        end)",
+      "    end",
+      "    function flow.run_Say_30(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.Say_30 == nil then",
+      "            cache.Say_30 = table.pack(Tower.Say(\"{XX_departureOrb3_2_Name}\", \"{XX_departureOrb3_2}\", \"h2\"))",
+      "        end",
+      "        local result = cache.Say_30",
+      "        return Runtime.Watch(result[1], function(state)",
+      "            if state == true then",
+      "                flow.run_Say_31(cache, self, other)",
+      "            end",
+      "        end)",
+      "    end",
+      "    function flow.run_Say_31(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.Say_31 == nil then",
+      "            cache.Say_31 = table.pack(Tower.Say(\"{XX_departureOrb3_3_Name}\", \"{XX_departureOrb3_3}\", \"h2\"))",
+      "        end",
+      "        local result = cache.Say_31",
+      "        return Runtime.Watch(result[1], function(state)",
+      "            if state == true then",
+      "                flow.run_Say_32(cache, self, other)",
+      "            end",
+      "        end)",
+      "    end",
+      "    function flow.run_Say_32(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.Say_32 == nil then",
+      "            cache.Say_32 = table.pack(Tower.Say(\"{XX_departureOrb3_4_Name}\", \"{XX_departureOrb3_4}\", \"h2\"))",
+      "        end",
+      "        local result = cache.Say_32",
+      "        return Runtime.Watch(result[1], function(state)",
+      "            if state == true then",
+      "                flow.run_Say_33(cache, self, other)",
+      "            end",
+      "        end)",
+      "    end",
+      "    function flow.run_Say_33(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.Say_33 == nil then",
+      "            cache.Say_33 = table.pack(Tower.Say(\"{XX_departureOrb3_5_Name}\", \"{XX_departureOrb3_5}\", \"hero\"))",
+      "        end",
+      "        local result = cache.Say_33",
+      "        return Runtime.Watch(result[1], function(state)",
+      "            if state == true then",
+      "                flow.run_Say_34(cache, self, other)",
+      "            end",
+      "        end)",
+      "    end",
+      "    function flow.run_Say_34(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.Say_34 == nil then",
+      "            cache.Say_34 = table.pack(Tower.Say(\"{XX_departureOrb3_6_Name}\", \"{XX_departureOrb3_6}\", \"h2\"))",
+      "        end",
+      "        local result = cache.Say_34",
+      "        return Runtime.Watch(result[1], function(state)",
+      "            if state == true then",
+      "                flow.run_MessageBox_35(cache, self, other)",
+      "            end",
+      "        end)",
+      "    end",
+      "    function flow.run_MessageBox_35(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.MessageBox_35 == nil then",
+      "            cache.MessageBox_35 = table.pack(Tower.MessageBox(\"{XX_departureOrb3_7}\"))",
+      "        end",
+      "        local result = cache.MessageBox_35",
+      "        return Runtime.Watch(result[1], function(state)",
+      "            if state == true then",
+      "                flow.run_Attune_36(cache, self, other)",
+      "            end",
+      "        end)",
+      "    end",
+      "    function flow.run_Attune_36(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.Attune_36 == nil then",
+      "            cache.Attune_36 = table.pack(Tower.Attune(3))",
+      "        end",
+      "        local result = cache.Attune_36",
+      "        return table.unpack(result, 1, result.n)",
+      "    end",
+      "    function flow.run_FlightSupplies_37(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.FlightSupplies_37 == nil then",
+      "            cache.FlightSupplies_37 = table.pack(Tower.FlightSupplies())",
+      "        end",
+      "        local result = cache.FlightSupplies_37",
+      "        for index = 1, result.n == 0 and 1 or result.n do",
+      "            if result[index] == 0 then",
+      "                return flow.run_Ask_38(cache, self, other)",
+      "            end",
+      "            if result[index] == 1 then",
+      "                return flow.run_Ask_39(cache, self, other)",
+      "            end",
+      "        end",
+      "        return table.unpack(result, 1, result.n)",
+      "    end",
+      "    function flow.run_Ask_38(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.Ask_38 == nil then",
+      "            cache.Ask_38 = table.pack(Tower.Ask(\"{XX_LEAVE_TOWER}\"))",
+      "        end",
+      "        local result = cache.Ask_38",
+      "        return Runtime.Watch(result[1], function(state)",
+      "            if state == true then",
+      "                flow.run_Say_40(cache, self, other)",
+      "            end",
+      "        end)",
+      "    end",
+      "    function flow.run_Ask_39(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.Ask_39 == nil then",
+      "            cache.Ask_39 = table.pack(Tower.Ask(\"{XX_LEAVE_SUPPLIES}\"))",
+      "        end",
+      "        local result = cache.Ask_39",
+      "        return Runtime.Watch(result[1], function(state)",
+      "            if state == true then",
+      "                flow.run_Say_40(cache, self, other)",
+      "            end",
+      "        end)",
+      "    end",
+      "    function flow.run_Say_40(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.Say_40 == nil then",
+      "            cache.Say_40 = table.pack(Tower.Say(\"{XX_wingsFlight_0_Name}\", \"{XX_wingsFlight_0}\", \"h2\"))",
+      "        end",
+      "        local result = cache.Say_40",
+      "        return Runtime.Watch(result[1], function(state)",
+      "            if state == true then",
+      "                flow.run_Say_41(cache, self, other)",
+      "            end",
+      "        end)",
+      "    end",
+      "    function flow.run_Say_41(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.Say_41 == nil then",
+      "            cache.Say_41 = table.pack(Tower.Say(\"{XX_wingsFlight_1_Name}\", \"{XX_wingsFlight_1}\", \"h2\"))",
+      "        end",
+      "        local result = cache.Say_41",
+      "        return Runtime.Watch(result[1], function(state)",
+      "            if state == true then",
+      "                flow.run_Say_42(cache, self, other)",
+      "            end",
+      "        end)",
+      "    end",
+      "    function flow.run_Say_42(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.Say_42 == nil then",
+      "            cache.Say_42 = table.pack(Tower.Say(\"{XX_wingsFlight_2_Name}\", \"{XX_wingsFlight_2}\", \"hero\"))",
+      "        end",
+      "        local result = cache.Say_42",
+      "        return Runtime.Watch(result[1], function(state)",
+      "            if state == true then",
+      "                flow.run_Say_43(cache, self, other)",
+      "            end",
+      "        end)",
+      "    end",
+      "    function flow.run_Say_43(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.Say_43 == nil then",
+      "            cache.Say_43 = table.pack(Tower.Say(\"{XX_wingsFlight_3_Name}\", \"{XX_wingsFlight_3}\", \"i23\"))",
+      "        end",
+      "        local result = cache.Say_43",
+      "        return Runtime.Watch(result[1], function(state)",
+      "            if state == true then",
+      "                flow.run_Say_44(cache, self, other)",
+      "            end",
+      "        end)",
+      "    end",
+      "    function flow.run_Say_44(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.Say_44 == nil then",
+      "            cache.Say_44 = table.pack(Tower.Say(\"{XX_wingsFlight_4_Name}\", \"{XX_wingsFlight_4}\", \"h2\"))",
+      "        end",
+      "        local result = cache.Say_44",
+      "        return Runtime.Watch(result[1], function(state)",
+      "            if state == true then",
+      "                flow.run_Say_45(cache, self, other)",
+      "            end",
+      "        end)",
+      "    end",
+      "    function flow.run_Say_45(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.Say_45 == nil then",
+      "            cache.Say_45 = table.pack(Tower.Say(\"{XX_wingsFlight_5_Name}\", \"{XX_wingsFlight_5}\", \"hero\"))",
+      "        end",
+      "        local result = cache.Say_45",
+      "        return Runtime.Watch(result[1], function(state)",
+      "            if state == true then",
+      "                flow.run_Say_46(cache, self, other)",
+      "            end",
+      "        end)",
+      "    end",
+      "    function flow.run_Say_46(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.Say_46 == nil then",
+      "            cache.Say_46 = table.pack(Tower.Say(\"{XX_wingsFlight_6_Name}\", \"{XX_wingsFlight_6}\", \"h2\"))",
+      "        end",
+      "        local result = cache.Say_46",
+      "        return Runtime.Watch(result[1], function(state)",
+      "            if state == true then",
+      "                flow.run_PlaySound_47(cache, self, other)",
+      "            end",
+      "        end)",
+      "    end",
+      "    function flow.run_PlaySound_47(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.PlaySound_47 == nil then",
+      "            cache.PlaySound_47 = table.pack(Audio.PlaySound(\"/Game/Assets/Sounds/XX2/3920.mp3\", false))",
+      "        end",
+      "        local result = cache.PlaySound_47",
+      "        return flow.run_GotoMap_48(cache, self, other)",
+      "    end",
+      "    function flow.run_GotoMap_48(cache, self, other)",
+      "        if not Runtime.Step() then",
+      "            return",
+      "        end",
+      "        if cache.GotoMap_48 == nil then",
+      "            cache.GotoMap_48 = table.pack(Scene.GotoMap(\"O1.json\", false, constants.onCollision_GotoMap_48_2:copy()))",
+      "        end",
+      "        local result = cache.GotoMap_48",
+      "        return table.unpack(result, 1, result.n)",
+      "    end",
+      "    function BP_WingElder:onCollision(other)",
+      "        return flow.run_Flag_0({}, self, other)",
+      "    end",
+      "end",
+      "",
+      "return Runtime.DefineClass(BP_WingElder, metadata)",
+      ""
+    ],
+    "meta": [
+      "-- AUTO-GENERATED by Ludork Blueprint Compiler. DO NOT EDIT.",
+      "",
+      "local _METADATA = {",
+      "    BP_WingElder = {",
+      "        moduleReturn = true,",
+      "        bases = {{\"Source.MapActors.ConditionalActor\", \"ConditionalActor\"}},",
+      "        attrs = {},",
+      "        onCollision = {",
+      "            type = \"event\",",
+      "            parameters = {\"other\", other = { list = {\"Engine\", \"Actor\"} }},",
+      "            [\"return\"] = {},",
+      "            ExecSplit = { \"default\", default = \"nil\" },",
+      "        },",
+      "    },",
+      "}",
+      "",
+      "return _METADATA",
+      ""
+    ]
+  }
+}

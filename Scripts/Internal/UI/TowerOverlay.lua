@@ -110,6 +110,7 @@ function View:init(instance)
         Breathe = assert(self.instance:requireControl("Breathe")),
         Bubble = assert(self.instance:requireControl("Bubble")),
         Choice = assert(self.instance:requireControl("Choice")),
+        ChoiceArrow = assert(self.instance:requireControl("ChoiceArrow")),
         ChoiceBG = assert(self.instance:requireControl("ChoiceBG")),
         ChoiceRim = assert(self.instance:requireControl("ChoiceRim")),
         ChoiceText = assert(self.instance:requireControl("ChoiceText")),

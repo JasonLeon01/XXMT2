@@ -102,6 +102,7 @@
 ---@field Breathe         Engine.Button
 ---@field Bubble          Engine.Image
 ---@field Choice          Engine.Canvas
+---@field ChoiceArrow     Engine.Image
 ---@field ChoiceBG        Engine.Image
 ---@field ChoiceRim       Engine.SolidRect
 ---@field ChoiceText      Engine.PlainText

@@ -7,6 +7,9 @@
 ---@field duration  number
 ---@field time      number
 ---@field left      boolean
+---@field party? boolean
+---@field hitAt? number
+---@field ricochet? { damage: integer, next: integer, times: number[] }
 
 --- State for one fight. The enemy owns victory rewards and removal.
 ---@class Source.XX2.Battle
@@ -38,6 +41,8 @@
 ---@field total          integer
 ---@field shield         boolean
 ---@field freeze         boolean
+---@field skillTurn integer
+---@field skipHero boolean
 ---@field fatigue        integer
 ---@field tired          integer
 ---@field charge         integer
@@ -61,8 +66,9 @@ function Battle:refreshBars() end
 
 function Battle:refresh() end
 
+---@param limit? integer
 ---@return integer
-function Battle:roll() end
+function Battle:roll(limit) end
 
 ---@param key string
 function Battle:queueAward(key) end

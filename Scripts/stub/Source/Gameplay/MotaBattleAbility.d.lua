@@ -36,6 +36,7 @@
 ---@field def    integer
 ---@field pierce integer
 ---@field guard  integer
+---@field fixed  integer
 
 ---@class Source.XX2.Forecast: Source.XX2.ForecastInput
 ---@field strike   integer

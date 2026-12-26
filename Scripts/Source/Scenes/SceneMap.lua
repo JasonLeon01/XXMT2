@@ -133,6 +133,10 @@ function Scene:onTick(deltaTime)
     if self._gameClear ~= nil and not self:canSubmitScore() then
         self:_interruptGameClear(false)
     end
+    local progress = self.player.xx
+    if progress.journeySeconds and progress.journeySeconds < 28800 and not progress.achievements.n22 then
+        progress.journeySeconds = progress.journeySeconds + deltaTime / math.max(1, GlobalCore.TimeManager.getSpeed())
+    end
     self.tower:update(deltaTime)
     self._tutorials:update()
     return MapSceneBase.onTick(self, deltaTime)
@@ -166,7 +170,11 @@ function Scene:updatePrincess(dt)
     if not self.companion then
         local actor = assert(Data.GenActorFromClassPath("Data.Blueprints.XX2.Events.BP_Princess", "XX2_Companion"))
         actor:setMapPosition(sf.Vector2f.new(hero.x, hero.y))
-        map:spawnActor(actor, self.inst:getCurrentMapPath() == "M1.json" and "gledi" or "floor")
+        local layer = "floor"
+        if self.inst:getCurrentMapPath() == "M1.json" then
+            layer = self.inst:getVariable("flightReady") and "departure" or "gledi"
+        end
+        map:spawnActor(actor, layer)
         self.companion = { actor = actor, hero = hero, target = hero, x = hero.x, y = hero.y, elapsed = 1, row = 0 }
     end
     local f = self.companion
@@ -210,6 +218,10 @@ function Scene:loadMap(mapPath, initialPosition)
     local mapFile = MapSceneBase.loadMap(self, mapPath, initialPosition)
     local region = self._maps:updateRegion()
     if region ~= nil then self._region=region end
+    local elapsed = self.player.xx.journeySeconds
+    if elapsed and elapsed < 28800 and mapFile:match("^Palace%d+/") then
+        self.tower:award("n22")
+    end
     Engine.publish(MotaEventKey.PlayerChanged, { owner = self.player, kind = PlayerChangeKind.Map })
     return mapFile
 end

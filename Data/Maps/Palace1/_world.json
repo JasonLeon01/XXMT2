@@ -1,0 +1,120 @@
+{
+  "type": "worldMap",
+  "worldName": "{Palace}",
+  "width": 33,
+  "height": 44,
+  "layerOrder": [
+    "floor",
+    "default"
+  ],
+  "fog": {
+    "enabled": false,
+    "colour": [
+      255,
+      255,
+      255,
+      255
+    ],
+    "density": 0.5,
+    "scale": 256,
+    "velocity": [
+      15,
+      15
+    ],
+    "turbulence": 0.5,
+    "seed": 0
+  },
+  "panorama": "",
+  "placements": [
+    {
+      "map": "P1.json",
+      "rect": [
+        11,
+        33,
+        11,
+        11
+      ]
+    },
+    {
+      "map": "P2.json",
+      "rect": [
+        11,
+        22,
+        11,
+        11
+      ]
+    },
+    {
+      "map": "P3.json",
+      "rect": [
+        22,
+        22,
+        11,
+        11
+      ]
+    },
+    {
+      "map": "P9.json",
+      "rect": [
+        0,
+        22,
+        11,
+        11
+      ]
+    },
+    {
+      "map": "P4.json",
+      "rect": [
+        22,
+        11,
+        11,
+        11
+      ]
+    },
+    {
+      "map": "P6.json",
+      "rect": [
+        0,
+        33,
+        11,
+        11
+      ]
+    },
+    {
+      "map": "P7.json",
+      "rect": [
+        0,
+        11,
+        11,
+        11
+      ]
+    },
+    {
+      "map": "P8.json",
+      "rect": [
+        11,
+        11,
+        11,
+        11
+      ]
+    },
+    {
+      "map": "P14.json",
+      "rect": [
+        11,
+        0,
+        11,
+        11
+      ]
+    },
+    {
+      "map": "P13.json",
+      "rect": [
+        0,
+        0,
+        11,
+        11
+      ]
+    }
+  ]
+}

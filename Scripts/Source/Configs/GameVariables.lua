@@ -3,5 +3,11 @@
 return {
     ["MTExample"] = 0,
     ["ShopPrice"] = 20,
+    ["caveMet"] = false,
+    ["eastGuard"] = false,
+    ["flightBriefed"] = false,
+    ["flightReady"] = false,
+    ["palaceCleared"] = false,
     ["springFrozen"] = false,
+    ["westGuard"] = false,
 }

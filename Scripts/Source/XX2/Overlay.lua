@@ -148,7 +148,7 @@ function Controller:message(name, text, face)
     self:setProperty(prefix .. "Face", "texture", "/Game/Assets/Characters/XX2/" .. face .. ".png")
     self.c[prefix .. "Face"]:setTextureRect(sf.IntRect.new(0, 0, 32, 32))
     self.portraitTime = 0
-    self.portraitInterval = (face == "h11" and 5 or 4) / 26
+    self.portraitInterval = face == "i23" and 0 or (face == "h11" and 5 or 4) / 26
     local content = tr(text):gsub("@charge", tostring(self.model.inst:getVariable("maxcharge")))
     content = content:gsub("@(%a+)", function (field)
         return tostring(self.model.inst:getVariable(field))
@@ -202,9 +202,13 @@ function Controller:choiceLabels()
         self.c.DoorNo:setVisible(not self.yes)
         return
     end
-    self:setText("Yes", (self.yes and "▶ " or "") .. loc("YES"))
-    self:setText("No", (not self.yes and "▶ " or "") .. loc("NO"))
+    self:setText("Yes", loc("YES"))
+    self:setText("No", loc("NO"))
+    local selected = sf.Color.new(255, 243, 83, 255)
+    self.c.Yes:setColour(self.yes and selected or sf.Color.White)
+    self.c.No:setColour(self.yes and sf.Color.White or selected)
     self.view:reflow()
+    self.c.ChoiceArrow:setPosition(sf.Vector2f.new(self.yes and 43 or 186, 62))
 end
 local function awardKey(i)
     if i<=6 then return "g"..(i-1) end
@@ -582,6 +586,10 @@ end
 function Controller:shop(actor, kind)
     local mota = require("GlobalFunctions.Mota")
     local offers = {
+        lastgold = { { HP = 1200, ATK = 8, DEF = 8 }, "MagicPrice", 2, "GOLD" },
+        lastxp = { { LEVEL = 3, ATK = 4, DEF = 6 }, { 190, 40, 40 }, 0, "EXP" },
+        lastkeys = { { ATK = 1, DEF = 1 }, { 50, 200 }, 0, "GOLD" },
+        sellkeys = { { ATK = 10, DEF = 50, HP = 200 }, { 0, 0, 0 }, 0, "GOLD" },
         mgold = { { HP = 800, ATK = 6, DEF = 6 }, "MagicPrice", 2, "GOLD" },
         mxp = { { LEVEL = 3, ATK = 3, DEF = 5 }, { 190, 40, 40 }, 0, "EXP" },
         trade = { { EXP = 190 }, 190, 0, "GOLD" },
@@ -738,7 +746,7 @@ function Controller:input(command)
 end
 function Controller:update(dt)
     if self.delay then self.delay=self.delay-dt end
-    if self.mode == "Npc" or self.mode == "FaceBook" then
+    if self.mode == "Npc" and self.portraitInterval > 0 or self.mode == "FaceBook" then
         -- The two poses are at opposite ends of each four-cell NPC strip.
         local interval = self.portraitInterval
         local prev = self.portraitTime

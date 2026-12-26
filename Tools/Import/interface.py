@@ -62,6 +62,28 @@ for i,x in enumerate([11,151,291,431],1):
     t.append(hit('Select'+str(i),x,363,128,32))
 t += [text('Unavailable',285,319,17,gold,0.5),pic('Story','Prologue',0,0,570,460),panel('Opening',0,0,570,460,[pic('OpeningBase','Initial',0,0,570,460)]),hit('Continue',0,0,570,460)]
 view('Title',t)
+# In the ending movie depth 8 is a button, independent of the artwork.
+asset('EndingSkip',root/'buttons/DefineButton2_4170/1_up.png')
+def ending_picture(name,shape,x,y,w,h):
+    return pic(name,f'/Game/Assets/Animations/XX2/Shapes/{shape}_1.png',x,y,w,h)
+view('Ending',[
+    rect('Background',0,0,570,460,[0,0,0,255]),
+    panel('Finale',0,0,570,460,[]),
+    panel('Aftermath',0,0,570,460,[
+        ending_picture('Tableau',4180,10,125,300,288),
+        rect('Shade',0,0,570,460,[0,0,0,102]),
+        ending_picture('Credits',4181,172,466,380,420),
+        rect('Fade',0,0,570,460,[0,0,0,255])]),
+    pic('SkipLabel','EndingSkip',520,428,48,23),
+    hit('Skip',500,411,70,49)])
+ending=read('Data/UI/Ending.json')
+def ending_track(name,target,seconds,track,initial,final):
+    return dict(name=name,target=target,duration=seconds,pivot=[.5,.5],tracks={
+        track:[dict(time=0.0,value=initial),dict(time=seconds,value=final)]})
+ending['animations']=[
+    ending_track('Roll','Credits',1200/26,'translation',[0,0],[0,-892]),
+    ending_track('Close','Fade',20/26,'colour',[255,255,255,0],[255]*4)]
+write('Data/UI/Ending.json',ending)
 # Frame 150 is the static Flash skin. Leave the map viewport completely open.
 hud=[pic('Top','HUD',0,0,570,32,[0,0,570,32]),pic('Left','HUD',0,32,192,352,[0,32,192,352]),pic('Right','HUD',544,32,26,352,[544,32,26,352]),
      pic('Bottom','HUD',0,384,570,76,[0,384,570,76]),stone('PartyEmpty',0,416,570,44),
@@ -139,6 +161,7 @@ for prefix,ys in [('Share',[159,212]),('Rescue',[155,177,198,228])]:
 book.append(pic('BookCursor','BookCursor',16,159,13,14))
 layers.append(panel('FaceBook',256,48,227,259,book))
 layers.append(skin('Choice',217,159,302,102,[text('ChoiceText',151,16,16,white,.5),text('Yes',79,58,17,gold,.5),text('No',222,58,17,white,.5),
+    pic('ChoiceArrow','BookCursor',43,62,13,14),
     hit('ConfirmYes',0,48,151,54),hit('ConfirmNo',151,48,151,54)]))
 battle=[stone('Solo',180,127,88,64),text('BattlePartyHP',183,147,13,white,1),text('BattlePartyDEF',183,169,13,white,1),ui('EnemyArt','CharacterView',34,34,32,32,
         texture='/Game/Assets/Characters/XX2/m32.png',textureRect=[0,0,32,32],size=[32,32],

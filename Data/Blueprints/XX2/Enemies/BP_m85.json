@@ -1,0 +1,444 @@
+{
+  "type": "blueprint",
+  "parent": "Source.MapActors.Enemy",
+  "attrs": {
+    "texturePath": "/Game/Assets/Characters/XX2/m85.png",
+    "defaultRect": [
+      [
+        0,
+        0,
+        32,
+        32
+      ]
+    ],
+    "collisionEnabled": true,
+    "animatable": true,
+    "ID": "m85"
+  },
+  "graph": {
+    "nodeGraph": {
+      "onDefeat": {
+        "nodes": [
+          {
+            "nodeFunction": "GlobalFunctions.Tower.SetFlag",
+            "params": [
+              "palaceCleared"
+            ],
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_palaceFinal_0_Name}",
+              "{XX_palaceFinal_0}",
+              "m85"
+            ],
+            "pos": [
+              480,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_palaceFinal_1_Name}",
+              "{XX_palaceFinal_1}",
+              "hero"
+            ],
+            "pos": [
+              960,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_palaceFinal_2_Name}",
+              "{XX_palaceFinal_2}",
+              "h14"
+            ],
+            "pos": [
+              1440,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_palaceFinal_3_Name}",
+              "{XX_palaceFinal_3}",
+              "h9"
+            ],
+            "pos": [
+              1920,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_palaceFinal_4_Name}",
+              "{XX_palaceFinal_4}",
+              "m85"
+            ],
+            "pos": [
+              2400,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_palaceFinal_5_Name}",
+              "{XX_palaceFinal_5}",
+              "m85"
+            ],
+            "pos": [
+              2880,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_palaceFinal_6_Name}",
+              "{XX_palaceFinal_6}",
+              "h14"
+            ],
+            "pos": [
+              3360,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_palaceFinal_7_Name}",
+              "{XX_palaceFinal_7}",
+              "hero"
+            ],
+            "pos": [
+              3840,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_palaceFinal_8_Name}",
+              "{XX_palaceFinal_8}",
+              "m85"
+            ],
+            "pos": [
+              4320,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_palaceFinal_9_Name}",
+              "{XX_palaceFinal_9}",
+              "hero"
+            ],
+            "pos": [
+              4800,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_palaceFinal_10_Name}",
+              "{XX_palaceFinal_10}",
+              "m85"
+            ],
+            "pos": [
+              5280,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_palaceFinal_11_Name}",
+              "{XX_palaceFinal_11}",
+              "hero"
+            ],
+            "pos": [
+              5760,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Say",
+            "params": [
+              "{XX_palaceFinal_12_Name}",
+              "{XX_palaceFinal_12}",
+              "h9"
+            ],
+            "pos": [
+              6240,
+              0
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.Tower.Ending",
+            "params": [],
+            "pos": [
+              6720,
+              0
+            ]
+          }
+        ],
+        "links": [
+          {
+            "left": 0,
+            "right": 1,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 1,
+            "right": 2,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 2,
+            "right": 3,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 3,
+            "right": 4,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 4,
+            "right": 5,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 5,
+            "right": 6,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 6,
+            "right": 7,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 7,
+            "right": 8,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 8,
+            "right": 9,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 9,
+            "right": 10,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 10,
+            "right": 11,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 11,
+            "right": 12,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 12,
+            "right": 13,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          },
+          {
+            "left": 13,
+            "right": 14,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Exec"
+          }
+        ]
+      }
+    },
+    "startNodes": {
+      "onDefeat": 0
+    }
+  },
+  "compiledContent": {
+    "lua": [
+      "-- AUTO-GENERATED by Ludork Blueprint Compiler. DO NOT EDIT.",
+      "",
+      "local Runtime, metadata = ...",
+      "local Tower = require(\"GlobalFunctions.Tower\")",
+      "",
+      "local BP_m85 = {",
+      "    ID = \"m85\",",
+      "    animatable = true,",
+      "    collisionEnabled = true,",
+      "    defaultRect = {{0, 0, 32, 32}},",
+      "    texturePath = \"/Game/Assets/Characters/XX2/m85.png\",",
+      "}",
+      "",
+      "function BP_m85:onDefeat()",
+      "    if not Runtime.Step() then",
+      "        return",
+      "    end",
+      "    Tower.SetFlag(\"palaceCleared\")",
+      "    if not Runtime.Step() then",
+      "        return",
+      "    end",
+      "    Runtime.Watch(Tower.Say(\"{XX_palaceFinal_0_Name}\", \"{XX_palaceFinal_0}\", \"m85\"), function(state)",
+      "        if state == true then",
+      "            if not Runtime.Step() then",
+      "                return",
+      "            end",
+      "            Runtime.Watch(Tower.Say(\"{XX_palaceFinal_1_Name}\", \"{XX_palaceFinal_1}\", \"hero\"), function(state)",
+      "                if state == true then",
+      "                    if not Runtime.Step() then",
+      "                        return",
+      "                    end",
+      "                    Runtime.Watch(Tower.Say(\"{XX_palaceFinal_2_Name}\", \"{XX_palaceFinal_2}\", \"h14\"), function(state)",
+      "                        if state == true then",
+      "                            if not Runtime.Step() then",
+      "                                return",
+      "                            end",
+      "                            Runtime.Watch(Tower.Say(\"{XX_palaceFinal_3_Name}\", \"{XX_palaceFinal_3}\", \"h9\"), function(state)",
+      "                                if state == true then",
+      "                                    if not Runtime.Step() then",
+      "                                        return",
+      "                                    end",
+      "                                    Runtime.Watch(Tower.Say(\"{XX_palaceFinal_4_Name}\", \"{XX_palaceFinal_4}\", \"m85\"), function(state)",
+      "                                        if state == true then",
+      "                                            if not Runtime.Step() then",
+      "                                                return",
+      "                                            end",
+      "                                            Runtime.Watch(Tower.Say(\"{XX_palaceFinal_5_Name}\", \"{XX_palaceFinal_5}\", \"m85\"), function(state)",
+      "                                                if state == true then",
+      "                                                    if not Runtime.Step() then",
+      "                                                        return",
+      "                                                    end",
+      "                                                    Runtime.Watch(Tower.Say(\"{XX_palaceFinal_6_Name}\", \"{XX_palaceFinal_6}\", \"h14\"), function(state)",
+      "                                                        if state == true then",
+      "                                                            if not Runtime.Step() then",
+      "                                                                return",
+      "                                                            end",
+      "                                                            Runtime.Watch(Tower.Say(\"{XX_palaceFinal_7_Name}\", \"{XX_palaceFinal_7}\", \"hero\"), function(state)",
+      "                                                                if state == true then",
+      "                                                                    if not Runtime.Step() then",
+      "                                                                        return",
+      "                                                                    end",
+      "                                                                    Runtime.Watch(Tower.Say(\"{XX_palaceFinal_8_Name}\", \"{XX_palaceFinal_8}\", \"m85\"), function(state)",
+      "                                                                        if state == true then",
+      "                                                                            if not Runtime.Step() then",
+      "                                                                                return",
+      "                                                                            end",
+      "                                                                            Runtime.Watch(Tower.Say(\"{XX_palaceFinal_9_Name}\", \"{XX_palaceFinal_9}\", \"hero\"), function(state)",
+      "                                                                                if state == true then",
+      "                                                                                    if not Runtime.Step() then",
+      "                                                                                        return",
+      "                                                                                    end",
+      "                                                                                    Runtime.Watch(Tower.Say(\"{XX_palaceFinal_10_Name}\", \"{XX_palaceFinal_10}\", \"m85\"), function(state)",
+      "                                                                                        if state == true then",
+      "                                                                                            if not Runtime.Step() then",
+      "                                                                                                return",
+      "                                                                                            end",
+      "                                                                                            Runtime.Watch(Tower.Say(\"{XX_palaceFinal_11_Name}\", \"{XX_palaceFinal_11}\", \"hero\"), function(state)",
+      "                                                                                                if state == true then",
+      "                                                                                                    if not Runtime.Step() then",
+      "                                                                                                        return",
+      "                                                                                                    end",
+      "                                                                                                    Runtime.Watch(Tower.Say(\"{XX_palaceFinal_12_Name}\", \"{XX_palaceFinal_12}\", \"h9\"), function(state)",
+      "                                                                                                        if state == true then",
+      "                                                                                                            if not Runtime.Step() then",
+      "                                                                                                                return",
+      "                                                                                                            end",
+      "                                                                                                            Tower.Ending()",
+      "                                                                                                        end",
+      "                                                                                                    end)",
+      "                                                                                                end",
+      "                                                                                            end)",
+      "                                                                                        end",
+      "                                                                                    end)",
+      "                                                                                end",
+      "                                                                            end)",
+      "                                                                        end",
+      "                                                                    end)",
+      "                                                                end",
+      "                                                            end)",
+      "                                                        end",
+      "                                                    end)",
+      "                                                end",
+      "                                            end)",
+      "                                        end",
+      "                                    end)",
+      "                                end",
+      "                            end)",
+      "                        end",
+      "                    end)",
+      "                end",
+      "            end)",
+      "        end",
+      "    end)",
+      "end",
+      "",
+      "return Runtime.DefineClass(BP_m85, metadata)",
+      ""
+    ],
+    "meta": [
+      "-- AUTO-GENERATED by Ludork Blueprint Compiler. DO NOT EDIT.",
+      "",
+      "local _METADATA = {",
+      "    BP_m85 = {",
+      "        moduleReturn = true,",
+      "        bases = {{\"Source.MapActors.Enemy\", \"Enemy\"}},",
+      "        attrs = {},",
+      "        onDefeat = {",
+      "            type = \"event\",",
+      "            parameters = {},",
+      "            [\"return\"] = {},",
+      "            ExecSplit = { \"default\", default = \"nil\" },",
+      "        },",
+      "    },",
+      "}",
+      "",
+      "return _METADATA",
+      ""
+    ]
+  }
+}

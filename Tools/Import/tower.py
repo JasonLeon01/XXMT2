@@ -79,7 +79,7 @@ def bp(name,c,cmds,parent='Source.MapActors.ConditionalActor.ConditionalActor',e
     if c in ('f4','f5','f8','i14'):event='onOverlap'
     tex=f'/Game/Assets/Characters/XX2/{c}.png'
     attrs=dict(texturePath=tex,defaultRect=[[0,0,32,32]],collisionEnabled=event!='onOverlap',animatable=False,**extras)
-    if c.startswith(('m','h')) or c in DRAGON or c in ('f4','f7'):
+    if c.startswith(('m','h')) or c in DRAGON or c in ('f4','f7','i47'):
         attrs.update(animatable=True)
     write('Data/Blueprints/XX2/'+name+'.json',dict(type='blueprint',parent=parent,attrs=attrs,graph=g.graph(event)))
 words={}
@@ -117,24 +117,33 @@ assert list(magic)==[f'R{i}' for i in range(25,0,-1)]
 maps.update(magic)
 import rooms
 side={f'S{n}' for n in range(1,11)}
+# X21-X24 are the staging and prize rooms for the excluded silver challenge.
 hidden={f'X{n}' for n in range(1,21)}
+outside={f'O{n}' for n in range(1,4)}
+palace={f'P{n}' for n in range(1,16)}
+late=outside|palace
+passages={'f7','f10','f11','f12','f13','f18','f19','f20','f21','f30'}
+late_tiles=[f'w{i}' for i in range(47,53)]+[f'f{i}' for i in range(15,37)]
 for line in (root/'scripts/frame_90/DoAction.as').read_text().splitlines():
     key=line.split(' ')[0].upper()
-    if key in side|hidden:maps[key]=line.split('"')[1].strip('$').split('$')
-assert side|hidden<=maps.keys()
+    if key in side|hidden|late:maps[key]=line.split('"')[1].strip('$').split('$')
+assert side|hidden|late<=maps.keys()
 DRAGON.update(f'w{i}' for i in range(14,22))
 OCTOPUS={f'w{i}' for i in range(22,30)}
 DRAGON.update(OCTOPUS)
-extra={'i15','m86','m87','m88','m89','i13','i40','i45','i46','m21','m22','m67','i23','i43','i44','s4'}
+extra={'i15','m86','m87','m88','m89','i13','i40','i45','i46','m21','m22','m67','i23','i43','i44','s4','h14'}
 # The princess and the demon replace the first and top floors in the same save.
 returns={key:re.search(r'_root\.'+key.lower()+r' = "([^"]+)"',script(c))[1].strip('$').split('$')
          for key,c in [('M1','h9'),('M25','m42')]}
 codes=sorted(set().union(*maps.values(),*returns.values(),extra,GOLD_PARTS,{'i14','i16','m71'}))
 syms={v:int(i) for i,v in csv.reader((root/'symbolClass/symbols.csv').open(),delimiter=';')}
 source=(root/'scripts/frame_131/DoAction.as').read_text()
-exits=rooms.links(source)
+exits={a:b for a,b in rooms.links(source).items() if a[0] in maps and b[0] in maps}
 worlds,owner=rooms.layout(exits)
 borders=rooms.boundaries(worlds,maps)
+# Do not connect across an unpaired entrance or pad the palace's existing walls.
+assert owner.keys() & palace == palace-{'P15'}
+assert all(borders[w][0]==0 for w in worlds if w.startswith('Palace'))
 def destination(key,x,y):
     if key not in owner:return key,x,y
     world=owner[key]
@@ -145,6 +154,9 @@ def lines(s,k,face,name=None):
     out=[]
     match=re.search(r'msg.name\[2\] = "([^"]+)"',s)
     name=name or (match[1] if match else '')
+    speakers={'0':('勇者','hero'),'1':('公主','h9'),'2':(name,face)}
+    if (third:=re.search(r'msg.name\[3\] = "([^"]+)"',s)):
+        speakers['3']=(third[1],re.search(r'msg.id\[3\] = "(\w+)"',s)[1])
     for raw in re.findall(r'msg.msg(?:.push\(|\[0\] = )(.*?)(?:\))?;\s*$',s,re.M):
         if raw.startswith('"8getAchievement-nachieve-'):
             out.append(node('Prize','n'+re.search(r'nachieve-(\d+)',raw)[1]))
@@ -159,7 +171,7 @@ def lines(s,k,face,name=None):
         if who=='9':
             out.append(node('MessageBox',loc(key,v)))
             continue
-        speaker,portrait={'0':('勇者','hero'),'1':('公主','h9')}.get(who,(name,face))
+        speaker,portrait=speakers.get(who,(name,face))
         out.append(node('Say',loc(key+'_Name',speaker),loc(key,v),portrait))
     assert out,(k,s)
     return out
@@ -207,7 +219,7 @@ def face_book(key):
     # h11 keys refer to the source floor even when a room is part of a world.
     floor=key[0].lower()+'_'+key[1:]
     source=script('h11').split('mapkey == "'+floor+'"')[1].split('else if(mapkey')[0]
-    rescue=key=='R25'
+    rescue=key in ('R25','O3')
     window=script('wfbsaveme' if rescue else 'wfbshare')
     for i in range(1,5 if rescue else 3):
         label=re.search(r'^option'+str(i)+r' = "([^"]+)"',window,re.M)[1]
@@ -229,7 +241,7 @@ def face_book(key):
              node('Engine.OpenWebView','https://space.bilibili.com/8183775'),
              node('GlobalFunctions.Utils.IF',False),dict(yes=award,no=[
                  node('MessageBox',loc('XX_BOOK_FAILURE','发生了一点问题！！稍后再试试！'))])]
-    if key not in ('M3','R25'):return confirm
+    if key not in ('M3','R25','O3'):return confirm
     flag='rescueMet' if rescue else 'facebook'
     intro=lines(source,'r_25_8_10' if rescue else 'm_3_11_11','h11')
     return [node('Flag',flag),dict(yes=confirm,no=[node('SetFlag',flag)]+intro)]
@@ -261,7 +273,64 @@ def extra_npc(c,key,x,y):
         yes,no=part.split('\n      else\n')
         return [node('Flag','trinity'),dict(yes=lines(yes,k,c),no=lines(no,k+'_First',c,'妖精'))]
     return lines(part,k,c)
+def button_enter(symbol):
+    return (root/f'scripts/DefineButton2_{symbol}/BUTTONCONDACTION on(keyPress Enter).as').read_text()
+
+def late_event(code,key,x,y):
+    k=f'{key[0].lower()}_{key[1:]}_{x}_{y}'
+    if code=='f5':
+        part=script('f5').split('mapkey == "'+k+'"')[1].split('else if(mapkey')[0]
+        portrait={'p_1_10_3':'i47','p_15_6_5':'m85'}.get(k,'hero')
+        return lines(part,k,portrait)+[node('Remove')]
+    if code=='h13':return lines(script(code),k,code)
+    if code=='h12':
+        # Keep the guide's first encounter and her three explanations. No Z transfer.
+        part=script(code).split('mapkey == "p_8_11_2"')[1].split('else if(mapkey')[0]
+        first=part.split('triggerEvent("manevent",16)')[1].split('else')[0]
+        intro=lines(first,k,code,'白银史莱姆')
+        info=[n for i in (3968,3969,3970) for n in lines(button_enter(i),f'cave{i}',code)]
+        closed=node('MessageBox',loc('XX_CAVE_CLOSED','白银之穴暂未开放。'))
+        return [node('Flag','caveMet'),dict(no=[node('SetFlag','caveMet')]+intro,yes=info+[closed])]
+    kind={'o_3_3_2':'lastgold','o_3_4_2':'lastkeys','o_3_5_2':'lastxp','p_5_9_8':'sellkeys'}[k]
+    return [node('Shop',kind)]
+
+def wing_elder():
+    part=script('h2').split('mapkey == "m_1_6_11"')[1].split('else if(mapkey')[0]
+    first=lines(part.split('else if(_root.balleffect')[0],'wingsIntro','h2')
+    # The choice uses the regular, cancellable story panel. Only its Continue
+    # pin enters the one-way flight. The elder stays available on cancellation.
+    prompt=loc('XX_LEAVE_TOWER','飞离魔塔后将无法返回。\n确定现在使用风之翼？')
+    warning=loc('XX_LEAVE_SUPPLIES','蓝钥匙或随意门数量不足。\n仍要飞离魔塔？')
+    fly=lines(button_enter(3777),'wingsFlight','h2')+[
+        node('GlobalFunctions.Audio.PlaySound',sounds.paths['fall'],False),
+        node('GlobalFunctions.Scene.GotoMap','O1.json',False,[5,2])]
+    choice=Graph()
+    check=choice.add(node('Flag','flightBriefed'),0,0)
+    choice.chain([node('SetFlag','flightBriefed')]+first,check,1,2,1)
+    # Crystals picked up after the elder moved can still be identified.
+    previous=check
+    for i in range(1,4):
+        speech=part.split(f'else if(_root.balleffect == {i})')[1].split('_root.balleffect = 4;')[0]
+        orb=choice.add(node('Flag','orb'+str(i)),i,0)
+        choice.links.append(link(previous,orb,0 if previous==check else 1))
+        choice.chain(lines(speech,'departureOrb'+str(i),'h2','识别老人')+[node('Attune',i)],orb,i+1,-i)
+        previous=orb
+    supplies=choice.add(node('FlightSupplies'),4,0)
+    choice.links.append(link(previous,supplies,1))
+    go=choice.add(node('Ask',prompt),5,0)
+    short=choice.add(node('Ask',warning),5,1)
+    choice.links.extend([link(supplies,go),link(supplies,short,1)])
+    entry=len(choice.nodes)
+    choice.chain(fly,go,6,0)
+    choice.links.append(link(short,entry))
+    bp('Events/BP_WingElder','h2',choice)
+
 def defeat(c):
+    if c in ('m83','m84'):
+        x,flag=(9,'eastGuard') if c=='m83' else (1,'westGuard')
+        return [node('SetFlag',flag),node('GlobalFunctions.Scene.DestroyTerrain','floor',[x,5],0)]
+    if c=='m85':
+        return [node('SetFlag','palaceCleared')]+lines(script(c),'palaceFinal','m85')+[node('Ending')]
     if c=='m1':return [node('IceReward')]
     if c=='m3':return [node('ClearPoisonDragon'),node('Prize','n31')]
     if c in ('m47','m69'):return [node('Spread','s4' if c=='m47' else 'f4')]
@@ -291,7 +360,22 @@ def npc(c,f,x,y):
             for i in (3,2,1):
                 unlock=branch(f'if(_root.balleffect == {i})','_root.balleffect = 4;',f'crystal{i}')
                 repeat=[node('Flag','orb'+str(i)),dict(no=repeat,yes=unlock+[node('Attune',i)])]
-        return [node('Flag','princess'),dict(no=repeat,yes=[node('Flag','converter'),dict(no=once,yes=repeat)])]
+        # Both positions use BP_Elder25, including the older save's dynamically
+        # placed elder. He moves to the entrance only after the wings are found.
+        wings=script('h2').split('if(_root.checkEvent("itemlist",13))')[1].split('else if(mapkey')[0]
+        escort=lines(wings,'wingsElder','h2','识别老人')+[node('SetFlag','flightReady'),node('Remove')]
+        g=Graph()
+        princess=g.add(node('Flag','princess'),0,0)
+        converter=g.add(node('Flag','converter'),1,0)
+        wings=g.add(node('Flag','wings'),2,0)
+        g.links.extend([link(princess,converter),link(converter,wings)])
+        g.chain(once,converter,2,1,1)
+        g.chain(escort,wings,3,0)
+        # Both paths visit the very same appraisal nodes.
+        appraisal=len(g.nodes)
+        g.chain(repeat,wings,3,2,1)
+        g.links.append(link(princess,appraisal,1))
+        return g
     if c=='h3' and f==13:
         return [node('Flag','keySeller'),dict(yes=[node('Shop','keys')],no=[node('SetFlag','keySeller')]+dialog(c,f,x,y))]
     if c=='h8' and f==16:return [node('Flag','hpSold'),dict(yes=dialog(c,f,x,y,True),no=[node('Shop','heal')])]
@@ -333,11 +417,20 @@ def entrance_layers(m,ground):
     normal,blank=m['layers']['floor'],m['layers']['default']
     normal['layerName']='normal'
     actors=m['actors']['default']
-    m['layerOrder']=['floor','normal','gledi','default']
+    m['layerOrder']=['floor','normal','gledi','departure','default']
     m['layers']={name:dict(copy.deepcopy(blank),layerName=name) for name in m['layerOrder']}
     m['layers']['normal']=normal
     m['actors']={'floor':[dict(bp='Data.Blueprints.XX2.Events.BP_Entrance',tag='M1_Switch',position=[0,0])],
-                 'normal':actors,'gledi':[],'default':[]}
+                 'normal':actors,'gledi':[],'departure':[],'default':[]}
+    # The staircase created when Gledi dies is on the permanent default layer.
+    final=re.search(r'_root.m1 = "([^"]+)"',script('h2'))[1].strip('$').split('$')
+    assert len(final)==121 and final[5]=='f2' and final[115]=='h2'
+    for i,code in enumerate(final):
+        x,y=i%11,i//11
+        m['layers']['departure']['tiles'][y][x]=ground.index(code) if code in ground else 0
+        if code=='h2':
+            m['actors']['departure'].append(dict(bp='Data.Blueprints.XX2.Events.BP_WingElder',
+                tag='M1_departure_6_11_h2',position=[x,y]))
     for i,code in enumerate(returns['M1']):
         x,y=i%11,i//11
         m['layers']['gledi']['tiles'][y][x]=ground.index(code) if code in ground else 0
@@ -389,6 +482,9 @@ def cover_contents(m,key,ground):
         x,y=wall['position']
         if (key,x,y) in exits:
             place(floor,'Events.BP_Secret_'+tag,tag+'_f7',x,y)
+        elif key=='P14':
+            # These four covers lead straight to the floor, without a key door.
+            assert tag.endswith('_s4')
         elif key=='X15':
             if (x,y)==(10,2):
                 place(floor,'Items.BP_i13',tag+'_i13',x,y)
@@ -423,7 +519,7 @@ def generate():
     words['XX_TITLE']='新新魔塔2'
     patch('Data/Configs/System.json',gameSize=[570,460],titleBackgroundFile='/Game/Assets/System/XX2/Initial.png',startMap='M1.json',startPos=[5,10],title=words['XX_TITLE'])
     patch('Data/Configs/Gameplay.json',enemyDamageHintLevel=2,enemyDefeatShatterEffectEnabled=False,maxSaveSlots=500,enableShopRecord=True,hideDisconnectedRegions=True)
-    for i in [3680,3681,3682,3683]:shutil.copyfile(root/f'sounds/{i}.mp3',f'Assets/Musics/{i}.mp3')
+    for i in [3680,3681,3682,3683,3684]:shutil.copyfile(root/f'sounds/{i}.mp3',f'Assets/Musics/{i}.mp3')
     sounds.generate(patch,sounds.timeline(syms['d1'])[2])
     p=read('Data/General/Player.json');p['members']['Bravor'].update(name=loc('XX_HERO','勇者'),MAXHP=99999999,HP=900,ATK=10,DEF=10,particleKey='')
     write('Data/General/Player.json',p)
@@ -437,12 +533,15 @@ def generate():
             collisionEnabled=False,animatable=False),graph=Graph().graph()))
     generate_doors()
     for c in codes:
-        if c.startswith('d'):continue
+        # Pure terrain is already in the tileset. Only passages need an actor.
+        if c.startswith('d') or c in late_tiles and c not in passages:continue
         dst='Assets/Characters/XX2/'+c+'.png'
         if c in DRAGON or c in ['f4','f7']:
             frameset=syms[c] if c in DRAGON else syms[c]-1
             paths=sorted(spr(c if c in DRAGON else frameset).parent.glob('*.png'),key=lambda p:int(p.stem))
             atlas([paths[i*len(paths)//4] for i in range(4)],4,dst)
+        elif c=='i47':
+            atlas([spr(syms[c]-1,i) for i in (1,3,5,7)],4,dst)
         elif c.startswith(('h','m')):
             nested=syms[c]-1
             paths=sorted(spr(nested).parent.glob('*.png')) if nested in sprites else []
@@ -451,8 +550,10 @@ def generate():
         else:shutil.copyfile(spr(c),dst)
     ground=['f3','f6','w1','w2','w3','w30','w31','w32','w33','w34','w35']
     ground+=['w4','w5']
-    assert set(ground[2:]+['w36']) | DRAGON == {c for c in codes if c.startswith('w')}
+    # Append new indices so old saves retain the original tile numbers.
     ground+=['s3','s5','s6','w36','f9','f10','f11','f12','f13','f8']
+    ground+=late_tiles
+    assert {c for c in ground if c.startswith('w')} | DRAGON == {c for c in codes if c.startswith('w')}
     # The MOTA template already owns lava. Each water/star frame uses a
     # 3x4 panel with one seamless pattern across all adjacency cases.
     for key,symbol in [('XX2Stars',syms['w3']-1),('XX2Water','w36')]:
@@ -461,7 +562,7 @@ def generate():
         write('Data/AutoTiles/'+key+'.json',dict(type='autoTile',name=key,fileName='/Game/'+path,
             passable=False,material=''))
     atlas([spr(c) for c in ground],len(ground),'Assets/Tilesets/XX2.png')
-    write('Data/Tilesets/XX2.json',dict(type='tileset',name='XX2',dir4=[[True]*4 for c in ground],passable=[c in ('f3','f6','f9','f10','f11','f12','f13','f8') for c in ground],fileName='/Game/Assets/Tilesets/XX2.png',materials={},surfaceProperties={},materialParameters={}))
+    write('Data/Tilesets/XX2.json',dict(type='tileset',name='XX2',dir4=[[True]*4 for c in ground],passable=[c.startswith('f') for c in ground],fileName='/Game/Assets/Tilesets/XX2.png',materials={},surfaceProperties={},materialParameters={}))
     items=read('Data/General/Item.json')
     # The supplied Flash build sets all challenge HP to one. These four
     # records are from the user's HTML5 project/enemys.js (special 80–83).
@@ -471,6 +572,10 @@ def generate():
         monsters['params'][field]=dict(type={int:'int',str:'string',bool:'bool'}[type(default)],defaultValue=default,comment='XXMT2 '+field)
         for row in monsters['members'].values():row.setdefault(field,default)
     db={'units':{},'stairs':{},'eyes':{},'shops':{},'sfx':sounds.paths}
+    # Preserve the short source HUD names. The feather needs unique entries.
+    db['travelNames']={k:loc('XX_FLY_'+k.split('/')[0],v) for k,v in {
+        'O1':'城外出口','O2':'城外林道','O3':'城外商铺',
+        'Palace1/_world':'皇宫主区','Palace5/_world':'皇宫地下','P15':'皇宫王座'}.items()}
     for c in codes:
         if c.startswith('m'):
             vals=dict(re.findall(r'^(\w+) = (.*?);',script(c),re.M))
@@ -494,6 +599,10 @@ def generate():
             if '暗魔法' in spec:rules['dark']=True
             if '吸血' in spec or '血魔法' in spec:rules['drain']=3 if c=='m21' else 2
             if '特殊战斗' in spec:rules['slime']=True
+            if c in ('m78','m80'):rules['drain']=2
+            if c=='m72':rules.update(suppress=int(params['effatk']),chance=int(chance[1]))
+            if c=='m73':rules.update(armorBreak=int(params['effdef']),chance=int(chance[1]))
+            if c=='m82':rules['frenzy']=60
             db['units'][c]=rules
             d=dict(name=loc('XX_MON_'+c,name),desc=loc('XX_SPEC_'+c,spec),MAXHP=info['hp'],ATK=info['atk'],DEF=info['defense'],EXP=info['xp'],GOLD=info['gold'],drops={},special={'MultiHit':info['hits']} if info['hits']>1 else ({'Magic':True} if info['magic'] else {}),animationKey='',particleKey='')
             d.update(chargeLimit=info['limit'],strikeEffect=info['fx'],stickyHit=c in ('m14','m56'),criticalPercent=400 if c=='m63' else 250 if '必杀' in spec else 200)
@@ -508,6 +617,7 @@ def generate():
             for ball in (25,26,27):effects['i'+str(ball)]=[('Orb',ball-24),('Prize','n1')]
             effects.update(i17=[('Add','princessDef',5)],i23=[('SetFlag','wings')],
                           i43=[('Add','silverCoin',1)],i44=[('Add','goldCoin',1)])
+            effects['i47']=[('SpiritFlame',)]
             if c in ('i28','i29'):
                 bag,direct=re.findall(r'showMsgBox\("([^"]+)"',script(c))
                 item,heal,status,name=(('Herb',80,'poison','草药精华') if c=='i28' else
@@ -560,9 +670,11 @@ def generate():
     for code in sorted(GOLD_PARTS):bp('Events/BP_'+code,code,[])
     switch=Graph()
     toggle='GlobalFunctions.GameMap.SetLayerVisible'
-    switch.chain([node('Flag','mageDead'),dict(
-        yes=[node(toggle,'normal',False),node(toggle,'gledi',True)],
-        no=[node(toggle,'gledi',False),node(toggle,'normal',True)])])
+    def entrance_phase(active):
+        return [node(toggle,layer,layer==active) for layer in ('normal','gledi','departure')]
+    switch.chain([node('Flag','flightReady'),dict(yes=entrance_phase('departure'),no=[
+        node('Flag','mageDead'),dict(yes=entrance_phase('gledi'),no=entrance_phase('normal'))])])
+    wing_elder()
     write('Data/Blueprints/XX2/Events/BP_Entrance.json',dict(type='blueprint',parent='Engine.Actor',
         attrs=dict(collisionEnabled=False,animatable=False),graph=switch.graph('onCreate')))
     db['spawn']={'Down':'Events/BP_Stair_f1','Up':'Events/BP_Stair_f2','Elder17':'Events/BP_M17_6_1_h7','Elder25':'Events/BP_Elder25'}
@@ -619,17 +731,20 @@ def generate():
         f=int(key[1:])
         assert len(cells)==121
         is_magic=key.startswith('R')
-        name='密室 '+str(f) if key in hidden else ('侧塔 ' if key in side else '魔塔 ' if is_magic else '主塔 ')+str(f)+' 层'
+        name='城外' if key in outside else '皇宫' if key in palace else '密室 '+str(f) if key in hidden else ('侧塔 ' if key in side else '魔塔 ' if is_magic else '主塔 ')+str(f)+' 层'
         m=read('Tools/Import/MapBase.json');m.update(width=11,height=11,actors={'floor':[],'default':[]},layers={},mapName=loc('XX_'+key,name),layerOrder=['floor','default'],ambientLight=[255]*4,BPClassVarChanged={},bgm='/Game/Assets/Musics/'+('3683' if key in hidden else '3682' if key in side or is_magic and f<=23 else '3680' if key=='M1' else '3681')+'.mp3')
+        if key in late:
+            m['bgm']='/Game/Assets/Musics/3684.mp3' if key in palace else ''
         def empty():return [[None]*11 for _ in range(11)]
         for layer in m['layerOrder']:m['layers'][layer]=dict(layerName=layer,layerTileset='XX2',tiles=empty(),autoTiles=empty(),actors=[])
         db['stairs'][key]=[]
         for pos,c in enumerate(cells):
             x,y=pos%11,pos//11
             dest=exits.get((key,x,y))
-            seam=dest and c in ('f10','f11','f12','f13') and key in owner and owner.get(dest[0])==owner[key]
+            seam=(dest and c in ('f10','f11','f12','f13') and key in owner
+                  and owner.get(dest[0])==owner[key] and rooms.joined((key,x,y),dest,exits))
             if seam:c="f3"  # seamless passages no longer need directional shadows
-            terrain=c in ground and not c.startswith('s') and (c not in ('f10','f11','f12','f13') or seam) and c!='f8'
+            terrain=c in ground and not c.startswith('s') and c not in passages and c!='f8'
             m['layers']['floor']['tiles'][y][x]=ground.index(c) if terrain else 0
             if terrain:continue
             tag=f'{key}_{x+1}_{y+1}_{c}'
@@ -640,10 +755,20 @@ def generate():
                 bp(bpname,c,[])
             elif c=='f4':
                 bpname='Events/BP_Lava'
-            elif c=='f14':
-                bpname='Events/BP_Fall_'+tag
-                portal('Fall_'+tag,'S'+str(f-1),x,y,c)
-            elif c in ('f7','f10','f11','f12','f13'):
+            elif key=='P8' and c=='f14':
+                # This isolated hole behind the guide has no ordinary landing.
+                bpname='Events/BP_CaveMouth'
+                bp(bpname,c,[])
+            elif c=='f14' or key in palace and c in ('f1','f2'):
+                # The two palace worlds have different origins. Transfer to the
+                # exact paired cell, even when the stair's local coordinates match.
+                step=1 if c=='f2' else -1
+                target=key[0]+str(f+step)
+                assert maps[target][pos]=={'f14':'f6','f2':'f1','f1':'f2'}[c],tag
+                name=('Fall_' if c=='f14' else 'Stair_')+tag
+                bpname='Events/BP_'+name
+                portal(name,target,x,y,c)
+            elif c in passages:
                 name='SideGate' if key=='R12' else 'ReturnPortal' if key=='R25' else 'Portal_'+tag
                 bpname='Events/BP_'+name
                 portal(name,*dest,c)
@@ -672,6 +797,7 @@ def generate():
             else:
                 bpname='Events/BP_'+tag
                 if c=='h11':cmd=face_book(key)
+                elif key in late:cmd=late_event(c,key,x+1,y+1)
                 elif key in side|hidden:cmd=extra_npc(c,key,x+1,y+1)
                 elif c.startswith('h'):cmd=(magic_npc if is_magic else npc)(c,f,x+1,y+1)
                 elif c=='f5':cmd=dialog(c,f,x+1,y+1)+[node('Remove')]
@@ -679,6 +805,16 @@ def generate():
                 for kind in shops(cmd):db['shops'][tag]=kind.upper()
                 bp(bpname,c,cmd)
             m['actors']['default'].append(dict(bp='Data.Blueprints.XX2.'+bpname.replace('/','.'),tag=tag,position=[x,y]))
+        if key=='P15':
+            m['BPClassVarChanged']['P15_7_2_h13']=dict(conditionVariable='palaceCleared',conditionValue=False)
+            bp('Events/BP_RescuedKing','h14',[])
+            m['actors']['default'].append(dict(bp='Data.Blueprints.XX2.Events.BP_RescuedKing',tag='P15_7_2_h14',position=[6,1]))
+            m['BPClassVarChanged']['P15_7_2_h14']=dict(conditionVariable='palaceCleared',conditionValue=True)
+            for x,flag in [(1,'westGuard'),(9,'eastGuard')]:
+                for y in (1,2,3):
+                    tag=f'P15_{x+1}_{y+1}_i18'
+                    m['actors']['floor'].append(dict(bp='Data.Blueprints.XX2.Items.BP_i18',tag=tag,position=[x,y]))
+                    m['BPClassVarChanged'][tag]=dict(conditionVariable=flag,conditionValue=True)
         cover_contents(m,key,ground)
         if key=='M1':entrance_layers(m,ground)
         if key in owner:children[key]=m
@@ -689,8 +825,11 @@ def generate():
     # the room maps, changing collision or adding any extra wall cells.
     atlas([spr('w36')]*121,11,'Assets/System/XX2/Water.png')
     rooms.compose(worlds,owner,exits,children,ground,write,loc,borders,animated_walls)
-    write('Data/Maps/_info.json',dict(order=[k for k in maps if k not in owner]+list(worlds)))
-    P('Scripts/Source/Configs/RegionDict.lua').write_text('return { Mota = '+lua([k for k in maps if k.startswith('M')])+', Magic = '+lua(list(reversed(magic)))+', Side = '+lua([k for k in maps if k in side])+', Secret = '+lua([k for k in maps if k in hidden-owner.keys()]+[w+'/_world' for w in worlds])+' }\n')
+    old_maps=[k for k in maps if k not in owner and k not in late]
+    old_maps.extend(w for w in worlds if w.startswith('Vault'))
+    after_towers=[k for k in maps if k in outside]+[w for w in worlds if w.startswith('Palace')]+['P15']
+    write('Data/Maps/_info.json',dict(order=old_maps+after_towers))
+    P('Scripts/Source/Configs/RegionDict.lua').write_text('return { Mota = '+lua([k for k in maps if k.startswith('M')])+', Magic = '+lua(list(reversed(magic)))+', Side = '+lua([k for k in maps if k in side])+', Secret = '+lua([k for k in maps if k in hidden-owner.keys()]+[w+'/_world' for w in worlds if w.startswith('Vault')])+', Palace = '+lua([k+'/_world' if k in worlds else k for k in after_towers])+' }\n')
     for k,i,v in re.findall(r'\b([gn]achievement(?:_desc)?)\[(\d+)\] = "([^"]*)";',source):loc('XX_'+k+'_'+i,v)
     P('Scripts/Source/XX2/Catalog.lua').write_text('-- Source tables from mting.swf. Rebuild via Tools/Import/tower.py.\nreturn '+lua(db).replace('},[','},\n[')+'\n')
 def workbook():
@@ -700,11 +839,11 @@ def workbook():
             if row[0].value=='QUICK_SAVE':row[2].value='数据 {slot} 保存成功！'
             row[1].value=row[2].value
         sh.cell(1,2).value='zh_CN';sh.cell(1,3).value='zh_ZHIE'
-    words.update(zh_ZHIE='臸娥语',Magic='魔塔',Side='侧塔',Secret='密室')
+    words.update(zh_ZHIE='臸娥语',Magic='魔塔',Side='侧塔',Secret='密室',Palace='皇宫')
     sh=wb.create_sheet('XX2');sh.append(['ID','zh_CN','zh_ZHIE'])
     for k,v in sorted(words.items()):
         alt=v
-        if k.startswith(('XX_MON_','XX_SPEC_','XX_ITEM_','XX_STATUS_')) or re.fullmatch('XX_[MRSX][0-9_]+',k):
+        if k.startswith(('XX_MON_','XX_SPEC_','XX_ITEM_','XX_STATUS_')) or re.fullmatch('XX_[MRSXOP][0-9_]+',k):
             alt=cc.convert(v).encode('cp950','replace').decode('gb18030','replace')
         sh.append((k,v or ' ',alt or ' '))
     wb.save('Data/Locale/Locale.xlsx')

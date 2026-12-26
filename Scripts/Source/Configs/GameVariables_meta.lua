@@ -5,7 +5,13 @@ local _METADATA = {
         attrs = {
             "MTExample",
             "ShopPrice",
+            "caveMet",
+            "eastGuard",
+            "flightBriefed",
+            "flightReady",
+            "palaceCleared",
             "springFrozen",
+            "westGuard",
         },
         ["MTExample"] = {
             type = "int",
@@ -13,10 +19,46 @@ local _METADATA = {
         ["ShopPrice"] = {
             type = "int",
         },
+        ["caveMet"] = {
+            type = "bool",
+            Meta = {
+                Remark = "已听过白银之穴的介绍",
+            },
+        },
+        ["eastGuard"] = {
+            type = "bool",
+            Meta = {
+                Remark = "灵盾之柏奇战败，东侧奖励开放",
+            },
+        },
+        ["flightBriefed"] = {
+            type = "bool",
+            Meta = {
+                Remark = "已听过识别老人的离塔提示",
+            },
+        },
+        ["flightReady"] = {
+            type = "bool",
+            Meta = {
+                Remark = "识别老人已在主塔入口等候",
+            },
+        },
+        ["palaceCleared"] = {
+            type = "bool",
+            Meta = {
+                Remark = "古顿战败，国王解除诅咒",
+            },
+        },
         ["springFrozen"] = {
             type = "bool",
             Meta = {
                 Remark = "密室 14 泉水已结冰",
+            },
+        },
+        ["westGuard"] = {
+            type = "bool",
+            Meta = {
+                Remark = "魔剑之西泽战败，西侧奖励开放",
             },
         },
     },

@@ -19,11 +19,11 @@ def duration(sound):
     return sum(f['nb_samples'] for f in info['frames']) / int(info['streams'][0]['sample_rate'])
 
 
-def clip(name, source, first, last, *, offset=(0,0), audio_cues=False, tags=None, hold=0, repeats=1, depths=None):
+def clip(name, source, first, last, *, offset=(0,0), audio_cues=False, sound_track=None, tags=None, hold=0, repeats=1, depths=None):
     """Build one timeline per source depth, merging static holds."""
     # Quantize absolute source timestamps once. Rounding each individual
     # hold would shift the later cues and speed up long sequences.
-    fps = 30 if name in ("Opening", "Prologue") else 60
+    fps = 30 if name in ("Opening", "Prologue", "Finale") else 60
     def stamp(tick):
         return round(tick * fps / SOURCE_RATE) / fps
 
@@ -57,12 +57,12 @@ def clip(name, source, first, last, *, offset=(0,0), audio_cues=False, tags=None
     # Import the source StartSound on the same frame as its visual effect.
     # Only one owner plays sound when several canvases share a source sprite.
     cues=effects_audio.timeline(idx) if audio_cues else {}
-    for frame,sound in sorted(cues.items()):
-        if not first <= frame <= last:continue
+    events=sound_track or [(stamp(frame-first),sound,None) for frame,sound in sorted(cues.items()) if first<=frame<=last]
+    for start,sound,cut in events:
         path=effects_audio.export(sound)
-        start=stamp(frame-first)
         length=duration(sound)
-        seg=dict(type='sound',asset=index(path),startFrame=key(start),endFrame=key(start+length),originalDuration=length)
+        end=min(cut,start+length) if cut is not None else start+length
+        seg=dict(type='sound',asset=index(path),startFrame=key(start),endFrame=key(end),originalDuration=length)
         track=next((t for t in audio if t[-1]['endFrame']['time']<=start),None)
         if track is None:
             track=[]
@@ -77,7 +77,7 @@ def clip(name, source, first, last, *, offset=(0,0), audio_cues=False, tags=None
 def attacks():
     effects={json.loads(re.search(r'^myatktype = (.*?);',script(m),re.M)[1])
              for m in codes if m.startswith('m')}
-    effects.update(['g3','g15','g16','g17','g18','g27','miss','gcanthit','gpoison','gweak','gupstat',
+    effects.update(['g3','g15','g16','g17','g18','g27','miss','gcanthit','gpoison','gweak','gupstat','gprin1','gprin2','gprin3',
                     *[f'gsw{i}' for i in range(1,6)], *[f'gsh{i}' for i in range(1,6)]])
     for code in sorted(effects):
         if code.startswith('gspecial'):continue
@@ -92,7 +92,18 @@ def attacks():
         spans=[('',1,min([critical,*stops]))]
         if critical<count:spans.append(('Critical',critical,count))
         for suffix,start,stop in spans:
-            clip('Battle_'+code+suffix,code,start,stop-1,audio_cues=True)
+            tags={}
+            if code=='g48':
+                # Damage after the opening hit is applied by these three timeline
+                # actions, in princess / hero / princess order.
+                for action in timeline.glob('frame_*/DoAction.as'):
+                    n=int(action.parent.name[6:])
+                    if start<=n<stop and 'takeDamage(damage,' in action.read_text():
+                        tags[n-start]=action.read_text()
+                assert len(tags)==3
+                tags={f'bounce{i}':tick for i,tick in enumerate(sorted(tags),1)}
+                if not suffix:stop=30
+            clip('Battle_'+code+suffix,code,start,stop-1,audio_cues=True,tags=tags)
 
 
 def special():
@@ -128,6 +139,27 @@ def special():
     clip('UnlockFront',2976,1,39,depths={7,8},offset=(0,-22))
 
 
+def finale():
+    # Frame 283 stops the discharge loop; the title music returns at frame 305.
+    # Depth 8 is a real Skip button in the UI. Scrolling the credits as a UI
+    # track avoids baking a full-screen texture for every frame of text.
+    info={n:d for n,k,d in frames(sprites[4183]) if k==15}
+    assert set(info)=={98,168,305}
+    events=[(97/26,effects_audio.clip(info[98]),None)]
+    loop=info[168]
+    assert loop[2]==6
+    sample=effects_audio.clip(loop[:2]+bytes([2])+loop[3:7])
+    effects_audio.export(sample)
+    for index in range(int.from_bytes(loop[7:9],'little')):
+        start=167/26+index*duration(sample)
+        if start>=282/26:break
+        events.append((start,sample,282/26))
+    clip('Finale',4183,1,340,depths={1,2,4,6},sound_track=events,tags={'music':304})
+    # Export these unflattened source drawings for the UI tableau.
+    for shape in (4180,4181):
+        asset,=layers.leaf(shape,0,(256,256,256,256,0,0,0,0))
+        assert asset[0]==f'Shapes/{shape}_1.png'
+
 if __name__=='__main__':
     jar=Path(sys.argv[1])
     with tempfile.TemporaryDirectory() as d:
@@ -138,4 +170,5 @@ if __name__=='__main__':
         layers=Layers(xml)
         attacks()
         special()
+        finale()
         layers.export(jar,temp)

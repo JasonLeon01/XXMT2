@@ -9,6 +9,7 @@ local WindowSelectable = require("Internal.UIBase.WindowSelectable")
 ---@type fun(value: string): string
 local LOC = LocaleCore.ApplyStringLocaleFormat
 
+local saleKeys = { ATK = "KEY_Y", DEF = "KEY_B", HP = "KEY_R" }
 local _ABILITY_ORDER = { "LEVEL", "ATK", "DEF", "MAXHP", "HP", "EXP", "GOLD" }
 
 ---@class Source.Windows.WindowAttrShop.Controller
@@ -238,7 +239,11 @@ end
 
 function Controller:formatPurchaseText(abilityKey, delta, price, moneyDisplayName)
     if self._xxShop=="DOOR" then return LOC("XX_DOOR_OFFER") end
-    if self._xxShop == "KEYS" then
+    if self._xxShop == "SELLKEYS" then
+        local id = assert(saleKeys[abilityKey])
+        return string.format(LOC("XX_SELL_" .. id), self._player:getItemCount(id), delta)
+    end
+    if self._xxShop == "KEYS" or self._xxShop == "LASTKEYS" then
         return tostring(price) .. " "
             .. moneyDisplayName .. "   "
             .. LOC(abilityKey == "ATK" and "XX_YKEY" or "XX_BKEY")
@@ -250,10 +255,10 @@ function Controller:formatPurchaseText(abilityKey, delta, price, moneyDisplayNam
         return abilityKey == "HP" and string.format(LOC("XX_SILVER_PAY"), v.silverCoin)
             or string.format(LOC("XX_GOLD_PAY"), v.goldCoin)
     end
-    if (self._xxShop == "XP" or self._xxShop == "MXP") and abilityKey == "LEVEL" then
+    if (self._xxShop == "XP" or self._xxShop == "MXP" or self._xxShop == "LASTXP") and abilityKey == "LEVEL" then
         return tostring(price) .. " "
             .. LOC("EXP") .. "  "
-            .. LOC(self._xxShop == "MXP" and "XX_MLEVEL" or "XX_LEVEL_OFFER")
+            .. LOC(self._xxShop == "XP" and "XX_LEVEL_OFFER" or "XX_MLEVEL")
     end
     local priceValue = self:getSharedPrice()
     if priceValue ~= nil then
@@ -365,6 +370,7 @@ end
 local function canPurchase(player, shop, key)
     local v = player.xx
     if shop=="COINS" then return (key=="HP" and v.silverCoin or v.goldCoin)>0 end
+    if shop == "SELLKEYS" then return player:hasItem(saleKeys[key]) end
     if shop=="DOCTOR" then return v.poison or v.weak or false end
     if shop=="TRADE" then return not v.tradeSold end
     if shop=="HERBS" then return not v.herbsSold end
@@ -418,7 +424,12 @@ function Controller:purchaseAttribute(key)
             ---@cast scene Source.Scenes.SceneMap.SceneMap
             scene.tower:award("n20")
         end
-    elseif self._xxShop == "KEYS" then
+    elseif self._xxShop == "SELLKEYS" then
+        if not self._player:removeItem(assert(saleKeys[key]), 1) then
+            return false
+        end
+        changedAttributes.GOLD = self._player:getAttr("GOLD", true) + self._abilities[key]
+    elseif self._xxShop == "KEYS" or self._xxShop == "LASTKEYS" then
         self._player:addItem(key == "ATK" and "KEY_Y" or "KEY_B", 1)
     elseif self._xxShop == "HEAL" then
         if v.hpSold then return false end
@@ -430,7 +441,11 @@ function Controller:purchaseAttribute(key)
         changedAttributes[key] = (changedAttributes[key] or self._player:getAttr(key, true)) + self._abilities[key]
         if self._xxShop=="BLUE" then v.blueSold=true end
         if self._xxShop=="TRADE" then v.tradeSold=true end
-        if self._xxShop == "MXP" and key == "LEVEL" then
+        if self._xxShop == "LASTXP" and key == "LEVEL" then
+            changedAttributes.ATK = self._player:getAttr("ATK", true) + 12
+            changedAttributes.DEF = self._player:getAttr("DEF", true) + 12
+            changedAttributes.HP = self._player:getAttr("HP", true) + 1000
+        elseif self._xxShop == "MXP" and key == "LEVEL" then
             changedAttributes.ATK = self._player:getAttr("ATK", true) + 10
             changedAttributes.DEF = self._player:getAttr("DEF", true) + 10
             changedAttributes.HP = self._player:getAttr("HP", true) + 600

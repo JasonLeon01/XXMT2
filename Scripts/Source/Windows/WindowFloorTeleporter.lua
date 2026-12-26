@@ -1,5 +1,6 @@
 local Engine = require("Engine")
 local TowerFlight = require("Source.Configs.TowerFlight")
+local Catalog = require("Source.XX2.Catalog")
 local RegionDict = require("Source.Configs.RegionDict")
 local LocaleCore = require("Source.Locale.Core")
 local MapPath = require("Global.Utils.MapPath")
@@ -22,7 +23,7 @@ local function formatTelepointName(tag, index)
     -- all end in a floor symbol. The intermediate segments are save identities.
     local isDefaultTag = bool(
         tag:match("^.+_default_%-?%d+_%-?%d+$") or tag:match("^.+_default_%-?%d+_%-?%d+_%d+$")
-            or tag:match("^.+%.runtime_default_%d+$") or tag:match("^[MRSX]%d+_.+_f%d+$") or tag:match("^%d+$")
+            or tag:match("^.+%.runtime_default_%d+$") or tag:match("^[MRSXOP]%d+_.+_f%d+$") or tag:match("^%d+$")
             or tag == "XX2_Up" or tag == "XX2_Down"
     )
     if bool(tag) and not isDefaultTag then
@@ -340,6 +341,10 @@ function Controller:getVisitedMapNames()
 end
 
 function Controller:getMapDisplayName(mapKey)
+    local caption = Catalog.travelNames[MapPath.WithoutExtension(mapKey)]
+    if caption then
+        return LOC(caption)
+    end
     return MapDisplayName.GetCached(mapKey, self:getGameInstance():getCurrentMapPath() or GameSystem.GetStartMap())
 end
 

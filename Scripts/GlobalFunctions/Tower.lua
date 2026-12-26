@@ -347,6 +347,22 @@ end
 function Tower.NotifyPickup(itemID, text)
     scene().tower:notice(text, "XX2." .. itemID)
 end
+function Tower.FlightSupplies()
+    return scene().player:getItemCount("KEY_B") >= 3 and state().door >= 4 and 0 or 1
+end
+function Tower.SpiritFlame()
+    local v = state()
+    if v.ki < 5 then
+        v.ki = v.ki + 1
+    else
+        v.charge = v.maxcharge
+    end
+end
+function Tower.Ending()
+    local core = require("GlobalCore")
+    local Ending = require("Source.Scenes.SceneEnding")
+    core.SceneManager.setScene(Ending.new())
+end
 function Tower.Shop(kind)
     return scene().tower:shop(owner(), kind)
 end

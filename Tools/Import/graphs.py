@@ -1,6 +1,7 @@
 """Editable nodes for damage estimation, the counterattack and battle resources."""
 from tower import Graph,meta,node,link,write,P
 signatures={
+'FlightSupplies':('','fork'),'SpiritFlame':('',),'Ending':('',),
 'IceReward':('',),'ClearPoisonDragon':('',),'Spread':('code:string',),'Relic':('id:int',),'Attune':('kind:int',),'HolyWater':('',),'Orb':('kind:int',),
 'SlimePresent':('','fork'),'RevealSlimeExit':('',),'Forge':('',),
 'Flag':('key:string','fork'),'SetFlag':('key:string',),'Give':('item:string count:int',),
@@ -51,7 +52,7 @@ class Formula(Graph):
 a,d,h,b,f,n=map(field,('atk','def','hp','mat','mdf','hits'))
 g=Formula()
 g.store('strike',pick(a+field('pierce')<f,0,(a-f).at_least(1)))
-g.store('counter',pick(field('magic')<1,pick(b+field('guard')<d,0,(b-d).at_least(1)),b))
+g.store('counter',pick(field('magic')<1,pick(b+field('guard')<d,0,(b-d).at_least(1)),b)+field('fixed'))
 g.store('rounds',h.div(field('strike').at_least(1))-1)
 g.store('loss',field('counter')*n*field('rounds'))
 g.store('critical',pick(field('strike')<1,f-field('pierce'),pick(field('rounds')<1,0,f+h.div(field('rounds').at_least(1)))))

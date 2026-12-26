@@ -9,18 +9,23 @@ def address(s):
 
 def links(source):
     return {address(a):address(b) for a,b in re.findall(
-        r'tele_point\.([mrsx]_\d+_\d+_\d+) = "([mrsx]_\d+_\d+_\d+)"',source)}
+        r'tele_point\.([mrsxop]_\d+_\d+_\d+) = "([mrsxop]_\d+_\d+_\d+)"',source)}
+
+def joined(a,b,exits):
+    room,x,y=a
+    other,u,v=b
+    return (room!=other and room[0]==other[0] and exits.get(b)==a
+            and (abs(x-u),abs(y-v)) in ((10,0),(0,10)))
 
 def layout(exits):
     edges=defaultdict(list)
     for (a,x,y),(b,u,v) in exits.items():
-        if a==b or not a.startswith('X') or not b.startswith('X'):continue
-        if exits.get((b,u,v))!=(a,x,y):continue
-        if (abs(x-u),abs(y-v)) not in [(10,0),(0,10)]:continue
+        # Outdoors also has matching axes but unrelated walkable edges.
+        if a[0] not in 'XP' or not joined((a,x,y),(b,u,v),exits):continue
         edges[a].append((b,(x-u)//10,(y-v)//10))
     groups={}
     occupied={}
-    for first in sorted(edges,key=lambda k:int(k[1:])):
+    for first in sorted(edges,key=lambda k:(k[0]!='X',int(k[1:]))):
         if first in occupied:continue
         loc={first:(0,0)}
         todo=deque([first])
@@ -35,7 +40,7 @@ def layout(exits):
                     todo.append(b)
         left=min(x for x,y in loc.values())
         top=min(y for x,y in loc.values())
-        world='Vault'+first[1:]
+        world=('Palace' if first[0]=='P' else 'Vault')+first[1:]
         groups[world]={k:(x-left,y-top) for k,(x,y) in loc.items()}
         for k in loc:occupied[k]=world
     return groups,occupied
@@ -95,7 +100,7 @@ def compose(groups,owners,exits,rooms,ground,write,loc,borders,animated_walls):
         keys=sorted(positions,key=lambda k:int(k[1:]))
         write(base+'_info.json',dict(order=keys))
         write(base+'_world.json',dict(type='worldMap',
-            worldName=loc('Secret','密室'),
+            worldName=loc('Palace','皇宫') if world.startswith('Palace') else loc('Secret','密室'),
             width=width*pitch+pad,height=height*pitch+pad,layerOrder=['floor','default'],
             fog=dict(enabled=False,colour=[255]*4,density=.5,scale=256,velocity=[15,15],turbulence=.5,seed=0),
             panorama='/Game/Assets/System/XX2/Water.png' if world=='Vault1' else '',placements=placements))

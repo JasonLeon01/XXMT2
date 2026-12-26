@@ -1,4 +1,4 @@
-# 新新魔塔2 · 主塔、魔塔、侧塔与密室
+# 新新魔塔2 · 主塔、魔塔、侧塔、密室、城外与皇宫
 
 本地单机试玩工程采用 Ludork MOTA C++ Source 模板。用 Ludork 编辑器打开 [Main.proj](Main.proj) 并运行当前源码。[试玩说明与验证记录](Review/README.md) 包含存档位置、路线和蓝图性能测试。
 
@@ -70,16 +70,26 @@ Debug 客户端在普通或特殊战斗中按一次 Space 即可保持 10 倍速
 
 邪眼和魔神会同时封锁 F 和 V。清除这一层全部邪眼或击败魔神后解锁。魔塔第 1 层击败魔神后会出现回程楼梯和风之翼。
 
+## 从魔塔离开，返回皇宫
+
+击败魔塔 1 层的魔神‧些多后拾取风之翼，沿新楼梯和传送阵回到主塔 25 层，找识别老人。再回主塔 1 层，第一次交谈听他说明，准备好后再次交谈确认离塔。少于 3 把蓝钥匙或 4 个随意门时会有额外提醒。离塔后无法回到两座塔。
+
+城外有出口、林道和商铺三张地图。林道西口通商铺，下方通皇宫。城外金币商店沿用魔塔的涨价进度。皇宫地下的盗贼按每把 10、50、200 金币回收黄、蓝、红钥匙。
+
+[皇宫主区](Data/Maps/Palace1/_world.json)由 10 间原图组成，[地下区](Data/Maps/Palace5/_world.json)由 4 间组成。[查看皇宫全图](Review/Images/PalaceWorlds.png)。同一区域内的通道可以直接走过。两组楼梯连接主区和地下区，主区的落穴能直达地下。第 14 间通往[决战厅](Data/Maps/P15.json)的入口为单向通行，进去之前请先做好准备。
+
+拾取亡灵之火补充一颗气息，已有五颗时补满充能条。白银史莱姆会介绍白银之穴，洞穴与标题里的白银之间暂未开放。决战厅两名守卫分别守着两侧的奖励，击败两人后可以打开中央门挑战古顿。片尾可点击 SKIP 或用确认、返回键跳过，结束后回到标题。
+
 ### 通行和传送记录
 
-楼梯和半阴影通道播放脚步声，魔法阵和楼层传送器播放传送音。侧塔第 2～8 层的 10 个落穴播放下落音，出发格和落地格都不加入楼层传送器。正常楼梯仍会记录两端。[试听与复测](Review/README.md#音效与侧塔落穴)
+楼梯和半阴影通道播放脚步声，魔法阵和楼层传送器播放传送音。侧塔第 2～8 层的 10 个落穴播放下落音，出发格和落地格都不加入楼层传送器。正常楼梯仍会记录两端。皇宫的无缝通道和掉落不会新增点位。城外与决战厅禁止使用传送器和快捷商店，皇宫其他房间由所在房间的邪眼决定是否封锁。[试听与复测](Review/README.md#音效与侧塔落穴)
 
 ## 工程组织
 
 - [快捷键配置](Scripts/Source/Configs/HotKey.lua)用 `casual` 和 `battle` 区分地图与战斗。V 在地图上打开快捷商店，在战斗中深呼吸。只有 `DEBUG` 为真才注册战斗空格键。
 - `Reference/xxmt2` 与 `Reference/xxmt2_output` 保存用户提供的 SWF 和解包资料。运行时不依赖 Flash，打包时不带参考目录。
-- `Data/Maps/M1.json` 至 `M25.json` 是实际楼层。第 6～9 层和第 21～23 层各一张图，Ludork 用 `hideDisconnectedRegions` 按地形分隔显示。楼梯继承 Ludork 的 `BP_Upstair` 和 `BP_Downstair` 蓝图，每次通行时按楼层和坐标记录两端的传送点。第 1 层使用 `normal` 和 `gledi` 两个剧情图层。常驻的无纹理 Actor `BP_Entrance` 在 `onCreate` 中读取 `mageDead`，用 Ludork 的 `SetLayerVisible` 节点切换。第 25 层的后续变化使用持久化地形与 Actor 记录。
-- `Tools/Import/rooms.py` 从原作传送表计算拼接坐标。各密室组在 `Data/Maps/Vault*/_world.json` 记录子图位置。特殊战斗共用 `Scripts/Source/XX2/Silver.lua`，战斗胜利后由敌人蓝图处理掉落。
+- `Data/Maps/M1.json` 至 `M25.json` 是实际楼层。第 6～9 层和第 21～23 层各一张图，Ludork 用 `hideDisconnectedRegions` 按地形分隔显示。楼梯继承 Ludork 的 `BP_Upstair` 和 `BP_Downstair` 蓝图，每次通行时按楼层和坐标记录两端的传送点。第 1 层的 `normal`、`gledi` 和 `departure` 图层分别保存初始场景、格勒第和离塔场景。常驻的无纹理 Actor `BP_Entrance` 在 `onCreate` 中读取 `mageDead` 与 `flightReady`，用 Ludork 的 `SetLayerVisible` 节点切换。第 25 层的后续变化使用持久化地形与 Actor 记录。
+- `Tools/Import/rooms.py` 从原作传送表计算拼接坐标。密室与皇宫分别在 `Data/Maps/Vault*/_world.json` 和 `Data/Maps/Palace*/_world.json` 记录子图位置。特殊战斗共用 `Scripts/Source/XX2/Silver.lua`，战斗胜利后由敌人蓝图处理掉落。
 - 魔塔地图为 `Data/Maps/R25.json` 至 `R1.json`，独立区域为 `Magic`。两种药品在 `Data/General/Item.json` 中使用 `onUse` 节点图，商人和拾取事件都把药品加入玩家物品栏。
 - 第 17 层恶龙下方的触发点由 `BP_DragonPath` 管理。取得宝石锄头的道具蓝图是 `BP_i14`，条件成立后消耗一次，黄金龙击败事件负责掉落与成就。
 - `Data/General/Enemy.json` 管理属性、经验、金币和攻击表现。普通敌人继承 `Source.MapActors.Enemy`，胜利后统一结算。独有事件可使用 `onDefeat`。
@@ -105,7 +115,7 @@ tools="$LUDORK/.tools/Toolchain"
 
 `Tools/Import` 中的 Python 脚本用于从参考资料重新生成初始编辑资源，依赖 Pillow、openpyxl 和 opencc-python-reimplemented。它们会重建同名地图、蓝图、界面和语言表，日常构建无需运行。新增标题图片字用 `swift Tools/Import/TitleInk.swift` 从随附的马善政字体子集生成，许可见 `Assets/Fonts/MaShanZheng-OFL.txt`。
 
-生成主塔和魔塔数据时依次运行 `tower.py`、`graphs.py`、`interface.py`，再用 Ludork 导出项目。`tower.py` 读取 [SilverStats.json](Tools/Import/SilverStats.json)，用补充工程 `project/enemys.js` 中特殊战斗 80～83 的数值覆盖 SWF 对应记录。重建 HUD、道具袋、计时条等静态底图时，先从项目根目录执行 `python3 Tools/Import/achievement.py /path/to/ffdec.jar`。
+重新生成各区域数据时依次运行 `tower.py`、`graphs.py`、`interface.py`，再用 Ludork 导出项目。`tower.py` 读取 [SilverStats.json](Tools/Import/SilverStats.json)，用补充工程 `project/enemys.js` 中特殊战斗 80～83 的数值覆盖 SWF 对应记录。重建 HUD、道具袋、计时条等静态底图时，先从项目根目录执行 `python3 Tools/Import/achievement.py /path/to/ffdec.jar`。
 
 ## 音效资源
 
@@ -118,7 +128,7 @@ tools="$LUDORK/.tools/Toolchain"
 ## 动画资源
 
 [中毒、衰弱和属性上升](Review/Images/BattleStatus.mp4)使用 `Battle_gpoison`、`Battle_gweak`、`Battle_gupstat`。战斗窗口的 `StatusEffects` 画布与 `Strikes` 分开播放，受击动作与状态效果可以同时显示。状态仍在胜利后写入角色。
-战斗、成就、熔岩和冰块采用 60 FPS，标题与序章采用 30 FPS。原作每秒 26 个时间单位只用于还原动作节奏。导入器按绝对时间换算画面、音效和事件标签，避免逐帧四舍五入累积误差。下落、收缩、波形扩张、彩球滚动和投射物根据实际经过时间更新。
+战斗、成就、熔岩和冰块采用 60 FPS，标题、序章和结局采用 30 FPS。原作每秒 26 个时间单位只用于还原动作节奏。导入器按绝对时间换算画面、音效和事件标签，避免逐帧四舍五入累积误差。下落、收缩、波形扩张、彩球滚动和投射物根据实际经过时间更新。
 
 用 Ludork 打开 [Battle_g17](Data/Animations/Battle_g17.json) 可查看多层受击动画。[KingReturn](Data/Animations/KingReturn.json)、[KingMiss](Data/Animations/KingMiss.json) 和 [SwordShoot](Data/Animations/SwordShoot.json) 的 `impact` 标签控制伤害时点。[UnlockBack](Data/Animations/UnlockBack.json) 的 `show` 和 `hide` 控制成就名称与徽章的可见时间。UI 通过 `GlobalCore.Animation` 和画布的 `addAnim` 播放。
 

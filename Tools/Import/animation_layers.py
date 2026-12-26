@@ -74,7 +74,6 @@ def state(stream):
             active[depth]=symbol,placed,mat,cx,ratio
         elif kind=='RemoveObject2Tag':
             active.pop(int(item.get('depth')),None)
-        if len(result)>=120:break
     return result
 
 

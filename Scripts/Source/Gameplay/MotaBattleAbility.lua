@@ -52,14 +52,15 @@ function MotaBattleAbility.Snapshot(unit, player, actor)
     local hard = unit == "m58" and atk > stats.defense
     return {
         hp = stats.hp,
-        mat = hard and atk or dark and stats.atk * 3 or stats.atk,
+        mat = (hard or unit == "m76") and atk or dark and stats.atk * 3 or stats.atk,
         mdf = hard and atk or unit == "m20" and math.max(atk, stats.defense) or stats.defense,
-        hits = rules.archer and v.princess and 0 or stats.hits,
+        hits = rules.archer and v.princess and 0 or unit == "m57" and 3 or stats.hits,
+        fixed = unit == "m75" and 100 or 0,
         magic = stats.magic and 1 or 0,
         atk = atk,
         def = defense,
         pierce = v.criatk or 10,
-        guard = v.cridef or 40,
+        guard = unit == "m76" and (v.criatk or 10) or (v.cridef or 40),
     }
 end
 ---@diagnostic disable-next-line: unused, engine calls this method on an ability instance
@@ -73,6 +74,11 @@ function MotaBattleAbility:calculate(abilitySystem, eventData)
     if player.xx.princess then
         if rules.archer then
             partyLoss = s.rounds * s.mat
+        elseif enemy.ID == "m85" then
+            local first = math.floor(s.counter * .8 + .5)
+            local second = math.floor(first * .8 + .5)
+            partyLoss = s.rounds * (first + math.floor(second * .8 + .5))
+            s.loss = s.loss + s.rounds * second
         elseif rules.area then
             partyLoss = s.rounds * math.max(1, s.mat - player.xx.princessDef)
         end

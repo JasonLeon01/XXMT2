@@ -17,6 +17,10 @@ local function initMagic(v)
     v.goldBar = v.goldBar or 0
     v.silverCoin = v.silverCoin or 0
     v.goldCoin = v.goldCoin or 0
+    -- Actor conditions require a definite boolean, including on pre-palace saves.
+    v.westGuard = v.westGuard or false
+    v.eastGuard = v.eastGuard or false
+    v.palaceCleared = v.palaceCleared or false
 end
 
 function GameInstance:init(skipDefaultPlayer)
@@ -30,6 +34,7 @@ function GameInstance:init(skipDefaultPlayer)
         v.criatk, v.cridef, v.charge, v.maxcharge, v.ki, v.door, v.regen = 10, 40, 0, 40, 0, 0, 5
         v.seedtimes, v.addseed, v.kills = 0, math.random(0, 999), 0
         v.maxtired = 20
+        v.journeySeconds = 0
         initMagic(v)
         v.achievements = {}
         local player = self:getPlayer()
