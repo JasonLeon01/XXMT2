@@ -115,15 +115,9 @@ def attacks():
 def special():
     for n,symbol in enumerate((3180,3183,3186),1):
         clip(f'KingWave{n}',symbol,1,2,repeats=52)
-        clip(f'KingPulse{n}',3165+4*(n-1),2,9,repeats=10)
     clip('KingIntro',3177,1,10,offset=(0,58))
     clip('KingBurst','special3ball',4,11,offset=(-20,-20),audio_cues=True)
-    clip('KingTimer',3204,1,31,offset=(-98.45,0))
-    clip('BoxTrace',3121,1,24)
-    clip('BoxTarget',3109,1,10,hold=22)
-    clip('BoxWin',3129,41,47,audio_cues=True)
     clip('SwordJoin','sword_effect',1,6,audio_cues=True)
-    clip('SwordAim',3235,1,9,offset=(0,95))
     clip('SwordBreak',3229,4,9,offset=(-.5,109.5))
     clip('SwordShoot',3229,10,23,offset=(-.5,109.5),audio_cues=True,tags={'impact':14})
     for i in range(5):
@@ -132,7 +126,6 @@ def special():
     clip('FieldIce','gice',1,13,audio_cues=True)
     clip('KingMiss',3195,23,40,offset=(-112.5,-4),depths={56,57},audio_cues=True,tags={'impact':12})
     clip('KingReturn',3195,42,58,offset=(-112.5,-4),depths={56,57},audio_cues=True,tags={'impact':12})
-    clip('BoxOpen',3129,5,12,depths={3},audio_cues=True)
 
 
 def silver_trials():
@@ -145,7 +138,6 @@ def silver_trials():
         blast=colour+'_blast'
         clip(f'BombSpawn{i}',bomb,1,11,depths={1},audio_cues=True,offset=(-16,-16))
         clip(f'BombReady{i}',(1149,1133,1087)[i-1],1,20)
-        clip(f'BombPulse{i}',3269+(i-1)*3,2,11)
         clip(f'BombShot{i}',blast,1,3,repeats=2)
         clip(f'BombContact{i}',blast,4,7,audio_cues=True)
     clip('BombBurst','bomb_me',1,4,offset=(-16,-16),audio_cues=True)
@@ -178,9 +170,7 @@ def silver_trials():
         clip(f'GemStone{i}',1511,1,1,sustain=24,symbols={1461:body,1497:1461+5*i})
         clip(f'GemThrown{i}',body,1,12)
     for i in range(3):
-        clip(f'GemSlot{i+1}',(3385,3388,3390)[i],1,25)
         clip(f'GemLight{i+1}',3397,2+8*i,8+8*i,audio_cues=True,tags={'release':7})
-    clip('GemReady',3405,2,8)
     clip('GemFail',3405,10,15,audio_cues=True)
     clip('GemShoot','s8_shoot',1,7,audio_cues=True)
     clip('GemBreak','s8_gem',4,9,audio_cues=True)

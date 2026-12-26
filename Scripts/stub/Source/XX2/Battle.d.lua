@@ -3,12 +3,8 @@
 ---@class Source.XX2.StrikeEffect
 ---@field animation GlobalCore.Animation
 ---@field canvas    Engine.Canvas
----@field name      string
 ---@field duration  number
 ---@field time      number
----@field left      boolean
----@field party? boolean
----@field hitAt? number
 ---@field ricochet? { damage: integer, next: integer, times: number[] }
 
 --- State for one fight. The enemy owns victory rewards and removal.
@@ -29,6 +25,7 @@
 ---@field weakAtk        integer
 ---@field weakDef        integer
 ---@field unit           Source.XX2.EnemyStats
+---@field initial        table<string, integer>
 ---@field id             string
 ---@field actor          Source.MapActors.Enemy
 ---@field seedtimes      integer
@@ -41,8 +38,8 @@
 ---@field total          integer
 ---@field shield         boolean
 ---@field freeze         boolean
----@field skillTurn integer
----@field skipHero boolean
+---@field skillTurn      integer
+---@field skipHero       boolean
 ---@field fatigue        integer
 ---@field tired          integer
 ---@field charge         integer
@@ -91,20 +88,23 @@ function Battle:strike() end
 ---@param damage   integer
 function Battle:animate(name, left, critical, damage) end
 
----@param clip string
----@param x number
----@param y number
----@param left boolean
+---@param target "HitLeft" | "HitRight" | "HitParty"
+---@param amount integer
+function Battle:showDamage(target, amount) end
+
+---@param clip   string
+---@param x      number
+---@param y      number
+---@param left   boolean
 ---@param damage integer
-function Battle:playStrike(clip, x, y, left, damage) end
+---@param party? boolean
+function Battle:playStrike(clip, x, y, left, damage, party) end
 
 ---@param dt number
 function Battle:tick(dt) end
 
 ---@param won boolean
 function Battle:finish(won) end
-
-function Battle:returnTitle() end
 
 ---@param ok       boolean
 ---@param cancel   boolean

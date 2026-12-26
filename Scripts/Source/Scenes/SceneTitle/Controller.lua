@@ -38,8 +38,13 @@ function Controller:refresh()
     local c = self.ui.controls
     c.Focus1:setVisible(self.index == 1)
     c.Focus4:setVisible(self.index == 4)
-    c.Label2:setColour(self.index == 2 and sf.Color.new(44, 255, 147, 255) or sf.Color.White)
-    c.Label3:setColour(self.index == 3 and sf.Color.new(44, 255, 147, 255) or sf.Color.White)
+    for i = 2, 3 do
+        if self.index == i then
+            self:playAnimation("Focus", "Label" .. i)
+        else
+            self:stopAnimation("Focus", "Label" .. i)
+        end
+    end
     local story = self.story or self.sequence ~= nil
     c.Opening:setVisible(self.sequence == "Opening")
     c.Prologue:setVisible(self.sequence == "Prologue")

@@ -6,20 +6,18 @@
 ---@field c         Internal.UIBase.GeneratedControls.TowerOverlay
 ---@field view      Source.XX2.Overlay
 ---@field textures  table<string, string | nil>
+---@field cues      table<string, string | nil>
 ---@field kind      integer
 ---@field frame     integer
 ---@field wait      number
 ---@field elapsed   number
 ---@field bonus     integer
----@field flash     integer
 ---@field damage    integer
 ---@field stun      number
 ---@field lane      number
 ---@field impact    number
----@field guide?    GlobalCore.Animation
----@field timer?    GlobalCore.Animation
 ---@field waveClip? GlobalCore.Animation
----@field pulse?    GlobalCore.Animation
+---@field pulse?    string
 ---@field strikeAt  integer
 ---@field restartAt integer
 ---@field timeLimit number
@@ -47,6 +45,12 @@ function Trial:input(ok) end
 function Trial:press(value) end
 function Trial:steer(lane) end
 function Trial:draw() end
+---@param name     string
+---@param target   string
+---@param looping? boolean
+function Trial:playCue(name, target, looping) end
+---@param target string
+function Trial:stopCue(target) end
 ---@param name "Hurt" | "Delay"
 function Trial:flashPanel(name) end
 function Trial:tick(dt) end

@@ -60,6 +60,7 @@ def source_cues():
     cues['defeat'] = timeline(3849)[3]
     # UI tracks use their completion callbacks for the original sound cues.
     cues['awardFlash'],cues['awardBadge']=timeline(2976).values()
+    cues['boxOpen'],cues['boxWin']=timeline(3129).values()
     finale={n:data for n,kind,data in frames(sprites[4183]) if kind==15}
     cues['fracture']=clip(finale[98])
     loop=finale[168]

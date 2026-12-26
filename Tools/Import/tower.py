@@ -630,7 +630,9 @@ def generate():
             atlas([spr(syms[c]-1,i) for i in (1,3,5,7)],4,dst)
         elif c.startswith(('h','m')):
             nested=syms[c]-1
-            paths=sorted(spr(nested).parent.glob('*.png')) if nested in sprites else []
+            # The h11 strip has ten frames. Sort numerically so each pose
+            # occupies two of the four columns used by CharacterView.
+            paths=sorted(spr(nested).parent.glob('*.png'),key=lambda p:int(p.stem)) if nested in sprites else []
             if not paths or Image.open(paths[0]).size!=(32,32):paths=[spr(c)]
             atlas([paths[i*len(paths)//4] for i in range(4)],4,dst)
         else:shutil.copyfile(spr(c),dst)

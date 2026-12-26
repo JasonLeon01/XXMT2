@@ -484,15 +484,25 @@
           },
           {
             "name": "NpcFace",
-            "controlId": "Engine.Image",
+            "controlId": "Engine.CharacterView",
             "properties": {
-              "texture": "/Game/Assets/Characters/XX2/hero.png",
+              "texture": "/Game/Assets/Characters/XX2/h2.png",
               "textureRect": [
                 0,
                 0,
                 32,
                 32
-              ]
+              ],
+              "size": [
+                32,
+                32
+              ],
+              "characterScale": [
+                1,
+                1
+              ],
+              "animatable": true,
+              "switchInterval": 0.07692307692307693
             },
             "editor": {},
             "children": [],
@@ -3506,8 +3516,8 @@
               "offsets": {
                 "left": 12,
                 "top": 45,
-                "right": 14,
-                "bottom": 13
+                "right": 13,
+                "bottom": 14
               },
               "alignment": [
                 0,
@@ -6055,7 +6065,7 @@
           },
           {
             "name": "BookFace",
-            "controlId": "Engine.Image",
+            "controlId": "Engine.CharacterView",
             "properties": {
               "texture": "/Game/Assets/Characters/XX2/h11.png",
               "textureRect": [
@@ -6063,7 +6073,17 @@
                 0,
                 32,
                 32
-              ]
+              ],
+              "size": [
+                32,
+                32
+              ],
+              "characterScale": [
+                1,
+                1
+              ],
+              "animatable": true,
+              "switchInterval": 0.09615384615384616
             },
             "editor": {},
             "children": [],
@@ -6916,7 +6936,7 @@
           },
           {
             "name": "GuideFace",
-            "controlId": "Engine.Image",
+            "controlId": "Engine.CharacterView",
             "properties": {
               "texture": "/Game/Assets/Characters/XX2/h12.png",
               "textureRect": [
@@ -6924,7 +6944,17 @@
                 0,
                 32,
                 32
-              ]
+              ],
+              "size": [
+                32,
+                32
+              ],
+              "characterScale": [
+                1,
+                1
+              ],
+              "animatable": true,
+              "switchInterval": 0.07692307692307693
             },
             "editor": {},
             "children": [],
@@ -7418,8 +7448,8 @@
               "characterSize": 17,
               "colour": [
                 255,
-                243,
-                83,
+                255,
+                255,
                 255
               ]
             },
@@ -8055,86 +8085,6 @@
             }
           },
           {
-            "name": "HitLeft",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "text": "",
-              "characterSize": 19,
-              "colour": [
-                255,
-                77,
-                65,
-                255
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 47,
-                "top": 72,
-                "right": 0,
-                "bottom": 0
-              },
-              "alignment": [
-                0.5,
-                0
-              ],
-              "autoSize": true,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "HitRight",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "text": "",
-              "characterSize": 19,
-              "colour": [
-                255,
-                77,
-                65,
-                255
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 340,
-                "top": 72,
-                "right": 0,
-                "bottom": 0
-              },
-              "alignment": [
-                0.5,
-                0
-              ],
-              "autoSize": true,
-              "zOrder": 0
-            }
-          },
-          {
             "name": "Actions",
             "controlId": "Engine.PlainText",
             "properties": {
@@ -8374,14 +8324,13 @@
             "controlId": "Engine.PlainText",
             "properties": {
               "text": "",
-              "characterSize": 15,
+              "characterSize": 14,
               "colour": [
                 255,
                 255,
                 255,
                 255
-              ],
-              "lineAlignment": "right"
+              ]
             },
             "editor": {},
             "children": [],
@@ -8397,13 +8346,13 @@
                 ]
               },
               "offsets": {
-                "left": 164,
+                "left": 137,
                 "top": 40,
                 "right": 0,
                 "bottom": 0
               },
               "alignment": [
-                1,
+                0,
                 0
               ],
               "autoSize": true,
@@ -8415,14 +8364,13 @@
             "controlId": "Engine.PlainText",
             "properties": {
               "text": "",
-              "characterSize": 15,
+              "characterSize": 14,
               "colour": [
                 255,
                 255,
                 255,
                 255
-              ],
-              "lineAlignment": "right"
+              ]
             },
             "editor": {},
             "children": [],
@@ -8438,13 +8386,13 @@
                 ]
               },
               "offsets": {
-                "left": 164,
-                "top": 65,
+                "left": 137,
+                "top": 63,
                 "right": 0,
                 "bottom": 0
               },
               "alignment": [
-                1,
+                0,
                 0
               ],
               "autoSize": true,
@@ -8456,14 +8404,13 @@
             "controlId": "Engine.PlainText",
             "properties": {
               "text": "",
-              "characterSize": 15,
+              "characterSize": 14,
               "colour": [
                 255,
                 255,
                 255,
                 255
-              ],
-              "lineAlignment": "right"
+              ]
             },
             "editor": {},
             "children": [],
@@ -8479,13 +8426,13 @@
                 ]
               },
               "offsets": {
-                "left": 164,
-                "top": 90,
+                "left": 137,
+                "top": 88,
                 "right": 0,
                 "bottom": 0
               },
               "alignment": [
-                1,
+                0,
                 0
               ],
               "autoSize": true,
@@ -8497,7 +8444,127 @@
             "controlId": "Engine.PlainText",
             "properties": {
               "text": "",
-              "characterSize": 15,
+              "characterSize": 14,
+              "colour": [
+                255,
+                255,
+                255,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 137,
+                "top": 113,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": true,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "M1Delta",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "text": "",
+              "characterSize": 10,
+              "colour": [
+                255,
+                255,
+                255,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 125,
+                "top": 54,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": true,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "M2Delta",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "text": "",
+              "characterSize": 10,
+              "colour": [
+                255,
+                255,
+                255,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 125,
+                "top": 79,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": true,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "P0",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "text": "",
+              "characterSize": 14,
               "colour": [
                 255,
                 255,
@@ -8520,8 +8587,8 @@
                 ]
               },
               "offsets": {
-                "left": 164,
-                "top": 115,
+                "left": 258,
+                "top": 40,
                 "right": 0,
                 "bottom": 0
               },
@@ -8534,57 +8601,18 @@
             }
           },
           {
-            "name": "P0",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "text": "",
-              "characterSize": 15,
-              "colour": [
-                255,
-                255,
-                255,
-                255
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 211,
-                "top": 40,
-                "right": 0,
-                "bottom": 0
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": true,
-              "zOrder": 0
-            }
-          },
-          {
             "name": "P1",
             "controlId": "Engine.PlainText",
             "properties": {
               "text": "",
-              "characterSize": 15,
+              "characterSize": 14,
               "colour": [
                 255,
                 255,
                 255,
                 255
-              ]
+              ],
+              "lineAlignment": "right"
             },
             "editor": {},
             "children": [],
@@ -8600,13 +8628,13 @@
                 ]
               },
               "offsets": {
-                "left": 211,
-                "top": 65,
+                "left": 258,
+                "top": 63,
                 "right": 0,
                 "bottom": 0
               },
               "alignment": [
-                0,
+                1,
                 0
               ],
               "autoSize": true,
@@ -8618,13 +8646,14 @@
             "controlId": "Engine.PlainText",
             "properties": {
               "text": "",
-              "characterSize": 15,
+              "characterSize": 14,
               "colour": [
                 255,
                 255,
                 255,
                 255
-              ]
+              ],
+              "lineAlignment": "right"
             },
             "editor": {},
             "children": [],
@@ -8640,13 +8669,13 @@
                 ]
               },
               "offsets": {
-                "left": 211,
-                "top": 90,
+                "left": 258,
+                "top": 88,
                 "right": 0,
                 "bottom": 0
               },
               "alignment": [
-                0,
+                1,
                 0
               ],
               "autoSize": true,
@@ -8658,13 +8687,14 @@
             "controlId": "Engine.PlainText",
             "properties": {
               "text": "",
-              "characterSize": 15,
+              "characterSize": 14,
               "colour": [
                 255,
                 255,
                 255,
                 255
-              ]
+              ],
+              "lineAlignment": "right"
             },
             "editor": {},
             "children": [],
@@ -8680,13 +8710,95 @@
                 ]
               },
               "offsets": {
-                "left": 211,
-                "top": 115,
+                "left": 258,
+                "top": 113,
                 "right": 0,
                 "bottom": 0
               },
               "alignment": [
-                0,
+                1,
+                0
+              ],
+              "autoSize": true,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "P1Delta",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "text": "",
+              "characterSize": 10,
+              "colour": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "lineAlignment": "right"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 242,
+                "top": 54,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                1,
+                0
+              ],
+              "autoSize": true,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "P2Delta",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "text": "",
+              "characterSize": 10,
+              "colour": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "lineAlignment": "right"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 242,
+                "top": 79,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                1,
                 0
               ],
               "autoSize": true,
@@ -9721,9 +9833,23 @@
           },
           {
             "name": "Target1",
-            "controlId": "Engine.Image",
+            "controlId": "Engine.SolidRect",
             "properties": {
-              "texture": "/Game/Assets/System/XX2/BoxTarget.png"
+              "size": [
+                61,
+                61
+              ],
+              "fillColor": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "origin": [
+                30.5,
+                30.5
+              ],
+              "visible": false
             },
             "editor": {},
             "children": [],
@@ -9739,8 +9865,8 @@
                 ]
               },
               "offsets": {
-                "left": 29,
-                "top": 22,
+                "left": 59,
+                "top": 52,
                 "right": 61,
                 "bottom": 61
               },
@@ -9756,7 +9882,12 @@
             "name": "Box1",
             "controlId": "Engine.Image",
             "properties": {
-              "texture": "/Game/Assets/System/XX2/BoxOuter.png"
+              "texture": "/Game/Assets/System/XX2/BoxOuter.png",
+              "origin": [
+                40.5,
+                40.5
+              ],
+              "visible": false
             },
             "editor": {},
             "children": [],
@@ -9772,8 +9903,8 @@
                 ]
               },
               "offsets": {
-                "left": 19,
-                "top": 12,
+                "left": 59,
+                "top": 52,
                 "right": 81,
                 "bottom": 81
               },
@@ -9786,10 +9917,55 @@
             }
           },
           {
+            "name": "Timing1",
+            "controlId": "Project:Parts/TowerOverlay/TimingBox",
+            "properties": {},
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 9,
+                "top": 2,
+                "right": 100,
+                "bottom": 100
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
             "name": "Target2",
-            "controlId": "Engine.Image",
+            "controlId": "Engine.SolidRect",
             "properties": {
-              "texture": "/Game/Assets/System/XX2/BoxTarget.png"
+              "size": [
+                61,
+                61
+              ],
+              "fillColor": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "origin": [
+                30.5,
+                30.5
+              ],
+              "visible": false
             },
             "editor": {},
             "children": [],
@@ -9805,8 +9981,8 @@
                 ]
               },
               "offsets": {
-                "left": 99,
-                "top": 22,
+                "left": 129,
+                "top": 52,
                 "right": 61,
                 "bottom": 61
               },
@@ -9822,7 +9998,12 @@
             "name": "Box2",
             "controlId": "Engine.Image",
             "properties": {
-              "texture": "/Game/Assets/System/XX2/BoxOuter.png"
+              "texture": "/Game/Assets/System/XX2/BoxOuter.png",
+              "origin": [
+                40.5,
+                40.5
+              ],
+              "visible": false
             },
             "editor": {},
             "children": [],
@@ -9838,8 +10019,8 @@
                 ]
               },
               "offsets": {
-                "left": 89,
-                "top": 12,
+                "left": 129,
+                "top": 52,
                 "right": 81,
                 "bottom": 81
               },
@@ -9852,10 +10033,55 @@
             }
           },
           {
+            "name": "Timing2",
+            "controlId": "Project:Parts/TowerOverlay/TimingBox",
+            "properties": {},
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 79,
+                "top": 2,
+                "right": 100,
+                "bottom": 100
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
             "name": "Target3",
-            "controlId": "Engine.Image",
+            "controlId": "Engine.SolidRect",
             "properties": {
-              "texture": "/Game/Assets/System/XX2/BoxTarget.png"
+              "size": [
+                61,
+                61
+              ],
+              "fillColor": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "origin": [
+                30.5,
+                30.5
+              ],
+              "visible": false
             },
             "editor": {},
             "children": [],
@@ -9871,8 +10097,8 @@
                 ]
               },
               "offsets": {
-                "left": 169,
-                "top": 22,
+                "left": 199,
+                "top": 52,
                 "right": 61,
                 "bottom": 61
               },
@@ -9888,7 +10114,12 @@
             "name": "Box3",
             "controlId": "Engine.Image",
             "properties": {
-              "texture": "/Game/Assets/System/XX2/BoxOuter.png"
+              "texture": "/Game/Assets/System/XX2/BoxOuter.png",
+              "origin": [
+                40.5,
+                40.5
+              ],
+              "visible": false
             },
             "editor": {},
             "children": [],
@@ -9904,10 +10135,41 @@
                 ]
               },
               "offsets": {
-                "left": 159,
-                "top": 12,
+                "left": 199,
+                "top": 52,
                 "right": 81,
                 "bottom": 81
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "Timing3",
+            "controlId": "Project:Parts/TowerOverlay/TimingBox",
+            "properties": {},
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 149,
+                "top": 2,
+                "right": 100,
+                "bottom": 100
               },
               "alignment": [
                 0,
@@ -10029,8 +10291,8 @@
             ]
           },
           "offsets": {
-            "left": 254,
-            "top": 208,
+            "left": 255,
+            "top": 210,
             "right": 259,
             "bottom": 131
           },
@@ -10128,6 +10390,108 @@
                     "top": 0,
                     "right": 227,
                     "bottom": 131
+                  },
+                  "alignment": [
+                    0,
+                    0
+                  ],
+                  "autoSize": false,
+                  "zOrder": 0
+                }
+              },
+              {
+                "name": "WaveCue1",
+                "controlId": "Engine.Image",
+                "properties": {
+                  "texture": "/Game/Assets/System/XX2/Trial/WaveButton.png",
+                  "visible": false
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 3,
+                    "top": 67,
+                    "right": 60,
+                    "bottom": 60
+                  },
+                  "alignment": [
+                    0,
+                    0
+                  ],
+                  "autoSize": false,
+                  "zOrder": 0
+                }
+              },
+              {
+                "name": "WaveCue2",
+                "controlId": "Engine.Image",
+                "properties": {
+                  "texture": "/Game/Assets/System/XX2/Trial/WaveButton.png",
+                  "visible": false
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 85,
+                    "top": 77,
+                    "right": 60,
+                    "bottom": 60
+                  },
+                  "alignment": [
+                    0,
+                    0
+                  ],
+                  "autoSize": false,
+                  "zOrder": 0
+                }
+              },
+              {
+                "name": "WaveCue3",
+                "controlId": "Engine.Image",
+                "properties": {
+                  "texture": "/Game/Assets/System/XX2/Trial/WaveButton.png",
+                  "visible": false
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 164,
+                    "top": 67,
+                    "right": 60,
+                    "bottom": 60
                   },
                   "alignment": [
                     0,
@@ -10276,7 +10640,7 @@
           },
           "offsets": {
             "left": 255,
-            "top": 56,
+            "top": 90,
             "right": 227,
             "bottom": 251
           },
@@ -10387,7 +10751,11 @@
                 "name": "Reserve1",
                 "controlId": "Engine.Image",
                 "properties": {
-                  "texture": "/Game/Assets/System/XX2/QueueDot.png"
+                  "texture": "/Game/Assets/System/XX2/QueueDot.png",
+                  "origin": [
+                    5.0,
+                    5.0
+                  ]
                 },
                 "editor": {},
                 "children": [],
@@ -10420,7 +10788,11 @@
                 "name": "Reserve2",
                 "controlId": "Engine.Image",
                 "properties": {
-                  "texture": "/Game/Assets/System/XX2/QueueDot.png"
+                  "texture": "/Game/Assets/System/XX2/QueueDot.png",
+                  "origin": [
+                    5.0,
+                    5.0
+                  ]
                 },
                 "editor": {},
                 "children": [],
@@ -10453,7 +10825,11 @@
                 "name": "Reserve3",
                 "controlId": "Engine.Image",
                 "properties": {
-                  "texture": "/Game/Assets/System/XX2/QueueDot.png"
+                  "texture": "/Game/Assets/System/XX2/QueueDot.png",
+                  "origin": [
+                    5.0,
+                    5.0
+                  ]
                 },
                 "editor": {},
                 "children": [],
@@ -10486,7 +10862,11 @@
                 "name": "Reserve4",
                 "controlId": "Engine.Image",
                 "properties": {
-                  "texture": "/Game/Assets/System/XX2/QueueDot.png"
+                  "texture": "/Game/Assets/System/XX2/QueueDot.png",
+                  "origin": [
+                    5.0,
+                    5.0
+                  ]
                 },
                 "editor": {},
                 "children": [],
@@ -10519,7 +10899,11 @@
                 "name": "Reserve5",
                 "controlId": "Engine.Image",
                 "properties": {
-                  "texture": "/Game/Assets/System/XX2/QueueDot.png"
+                  "texture": "/Game/Assets/System/XX2/QueueDot.png",
+                  "origin": [
+                    5.0,
+                    5.0
+                  ]
                 },
                 "editor": {},
                 "children": [],
@@ -10552,7 +10936,11 @@
                 "name": "Reserve6",
                 "controlId": "Engine.Image",
                 "properties": {
-                  "texture": "/Game/Assets/System/XX2/QueueDot.png"
+                  "texture": "/Game/Assets/System/XX2/QueueDot.png",
+                  "origin": [
+                    5.0,
+                    5.0
+                  ]
                 },
                 "editor": {},
                 "children": [],
@@ -10585,7 +10973,11 @@
                 "name": "Reserve7",
                 "controlId": "Engine.Image",
                 "properties": {
-                  "texture": "/Game/Assets/System/XX2/QueueDot.png"
+                  "texture": "/Game/Assets/System/XX2/QueueDot.png",
+                  "origin": [
+                    5.0,
+                    5.0
+                  ]
                 },
                 "editor": {},
                 "children": [],
@@ -10618,7 +11010,11 @@
                 "name": "Reserve8",
                 "controlId": "Engine.Image",
                 "properties": {
-                  "texture": "/Game/Assets/System/XX2/QueueDot.png"
+                  "texture": "/Game/Assets/System/XX2/QueueDot.png",
+                  "origin": [
+                    5.0,
+                    5.0
+                  ]
                 },
                 "editor": {},
                 "children": [],
@@ -10651,7 +11047,11 @@
                 "name": "Ball1",
                 "controlId": "Engine.Image",
                 "properties": {
-                  "texture": "/Game/Assets/System/XX2/KingBall1.png"
+                  "texture": "/Game/Assets/System/XX2/KingBall1.png",
+                  "origin": [
+                    20.0,
+                    20.0
+                  ]
                 },
                 "editor": {},
                 "children": [],
@@ -10684,7 +11084,11 @@
                 "name": "Ball2",
                 "controlId": "Engine.Image",
                 "properties": {
-                  "texture": "/Game/Assets/System/XX2/KingBall1.png"
+                  "texture": "/Game/Assets/System/XX2/KingBall1.png",
+                  "origin": [
+                    20.0,
+                    20.0
+                  ]
                 },
                 "editor": {},
                 "children": [],
@@ -10717,7 +11121,11 @@
                 "name": "Ball3",
                 "controlId": "Engine.Image",
                 "properties": {
-                  "texture": "/Game/Assets/System/XX2/KingBall1.png"
+                  "texture": "/Game/Assets/System/XX2/KingBall1.png",
+                  "origin": [
+                    20.0,
+                    20.0
+                  ]
                 },
                 "editor": {},
                 "children": [],
@@ -10750,7 +11158,11 @@
                 "name": "Ball4",
                 "controlId": "Engine.Image",
                 "properties": {
-                  "texture": "/Game/Assets/System/XX2/KingBall1.png"
+                  "texture": "/Game/Assets/System/XX2/KingBall1.png",
+                  "origin": [
+                    20.0,
+                    20.0
+                  ]
                 },
                 "editor": {},
                 "children": [],
@@ -10783,7 +11195,11 @@
                 "name": "Ball5",
                 "controlId": "Engine.Image",
                 "properties": {
-                  "texture": "/Game/Assets/System/XX2/KingBall1.png"
+                  "texture": "/Game/Assets/System/XX2/KingBall1.png",
+                  "origin": [
+                    20.0,
+                    20.0
+                  ]
                 },
                 "editor": {},
                 "children": [],
@@ -10816,7 +11232,11 @@
                 "name": "Leaving1",
                 "controlId": "Engine.Image",
                 "properties": {
-                  "texture": "/Game/Assets/System/XX2/QueueDot.png"
+                  "texture": "/Game/Assets/System/XX2/QueueDot.png",
+                  "origin": [
+                    5.0,
+                    5.0
+                  ]
                 },
                 "editor": {},
                 "children": [],
@@ -10849,7 +11269,11 @@
                 "name": "Leaving2",
                 "controlId": "Engine.Image",
                 "properties": {
-                  "texture": "/Game/Assets/System/XX2/QueueDot.png"
+                  "texture": "/Game/Assets/System/XX2/QueueDot.png",
+                  "origin": [
+                    5.0,
+                    5.0
+                  ]
                 },
                 "editor": {},
                 "children": [],
@@ -10882,7 +11306,11 @@
                 "name": "Leaving3",
                 "controlId": "Engine.Image",
                 "properties": {
-                  "texture": "/Game/Assets/System/XX2/QueueDot.png"
+                  "texture": "/Game/Assets/System/XX2/QueueDot.png",
+                  "origin": [
+                    5.0,
+                    5.0
+                  ]
                 },
                 "editor": {},
                 "children": [],
@@ -10915,7 +11343,11 @@
                 "name": "Leaving4",
                 "controlId": "Engine.Image",
                 "properties": {
-                  "texture": "/Game/Assets/System/XX2/QueueDot.png"
+                  "texture": "/Game/Assets/System/XX2/QueueDot.png",
+                  "origin": [
+                    5.0,
+                    5.0
+                  ]
                 },
                 "editor": {},
                 "children": [],
@@ -10948,7 +11380,11 @@
                 "name": "Leaving5",
                 "controlId": "Engine.Image",
                 "properties": {
-                  "texture": "/Game/Assets/System/XX2/QueueDot.png"
+                  "texture": "/Game/Assets/System/XX2/QueueDot.png",
+                  "origin": [
+                    5.0,
+                    5.0
+                  ]
                 },
                 "editor": {},
                 "children": [],
@@ -10981,7 +11417,11 @@
                 "name": "Leaving6",
                 "controlId": "Engine.Image",
                 "properties": {
-                  "texture": "/Game/Assets/System/XX2/QueueDot.png"
+                  "texture": "/Game/Assets/System/XX2/QueueDot.png",
+                  "origin": [
+                    5.0,
+                    5.0
+                  ]
                 },
                 "editor": {},
                 "children": [],
@@ -11014,7 +11454,11 @@
                 "name": "Leaving7",
                 "controlId": "Engine.Image",
                 "properties": {
-                  "texture": "/Game/Assets/System/XX2/QueueDot.png"
+                  "texture": "/Game/Assets/System/XX2/QueueDot.png",
+                  "origin": [
+                    5.0,
+                    5.0
+                  ]
                 },
                 "editor": {},
                 "children": [],
@@ -11047,7 +11491,11 @@
                 "name": "Leaving8",
                 "controlId": "Engine.Image",
                 "properties": {
-                  "texture": "/Game/Assets/System/XX2/QueueDot.png"
+                  "texture": "/Game/Assets/System/XX2/QueueDot.png",
+                  "origin": [
+                    5.0,
+                    5.0
+                  ]
                 },
                 "editor": {},
                 "children": [],
@@ -11093,6 +11541,110 @@
                 "top": 3,
                 "right": 221,
                 "bottom": 74
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "KingClock",
+            "controlId": "Engine.Canvas",
+            "properties": {
+              "size": [
+                197,
+                6
+              ]
+            },
+            "editor": {},
+            "children": [
+              {
+                "name": "ClockBase",
+                "controlId": "Engine.Image",
+                "properties": {
+                  "texture": "/Game/Assets/System/XX2/Trial/Clock.png"
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 0,
+                    "top": 0,
+                    "right": 197,
+                    "bottom": 6
+                  },
+                  "alignment": [
+                    0,
+                    0
+                  ],
+                  "autoSize": false,
+                  "zOrder": 0
+                }
+              },
+              {
+                "name": "ClockShine",
+                "controlId": "Engine.Image",
+                "properties": {
+                  "texture": "/Game/Assets/System/XX2/Trial/ClockLight.png",
+                  "visible": false
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 0,
+                    "top": 0,
+                    "right": 197,
+                    "bottom": 6
+                  },
+                  "alignment": [
+                    0,
+                    0
+                  ],
+                  "autoSize": false,
+                  "zOrder": 0
+                }
+              }
+            ],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 15,
+                "top": 80,
+                "right": 197,
+                "bottom": 6
               },
               "alignment": [
                 0,
@@ -11215,7 +11767,7 @@
           },
           "offsets": {
             "left": 255,
-            "top": 177,
+            "top": 210,
             "right": 227,
             "bottom": 131
           },
@@ -11323,10 +11875,79 @@
               "size": [
                 27,
                 190
-              ]
+              ],
+              "visible": false
             },
             "editor": {},
-            "children": [],
+            "children": [
+              {
+                "name": "AimBeam",
+                "controlId": "Engine.Image",
+                "properties": {
+                  "texture": "/Game/Assets/System/XX2/Trial/Beam.png"
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 0,
+                    "top": 0,
+                    "right": 27,
+                    "bottom": 190
+                  },
+                  "alignment": [
+                    0,
+                    0
+                  ],
+                  "autoSize": false,
+                  "zOrder": 0
+                }
+              },
+              {
+                "name": "AimGlow",
+                "controlId": "Engine.Image",
+                "properties": {
+                  "texture": "/Game/Assets/System/XX2/Trial/BeamLight.png",
+                  "visible": false
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 0,
+                    "top": 0,
+                    "right": 27,
+                    "bottom": 190
+                  },
+                  "alignment": [
+                    0,
+                    0
+                  ],
+                  "autoSize": false,
+                  "zOrder": 0
+                }
+              }
+            ],
             "slot": {
               "anchors": {
                 "min": [
@@ -12130,8 +12751,8 @@
             ]
           },
           "offsets": {
-            "left": 273,
-            "top": 178,
+            "left": 275,
+            "top": 180,
             "right": 163,
             "bottom": 259
           },
@@ -12264,10 +12885,116 @@
             }
           },
           {
+            "name": "BombCue1",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/XX2/Trial/Shooter1.png",
+              "visible": false
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 40,
+                "top": 134,
+                "right": 36,
+                "bottom": 36
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "BombCue2",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/XX2/Trial/Shooter2.png",
+              "visible": false
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 128,
+                "top": 134,
+                "right": 36,
+                "bottom": 36
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "BombCue3",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/XX2/Trial/Shooter3.png",
+              "visible": false
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 213,
+                "top": 134,
+                "right": 36,
+                "bottom": 36
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
             "name": "BombTime1",
             "controlId": "Engine.Image",
             "properties": {
-              "texture": "/Game/Assets/System/XX2/TrialTime.png"
+              "texture": "/Game/Assets/System/XX2/TrialTime.png",
+              "origin": [
+                0,
+                32
+              ]
             },
             "editor": {},
             "children": [],
@@ -12340,7 +13067,11 @@
             "name": "BombTime2",
             "controlId": "Engine.Image",
             "properties": {
-              "texture": "/Game/Assets/System/XX2/TrialTime.png"
+              "texture": "/Game/Assets/System/XX2/TrialTime.png",
+              "origin": [
+                0,
+                32
+              ]
             },
             "editor": {},
             "children": [],
@@ -12413,7 +13144,11 @@
             "name": "BombTime3",
             "controlId": "Engine.Image",
             "properties": {
-              "texture": "/Game/Assets/System/XX2/TrialTime.png"
+              "texture": "/Game/Assets/System/XX2/TrialTime.png",
+              "origin": [
+                0,
+                32
+              ]
             },
             "editor": {},
             "children": [],
@@ -12486,7 +13221,11 @@
             "name": "BombTime4",
             "controlId": "Engine.Image",
             "properties": {
-              "texture": "/Game/Assets/System/XX2/TrialTime.png"
+              "texture": "/Game/Assets/System/XX2/TrialTime.png",
+              "origin": [
+                0,
+                32
+              ]
             },
             "editor": {},
             "children": [],
@@ -12559,7 +13298,11 @@
             "name": "BombTime5",
             "controlId": "Engine.Image",
             "properties": {
-              "texture": "/Game/Assets/System/XX2/TrialTime.png"
+              "texture": "/Game/Assets/System/XX2/TrialTime.png",
+              "origin": [
+                0,
+                32
+              ]
             },
             "editor": {},
             "children": [],
@@ -12632,7 +13375,11 @@
             "name": "BombTime6",
             "controlId": "Engine.Image",
             "properties": {
-              "texture": "/Game/Assets/System/XX2/TrialTime.png"
+              "texture": "/Game/Assets/System/XX2/TrialTime.png",
+              "origin": [
+                0,
+                32
+              ]
             },
             "editor": {},
             "children": [],
@@ -12705,7 +13452,11 @@
             "name": "BombTime7",
             "controlId": "Engine.Image",
             "properties": {
-              "texture": "/Game/Assets/System/XX2/TrialTime.png"
+              "texture": "/Game/Assets/System/XX2/TrialTime.png",
+              "origin": [
+                0,
+                32
+              ]
             },
             "editor": {},
             "children": [],
@@ -12778,7 +13529,11 @@
             "name": "BombTime8",
             "controlId": "Engine.Image",
             "properties": {
-              "texture": "/Game/Assets/System/XX2/TrialTime.png"
+              "texture": "/Game/Assets/System/XX2/TrialTime.png",
+              "origin": [
+                0,
+                32
+              ]
             },
             "editor": {},
             "children": [],
@@ -12959,8 +13714,8 @@
             ]
           },
           "offsets": {
-            "left": 222,
-            "top": 120,
+            "left": 225,
+            "top": 180,
             "right": 291,
             "bottom": 227
           },
@@ -13904,7 +14659,11 @@
             "name": "ShieldTime",
             "controlId": "Engine.Image",
             "properties": {
-              "texture": "/Game/Assets/System/XX2/TrialTime.png"
+              "texture": "/Game/Assets/System/XX2/TrialTime.png",
+              "origin": [
+                0,
+                32
+              ]
             },
             "editor": {},
             "children": [],
@@ -13934,17 +14693,18 @@
             }
           },
           {
-            "name": "RoadHeal",
+            "name": "RoadHeal1",
             "controlId": "Engine.PlainText",
             "properties": {
               "text": "",
-              "characterSize": 13,
+              "characterSize": 20,
               "colour": [
-                117,
                 255,
-                162,
+                255,
+                255,
                 255
-              ]
+              ],
+              "visible": false
             },
             "editor": {},
             "children": [],
@@ -13960,8 +14720,90 @@
                 ]
               },
               "offsets": {
-                "left": 0,
-                "top": 0,
+                "left": 74,
+                "top": 208,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                0.5,
+                0
+              ],
+              "autoSize": true,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "RoadHeal2",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "text": "",
+              "characterSize": 20,
+              "colour": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "visible": false
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 124,
+                "top": 208,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                0.5,
+                0
+              ],
+              "autoSize": true,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "RoadHeal3",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "text": "",
+              "characterSize": 20,
+              "colour": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "visible": false
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 174,
+                "top": 208,
                 "right": 0,
                 "bottom": 0
               },
@@ -14184,8 +15026,8 @@
             ]
           },
           "offsets": {
-            "left": 244,
-            "top": 90,
+            "left": 232,
+            "top": 155,
             "right": 248,
             "bottom": 296
           },
@@ -14465,8 +15307,8 @@
             ]
           },
           "offsets": {
-            "left": 11,
-            "top": 166,
+            "left": 10,
+            "top": 180,
             "right": 547,
             "bottom": 131
           },
@@ -14603,12 +15445,257 @@
             "controlId": "Engine.Canvas",
             "properties": {
               "size": [
-                387,
-                259
+                88,
+                28
               ]
             },
             "editor": {},
-            "children": [],
+            "children": [
+              {
+                "name": "SlotGem1",
+                "controlId": "Engine.Image",
+                "properties": {
+                  "texture": "/Game/Assets/System/XX2/Trial/Slot1.png",
+                  "visible": false
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 9,
+                    "top": 5,
+                    "right": 13,
+                    "bottom": 18
+                  },
+                  "alignment": [
+                    0,
+                    0
+                  ],
+                  "autoSize": false,
+                  "zOrder": 0
+                }
+              },
+              {
+                "name": "SlotShine1",
+                "controlId": "Engine.Image",
+                "properties": {
+                  "texture": "/Game/Assets/System/XX2/Trial/SlotLight.png",
+                  "visible": false
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 9,
+                    "top": 5,
+                    "right": 13,
+                    "bottom": 18
+                  },
+                  "alignment": [
+                    0,
+                    0
+                  ],
+                  "autoSize": false,
+                  "zOrder": 0
+                }
+              },
+              {
+                "name": "SlotGem2",
+                "controlId": "Engine.Image",
+                "properties": {
+                  "texture": "/Game/Assets/System/XX2/Trial/Slot1.png",
+                  "visible": false
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 40,
+                    "top": 5,
+                    "right": 13,
+                    "bottom": 18
+                  },
+                  "alignment": [
+                    0,
+                    0
+                  ],
+                  "autoSize": false,
+                  "zOrder": 0
+                }
+              },
+              {
+                "name": "SlotShine2",
+                "controlId": "Engine.Image",
+                "properties": {
+                  "texture": "/Game/Assets/System/XX2/Trial/SlotLight.png",
+                  "visible": false
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 40,
+                    "top": 5,
+                    "right": 13,
+                    "bottom": 18
+                  },
+                  "alignment": [
+                    0,
+                    0
+                  ],
+                  "autoSize": false,
+                  "zOrder": 0
+                }
+              },
+              {
+                "name": "SlotGem3",
+                "controlId": "Engine.Image",
+                "properties": {
+                  "texture": "/Game/Assets/System/XX2/Trial/Slot1.png",
+                  "visible": false
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 71,
+                    "top": 5,
+                    "right": 13,
+                    "bottom": 18
+                  },
+                  "alignment": [
+                    0,
+                    0
+                  ],
+                  "autoSize": false,
+                  "zOrder": 0
+                }
+              },
+              {
+                "name": "SlotShine3",
+                "controlId": "Engine.Image",
+                "properties": {
+                  "texture": "/Game/Assets/System/XX2/Trial/SlotLight.png",
+                  "visible": false
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 71,
+                    "top": 5,
+                    "right": 13,
+                    "bottom": 18
+                  },
+                  "alignment": [
+                    0,
+                    0
+                  ],
+                  "autoSize": false,
+                  "zOrder": 0
+                }
+              },
+              {
+                "name": "GemSweep",
+                "controlId": "Engine.Image",
+                "properties": {
+                  "texture": "/Game/Assets/System/XX2/Trial/Sweep.png",
+                  "textureRect": [
+                    10,
+                    23,
+                    88,
+                    28
+                  ],
+                  "visible": false
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 0,
+                    "top": 0,
+                    "right": 88,
+                    "bottom": 28
+                  },
+                  "alignment": [
+                    0,
+                    0
+                  ],
+                  "autoSize": false,
+                  "zOrder": 0
+                }
+              }
+            ],
             "slot": {
               "anchors": {
                 "min": [
@@ -14621,10 +15708,10 @@
                 ]
               },
               "offsets": {
-                "left": 0,
-                "top": 0,
-                "right": 387,
-                "bottom": 259
+                "left": 8,
+                "top": 218,
+                "right": 88,
+                "bottom": 28
               },
               "alignment": [
                 0,
@@ -14746,8 +15833,8 @@
             ]
           },
           "offsets": {
-            "left": 175,
-            "top": 106,
+            "left": 155,
+            "top": 180,
             "right": 387,
             "bottom": 259
           },
@@ -14835,7 +15922,7 @@
                 "left": 210,
                 "top": 170,
                 "right": 327,
-                "bottom": 149
+                "bottom": 81
               },
               "alignment": [
                 0,
@@ -14900,8 +15987,8 @@
                 ]
               },
               "offsets": {
-                "left": 256,
-                "top": 210,
+                "left": 257,
+                "top": 212,
                 "right": 256,
                 "bottom": 128
               },
@@ -14932,7 +16019,7 @@
               },
               "offsets": {
                 "left": 256,
-                "top": 179,
+                "top": 212,
                 "right": 225,
                 "bottom": 128
               },
@@ -14962,8 +16049,8 @@
                 ]
               },
               "offsets": {
-                "left": 275,
-                "top": 180,
+                "left": 277,
+                "top": 182,
                 "right": 160,
                 "bottom": 256
               },
@@ -14993,8 +16080,8 @@
                 ]
               },
               "offsets": {
-                "left": 224,
-                "top": 122,
+                "left": 227,
+                "top": 182,
                 "right": 288,
                 "bottom": 224
               },
@@ -15024,8 +16111,8 @@
                 ]
               },
               "offsets": {
-                "left": 299,
-                "top": 102,
+                "left": 287,
+                "top": 167,
                 "right": 137,
                 "bottom": 235
               },
@@ -15055,8 +16142,8 @@
                 ]
               },
               "offsets": {
-                "left": 13,
-                "top": 168,
+                "left": 12,
+                "top": 182,
                 "right": 544,
                 "bottom": 128
               },
@@ -15086,8 +16173,8 @@
                 ]
               },
               "offsets": {
-                "left": 177,
-                "top": 108,
+                "left": 157,
+                "top": 182,
                 "right": 384,
                 "bottom": 256
               },
@@ -15134,19 +16221,150 @@
               "autoSize": false,
               "zOrder": 0
             }
+          }
+        ],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 570,
+            "bottom": 460
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 0
+        }
+      },
+      {
+        "name": "CombatNumbers",
+        "controlId": "Engine.Canvas",
+        "properties": {
+          "size": [
+            387,
+            195
+          ]
+        },
+        "editor": {},
+        "children": [
+          {
+            "name": "HitLeft",
+            "controlId": "Project:Parts/TowerOverlay/DamageNumber",
+            "properties": {},
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 33,
+                "top": 67,
+                "right": 68,
+                "bottom": 30
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
           },
           {
-            "name": "DamageShadow",
+            "name": "HitRight",
+            "controlId": "Project:Parts/TowerOverlay/DamageNumber",
+            "properties": {},
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 319,
+                "top": 67,
+                "right": 68,
+                "bottom": 30
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "HitParty",
+            "controlId": "Project:Parts/TowerOverlay/DamageNumber",
+            "properties": {},
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 201,
+                "top": 126,
+                "right": 68,
+                "bottom": 30
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "MonsterHeal",
             "controlId": "Engine.PlainText",
             "properties": {
               "text": "",
-              "characterSize": 19,
+              "characterSize": 15,
               "colour": [
-                26,
-                8,
-                14,
+                255,
+                255,
+                255,
                 255
-              ]
+              ],
+              "visible": false
             },
             "editor": {},
             "children": [],
@@ -15162,13 +16380,13 @@
                 ]
               },
               "offsets": {
-                "left": 0,
-                "top": 0,
+                "left": 50,
+                "top": 39,
                 "right": 0,
                 "bottom": 0
               },
               "alignment": [
-                0,
+                0.5,
                 0
               ],
               "autoSize": true,
@@ -15176,17 +16394,18 @@
             }
           },
           {
-            "name": "TrialDamage",
+            "name": "HeroHeal",
             "controlId": "Engine.PlainText",
             "properties": {
               "text": "",
-              "characterSize": 19,
+              "characterSize": 15,
               "colour": [
                 255,
                 255,
                 255,
                 255
-              ]
+              ],
+              "visible": false
             },
             "editor": {},
             "children": [],
@@ -15202,13 +16421,54 @@
                 ]
               },
               "offsets": {
-                "left": 0,
-                "top": 0,
+                "left": 338,
+                "top": 39,
                 "right": 0,
                 "bottom": 0
               },
               "alignment": [
-                0,
+                0.5,
+                0
+              ],
+              "autoSize": true,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "PartyHeal",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "text": "",
+              "characterSize": 15,
+              "colour": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "visible": false
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 246,
+                "top": 145,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                0.5,
                 0
               ],
               "autoSize": true,
@@ -15228,10 +16488,10 @@
             ]
           },
           "offsets": {
-            "left": 0,
-            "top": 0,
-            "right": 570,
-            "bottom": 460
+            "left": 175,
+            "top": 100,
+            "right": 387,
+            "bottom": 195
           },
           "alignment": [
             0,
@@ -16086,6 +17346,1901 @@
               255,
               255,
               0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Defeat",
+      "target": "Over",
+      "duration": 8.153846153846153,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "translation": [
+          {
+            "time": 0.07692307692307693,
+            "value": [
+              0,
+              27
+            ]
+          },
+          {
+            "time": 1.0769230769230769,
+            "value": [
+              0,
+              0
+            ]
+          },
+          {
+            "time": 2.0384615384615383,
+            "value": [
+              0,
+              0
+            ]
+          },
+          {
+            "time": 8.076923076923077,
+            "value": [
+              0,
+              -41
+            ]
+          }
+        ],
+        "colour": [
+          {
+            "time": 0.07692307692307693,
+            "value": [
+              255,
+              255,
+              255,
+              0
+            ]
+          },
+          {
+            "time": 1.0769230769230769,
+            "value": [
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "time": 2.0384615384615383,
+            "value": [
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "time": 8.076923076923077,
+            "value": [
+              255,
+              255,
+              255,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Recover",
+      "target": "MonsterHeal",
+      "duration": 0.9615384615384616,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "translation": [
+          {
+            "time": 0.0,
+            "value": [
+              0,
+              0
+            ]
+          },
+          {
+            "time": 0.9230769230769231,
+            "value": [
+              0,
+              -15
+            ]
+          }
+        ],
+        "colour": [
+          {
+            "time": 0.0,
+            "value": [
+              0,
+              255,
+              0,
+              255
+            ]
+          },
+          {
+            "time": 0.9230769230769231,
+            "value": [
+              0,
+              153,
+              153,
+              255
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Recover",
+      "target": "HeroHeal",
+      "duration": 0.9615384615384616,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "translation": [
+          {
+            "time": 0.0,
+            "value": [
+              0,
+              0
+            ]
+          },
+          {
+            "time": 0.9230769230769231,
+            "value": [
+              0,
+              -15
+            ]
+          }
+        ],
+        "colour": [
+          {
+            "time": 0.0,
+            "value": [
+              0,
+              255,
+              0,
+              255
+            ]
+          },
+          {
+            "time": 0.9230769230769231,
+            "value": [
+              0,
+              153,
+              153,
+              255
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Recover",
+      "target": "PartyHeal",
+      "duration": 0.9615384615384616,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "translation": [
+          {
+            "time": 0.0,
+            "value": [
+              0,
+              0
+            ]
+          },
+          {
+            "time": 0.9230769230769231,
+            "value": [
+              0,
+              -15
+            ]
+          }
+        ],
+        "colour": [
+          {
+            "time": 0.0,
+            "value": [
+              0,
+              255,
+              0,
+              255
+            ]
+          },
+          {
+            "time": 0.9230769230769231,
+            "value": [
+              0,
+              153,
+              153,
+              255
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Recover",
+      "target": "RoadHeal1",
+      "duration": 0.5769230769230769,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "translation": [
+          {
+            "time": 0.0,
+            "value": [
+              0,
+              0
+            ]
+          },
+          {
+            "time": 0.5384615384615384,
+            "value": [
+              0,
+              -50
+            ]
+          }
+        ],
+        "colour": [
+          {
+            "time": 0.0,
+            "value": [
+              0,
+              255,
+              0,
+              255
+            ]
+          },
+          {
+            "time": 0.5384615384615384,
+            "value": [
+              52,
+              14,
+              15,
+              255
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Recover",
+      "target": "RoadHeal2",
+      "duration": 0.5769230769230769,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "translation": [
+          {
+            "time": 0.0,
+            "value": [
+              0,
+              0
+            ]
+          },
+          {
+            "time": 0.5384615384615384,
+            "value": [
+              0,
+              -50
+            ]
+          }
+        ],
+        "colour": [
+          {
+            "time": 0.0,
+            "value": [
+              0,
+              255,
+              0,
+              255
+            ]
+          },
+          {
+            "time": 0.5384615384615384,
+            "value": [
+              52,
+              14,
+              15,
+              255
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Recover",
+      "target": "RoadHeal3",
+      "duration": 0.5769230769230769,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "translation": [
+          {
+            "time": 0.0,
+            "value": [
+              0,
+              0
+            ]
+          },
+          {
+            "time": 0.5384615384615384,
+            "value": [
+              0,
+              -50
+            ]
+          }
+        ],
+        "colour": [
+          {
+            "time": 0.0,
+            "value": [
+              0,
+              255,
+              0,
+              255
+            ]
+          },
+          {
+            "time": 0.5384615384615384,
+            "value": [
+              52,
+              14,
+              15,
+              255
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Countdown",
+      "target": "ClockShine",
+      "duration": 1.1923076923076923,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "colour": [
+          {
+            "time": 0.9230769230769231,
+            "value": [
+              255,
+              255,
+              255,
+              0
+            ]
+          },
+          {
+            "time": 1.0384615384615385,
+            "value": [
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "time": 1.1538461538461537,
+            "value": [
+              255,
+              255,
+              255,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Caster",
+      "target": "MageActors",
+      "duration": 0.038461538461538464,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "colour": [
+          {
+            "time": 0.0,
+            "value": [
+              255,
+              255,
+              255,
+              205
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Aim",
+      "target": "AimGlow",
+      "duration": 0.34615384615384615,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "colour": [
+          {
+            "time": 0.0,
+            "value": [
+              255,
+              255,
+              255,
+              0
+            ]
+          },
+          {
+            "time": 0.15384615384615385,
+            "value": [
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "time": 0.3076923076923077,
+            "value": [
+              255,
+              255,
+              255,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Synthesis",
+      "target": "GemSweep",
+      "duration": 0.2692307692307692,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "translation": [
+          {
+            "time": 0.0,
+            "value": [
+              -76,
+              0
+            ]
+          },
+          {
+            "time": 0.11538461538461539,
+            "value": [
+              0,
+              0
+            ]
+          },
+          {
+            "time": 0.23076923076923078,
+            "value": [
+              76,
+              0
+            ]
+          }
+        ],
+        "colour": [
+          {
+            "time": 0.0,
+            "value": [
+              255,
+              255,
+              255,
+              205
+            ]
+          },
+          {
+            "time": 0.11538461538461539,
+            "value": [
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "time": 0.23076923076923078,
+            "value": [
+              255,
+              255,
+              255,
+              205
+            ]
+          },
+          {
+            "time": 0.2692307692307692,
+            "value": [
+              255,
+              255,
+              255,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Pulse",
+      "target": "WaveCue1",
+      "duration": 0.3076923076923077,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "colour": [
+          {
+            "time": 0.0,
+            "value": [
+              238,
+              0,
+              0,
+              255
+            ]
+          },
+          {
+            "time": 0.15384615384615385,
+            "value": [
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "time": 0.3076923076923077,
+            "value": [
+              238,
+              0,
+              0,
+              255
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Press",
+      "target": "BombCue1",
+      "duration": 0.38461538461538464,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "colour": [
+          {
+            "time": 0.0,
+            "value": [
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "time": 0.11538461538461539,
+            "value": [
+              255,
+              255,
+              255,
+              161
+            ]
+          },
+          {
+            "time": 0.23076923076923078,
+            "value": [
+              255,
+              255,
+              255,
+              104
+            ]
+          },
+          {
+            "time": 0.34615384615384615,
+            "value": [
+              255,
+              255,
+              255,
+              85
+            ]
+          },
+          {
+            "time": 0.38461538461538464,
+            "value": [
+              255,
+              255,
+              255,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Insert",
+      "target": "SlotShine1",
+      "duration": 0.15384615384615385,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "colour": [
+          {
+            "time": 0.0,
+            "value": [
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "time": 0.15384615384615385,
+            "value": [
+              255,
+              255,
+              255,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Target",
+      "target": "Target1",
+      "duration": 0.38461538461538464,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "colour": [
+          {
+            "time": 0.0,
+            "value": [
+              255,
+              255,
+              255,
+              102
+            ]
+          },
+          {
+            "time": 0.11538461538461539,
+            "value": [
+              255,
+              170,
+              113,
+              102
+            ]
+          },
+          {
+            "time": 0.23076923076923078,
+            "value": [
+              255,
+              119,
+              28,
+              102
+            ]
+          },
+          {
+            "time": 0.34615384615384615,
+            "value": [
+              255,
+              102,
+              0,
+              102
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Pulse",
+      "target": "WaveCue2",
+      "duration": 0.3076923076923077,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "colour": [
+          {
+            "time": 0.0,
+            "value": [
+              0,
+              255,
+              0,
+              255
+            ]
+          },
+          {
+            "time": 0.15384615384615385,
+            "value": [
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "time": 0.3076923076923077,
+            "value": [
+              0,
+              255,
+              0,
+              255
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Press",
+      "target": "BombCue2",
+      "duration": 0.38461538461538464,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "colour": [
+          {
+            "time": 0.0,
+            "value": [
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "time": 0.11538461538461539,
+            "value": [
+              255,
+              255,
+              255,
+              161
+            ]
+          },
+          {
+            "time": 0.23076923076923078,
+            "value": [
+              255,
+              255,
+              255,
+              104
+            ]
+          },
+          {
+            "time": 0.34615384615384615,
+            "value": [
+              255,
+              255,
+              255,
+              85
+            ]
+          },
+          {
+            "time": 0.38461538461538464,
+            "value": [
+              255,
+              255,
+              255,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Insert",
+      "target": "SlotShine2",
+      "duration": 0.15384615384615385,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "colour": [
+          {
+            "time": 0.0,
+            "value": [
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "time": 0.15384615384615385,
+            "value": [
+              255,
+              255,
+              255,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Target",
+      "target": "Target2",
+      "duration": 0.38461538461538464,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "colour": [
+          {
+            "time": 0.0,
+            "value": [
+              255,
+              255,
+              255,
+              102
+            ]
+          },
+          {
+            "time": 0.11538461538461539,
+            "value": [
+              255,
+              170,
+              113,
+              102
+            ]
+          },
+          {
+            "time": 0.23076923076923078,
+            "value": [
+              255,
+              119,
+              28,
+              102
+            ]
+          },
+          {
+            "time": 0.34615384615384615,
+            "value": [
+              255,
+              102,
+              0,
+              102
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Pulse",
+      "target": "WaveCue3",
+      "duration": 0.3076923076923077,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "colour": [
+          {
+            "time": 0.0,
+            "value": [
+              0,
+              0,
+              255,
+              255
+            ]
+          },
+          {
+            "time": 0.15384615384615385,
+            "value": [
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "time": 0.3076923076923077,
+            "value": [
+              0,
+              0,
+              255,
+              255
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Press",
+      "target": "BombCue3",
+      "duration": 0.38461538461538464,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "colour": [
+          {
+            "time": 0.0,
+            "value": [
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "time": 0.11538461538461539,
+            "value": [
+              255,
+              255,
+              255,
+              161
+            ]
+          },
+          {
+            "time": 0.23076923076923078,
+            "value": [
+              255,
+              255,
+              255,
+              104
+            ]
+          },
+          {
+            "time": 0.34615384615384615,
+            "value": [
+              255,
+              255,
+              255,
+              85
+            ]
+          },
+          {
+            "time": 0.38461538461538464,
+            "value": [
+              255,
+              255,
+              255,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Insert",
+      "target": "SlotShine3",
+      "duration": 0.15384615384615385,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "colour": [
+          {
+            "time": 0.0,
+            "value": [
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "time": 0.15384615384615385,
+            "value": [
+              255,
+              255,
+              255,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Target",
+      "target": "Target3",
+      "duration": 0.38461538461538464,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "colour": [
+          {
+            "time": 0.0,
+            "value": [
+              255,
+              255,
+              255,
+              102
+            ]
+          },
+          {
+            "time": 0.11538461538461539,
+            "value": [
+              255,
+              170,
+              113,
+              102
+            ]
+          },
+          {
+            "time": 0.23076923076923078,
+            "value": [
+              255,
+              119,
+              28,
+              102
+            ]
+          },
+          {
+            "time": 0.34615384615384615,
+            "value": [
+              255,
+              102,
+              0,
+              102
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Above",
+      "target": "VaultNotice",
+      "duration": 0.038461538461538464,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "translation": [
+          {
+            "time": 0.0,
+            "value": [
+              0,
+              -262
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Locked",
+      "target": "MedalIcon",
+      "duration": 0.038461538461538464,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "colour": [
+          {
+            "time": 0.0,
+            "value": [
+              255,
+              255,
+              255,
+              26
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "No",
+      "target": "ChoiceArrow",
+      "duration": 0.038461538461538464,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "translation": [
+          {
+            "time": 0.0,
+            "value": [
+              143,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Focus",
+      "target": "Yes",
+      "duration": 0.038461538461538464,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "colour": [
+          {
+            "time": 0.0,
+            "value": [
+              255,
+              243,
+              83,
+              255
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Focus",
+      "target": "No",
+      "duration": 0.038461538461538464,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "colour": [
+          {
+            "time": 0.0,
+            "value": [
+              255,
+              243,
+              83,
+              255
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Row1",
+      "target": "GuideCursor",
+      "duration": 0.038461538461538464,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "translation": [
+          {
+            "time": 0.0,
+            "value": [
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Row2",
+      "target": "GuideCursor",
+      "duration": 0.038461538461538464,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "translation": [
+          {
+            "time": 0.0,
+            "value": [
+              0,
+              23
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Row3",
+      "target": "GuideCursor",
+      "duration": 0.038461538461538464,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "translation": [
+          {
+            "time": 0.0,
+            "value": [
+              0,
+              45
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Row4",
+      "target": "GuideCursor",
+      "duration": 0.038461538461538464,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "translation": [
+          {
+            "time": 0.0,
+            "value": [
+              0,
+              67
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Row5",
+      "target": "GuideCursor",
+      "duration": 0.038461538461538464,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "translation": [
+          {
+            "time": 0.0,
+            "value": [
+              0,
+              92
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Share1",
+      "target": "BookCursor",
+      "duration": 0.038461538461538464,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "translation": [
+          {
+            "time": 0.0,
+            "value": [
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Share2",
+      "target": "BookCursor",
+      "duration": 0.038461538461538464,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "translation": [
+          {
+            "time": 0.0,
+            "value": [
+              0,
+              53
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Rescue1",
+      "target": "BookCursor",
+      "duration": 0.038461538461538464,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "translation": [
+          {
+            "time": 0.0,
+            "value": [
+              0,
+              -4
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Rescue2",
+      "target": "BookCursor",
+      "duration": 0.038461538461538464,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "translation": [
+          {
+            "time": 0.0,
+            "value": [
+              0,
+              18
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Rescue3",
+      "target": "BookCursor",
+      "duration": 0.038461538461538464,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "translation": [
+          {
+            "time": 0.0,
+            "value": [
+              0,
+              39
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Rescue4",
+      "target": "BookCursor",
+      "duration": 0.038461538461538464,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "translation": [
+          {
+            "time": 0.0,
+            "value": [
+              0,
+              69
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Slot1",
+      "target": "BladeCursor",
+      "duration": 0.038461538461538464,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "translation": [
+          {
+            "time": 0.0,
+            "value": [
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Slot2",
+      "target": "BladeCursor",
+      "duration": 0.038461538461538464,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "translation": [
+          {
+            "time": 0.0,
+            "value": [
+              40,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Slot3",
+      "target": "BladeCursor",
+      "duration": 0.038461538461538464,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "translation": [
+          {
+            "time": 0.0,
+            "value": [
+              80,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Slot4",
+      "target": "BladeCursor",
+      "duration": 0.038461538461538464,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "translation": [
+          {
+            "time": 0.0,
+            "value": [
+              120,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Slot5",
+      "target": "BladeCursor",
+      "duration": 0.038461538461538464,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "translation": [
+          {
+            "time": 0.0,
+            "value": [
+              160,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Slot1",
+      "target": "BladeEquipped",
+      "duration": 0.038461538461538464,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "translation": [
+          {
+            "time": 0.0,
+            "value": [
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Slot2",
+      "target": "BladeEquipped",
+      "duration": 0.038461538461538464,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "translation": [
+          {
+            "time": 0.0,
+            "value": [
+              40,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Slot3",
+      "target": "BladeEquipped",
+      "duration": 0.038461538461538464,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "translation": [
+          {
+            "time": 0.0,
+            "value": [
+              80,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Slot4",
+      "target": "BladeEquipped",
+      "duration": 0.038461538461538464,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "translation": [
+          {
+            "time": 0.0,
+            "value": [
+              120,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Slot5",
+      "target": "BladeEquipped",
+      "duration": 0.038461538461538464,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "translation": [
+          {
+            "time": 0.0,
+            "value": [
+              160,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Slot1",
+      "target": "GuardCursor",
+      "duration": 0.038461538461538464,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "translation": [
+          {
+            "time": 0.0,
+            "value": [
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Slot2",
+      "target": "GuardCursor",
+      "duration": 0.038461538461538464,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "translation": [
+          {
+            "time": 0.0,
+            "value": [
+              40,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Slot3",
+      "target": "GuardCursor",
+      "duration": 0.038461538461538464,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "translation": [
+          {
+            "time": 0.0,
+            "value": [
+              80,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Slot4",
+      "target": "GuardCursor",
+      "duration": 0.038461538461538464,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "translation": [
+          {
+            "time": 0.0,
+            "value": [
+              120,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Slot5",
+      "target": "GuardCursor",
+      "duration": 0.038461538461538464,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "translation": [
+          {
+            "time": 0.0,
+            "value": [
+              160,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Slot1",
+      "target": "GuardEquipped",
+      "duration": 0.038461538461538464,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "translation": [
+          {
+            "time": 0.0,
+            "value": [
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Slot2",
+      "target": "GuardEquipped",
+      "duration": 0.038461538461538464,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "translation": [
+          {
+            "time": 0.0,
+            "value": [
+              40,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Slot3",
+      "target": "GuardEquipped",
+      "duration": 0.038461538461538464,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "translation": [
+          {
+            "time": 0.0,
+            "value": [
+              80,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Slot4",
+      "target": "GuardEquipped",
+      "duration": 0.038461538461538464,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "translation": [
+          {
+            "time": 0.0,
+            "value": [
+              120,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Slot5",
+      "target": "GuardEquipped",
+      "duration": 0.038461538461538464,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "translation": [
+          {
+            "time": 0.0,
+            "value": [
+              160,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Row1",
+      "target": "BagArrow",
+      "duration": 0.038461538461538464,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "translation": [
+          {
+            "time": 0.0,
+            "value": [
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Row2",
+      "target": "BagArrow",
+      "duration": 0.038461538461538464,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "translation": [
+          {
+            "time": 0.0,
+            "value": [
+              0,
+              32
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Row1",
+      "target": "BagTarget",
+      "duration": 0.038461538461538464,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "translation": [
+          {
+            "time": 0.0,
+            "value": [
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Row2",
+      "target": "BagTarget",
+      "duration": 0.038461538461538464,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "translation": [
+          {
+            "time": 0.0,
+            "value": [
+              0,
+              32
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Row3",
+      "target": "BagTarget",
+      "duration": 0.038461538461538464,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "translation": [
+          {
+            "time": 0.0,
+            "value": [
+              0,
+              64
             ]
           }
         ]

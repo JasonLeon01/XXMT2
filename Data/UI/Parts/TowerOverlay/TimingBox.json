@@ -1,0 +1,1149 @@
+{
+  "type": "uiAsset",
+  "designSize": {
+    "width": 100,
+    "height": 100
+  },
+  "root": {
+    "name": "Root",
+    "controlId": "Engine.Canvas",
+    "properties": {
+      "size": [
+        100,
+        100
+      ]
+    },
+    "editor": {},
+    "children": [
+      {
+        "name": "Glow",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/XX2/Trial/BoxGlow.png",
+          "visible": false
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 100,
+            "bottom": 100
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 0
+        }
+      },
+      {
+        "name": "Ring",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/XX2/Trial/BoxRing.png",
+          "visible": false
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 0,
+            "top": 0,
+            "right": 100,
+            "bottom": 100
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 0
+        }
+      },
+      {
+        "name": "Top",
+        "controlId": "Engine.SolidRect",
+        "properties": {
+          "size": [
+            81,
+            1
+          ],
+          "fillColor": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "visible": false
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 10,
+            "top": 10,
+            "right": 81,
+            "bottom": 1
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 0
+        }
+      },
+      {
+        "name": "Right",
+        "controlId": "Engine.SolidRect",
+        "properties": {
+          "size": [
+            1,
+            81
+          ],
+          "fillColor": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "visible": false
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 90,
+            "top": 10,
+            "right": 1,
+            "bottom": 81
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 0
+        }
+      },
+      {
+        "name": "Bottom",
+        "controlId": "Engine.SolidRect",
+        "properties": {
+          "size": [
+            81,
+            1
+          ],
+          "fillColor": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "visible": false
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 10,
+            "top": 90,
+            "right": 81,
+            "bottom": 1
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 0
+        }
+      },
+      {
+        "name": "Left",
+        "controlId": "Engine.SolidRect",
+        "properties": {
+          "size": [
+            1,
+            81
+          ],
+          "fillColor": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "visible": false
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 10,
+            "top": 10,
+            "right": 1,
+            "bottom": 81
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 0
+        }
+      },
+      {
+        "name": "Fill",
+        "controlId": "Engine.SolidRect",
+        "properties": {
+          "size": [
+            80,
+            80
+          ],
+          "fillColor": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "visible": false
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 10,
+            "top": 10,
+            "right": 80,
+            "bottom": 80
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 0
+        }
+      },
+      {
+        "name": "Star",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/XX2/Trial/SuccessStar.png",
+          "visible": false
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 40,
+            "top": 40,
+            "right": 20,
+            "bottom": 20
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 0
+        }
+      },
+      {
+        "name": "Square",
+        "controlId": "Engine.Image",
+        "properties": {
+          "texture": "/Game/Assets/System/XX2/Trial/SuccessFill.png",
+          "visible": false
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 30,
+            "top": 30,
+            "right": 41,
+            "bottom": 41
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 0
+        }
+      }
+    ]
+  },
+  "palette": {
+    "exposed": true,
+    "displayName": "Timing Box",
+    "category": "Parts / TowerOverlay"
+  },
+  "animations": [
+    {
+      "name": "Open",
+      "target": "Glow",
+      "duration": 0.3076923076923077,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "scale": [
+          {
+            "time": 0.0,
+            "value": [
+              1,
+              1
+            ]
+          },
+          {
+            "time": 0.15384615384615385,
+            "value": [
+              2.25,
+              2.25
+            ]
+          },
+          {
+            "time": 0.2692307692307692,
+            "value": [
+              2.5,
+              2.5
+            ]
+          }
+        ],
+        "colour": [
+          {
+            "time": 0.0,
+            "value": [
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "time": 0.15384615384615385,
+            "value": [
+              255,
+              255,
+              255,
+              230
+            ]
+          },
+          {
+            "time": 0.2692307692307692,
+            "value": [
+              255,
+              255,
+              255,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Open",
+      "target": "Ring",
+      "duration": 0.3076923076923077,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "scale": [
+          {
+            "time": 0.0,
+            "value": [
+              0.4,
+              0.4
+            ]
+          },
+          {
+            "time": 0.15384615384615385,
+            "value": [
+              0.9,
+              0.9
+            ]
+          },
+          {
+            "time": 0.2692307692307692,
+            "value": [
+              1,
+              1
+            ]
+          }
+        ],
+        "colour": [
+          {
+            "time": 0.0,
+            "value": [
+              255,
+              255,
+              255,
+              0
+            ]
+          },
+          {
+            "time": 0.15384615384615385,
+            "value": [
+              255,
+              255,
+              255,
+              128
+            ]
+          },
+          {
+            "time": 0.2692307692307692,
+            "value": [
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "time": 0.3076923076923077,
+            "value": [
+              255,
+              255,
+              255,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Trace",
+      "target": "Fill",
+      "duration": 0.9230769230769231,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "colour": [
+          {
+            "time": 0.6134615384615384,
+            "value": [
+              255,
+              255,
+              255,
+              0
+            ]
+          },
+          {
+            "time": 0.6153846153846154,
+            "value": [
+              102,
+              205,
+              255,
+              102
+            ]
+          },
+          {
+            "time": 0.6538461538461539,
+            "value": [
+              255,
+              255,
+              255,
+              102
+            ]
+          },
+          {
+            "time": 0.6923076923076923,
+            "value": [
+              102,
+              205,
+              255,
+              102
+            ]
+          },
+          {
+            "time": 0.7307692307692307,
+            "value": [
+              255,
+              255,
+              255,
+              102
+            ]
+          },
+          {
+            "time": 0.7692307692307693,
+            "value": [
+              102,
+              205,
+              255,
+              102
+            ]
+          },
+          {
+            "time": 0.8076923076923077,
+            "value": [
+              255,
+              255,
+              255,
+              102
+            ]
+          },
+          {
+            "time": 0.8461538461538461,
+            "value": [
+              102,
+              205,
+              255,
+              102
+            ]
+          },
+          {
+            "time": 0.8846153846153846,
+            "value": [
+              255,
+              255,
+              255,
+              102
+            ]
+          },
+          {
+            "time": 0.9230769230769231,
+            "value": [
+              255,
+              255,
+              255,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Success",
+      "target": "Star",
+      "duration": 0.23076923076923078,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "scale": [
+          {
+            "time": 0.0,
+            "value": [
+              1,
+              1
+            ]
+          },
+          {
+            "time": 0.07692307692307693,
+            "value": [
+              3.2,
+              3.2
+            ]
+          },
+          {
+            "time": 0.15384615384615385,
+            "value": [
+              4.55,
+              4.55
+            ]
+          },
+          {
+            "time": 0.23076923076923078,
+            "value": [
+              5,
+              5
+            ]
+          }
+        ],
+        "colour": [
+          {
+            "time": 0.0,
+            "value": [
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "time": 0.07692307692307693,
+            "value": [
+              255,
+              255,
+              255,
+              113
+            ]
+          },
+          {
+            "time": 0.15384615384615385,
+            "value": [
+              255,
+              255,
+              255,
+              28
+            ]
+          },
+          {
+            "time": 0.23076923076923078,
+            "value": [
+              255,
+              255,
+              255,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Success",
+      "target": "Square",
+      "duration": 0.23076923076923078,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "scale": [
+          {
+            "time": 0.0,
+            "value": [
+              1,
+              1
+            ]
+          },
+          {
+            "time": 0.23076923076923078,
+            "value": [
+              2,
+              2
+            ]
+          }
+        ],
+        "colour": [
+          {
+            "time": 0.0,
+            "value": [
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "time": 0.23076923076923078,
+            "value": [
+              102,
+              204,
+              255,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Trace",
+      "target": "Top",
+      "duration": 0.9230769230769231,
+      "pivot": [
+        0,
+        0
+      ],
+      "tracks": {
+        "scale": [
+          {
+            "time": 0.0,
+            "value": [
+              0.1111111111111111,
+              1
+            ]
+          },
+          {
+            "time": 0.07692307692307693,
+            "value": [
+              0.4691358024691358,
+              1
+            ]
+          },
+          {
+            "time": 0.15384615384615385,
+            "value": [
+              0.7283950617283951,
+              1
+            ]
+          },
+          {
+            "time": 0.23076923076923078,
+            "value": [
+              0.9012345679012346,
+              1
+            ]
+          },
+          {
+            "time": 0.34615384615384615,
+            "value": [
+              1,
+              1
+            ]
+          }
+        ],
+        "colour": [
+          {
+            "time": 0.0,
+            "value": [
+              255,
+              0,
+              0,
+              255
+            ]
+          },
+          {
+            "time": 0.15384615384615385,
+            "value": [
+              255,
+              141,
+              0,
+              255
+            ]
+          },
+          {
+            "time": 0.34615384615384615,
+            "value": [
+              255,
+              204,
+              0,
+              255
+            ]
+          },
+          {
+            "time": 0.9211538461538461,
+            "value": [
+              255,
+              204,
+              0,
+              255
+            ]
+          },
+          {
+            "time": 0.9230769230769231,
+            "value": [
+              255,
+              204,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Trace",
+      "target": "Right",
+      "duration": 0.9230769230769231,
+      "pivot": [
+        0,
+        0
+      ],
+      "tracks": {
+        "scale": [
+          {
+            "time": 0.07692307692307693,
+            "value": [
+              1,
+              0.1111111111111111
+            ]
+          },
+          {
+            "time": 0.15384615384615385,
+            "value": [
+              1,
+              0.4691358024691358
+            ]
+          },
+          {
+            "time": 0.23076923076923078,
+            "value": [
+              1,
+              0.7283950617283951
+            ]
+          },
+          {
+            "time": 0.3076923076923077,
+            "value": [
+              1,
+              0.9012345679012346
+            ]
+          },
+          {
+            "time": 0.4230769230769231,
+            "value": [
+              1,
+              1
+            ]
+          }
+        ],
+        "colour": [
+          {
+            "time": 0.075,
+            "value": [
+              255,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "time": 0.07692307692307693,
+            "value": [
+              255,
+              0,
+              0,
+              255
+            ]
+          },
+          {
+            "time": 0.23076923076923078,
+            "value": [
+              255,
+              141,
+              0,
+              255
+            ]
+          },
+          {
+            "time": 0.4230769230769231,
+            "value": [
+              255,
+              204,
+              0,
+              255
+            ]
+          },
+          {
+            "time": 0.9211538461538461,
+            "value": [
+              255,
+              204,
+              0,
+              255
+            ]
+          },
+          {
+            "time": 0.9230769230769231,
+            "value": [
+              255,
+              204,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Trace",
+      "target": "Bottom",
+      "duration": 0.9230769230769231,
+      "pivot": [
+        1,
+        0
+      ],
+      "tracks": {
+        "scale": [
+          {
+            "time": 0.15384615384615385,
+            "value": [
+              0.1111111111111111,
+              1
+            ]
+          },
+          {
+            "time": 0.23076923076923078,
+            "value": [
+              0.4691358024691358,
+              1
+            ]
+          },
+          {
+            "time": 0.3076923076923077,
+            "value": [
+              0.7283950617283951,
+              1
+            ]
+          },
+          {
+            "time": 0.38461538461538464,
+            "value": [
+              0.9012345679012346,
+              1
+            ]
+          },
+          {
+            "time": 0.5,
+            "value": [
+              1,
+              1
+            ]
+          }
+        ],
+        "colour": [
+          {
+            "time": 0.15192307692307694,
+            "value": [
+              255,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "time": 0.15384615384615385,
+            "value": [
+              255,
+              0,
+              0,
+              255
+            ]
+          },
+          {
+            "time": 0.3076923076923077,
+            "value": [
+              255,
+              141,
+              0,
+              255
+            ]
+          },
+          {
+            "time": 0.5,
+            "value": [
+              255,
+              204,
+              0,
+              255
+            ]
+          },
+          {
+            "time": 0.9211538461538461,
+            "value": [
+              255,
+              204,
+              0,
+              255
+            ]
+          },
+          {
+            "time": 0.9230769230769231,
+            "value": [
+              255,
+              204,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Trace",
+      "target": "Left",
+      "duration": 0.9230769230769231,
+      "pivot": [
+        0,
+        1
+      ],
+      "tracks": {
+        "scale": [
+          {
+            "time": 0.23076923076923078,
+            "value": [
+              1,
+              0.1111111111111111
+            ]
+          },
+          {
+            "time": 0.3076923076923077,
+            "value": [
+              1,
+              0.4691358024691358
+            ]
+          },
+          {
+            "time": 0.38461538461538464,
+            "value": [
+              1,
+              0.7283950617283951
+            ]
+          },
+          {
+            "time": 0.46153846153846156,
+            "value": [
+              1,
+              0.9012345679012346
+            ]
+          },
+          {
+            "time": 0.5769230769230769,
+            "value": [
+              1,
+              1
+            ]
+          }
+        ],
+        "colour": [
+          {
+            "time": 0.22884615384615387,
+            "value": [
+              255,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "time": 0.23076923076923078,
+            "value": [
+              255,
+              0,
+              0,
+              255
+            ]
+          },
+          {
+            "time": 0.38461538461538464,
+            "value": [
+              255,
+              141,
+              0,
+              255
+            ]
+          },
+          {
+            "time": 0.5769230769230769,
+            "value": [
+              255,
+              204,
+              0,
+              255
+            ]
+          },
+          {
+            "time": 0.9211538461538461,
+            "value": [
+              255,
+              204,
+              0,
+              255
+            ]
+          },
+          {
+            "time": 0.9230769230769231,
+            "value": [
+              255,
+              204,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

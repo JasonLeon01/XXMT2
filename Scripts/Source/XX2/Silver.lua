@@ -42,6 +42,30 @@ end
 function Trial:rand(n)
     return math.floor(self.b:roll() * n / 100)
 end
+-- A prompt can outlive the attack that started it. Only repeat the native
+-- track while this encounter still owns the visible prompt.
+function Trial:playCue(name, target, looping)
+    local control = self.view:requireControl(target)
+    control:setVisible(true)
+    self.cues[target] = name
+    local function finished()
+        if looping and self.cues[target] == name and control:getVisible() then
+            self.view:playAnimation(name, target, finished)
+        else
+            self.cues[target] = nil
+            control:setVisible(false)
+        end
+    end
+    self.view:playAnimation(name, target, finished)
+end
+function Trial:stopCue(target)
+    local name = self.cues[target]
+    if name then
+        self.view:stopAnimation(name, target)
+        self.view:requireControl(target):setVisible(false)
+        self.cues[target] = nil
+    end
+end
 function Trial:flashPanel(name)
     local target = "TrialFlash" .. self.kind
     local flash = self.view:requireAsset(target)
@@ -59,11 +83,9 @@ function Trial:hurt(value)
     b:refresh()
     if self.kind <= 3 or self.kind == 4 and value == self.damage then
         if self.kind ~= 2 then self:flashPanel("Hurt") end
-        self.flash = 0
         b:animate(self.kind == 4 and "g27" or self.kind == 3 and "g16" or "g17", false, false, value)
     elseif self.kind == 4 then
-        self.flash = 12
-        self.view:setText("HitRight", "-" .. value)
+        b:showDamage("HitRight", value)
     else
         Elite.hurt(self, value)
     end
@@ -81,6 +103,23 @@ function Trial:hit()
     end
 end
 function Trial:finish()
+    for target in pairs(self.cues) do
+        self:stopCue(target)
+    end
+    if self.kind == 1 then
+        for index, box in ipairs(self.objects) do
+            box.ui.root:setVisible(false)
+            self.view:stopAnimation("Target", "Target" .. index)
+            self.c["Target" .. index]:setVisible(false)
+            self.c["Box" .. index]:setVisible(false)
+        end
+    elseif self.kind == 4 then
+        self.c.Aim:setVisible(false)
+    elseif self.kind == 8 then
+        for i = 1, 3 do
+            self.c["SlotGem" .. i]:setVisible(false)
+        end
+    end
     if self.kind ~= 2 then
         self.view:requireAsset("TrialFlash" .. self.kind).root:setVisible(false)
     end
@@ -94,14 +133,10 @@ function Trial:finish()
     self.c.MageWard:clearAnims()
     self.c.MageActors:clearAnims()
     self.c.GemField:clearAnims()
-    self.c.GemSlots:clearAnims()
-    self.c.Aim:clearAnims()
     self.c.WaveArea:clearAnims()
     self.c.BallPool:clearAnims()
     canvas:setVisible(false)
     self.c.TrialEffects:setVisible(false)
-    self.view:setText("HitLeft", "")
-    self.view:setText("HitRight", "")
 end
 local function current(controller)
     local fight = controller.fight
@@ -182,12 +217,25 @@ function Trial:input(ok)
 end
 -- The three copies of sprite 3129 have independent ready, match and
 -- success timelines. Only the contracting phase accepts a press.
+local phases = {
+    Open = { "Glow", "Ring" },
+    Trace = { "Top", "Right", "Bottom", "Left", "Fill" },
+    Success = { "Star", "Square" },
+}
+local function boxCue(box, phase)
+    for _, target in ipairs(phases[phase]) do
+        local control = box.ui.controls[target]
+        control:setVisible(true)
+        box.ui:playAnimation(phase, target, function () control:setVisible(false) end)
+    end
+end
 local function resolveBox(trial, box)
     local won = math.abs(box.size - box.target) <= 10
     box.ready, box.size, box.target = nil, nil, nil
     if won then
         box.success = trial.frame
-        Actions.Play(trial.c.Trial1, "BoxWin", box.x, 52)
+        Actions.Sound("boxWin")
+        boxCue(box, "Success")
         trial:hit()
     else
         trial:hurt(trial.damage)
@@ -195,7 +243,7 @@ local function resolveBox(trial, box)
 end
 
 local function updateBoxes(t)
-    for _, box in ipairs(t.objects) do
+    for index, box in ipairs(t.objects) do
         if box.success then
             if t.frame-box.success>=7 then box.success=nil end
         elseif box.size then
@@ -207,16 +255,17 @@ local function updateBoxes(t)
             local age = t.frame - box.ready
             if age == 2 then
                 box.target = 20 + t:rand(40)
-                local target = Actions.Play(t.c.Trial1, "BoxTarget", box.x, 52)
-                target:setColor(sf.Color.new(255, 255, 255, 102))
-                scale(target, box.target / 61)
+                local target = "Target" .. index
+                scale(t.c[target], box.target / 61)
+                t.view:playAnimation("Target", target)
             elseif age == 8 then
-                Actions.Play(t.c.Trial1, "BoxTrace", box.x, 52)
+                boxCue(box, "Trace")
             end
             if age==33 then box.size=81 end
         elseif t.frame % 2 == 1 and t:rand(100) < 3 + 17 * t.b.hp / t.b.unit.hp then
             box.ready = t.frame
-            Actions.Play(t.c.Trial1, "BoxOpen", box.x, 52)
+            Actions.Sound("boxOpen")
+            boxCue(box, "Open")
         end
         if t.b.life<=0 then break end
     end
@@ -241,8 +290,8 @@ function Trial:press(value)
         if self.aim == self.lane and self.shooting == 0 then
             local beam = Actions.Play(self.c.Trial4, "SwordShoot", laneX(self.lane) + .5, GRIP_Y - 109.5)
             self.shooting = math.floor(Actions.Tag(beam, "impact") * 26 + .5)
-            self.c.Aim:clearAnims()
-            self.guide = nil
+            self:stopCue("AimGlow")
+            self.c.Aim:setVisible(false)
         end
     else
         Elite.press(self, value)
@@ -287,7 +336,12 @@ function Trial:sword()
                 self.assembled = obj.color
                 self.length = self.length + assert(parts[obj.color])[4]
                 Actions.Play(self.c.Trial4, "SwordJoin", laneX(obj.lane), top)
-                if self.assembled==4 then self.aim=self:rand(5)+1 end
+                if self.assembled == 4 then
+                    self.aim = self:rand(5) + 1
+                    move(self.c.Aim, laneX(self.aim) - 13, 17)
+                    self.c.Aim:setVisible(true)
+                    self:playCue("Aim", "AimGlow", true)
+                end
             else
                 local y = GRIP_Y
                 for n = 1, self.assembled do
@@ -298,8 +352,8 @@ function Trial:sword()
                 Actions.Play(self.c.Trial4, "SwordBreak", laneX(obj.lane) + .5, GRIP_Y - 109.5)
                 Actions.Sound("shatter")
                 self.assembled, self.length, self.aim, self.stun = 0, 0, nil, 6
-                self.c.Aim:clearAnims()
-                self.guide = nil
+                self:stopCue("AimGlow")
+                self.c.Aim:setVisible(false)
                 self:hurt(self.damage)
             end
         elseif obj.y > GRIP_Y then
@@ -313,10 +367,6 @@ end
 local function timeline(self)
     self.frame = self.frame + 1
     if self.kind~=4 then self.wait=self.wait-1 end
-    if self.flash > 0 then
-        self.flash = self.flash - 1
-        if self.flash==0 then self.view:setText("HitRight","") end
-    end
     if self.kind == 1 then
         updateBoxes(self)
     elseif self.kind == 2 or self.kind == 3 then
@@ -385,13 +435,6 @@ local function drawSword(t)
     local x = laneX(t.lane)
     c.Grip:setVisible(t.stun == 0 and t.shooting == 0)
     move(c.Grip, x - 13, GRIP_Y - 2)
-    c.Aim:setVisible(t.aim ~= nil and t.shooting == 0)
-    if t.aim and t.shooting == 0 then
-        move(c.Aim, laneX(t.aim) - 13, 17)
-        if not t.guide or t.guide:isFinished() then
-            t.guide = Actions.Play(c.Aim, "SwordAim", 13.5, 95)
-        end
-    end
     local height = 0
     local visible = t.assembled
     for i, shape in ipairs(parts) do
@@ -420,14 +463,10 @@ local function drawBoxes(t)
     for i, box in ipairs(t.objects) do
         local target = t.c["Target" .. i]
         local outer = t.c["Box" .. i]
-        target:setVisible(box.size ~= nil)
+        target:setVisible(box.target ~= nil)
         outer:setVisible(box.size ~= nil)
         if box.size then
-            scale(target, box.target / 61)
-            target:setColour(sf.Color.new(255, 255, 255, 102))
-            move(target, box.x - box.target / 2, 52 - box.target / 2)
             scale(outer, box.size / 81)
-            move(outer, box.x - box.size / 2, 52 - box.size / 2)
         end
     end
 end
@@ -456,11 +495,11 @@ function Silver.Begin(b)
         frame = 0,
         objects = {},
         textures = {},
+        cues = {},
         wait = 10,
         combo = {},
         damage = b.unit.atk,
         bonus = scores[kind],
-        flash = 0,
         stun = 0,
         shooting = 0,
         impact = 0,
@@ -472,7 +511,13 @@ function Silver.Begin(b)
         shield = 0,
     }, Trial)
     if kind == 1 then
-        game.objects = { { x = 59 }, { x = 129 }, { x = 199 } }
+        for i = 1, 3 do
+            local ui = game.view:requireAsset("Timing" .. i)
+            for name, control in pairs(ui.controls) do
+                control:setVisible(name == "Root")
+            end
+            game.objects[i] = { ui = ui }
+        end
     elseif kind == 2 or kind == 3 then
         Kings.begin(game)
     elseif kind > 4 then
@@ -480,10 +525,8 @@ function Silver.Begin(b)
     end
     b.c["Trial" .. kind]:setVisible(true)
     b.c.TrialEffects:setVisible(true)
-    b.view:setText("DamageShadow", "")
-    b.view:setText("TrialDamage", "")
-    if kind == 4 then
-        -- The three controls on the sword panel replace the HUD relics.
+    if kind == 4 or kind == 6 or kind == 8 then
+        -- These panels extend into the HUD and supply their own controls.
         for i = 1, 3 do
             b.scene._playerHUD.ui.controls["Relic" .. i]:setVisible(false)
         end

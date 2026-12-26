@@ -2,31 +2,29 @@
 
 --- Modal pages share the authored TowerOverlay view and return to the calling scene or menu.
 ---@class Source.XX2.Overlay: Internal.UIBase.UiController
----@field root             Engine.Canvas
----@field model            Source.Scenes.SceneMap.SceneMap
----@field ui               Internal.UI.TowerOverlay
----@field c                Internal.UIBase.GeneratedControls.TowerOverlay
----@field new              fun(model: Source.Scenes.SceneMap.SceneMap): Source.XX2.Overlay
----@field mode             string | nil
----@field back             (fun(result: boolean)) | (fun()) | nil
----@field restore          boolean
----@field delay            number | nil
----@field op               Engine.AsyncOperation | nil
----@field lines            string[]
----@field line             integer
----@field portraitTime     number
----@field portraitInterval number
----@field yes              boolean
----@field bookIndex        integer
----@field rescueBook       boolean
----@field index            integer
----@field fight            Source.XX2.Battle | nil
----@field check            number | nil
----@field unlockOwner      Source.GameInstance.GameInstance | nil
----@field skill            integer
----@field amount           integer
----@field bagItem          integer
----@field bagTarget        integer | nil
+---@field root        Engine.Canvas
+---@field model       Source.Scenes.SceneMap.SceneMap
+---@field ui          Internal.UI.TowerOverlay
+---@field c           Internal.UIBase.GeneratedControls.TowerOverlay
+---@field new         fun(model: Source.Scenes.SceneMap.SceneMap): Source.XX2.Overlay
+---@field mode        string | nil
+---@field back        (fun(result: boolean)) | (fun()) | nil
+---@field restore     boolean
+---@field delay       number | nil
+---@field op          Engine.AsyncOperation | nil
+---@field lines       string[]
+---@field line        integer
+---@field yes         boolean
+---@field bookIndex   integer
+---@field rescueBook  boolean
+---@field index       integer
+---@field fight       Source.XX2.Battle | nil
+---@field check       number | nil
+---@field unlockOwner Source.GameInstance.GameInstance | nil
+---@field skill       integer
+---@field amount      integer
+---@field bagItem     integer
+---@field bagTarget   integer | nil
 local Controller = {}
 function Controller:renderBag() end
 ---@param command string | nil
@@ -50,6 +48,12 @@ function Controller:bind() end
 
 ---@param mode string | nil
 function Controller:display(mode) end
+
+function Controller:finishDefeat() end
+
+---@param name   string
+---@param amount integer
+function Controller:showRecovery(name, amount) end
 
 ---@param mode  string
 ---@param back? fun(result: boolean) ) | (fun())

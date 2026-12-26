@@ -74,11 +74,15 @@ function Controller:bind()
     require("Source.XX2.Silver").Bind(self)
     FaceBook.Bind(self)
     for i = 1, 5 do
-        Actions.BindButton(self, "GuideHit" .. i, function (owner)
-            owner:input("GuideRow" .. i)
-        end, function (owner)
-            if owner.mode == "SilverGuide" then owner:selectGuide(i) end
-        end)
+        Actions.BindButton(
+            self, "GuideHit" .. i,
+            function (owner)
+                owner:input("GuideRow" .. i)
+            end,
+            function (owner)
+                if owner.mode == "SilverGuide" then owner:selectGuide(i) end
+            end
+        )
     end
     self.c.Unlock:setVisible(false)
     local function bind(name, command)
@@ -133,7 +137,29 @@ function Controller:display(mode)
     self.c.Continue:setVisible(
         mode == "Npc" or mode == "Self" or mode == "Tip" or mode == "VaultNotice" or mode == "Death"
     )
+    self.c.CombatNumbers:setVisible(mode == "Combat")
     self.mode = mode
+    if mode == "Death" then
+        self:playAnimation("Defeat", "Over", function ()
+            if self.mode == "Death" then self:finishDefeat() end
+        end)
+    end
+end
+function Controller:finishDefeat()
+    if self.fight then
+        self.fight.state = "done"
+    end
+    local Title = require("Source.Scenes.SceneTitle")
+    Core.SceneManager.setScene(Title.new())
+end
+function Controller:showRecovery(name, amount)
+    if amount <= 0 then return end
+    local control = self:requireControl(name)
+    self:setText(name, "+" .. amount)
+    control:setVisible(true)
+    self:playAnimation("Recover", name, function ()
+        control:setVisible(false)
+    end)
 end
 function Controller:begin(mode, back)
     local p = self.model.player
@@ -158,10 +184,16 @@ function Controller:message(name, text, face)
     self:begin(prefix)
     self.op = Engine.AsyncOperation.new()
     self:setText(prefix .. "Name", tr(name))
-    self:setProperty(prefix .. "Face", "texture", "/Game/Assets/Characters/XX2/" .. face .. ".png")
-    self.c[prefix .. "Face"]:setTextureRect(sf.IntRect.new(0, 0, 32, 32))
-    self.portraitTime = 0
-    self.portraitInterval = face == "i23" and 0 or (face == "h11" and 5 or 4) / 26
+    local path = "/Game/Assets/Characters/XX2/" .. face .. ".png"
+    if prefix == "Self" then
+        self:setProperty("SelfFace", "texture", path)
+        self.c.SelfFace:setTextureRect(sf.IntRect.new(0, 0, 32, 32))
+    else
+        self.c.NpcFace:setCharacter(
+            Core.TextureManager.load(path), sf.IntRect.new(0, 0, 32, 32), sf.Vector2f.new(1, 1), face ~= "i23",
+            (face == "h11" and 2.5 or 2) / 26
+        )
+    end
     local content = tr(text):gsub("@charge", tostring(self.model.inst:getVariable("maxcharge")))
     content = content:gsub("@(%a+)", function (field)
         return tostring(self.model.inst:getVariable(field))
@@ -190,7 +222,11 @@ function Controller:showVaultNotice(cell)
     self.view:reflow()
     -- Keep the first point's animation visible, even at the lower edge of the map.
     local pos = map:worldToUIScreenPosition(sf.Vector2f.new(cell.x * 32 + 16, cell.y * 32 + 16))
-    self.c.VaultNotice:setPosition(sf.Vector2f.new(195, pos.y > 275 and 48 or 310))
+    if pos.y > 275 then
+        self:playAnimation("Above", "VaultNotice")
+    else
+        self:stopAnimation("Above", "VaultNotice")
+    end
 end
 function Controller:notice(text, itemID)
     Actions.Sound("message")
@@ -212,16 +248,15 @@ end
 function Controller:openBook(greeting, rescue)
     return FaceBook.Open(self, greeting, rescue)
 end
-local guideRows = { 145, 168, 190, 212, 237 }
+local GUIDE_ROWS = 5
 function Controller:selectGuide(index)
     self.index = index
-    self.c.GuideCursor:setPosition(sf.Vector2f.new(38, assert(guideRows[index])))
+    self:playAnimation("Row" .. index, "GuideCursor")
 end
 function Controller:openSilverGuide(rest)
     self:begin("SilverGuide")
     self.op = Engine.AsyncOperation.new()
-    self.portraitTime, self.portraitInterval = 0, 4 / 26
-    self.c.GuideFace:setTextureRect(sf.IntRect.new(0, 0, 32, 32))
+    self.c.GuideFace:resetAnimation()
     self.c.CaveLabels:setVisible(not rest)
     self.c.AdviceLabels:setVisible(rest)
     local text = loc(rest and "wsilvertalk2" or "wsilvertalk")
@@ -246,11 +281,14 @@ function Controller:choiceLabels()
     end
     self:setText("Yes", loc("YES"))
     self:setText("No", loc("NO"))
-    local selected = sf.Color.new(255, 243, 83, 255)
-    self.c.Yes:setColour(self.yes and selected or sf.Color.White)
-    self.c.No:setColour(self.yes and sf.Color.White or selected)
     self.view:reflow()
-    self.c.ChoiceArrow:setPosition(sf.Vector2f.new(self.yes and 43 or 186, 62))
+    self:stopAnimation("Focus", self.yes and "No" or "Yes")
+    self:playAnimation("Focus", self.yes and "Yes" or "No")
+    if self.yes then
+        self:stopAnimation("No", "ChoiceArrow")
+    else
+        self:playAnimation("No", "ChoiceArrow")
+    end
 end
 local function awardKey(i, standalone)
     if i<=6 then return "g"..(i-1) end
@@ -338,7 +376,11 @@ function Controller:renderMedal()
     self:setText("AwardDesc", lines[1] or "")
     self:setText("AwardDesc2", lines[2] or "")
     self:setProperty("MedalIcon", "texture", "/Game/Assets/System/XX2/Achievement" .. awardIcon(key) .. ".png")
-    self.c.MedalIcon:setColour(sf.Color.new(255, 255, 255, earned[key] and 255 or 26))
+    if earned[key] then
+        self:stopAnimation("Locked", "MedalIcon")
+    else
+        self:playAnimation("Locked", "MedalIcon")
+    end
 end
 function Controller:open(mode, back, slot)
     local v = self.model.inst:getVariables()
@@ -422,7 +464,9 @@ function Controller:open(mode, back, slot)
         local keys = gamepad and { "X", "Y", "LB", "RB" } or { "D", "F", "V", "T" }
         local flight = p:hasItem(Item.Teleport) and TowerFlight.CanDepart(self.model.inst)
         local available = {
-            p:hasItem(Item.EnemyBook), flight, flight and #self.model.inst:getShops() > 0,
+            p:hasItem(Item.EnemyBook),
+            flight,
+            flight and #self.model.inst:getShops() > 0,
             p:hasItem(Item.TowerDoorSpell),
         }
         local i = 0
@@ -467,8 +511,8 @@ function Controller:renderSkill()
     self.c[m .. "Cursor"]:setVisible(entry ~= nil)
     self.c[m .. "Equipped"]:setVisible(equipped ~= nil)
     self.view:reflow()
-    self.c[m .. "Cursor"]:setPosition(sf.Vector2f.new(9 + (self.skill - 1) * 40, 9))
-    self.c[m .. "Equipped"]:setPosition(sf.Vector2f.new(12 + ((equipped or 1) - 1) * 40, 13))
+    if entry then self:playAnimation("Slot" .. self.skill, m .. "Cursor") end
+    if equipped then self:playAnimation("Slot" .. equipped, m .. "Equipped") end
 end
 function Controller:chooseSkill(command, ok)
     local v = self.model.inst:getVariables()
@@ -486,7 +530,8 @@ function Controller:chooseSkill(command, ok)
     local entry = Skills.books(m)[self.skill]
     local p = self.model.player
     local free = v.blessing == 3 or (m == "Blade" and v.blessing == 1) or (m == "Guard" and v.blessing == 2)
-    if not entry or not p:hasItem(entry.item) or (not free and p.attributes.HP <= 50) or p.attributes.LEVEL < entry.level then
+    if not entry or not p:hasItem(entry.item)
+        or (not free and p.attributes.HP <= 50) or p.attributes.LEVEL < entry.level then
         Actions.Sound("error")
         return
     end
@@ -515,9 +560,9 @@ function Controller:renderBag()
     end
     self:setText("BagEffect", effect)
     self.view:reflow()
-    self.c.BagArrow:setPosition(sf.Vector2f.new(12, 45 + 32 * (self.bagItem - 1)))
+    self:playAnimation("Row" .. self.bagItem, "BagArrow")
     self.c.BagTarget:setVisible(self.bagTarget ~= nil)
-    self.c.BagTarget:setPosition(sf.Vector2f.new(217, 13 + 32 * ((self.bagTarget or 1) - 1)))
+    if self.bagTarget then self:playAnimation("Row" .. self.bagTarget, "BagTarget") end
 end
 function Controller:bagInput(command, ok, cancel)
     if cancel then
@@ -609,7 +654,9 @@ function Controller:poisonStep()
 end
 function Controller:burn(cell)
     local pos = self.model:getGameMap():worldToUIScreenPosition(sf.Vector2f.new(cell.x * 32 + 16, cell.y * 32 + 16))
-    Actions.Play(self.c.FieldEffects, self.model.player:hasItem(Item.TowerIceCharm) and "FieldIce" or "FieldFire", pos.x, pos.y)
+    Actions.Play(
+        self.c.FieldEffects, self.model.player:hasItem(Item.TowerIceCharm) and "FieldIce" or "FieldFire", pos.x, pos.y
+    )
     if self.model.player.attributes.HP <= 0 then
         self:begin("Death")
         self.delay = 0.2
@@ -701,11 +748,11 @@ function Controller:input(command)
     -- An explicit tap is distinct from a held keyboard or gamepad confirm.
     local doorTap = m == "Door" and (command == "Yes" or command == "No")
     if self.delay > 0 and not doorTap then return true end
-    if m == "Death" and not self.fight then
-        if ok then Core.SceneManager.setScene(require("Source.Scenes.SceneTitle").new()) end
+    if m == "Death" then
+        if ok then self:finishDefeat() end
         return true
     end
-    if m == "Combat" or m == "Death" then
+    if m == "Combat" then
         assert(self.fight):input(ok, cancel, command)
         return true
     end
@@ -719,7 +766,7 @@ function Controller:input(command)
         else
             local step = Actions.Step()
             if step ~= 0 then
-                self:selectGuide((self.index - 1 + step) % #guideRows + 1)
+                self:selectGuide((self.index - 1 + step) % GUIDE_ROWS + 1)
                 Actions.Sound("option")
             end
         end
@@ -804,17 +851,6 @@ function Controller:input(command)
 end
 function Controller:update(dt)
     if self.delay then self.delay=self.delay-dt end
-    if self.mode == "Npc" and self.portraitInterval > 0 or self.mode == "FaceBook" or self.mode == "SilverGuide" then
-        -- The two poses are at opposite ends of each four-cell NPC strip.
-        local interval = self.portraitInterval
-        local prev = self.portraitTime
-        self.portraitTime = (prev + dt) % (2 * interval)
-        if (prev < interval) ~= (self.portraitTime < interval) then
-            local portrait = self.mode == "Npc" and self.c.NpcFace
-                or self.mode == "SilverGuide" and self.c.GuideFace or self.c.BookFace
-            portrait:setTextureRect(sf.IntRect.new(self.portraitTime < interval and 0 or 96, 0, 32, 32))
-        end
-    end
     self.check = (self.check or 0) + dt
     if self.check >= 0.5 then
         self.check = 0

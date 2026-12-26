@@ -9,6 +9,8 @@
 ---@field AddLife         Engine.Button
 ---@field AdviceLabels    Engine.Image
 ---@field Aim             Engine.Canvas
+---@field AimBeam         Engine.Image
+---@field AimGlow         Engine.Image
 ---@field Arena1          Engine.Image
 ---@field Arena2          Engine.Image
 ---@field Arena3          Engine.Image
@@ -76,6 +78,9 @@
 ---@field BladeSlot2      Engine.Button
 ---@field BladeSlot3      Engine.Button
 ---@field BladeSlot4      Engine.Button
+---@field BombCue1        Engine.Image
+---@field BombCue2        Engine.Image
+---@field BombCue3        Engine.Image
 ---@field BombField       Engine.Canvas
 ---@field BombKey1        Engine.Button
 ---@field BombKey2        Engine.Button
@@ -90,7 +95,7 @@
 ---@field BombTime8       Engine.Image
 ---@field BookBacking     Engine.Image
 ---@field BookCursor      Engine.Image
----@field BookFace        Engine.Image
+---@field BookFace        Engine.CharacterView
 ---@field BookFrame       Engine.Image
 ---@field BookLeft        Engine.PlainText
 ---@field BookRescue      Engine.PlainText
@@ -108,15 +113,17 @@
 ---@field ChoiceBG        Engine.Image
 ---@field ChoiceRim       Engine.SolidRect
 ---@field ChoiceText      Engine.PlainText
+---@field ClockBase       Engine.Image
+---@field ClockShine      Engine.Image
 ---@field Combat          Engine.Canvas
 ---@field CombatFrame     Engine.Image
+---@field CombatNumbers   Engine.Canvas
 ---@field CombatStone     Engine.Image
 ---@field ConfirmNo       Engine.Button
 ---@field ConfirmYes      Engine.Button
 ---@field Continue        Engine.Button
 ---@field Count           Engine.PlainText
 ---@field Critical        Engine.Button
----@field DamageShadow    Engine.PlainText
 ---@field Death           Engine.Canvas
 ---@field Door            Engine.Canvas
 ---@field DoorCancel      Engine.Button
@@ -154,6 +161,7 @@
 ---@field GemKey2         Engine.Button
 ---@field GemKey3         Engine.Button
 ---@field GemSlots        Engine.Canvas
+---@field GemSweep        Engine.Image
 ---@field Grip            Engine.Image
 ---@field GripKey1        Engine.Image
 ---@field GripKey2        Engine.Image
@@ -187,7 +195,7 @@
 ---@field GuideBorder     Engine.SolidRect
 ---@field GuideCursor     Engine.Image
 ---@field GuideDivider    Engine.SolidRect
----@field GuideFace       Engine.Image
+---@field GuideFace       Engine.CharacterView
 ---@field GuideHit1       Engine.Button
 ---@field GuideHit2       Engine.Button
 ---@field GuideHit3       Engine.Button
@@ -220,12 +228,12 @@
 ---@field HerbCount       Engine.PlainText
 ---@field HeroAmount      Engine.PlainText
 ---@field HeroEnergy      Engine.Image
----@field HitLeft         Engine.PlainText
----@field HitRight        Engine.PlainText
+---@field HeroHeal        Engine.PlainText
 ---@field Joined1         Engine.Image
 ---@field Joined2         Engine.Image
 ---@field Joined3         Engine.Image
 ---@field Joined4         Engine.Image
+---@field KingClock       Engine.Canvas
 ---@field Lane1           Engine.Button
 ---@field Lane2           Engine.Button
 ---@field Lane3           Engine.Button
@@ -242,7 +250,9 @@
 ---@field LessLife        Engine.Button
 ---@field M0              Engine.PlainText
 ---@field M1              Engine.PlainText
+---@field M1Delta         Engine.PlainText
 ---@field M2              Engine.PlainText
+---@field M2Delta         Engine.PlainText
 ---@field M3              Engine.PlainText
 ---@field MageActors      Engine.Canvas
 ---@field MageWard        Engine.Canvas
@@ -251,12 +261,13 @@
 ---@field MagicKey3       Engine.Button
 ---@field MedalIcon       Engine.Image
 ---@field MonsterEnergy   Engine.Image
+---@field MonsterHeal     Engine.PlainText
 ---@field MonsterTitle    Engine.PlainText
 ---@field Next            Engine.Button
 ---@field No              Engine.PlainText
 ---@field Npc             Engine.Canvas
 ---@field NpcBody         Engine.PlainText
----@field NpcFace         Engine.Image
+---@field NpcFace         Engine.CharacterView
 ---@field NpcFrame        Engine.Image
 ---@field NpcName         Engine.PlainText
 ---@field NpcStone        Engine.Image
@@ -267,8 +278,11 @@
 ---@field Over            Engine.Image
 ---@field P0              Engine.PlainText
 ---@field P1              Engine.PlainText
+---@field P1Delta         Engine.PlainText
 ---@field P2              Engine.PlainText
+---@field P2Delta         Engine.PlainText
 ---@field P3              Engine.PlainText
+---@field PartyHeal       Engine.PlainText
 ---@field Previous        Engine.Button
 ---@field PrincessAmount  Engine.PlainText
 ---@field Ready0          Engine.Image
@@ -293,7 +307,9 @@
 ---@field Reserve8        Engine.Image
 ---@field Retreat         Engine.Button
 ---@field RoadFloor       Engine.Canvas
----@field RoadHeal        Engine.PlainText
+---@field RoadHeal1       Engine.PlainText
+---@field RoadHeal2       Engine.PlainText
+---@field RoadHeal3       Engine.PlainText
 ---@field RoadKey1        Engine.Button
 ---@field RoadKey2        Engine.Button
 ---@field RoadKey3        Engine.Button
@@ -349,6 +365,12 @@
 ---@field ShortcutButton2 Engine.Button
 ---@field ShortcutButton3 Engine.Button
 ---@field SilverGuide     Engine.Canvas
+---@field SlotGem1        Engine.Image
+---@field SlotGem2        Engine.Image
+---@field SlotGem3        Engine.Image
+---@field SlotShine1      Engine.Image
+---@field SlotShine2      Engine.Image
+---@field SlotShine3      Engine.Image
 ---@field Solo            Engine.Image
 ---@field StatusEffects   Engine.Canvas
 ---@field Strikes         Engine.Canvas
@@ -357,9 +379,9 @@
 ---@field SwordKey2       Engine.Button
 ---@field SwordKey3       Engine.Button
 ---@field SwordSkill      Engine.Button
----@field Target1         Engine.Image
----@field Target2         Engine.Image
----@field Target3         Engine.Image
+---@field Target1         Engine.SolidRect
+---@field Target2         Engine.SolidRect
+---@field Target3         Engine.SolidRect
 ---@field Tip             Engine.Canvas
 ---@field TipFrame        Engine.Image
 ---@field TipLabel        Engine.PlainText
@@ -379,7 +401,6 @@
 ---@field Trial6          Engine.Canvas
 ---@field Trial7          Engine.Canvas
 ---@field Trial8          Engine.Canvas
----@field TrialDamage     Engine.PlainText
 ---@field TrialEffects    Engine.Canvas
 ---@field TrialStrikes    Engine.Canvas
 ---@field Trophy          Engine.Canvas
@@ -403,6 +424,9 @@
 ---@field VaultNoticeBG   Engine.Image
 ---@field VaultNoticeRim  Engine.SolidRect
 ---@field WaveArea        Engine.Canvas
+---@field WaveCue1        Engine.Image
+---@field WaveCue2        Engine.Image
+---@field WaveCue3        Engine.Image
 ---@field WaveKey1        Engine.Button
 ---@field WaveKey2        Engine.Button
 ---@field WaveKey3        Engine.Button
@@ -418,6 +442,12 @@
 ---@field Yes             Engine.PlainText
 
 ---@class Internal.UIBase.GeneratedAssets.TowerOverlay
+---@field HitLeft     Internal.UI.Parts.TowerOverlay.DamageNumber
+---@field HitParty    Internal.UI.Parts.TowerOverlay.DamageNumber
+---@field HitRight    Internal.UI.Parts.TowerOverlay.DamageNumber
+---@field Timing1     Internal.UI.Parts.TowerOverlay.TimingBox
+---@field Timing2     Internal.UI.Parts.TowerOverlay.TimingBox
+---@field Timing3     Internal.UI.Parts.TowerOverlay.TimingBox
 ---@field TrialFlash1 Internal.UI.Parts.TowerOverlay.TrialFlash
 ---@field TrialFlash3 Internal.UI.Parts.TowerOverlay.TrialFlash
 ---@field TrialFlash4 Internal.UI.Parts.TowerOverlay.TrialFlash

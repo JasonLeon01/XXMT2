@@ -29,8 +29,13 @@ local function timer(bar, x, y, fraction)
     bar:setVisible(fraction > 0)
     if fraction > 0 then
         bar:setScale(sf.Vector2f.new(1, fraction))
-        move(bar, x, y - 32 * fraction)
+        move(bar, x, y)
     end
+end
+local function bombTarget(t)
+    local origin = t.c.Combat:getPosition()
+    local portrait = t.c.EnemyArt:getPosition()
+    return origin.x + portrait.x + 16, origin.y + portrait.y + 16
 end
 local function runnerX(t)
     return 124 + (t.lane - 2) * 50
@@ -38,19 +43,21 @@ end
 
 function Elite.hurt(t, damage)
     t:flashPanel("Hurt")
+    local origin = t.c["Trial" .. t.kind]:getPosition()
     if t.kind == 5 then
-        t.b:playStrike("BombBurst", 222 + t.blastX, 120 + t.blastY, false, damage)
+        t.b:playStrike("BombBurst", origin.x + t.blastX, origin.y + t.blastY, false, damage)
     elseif t.kind == 6 then
-        t.b:playStrike("FieldFire", 244 + runnerX(t), 90 + 226, false, damage)
+        t.b:playStrike("FieldFire", origin.x + runnerX(t), origin.y + 226, false, damage)
     elseif t.kind == 7 then
-        t.b:playStrike("FieldFire", 11 + 464, 166 + 59, false, damage)
+        t.b:playStrike("FieldFire", origin.x + 464, origin.y + 59, false, damage)
     else
         t.b:animate("g47", false, false, damage)
     end
 end
 function Elite.hit(t, damage)
     if t.kind == 5 then
-        t.b:playStrike("BombBurst", 224, 149, true, damage)
+        local x, y = bombTarget(t)
+        t.b:playStrike("BombBurst", x, y, true, damage)
     else
         t.b:animate(t.kind == 8 and "g47" or "g46", true, false, damage)
     end
@@ -66,7 +73,7 @@ local function pressBomb(t, color)
             bomb.count = bomb.count - 1
             local sprite = Actions.Play(t.c.Trial5, "BombShot" .. color, x, 151)
             t.shots[#t.shots + 1] = { bomb = bomb, start = t.frame, sprite = sprite, x = x }
-            Actions.Play(t.c.Trial5, "BombPulse" .. color, x, 152)
+            t:playCue("Press", "BombCue" .. color)
             return
         end
     end
@@ -155,11 +162,13 @@ local function drawBombs(t)
         local age = t.frame + t.elapsed - bomb.ready
         if bomb.fired then
             local f = math.min(1.0, (t.frame + t.elapsed - bomb.fired) / 15)
-            local x, y = 222 + bomb.x, 120 + bomb.y
+            local origin = t.c.Trial5:getPosition()
+            local x, y = origin.x + bomb.x, origin.y + bomb.y
+            local tx, ty = bombTarget(t)
             -- Acceleration is three source pixels per tick squared.
             bomb.sprite = loop(
-                t.c.TrialEffects, bomb.sprite, "BombReady" .. bomb.color, x + (224 - x) * f,
-                y + (149 - y) * f - 337.5 * f * (1 - f)
+                t.c.TrialEffects, bomb.sprite, "BombReady" .. bomb.color, x + (tx - x) * f,
+                y + (ty - y) * f - 337.5 * f * (1 - f)
             )
         elseif age >= 0 then
             bomb.sprite = loop(t.c.BombField, bomb.sprite, "BombReady" .. bomb.color, bomb.x, bomb.y)
@@ -258,9 +267,8 @@ local function stepRoad(t)
                 local heal = base + t:rand(base)
                 t.b.life = t.b.life + heal
                 t.b:refresh()
-                t.heal, t.healX = t.frame, runnerX(t)
-                t.view:setText("RoadHeal", "+" .. heal)
-                Actions.Play(t.c.Trial6, "Battle_g45", t.healX, 226)
+                t.view:showRecovery("RoadHeal" .. t.lane, heal)
+                Actions.Play(t.c.Trial6, "Battle_g45", runnerX(t), 226)
                 table.remove(t.objects, i)
             end
         elseif obj.y > 244 then
@@ -276,9 +284,6 @@ local function drawRoad(t)
     move(t.c.RoadScroll, -12, -269 + (t.scroll + offset) % 32)
     t.runner = loop(t.c.RoadRunner, t.runner, "RoadRun", x, 226, t.runRate)
     timer(t.c.ShieldTime, x - 44, 243, math.min(1, (t.shield - t.elapsed) / 25))
-    local age = t.frame + t.elapsed - (t.heal or -16)
-    t.c.RoadHeal:setVisible(age < 16)
-    if age < 16 then move(t.c.RoadHeal, t.healX, 196 - age) end
     local visible = 0
     for _, obj in ipairs(t.objects) do
         if obj.lane == 0 then
@@ -390,8 +395,6 @@ local function drawMagic(t)
         end
     end
     t.hero = loop(c, t.hero, "MageHero", 464, 59, t.castRate)
-    t.mage:setColor(t.actorTint)
-    t.hero:setColor(t.actorTint)
     for _, shot in ipairs(t.objects) do
         local offset = t.frame + 1 >= shot.launch and shot.speed * t.elapsed or 0
         move(shot.sprite, shot.x + offset, shot.y)
@@ -404,6 +407,11 @@ local recipes = { ["210"] = 1, ["102"] = 2, ["003"] = 3, ["030"] = 4, ["111"] = 
 local function insert(t, color)
     if #t.combo >= 3 then return end
     t.combo[#t.combo + 1] = color
+    local slot = #t.combo
+    local name = "SlotGem" .. slot
+    t.view:setProperty(name, "texture", "/Game/Assets/System/XX2/Trial/Slot" .. color .. ".png")
+    t.c[name]:setVisible(true)
+    t:playCue("Insert", "SlotShine" .. slot)
     local light = Actions.Play(t.c.Trial8, "GemLight" .. color, 23 + (#t.combo - 1) * 31, 232)
     if #t.combo == 3 then t.release = t.frame + math.floor(Actions.Tag(light, "release") * rate + .5) end
 end
@@ -413,8 +421,10 @@ local function shoot(t)
         counts[i] = counts[i] + 1
     end
     t.combo, t.release = {}, nil
-    t.c.GemSlots:clearAnims()
-    t.slots = {}
+    for i = 1, 3 do
+        t.c["SlotGem" .. i]:setVisible(false)
+        t:stopCue("SlotShine" .. i)
+    end
     local color = recipes[table.concat(counts)]
     if not color then
         Actions.Play(t.c.Trial8, "GemFail", 7.5, 219.5)
@@ -431,7 +441,7 @@ local function shoot(t)
     end
     local x = target and target.x + t:rand(8) - 4 or 14 + t:rand(190)
     t.objects[#t.objects + 1] = { color = color, x = x, y = 195, speed = 35, target = target }
-    Actions.Play(t.c.Trial8, "GemReady", 7.5, 219.5)
+    t:playCue("Synthesis", "GemSweep")
     Actions.Play(t.c.Trial8, "GemShoot", x + 8, 202)
 end
 local function stepGems(t)
@@ -478,13 +488,10 @@ local function drawGems(t)
         local offset = (gem.speed and -gem.speed or 2) * t.elapsed
         gem.sprite = loop(t.c.GemField, gem.sprite, prefix .. gem.color, gem.x, gem.y + offset)
     end
-    for i, n in ipairs(t.combo) do
-        t.slots[i] = loop(t.c.GemSlots, t.slots[i], "GemSlot" .. n, 23 + 31 * (i - 1), 232)
-    end
 end
 
 function Elite.begin(t)
-    t.shots, t.slots = {}, {}
+    t.shots = {}
     -- Only the bomb timer is present on frame 1. The other three timers
     -- enter on frame 2, including the warrior's initial 25-count delay.
     t.wait = t.kind == 5 and 1 or t.kind == 8 and 27 or 2
@@ -493,7 +500,7 @@ function Elite.begin(t)
     elseif t.kind == 7 then
         t.ward = t:rand(2) == 0 and 1 or 3
         t.raise = 2
-        t.actorTint = sf.Color.new(255, 255, 255, 205)
+        t.view:playAnimation("Caster", "MageActors")
     end
 end
 function Elite.press(t, value)

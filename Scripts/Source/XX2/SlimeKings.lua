@@ -14,6 +14,7 @@ local function startWave(t)
     Actions.Sound("wave")
 end
 local function answer(t, won)
+    if t.pulse then t:stopCue(t.pulse) end
     t.answer, t.won, t.wave = t.frame, won, nil
     t.c.WaveArea:clearAnims()
     local result = Actions.Play(t.c.Trial2, won and "KingReturn" or "KingMiss", 114, 125.5)
@@ -50,8 +51,6 @@ local function stepWave(t)
     end
 end
 ---@type [number, number][]
-local buttons = { { 33, 97 }, { 115, 107 }, { 194, 97 } }
----@type [number, number][]
 local offsets = { { -.25, 56.6 }, { -1.25, 59.3 }, { 0, 35 } }
 local function drawWave(t)
     if not t.wave or not t.waveClip then return end
@@ -60,8 +59,8 @@ local function drawWave(t)
     t.waveClip:setScale(sf.Vector2f.new(s, s))
     t.waveClip:setPosition(sf.Vector2f.new(116 + origin[1] * s, 6 + origin[2] * s))
     if t.power >= 30 and not t.pulse then
-        local button = assert(buttons[t.wave])
-        t.pulse = Actions.Play(t.c.WaveArea, "KingPulse" .. t.wave, button[1], button[2])
+        t.pulse = "WaveCue" .. t.wave
+        t:playCue("Pulse", t.pulse, true)
     end
 end
 
@@ -153,7 +152,6 @@ local function drawQueue(t)
                 t.view:setProperty(id, "texture", "/Game/Assets/System/XX2/KingBall" .. ball.color .. ".png")
                 t.textures[id] = tostring(ball.color)
             end
-            image:setOrigin(sf.Vector2f.new(20, 20))
             image:setPosition(sf.Vector2f.new(29 + ball.x, 34))
             image:setRotation(ball.angle)
         end
@@ -163,17 +161,14 @@ local function drawQueue(t)
             local dot = (prefix == "Reserve" and t.reserve or t.leaving)[i]
             local icon = c[prefix .. i]
             if show(icon, dot ~= nil) then
-                icon:setOrigin(sf.Vector2f.new(5, 5))
                 icon:setPosition(sf.Vector2f.new(14 + dot.x, 63))
                 icon:setRotation(dot.angle)
             end
         end
     end
-    if not t.timer or t.timer:isFinished() then
-        t.timer = Actions.Play(c.Trial3, "KingTimer", 15, 83)
-        t.timer:setOrigin(sf.Vector2f.new(0, 3))
-    end
-    t.timer:setScale(sf.Vector2f.new(math.max(0, (t.wait - t.elapsed) / t.timeLimit), 1))
+    -- Width is the live timeout used for the input check. The colour pulse
+    -- runs independently of a reload or a change of the enemy's HP.
+    c.KingClock:setScale(sf.Vector2f.new(math.max(0, (t.wait - t.elapsed) / t.timeLimit), 1))
 end
 
 function Kings.begin(t)
@@ -182,6 +177,7 @@ function Kings.begin(t)
     else
         t.leaving = {}
         sequence(t)
+        t:playCue("Countdown", "ClockShine", true)
     end
 end
 function Kings.press(t, value)

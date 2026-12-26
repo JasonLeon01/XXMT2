@@ -8,6 +8,9 @@ from pathlib import Path
 
 from animation_layers import Layers, PLAIN, ROOT
 
+BOOK_ROWS = {'Share': (159, 212), 'Rescue': (155, 177, 198, 228)}
+GUIDE_ROWS = (145, 168, 190, 212, 237)
+
 
 def export_symbols(jar, xml, temp):
     # Render one untransformed drawing per control. No baked positions, tint
@@ -19,6 +22,8 @@ def export_symbols(jar, xml, temp):
         'Ending/Tableau': 4180, 'Ending/Credits': 4181,
         'Award/Flash': 2859, 'Award/Spark': 2856, 'Award/Caption': 2863,
         'Award/Flare': 2966, 'Award/Ring': 2968, 'Award/Glow': 2971, 'Award/Halo': 2972,
+        'Trial/BoxGlow': 3106, 'Trial/BoxRing': 3110, 'Trial/SuccessStar': 3124,
+        'Trial/SuccessFill': 3126,
     }
     layers = Layers(xml)
     files = {}
@@ -47,6 +52,87 @@ def opacity(*points):
     return [(t, [255, 255, 255, alpha]) for t, alpha in points]
 
 
+def damage_digits():
+    # damagetxt places successive digits two source ticks apart. The digit
+    # grows from white to red, overshoots and settles before all digits retire.
+    tracks = []
+    for i in range(6):
+        start = i * 2
+        colour = opacity((0, 0), (start - .05, 0)) if start else []
+        colour.extend([(start, [255]*4), (start+3, [255, 0, 0, 255])])
+        tracks.append(animation('Hit', 'Digit'+str(i+1), 15, pivot=(0, 0),
+                                colour=colour,
+                                translation=[(start, [1.8*i, 0]), (start+3, [0, 0])],
+                                scale=[(start, [.25]*2), (start+3, [1.51]*2),
+                                       (start+4, [1.51]*2), (start+5, [1.31]*2)]))
+    return tracks
+
+
+def combat():
+    # wgameover 3–29 rises into view, pauses through 54, then drifts away.
+    tracks = [animation('Defeat', 'Over', 212,
+                        translation=[(2, [0, 27]), (28, [0, 0]), (53, [0, 0]), (210, [0, -41])],
+                        colour=opacity((2, 0), (28, 255), (53, 255), (210, 0)))]
+    for name in ('MonsterHeal', 'HeroHeal', 'PartyHeal'):
+        tracks.append(animation('Recover', name, 25, translation=[(0, [0, 0]), (24, [0, -15])],
+                                colour=[(0, [0, 255, 0, 255]), (24, [0, 153, 153, 255])]))
+    for lane in range(1, 4):
+        tracks.append(animation('Recover', 'RoadHeal'+str(lane), 15,
+                                translation=[(0, [0, 0]), (14, [0, -50])],
+                                colour=[(0, [0, 255, 0, 255]), (14, [52, 14, 15, 255])]))
+    return tracks
+
+
+def timing_box():
+    # All three timing buttons share the same reveal, outline and success.
+    # The square used for the timing check stays independent of these tracks.
+    tracks = [
+        animation('Open', 'Glow', 8, scale=[(0, [1, 1]), (4, [2.25, 2.25]), (7, [2.5, 2.5])],
+                  colour=opacity((0, 255), (4, 230), (7, 0))),
+        animation('Open', 'Ring', 8, scale=[(0, [.4, .4]), (4, [.9, .9]), (7, [1, 1])],
+                  colour=opacity((0, 0), (4, 128), (7, 255), (8, 0))),
+        animation('Trace', 'Fill', 24, colour=[(15.95, [255]*3+[0])] +
+                  [(i, [102, 205, 255, 102] if i%2==0 else [255]*3+[102]) for i in range(16,24)] +
+                  [(24, [255]*3+[0])]),
+        animation('Success', 'Star', 6,
+                  scale=[(0, [1, 1]), (2, [3.2, 3.2]), (4, [4.55, 4.55]), (6, [5, 5])],
+                  colour=opacity((0, 255), (2, 113), (4, 28), (6, 0))),
+        animation('Success', 'Square', 6, scale=[(0, [1, 1]), (6, [2, 2])],
+                  colour=[(0, [255]*4), (6, [102, 204, 255, 0])]),
+    ]
+    for i, edge in enumerate(('Top','Right','Bottom','Left')):
+        start=i*2
+        pivot=[int(i==2),int(i==3)]
+        spread=[(start+t, [s, 1] if i%2==0 else [1, s])
+                for t,s in [(0,9/81),(2,38/81),(4,59/81),(6,73/81),(9,1)]]
+        colour=[(start, [255,0,0,255]),(start+4,[255,141,0,255]),
+                (start+9,[255,204,0,255]),(23.95,[255,204,0,255]),(24,[255,204,0,0])]
+        if start:colour.insert(0,(start-.05,[255,0,0,0]))
+        tracks.append(animation('Trace',edge,24,pivot=pivot,scale=spread,colour=colour))
+    return tracks
+
+
+def trial_prompts():
+    tracks = [
+        animation('Countdown','ClockShine',31,colour=opacity((24,0),(27,255),(30,0))),
+        animation('Caster','MageActors',1,colour=opacity((0,205))),
+        animation('Aim','AimGlow',9,colour=opacity((0,0),(4,255),(8,0))),
+        animation('Synthesis','GemSweep',7,
+                  translation=[(0,[-76,0]), (3,[0,0]), (6,[76,0])],
+                  colour=opacity((0,205), (3,255), (6,205), (7,0))),
+    ]
+    for i,tint in enumerate(([238,0,0], [0,255,0], [0,0,255]),1):
+        tracks.append(animation('Pulse','WaveCue'+str(i),8,
+                                colour=[(0,tint+[255]),(4,[255]*4),(8,tint+[255])]))
+        tracks.append(animation('Press','BombCue'+str(i),10,
+                                colour=opacity((0,255),(3,161),(6,104),(9,85),(10,0))))
+        tracks.append(animation('Insert','SlotShine'+str(i),4,colour=opacity((0,255),(4,0))))
+        tracks.append(animation('Target','Target'+str(i),10,
+                                colour=[(0,[255,255,255,102]),(3,[255,170,113,102]),
+                                        (6,[255,119,28,102]),(9,[255,102,0,102])]))
+    return tracks
+
+
 def trial_flash():
     # Sprites 3155, 3208, 3237, 3253, 3298, 3346 and 3411 use the same
     # eased colour transform. The caster's cooldown uses its blue variant.
@@ -65,6 +151,7 @@ def title():
     # Its bottom registration point stays fixed. The wordmark eases to x=24.
     slide = [(29 + i, (1 - i / 23) ** 2) for i in (*range(0, 23, 2), 23)]
     return [
+        *(animation('Focus', 'Label'+str(i), 1, colour=[(0,[44,255,147,255])]) for i in (2,3)),
         animation('Opening', 'Sky', 28, colour=opacity((0, 255), (28, 0))),
         animation('Opening', 'Dusk', 29, pivot=(.5, 1),
                   scale=[(0, [1, 255 / 65]), (28, [1, 1])],
@@ -79,6 +166,28 @@ def title():
         animation('Prologue', 'StoryWall', 28, colour=opacity((27.95, 255), (28, 0))),
         animation('Prologue', 'StoryShade', 57, colour=opacity((28, 255), (57, 0))),
     ]
+
+
+def menu_states():
+    # One key at time zero holds the selected pose without delaying input.
+    states = [
+        animation('Above', 'VaultNotice', 1, translation=[(0, [0, -262])]),
+        animation('Locked', 'MedalIcon', 1, colour=opacity((0, 26))),
+        animation('No', 'ChoiceArrow', 1, translation=[(0, [143, 0])]),
+        *(animation('Focus', key, 1, colour=[(0,[255,243,83,255])]) for key in ('Yes','No')),
+    ]
+    def positions(target, prefix, offsets):
+        for i, offset in enumerate(offsets, 1):
+            states.append(animation(prefix+str(i), target, 1, translation=[(0, offset)]))
+    positions('GuideCursor','Row',([0, y-GUIDE_ROWS[0]] for y in GUIDE_ROWS))
+    for mode, rows in BOOK_ROWS.items():
+        positions('BookCursor', mode, ([0, y-BOOK_ROWS['Share'][0]] for y in rows))
+    for mode in ('Blade', 'Guard'):
+        for control in ('Cursor','Equipped'):
+            positions(mode+control, 'Slot', ([40*i,0] for i in range(5)))
+    for control, count in [('BagArrow',2), ('BagTarget',3)]:
+        positions(control, 'Row', ([0,32*i] for i in range(count)))
+    return states
 
 
 def flicker(start, stop, period, bright, dim, alpha):

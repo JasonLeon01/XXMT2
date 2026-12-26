@@ -1168,6 +1168,50 @@
   },
   "animations": [
     {
+      "name": "Focus",
+      "target": "Label2",
+      "duration": 0.038461538461538464,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "colour": [
+          {
+            "time": 0.0,
+            "value": [
+              44,
+              255,
+              147,
+              255
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Focus",
+      "target": "Label3",
+      "duration": 0.038461538461538464,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "colour": [
+          {
+            "time": 0.0,
+            "value": [
+              44,
+              255,
+              147,
+              255
+            ]
+          }
+        ]
+      }
+    },
+    {
       "name": "Opening",
       "target": "Sky",
       "duration": 1.0769230769230769,

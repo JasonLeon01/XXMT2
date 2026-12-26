@@ -3,18 +3,17 @@ local Engine = require("Engine")
 local Actions = require("Source.XX2.Actions")
 local Locale = require("Source.Locale.Core")
 local Book = {}
-local shareRows = { 159, 212 }
-local rescueRows = { 155, 177, 198, 228 }
+local rowCounts = { Share = 2, Rescue = 4 }
 
 local function label(key)
     return Locale.GetContent("XX_BOOK_" .. key)
 end
 
 local function selectRow(view, index)
-    local y = (view.rescueBook and rescueRows or shareRows)[index]
-    if not y then return end
+    local mode = view.rescueBook and "Rescue" or "Share"
+    if index < 1 or index > rowCounts[mode] then return end
     view.bookIndex = index
-    view.c.BookCursor:setPosition(sf.Vector2f.new(16, y))
+    view:playAnimation(mode .. index, "BookCursor")
 end
 
 local function welcome(view, message)
@@ -25,8 +24,8 @@ local function welcome(view, message)
 end
 
 function Book.Bind(view)
-    for prefix, rows in pairs({ Share = shareRows, Rescue = rescueRows }) do
-        for i in ipairs(rows) do
+    for prefix, count in pairs(rowCounts) do
+        for i = 1, count do
             Actions.BindButton(
                 view, prefix .. "Hit" .. i,
                 function (owner)
@@ -44,18 +43,16 @@ function Book.Open(view, greeting, rescue)
     view:begin("FaceBook")
     view.op = Engine.AsyncOperation.new()
     view.rescueBook = rescue
-    view.portraitTime = 0
-    view.portraitInterval = 5 / 26
     local c = view.c
-    c.BookFace:setTextureRect(sf.IntRect.new(0, 0, 32, 32))
+    c.BookFace:resetAnimation()
     c.BookRescue:setVisible(rescue)
     c.BookLeft:setVisible(rescue)
     c.BookWelcome:setVisible(not rescue)
     view:setText("BookLeft", string.format(label("LEFT"), math.max(0, 3 - view.model.player.xx.rescues)))
     welcome(view, Locale.ApplyStringLocaleFormat(greeting))
-    for prefix, rows in pairs({ Share = shareRows, Rescue = rescueRows }) do
+    for prefix, count in pairs(rowCounts) do
         local active = (prefix == "Rescue") == rescue
-        for i in ipairs(rows) do
+        for i = 1, count do
             local control = prefix .. "Option" .. i
             view:setText(
                 control, Locale.GetContent("XX_" .. (prefix == "Share" and "SHARE_BOOK_" or "HELP_BOOK_") .. i)
@@ -80,7 +77,7 @@ function Book.Input(view, command)
     if clicked then
         selectRow(view, clicked)
     elseif step ~= 0 then
-        local count = view.rescueBook and #rescueRows or #shareRows
+        local count = view.rescueBook and rowCounts.Rescue or rowCounts.Share
         selectRow(view, (view.bookIndex - 1 + step) % count + 1)
         Actions.Sound("option")
         return

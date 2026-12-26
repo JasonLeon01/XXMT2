@@ -1,0 +1,862 @@
+{
+  "type": "uiAsset",
+  "designSize": {
+    "width": 68,
+    "height": 30
+  },
+  "root": {
+    "name": "Root",
+    "controlId": "Engine.Canvas",
+    "properties": {
+      "size": [
+        68,
+        30
+      ],
+      "visible": false
+    },
+    "editor": {},
+    "children": [
+      {
+        "name": "Digit1",
+        "controlId": "Engine.PlainText",
+        "properties": {
+          "text": "",
+          "characterSize": 14,
+          "colour": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "outlineThickness": 0.65,
+          "outlineColor": [
+            26,
+            8,
+            14,
+            255
+          ]
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 2,
+            "top": 2,
+            "right": 0,
+            "bottom": 0
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": true,
+          "zOrder": 0
+        }
+      },
+      {
+        "name": "Digit2",
+        "controlId": "Engine.PlainText",
+        "properties": {
+          "text": "",
+          "characterSize": 14,
+          "colour": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "outlineThickness": 0.65,
+          "outlineColor": [
+            26,
+            8,
+            14,
+            255
+          ]
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 12,
+            "top": 2,
+            "right": 0,
+            "bottom": 0
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": true,
+          "zOrder": 0
+        }
+      },
+      {
+        "name": "Digit3",
+        "controlId": "Engine.PlainText",
+        "properties": {
+          "text": "",
+          "characterSize": 14,
+          "colour": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "outlineThickness": 0.65,
+          "outlineColor": [
+            26,
+            8,
+            14,
+            255
+          ]
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 22,
+            "top": 2,
+            "right": 0,
+            "bottom": 0
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": true,
+          "zOrder": 0
+        }
+      },
+      {
+        "name": "Digit4",
+        "controlId": "Engine.PlainText",
+        "properties": {
+          "text": "",
+          "characterSize": 14,
+          "colour": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "outlineThickness": 0.65,
+          "outlineColor": [
+            26,
+            8,
+            14,
+            255
+          ]
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 32,
+            "top": 2,
+            "right": 0,
+            "bottom": 0
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": true,
+          "zOrder": 0
+        }
+      },
+      {
+        "name": "Digit5",
+        "controlId": "Engine.PlainText",
+        "properties": {
+          "text": "",
+          "characterSize": 14,
+          "colour": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "outlineThickness": 0.65,
+          "outlineColor": [
+            26,
+            8,
+            14,
+            255
+          ]
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 42,
+            "top": 2,
+            "right": 0,
+            "bottom": 0
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": true,
+          "zOrder": 0
+        }
+      },
+      {
+        "name": "Digit6",
+        "controlId": "Engine.PlainText",
+        "properties": {
+          "text": "",
+          "characterSize": 14,
+          "colour": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "outlineThickness": 0.65,
+          "outlineColor": [
+            26,
+            8,
+            14,
+            255
+          ]
+        },
+        "editor": {},
+        "children": [],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 52,
+            "top": 2,
+            "right": 0,
+            "bottom": 0
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": true,
+          "zOrder": 0
+        }
+      }
+    ]
+  },
+  "palette": {
+    "exposed": true,
+    "displayName": "Damage Number",
+    "category": "Parts / TowerOverlay"
+  },
+  "animations": [
+    {
+      "name": "Hit",
+      "target": "Digit1",
+      "duration": 0.5769230769230769,
+      "pivot": [
+        0,
+        0
+      ],
+      "tracks": {
+        "colour": [
+          {
+            "time": 0.0,
+            "value": [
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "time": 0.11538461538461539,
+            "value": [
+              255,
+              0,
+              0,
+              255
+            ]
+          }
+        ],
+        "translation": [
+          {
+            "time": 0.0,
+            "value": [
+              0.0,
+              0
+            ]
+          },
+          {
+            "time": 0.11538461538461539,
+            "value": [
+              0,
+              0
+            ]
+          }
+        ],
+        "scale": [
+          {
+            "time": 0.0,
+            "value": [
+              0.25,
+              0.25
+            ]
+          },
+          {
+            "time": 0.11538461538461539,
+            "value": [
+              1.51,
+              1.51
+            ]
+          },
+          {
+            "time": 0.15384615384615385,
+            "value": [
+              1.51,
+              1.51
+            ]
+          },
+          {
+            "time": 0.19230769230769232,
+            "value": [
+              1.31,
+              1.31
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Hit",
+      "target": "Digit2",
+      "duration": 0.5769230769230769,
+      "pivot": [
+        0,
+        0
+      ],
+      "tracks": {
+        "colour": [
+          {
+            "time": 0.0,
+            "value": [
+              255,
+              255,
+              255,
+              0
+            ]
+          },
+          {
+            "time": 0.075,
+            "value": [
+              255,
+              255,
+              255,
+              0
+            ]
+          },
+          {
+            "time": 0.07692307692307693,
+            "value": [
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "time": 0.19230769230769232,
+            "value": [
+              255,
+              0,
+              0,
+              255
+            ]
+          }
+        ],
+        "translation": [
+          {
+            "time": 0.07692307692307693,
+            "value": [
+              1.8,
+              0
+            ]
+          },
+          {
+            "time": 0.19230769230769232,
+            "value": [
+              0,
+              0
+            ]
+          }
+        ],
+        "scale": [
+          {
+            "time": 0.07692307692307693,
+            "value": [
+              0.25,
+              0.25
+            ]
+          },
+          {
+            "time": 0.19230769230769232,
+            "value": [
+              1.51,
+              1.51
+            ]
+          },
+          {
+            "time": 0.23076923076923078,
+            "value": [
+              1.51,
+              1.51
+            ]
+          },
+          {
+            "time": 0.2692307692307692,
+            "value": [
+              1.31,
+              1.31
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Hit",
+      "target": "Digit3",
+      "duration": 0.5769230769230769,
+      "pivot": [
+        0,
+        0
+      ],
+      "tracks": {
+        "colour": [
+          {
+            "time": 0.0,
+            "value": [
+              255,
+              255,
+              255,
+              0
+            ]
+          },
+          {
+            "time": 0.15192307692307694,
+            "value": [
+              255,
+              255,
+              255,
+              0
+            ]
+          },
+          {
+            "time": 0.15384615384615385,
+            "value": [
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "time": 0.2692307692307692,
+            "value": [
+              255,
+              0,
+              0,
+              255
+            ]
+          }
+        ],
+        "translation": [
+          {
+            "time": 0.15384615384615385,
+            "value": [
+              3.6,
+              0
+            ]
+          },
+          {
+            "time": 0.2692307692307692,
+            "value": [
+              0,
+              0
+            ]
+          }
+        ],
+        "scale": [
+          {
+            "time": 0.15384615384615385,
+            "value": [
+              0.25,
+              0.25
+            ]
+          },
+          {
+            "time": 0.2692307692307692,
+            "value": [
+              1.51,
+              1.51
+            ]
+          },
+          {
+            "time": 0.3076923076923077,
+            "value": [
+              1.51,
+              1.51
+            ]
+          },
+          {
+            "time": 0.34615384615384615,
+            "value": [
+              1.31,
+              1.31
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Hit",
+      "target": "Digit4",
+      "duration": 0.5769230769230769,
+      "pivot": [
+        0,
+        0
+      ],
+      "tracks": {
+        "colour": [
+          {
+            "time": 0.0,
+            "value": [
+              255,
+              255,
+              255,
+              0
+            ]
+          },
+          {
+            "time": 0.22884615384615387,
+            "value": [
+              255,
+              255,
+              255,
+              0
+            ]
+          },
+          {
+            "time": 0.23076923076923078,
+            "value": [
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "time": 0.34615384615384615,
+            "value": [
+              255,
+              0,
+              0,
+              255
+            ]
+          }
+        ],
+        "translation": [
+          {
+            "time": 0.23076923076923078,
+            "value": [
+              5.4,
+              0
+            ]
+          },
+          {
+            "time": 0.34615384615384615,
+            "value": [
+              0,
+              0
+            ]
+          }
+        ],
+        "scale": [
+          {
+            "time": 0.23076923076923078,
+            "value": [
+              0.25,
+              0.25
+            ]
+          },
+          {
+            "time": 0.34615384615384615,
+            "value": [
+              1.51,
+              1.51
+            ]
+          },
+          {
+            "time": 0.38461538461538464,
+            "value": [
+              1.51,
+              1.51
+            ]
+          },
+          {
+            "time": 0.4230769230769231,
+            "value": [
+              1.31,
+              1.31
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Hit",
+      "target": "Digit5",
+      "duration": 0.5769230769230769,
+      "pivot": [
+        0,
+        0
+      ],
+      "tracks": {
+        "colour": [
+          {
+            "time": 0.0,
+            "value": [
+              255,
+              255,
+              255,
+              0
+            ]
+          },
+          {
+            "time": 0.3057692307692308,
+            "value": [
+              255,
+              255,
+              255,
+              0
+            ]
+          },
+          {
+            "time": 0.3076923076923077,
+            "value": [
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "time": 0.4230769230769231,
+            "value": [
+              255,
+              0,
+              0,
+              255
+            ]
+          }
+        ],
+        "translation": [
+          {
+            "time": 0.3076923076923077,
+            "value": [
+              7.2,
+              0
+            ]
+          },
+          {
+            "time": 0.4230769230769231,
+            "value": [
+              0,
+              0
+            ]
+          }
+        ],
+        "scale": [
+          {
+            "time": 0.3076923076923077,
+            "value": [
+              0.25,
+              0.25
+            ]
+          },
+          {
+            "time": 0.4230769230769231,
+            "value": [
+              1.51,
+              1.51
+            ]
+          },
+          {
+            "time": 0.46153846153846156,
+            "value": [
+              1.51,
+              1.51
+            ]
+          },
+          {
+            "time": 0.5,
+            "value": [
+              1.31,
+              1.31
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Hit",
+      "target": "Digit6",
+      "duration": 0.5769230769230769,
+      "pivot": [
+        0,
+        0
+      ],
+      "tracks": {
+        "colour": [
+          {
+            "time": 0.0,
+            "value": [
+              255,
+              255,
+              255,
+              0
+            ]
+          },
+          {
+            "time": 0.38269230769230766,
+            "value": [
+              255,
+              255,
+              255,
+              0
+            ]
+          },
+          {
+            "time": 0.38461538461538464,
+            "value": [
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "time": 0.5,
+            "value": [
+              255,
+              0,
+              0,
+              255
+            ]
+          }
+        ],
+        "translation": [
+          {
+            "time": 0.38461538461538464,
+            "value": [
+              9.0,
+              0
+            ]
+          },
+          {
+            "time": 0.5,
+            "value": [
+              0,
+              0
+            ]
+          }
+        ],
+        "scale": [
+          {
+            "time": 0.38461538461538464,
+            "value": [
+              0.25,
+              0.25
+            ]
+          },
+          {
+            "time": 0.5,
+            "value": [
+              1.51,
+              1.51
+            ]
+          },
+          {
+            "time": 0.5384615384615384,
+            "value": [
+              1.51,
+              1.51
+            ]
+          },
+          {
+            "time": 0.5769230769230769,
+            "value": [
+              1.31,
+              1.31
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -5,7 +5,15 @@ import ui_tracks
 import xml.etree.ElementTree as ET
 D=P('Assets/System/XX2')
 def asset(name,file):
-    shutil.copyfile(file,D/(name+'.png'))
+    dest=D/(name+'.png')
+    dest.parent.mkdir(parents=True,exist_ok=True)
+    shutil.copyfile(file,dest)
+def hidden(control):
+    control['properties']['visible']=False
+    return control
+def anchored(control,x,y):
+    control['properties']['origin']=[x,y]
+    return control
 def rect(name,x,y,w,h,rgba):return ui(name,'SolidRect',x,y,w,h,size=[w,h],fillColor=rgba)
 def ui(name,kind,x,y,w,h,children=None,**props):
     control=kind if kind.startswith('Project:') else 'Engine.'+kind
@@ -40,12 +48,16 @@ def skin(name,x,y,w,h,children,skin=None):
     return panel(name,x,y,w,h,prefix+children)
 def actor(name,c,x,y):
     return pic(name,'/Game/Assets/Characters/XX2/'+c+'.png',x,y,32,32,[0,0,32,32])
+def portrait(name,c,x,y,interval=2):
+    return ui(name,'CharacterView',x,y,32,32,texture='/Game/Assets/Characters/XX2/'+c+'.png',
+              textureRect=[0,0,32,32],size=[32,32],characterScale=[1,1],
+              animatable=True,switchInterval=interval/26)
 def hit(name,x,y,w,h):
     button=ui(name,'Button',x,y,w,h,texture='/Game/Assets/System/XX2/Hit.png')
     button['slot']['zOrder']=10
     return button
 for key,id in [('Initial',7),('TitleSkin',60),('TitleBase',36)]:asset(key,root/f'frames/{id}.png')
-for key,id,n in [('Talk','talkbox',1),('Msg','msgbox',1),('Sword','wsword',1),('Shield','wshield',1),('Award','wachievement',1),('Victory','battlewin',18),('Dead','wgameover',60),('Panel',4145,1),('Command','wcommandlist',1),('Door','wop_door',1)]:
+for key,id,n in [('Talk','talkbox',1),('Msg','msgbox',1),('Sword','wsword',1),('Shield','wshield',1),('Award','wachievement',1),('Victory','battlewin',18),('Dead',3847,1),('Panel',4145,1),('Command','wcommandlist',1),('Door','wop_door',1)]:
     asset(key,spr(id,n))
 asset('Stone',root/'images/79.png')
 asset('DoorNo',spr('wop_door',2))
@@ -142,7 +154,8 @@ for i in range(3):hud.append(pic('Relic'+str(i+1),'Relics',237+40*i,421,34,34,[4
 view('PlayerAttrHUD',hud)
 layers=[]
 for prefix,y in [('Npc',64),('Self',224)]:
-    layers.append(skin(prefix,256,y,259,131,[actor(prefix+'Face','hero',12,12),text(prefix+'Name',53,15,16,gold),
+    face=portrait('NpcFace','h2',12,12) if prefix=='Npc' else actor('SelfFace','hero',12,12)
+    layers.append(skin(prefix,256,y,259,131,[face,text(prefix+'Name',53,15,16,gold),
         text(prefix+'Body',12,48,14)],'Talk'))
 layers += [skin('Tip',147,189,419,35,[text('TipLabel',9,6,15)],'Msg')]
 layers.append(skin('VaultNotice',195,310,346,65,[text('VaultMessage',12,10,14),
@@ -167,7 +180,7 @@ for k,skinName in [('Blade','Sword'),('Guard','Shield')]:
     layers.append(skin(k,210,128,323,163,items))
 asset('BagArrow',root/'buttons/DefineButton2_3619/1_up.png')
 layers.append(skin('Bag',240,160,259,163,[
-    pic('BagArrow','BagArrow',12,45,14,13),pic('BagTarget','SelectSkill',217,13,35,35),
+    pic('BagArrow','BagArrow',12,45,13,14),pic('BagTarget','SelectSkill',217,13,35,35),
     text('HerbCount',132,41,16,white,1),text('TonicCount',132,74,16,white,1),text('BagEffect',130,103,14,gold,.5),
     hit('BagHerb',4,34,164,32),hit('BagTonic',4,66,164,32),
     hit('BagHero',191,12,66,34),hit('BagPrincess',191,46,66,32),hit('BagBack',191,78,66,32),
@@ -192,36 +205,40 @@ layers.append(skin('Help',192,32,352,352,helpItems))
 # panel. Keep the original Flash anchor and omit the social account footer.
 asset('BookCursor',root/'buttons/DefineButton2_3829/1_up.png')
 book=[stone('BookBacking',2,2,223,255),pic('BookFrame','BookHelp',0,0,227,259,[85,0,227,259]),
-      actor('BookFace','h11',32,32),text('BookWelcome',77,31,12),
+      portrait('BookFace','h11',32,32,2.5),text('BookWelcome',77,31,12),
       text('BookRescue',77,31,10),text('BookLeft',7,134,12)]
-for prefix,ys in [('Share',[159,212]),('Rescue',[155,177,198,228])]:
+for prefix,ys in ui_tracks.BOOK_ROWS.items():
     for i,y in enumerate(ys,1):
         height=48 if prefix=='Share' else 21
         book += [text(prefix+'Option'+str(i),44,y,12),
                  hit(prefix+'Hit'+str(i),4,y+7-height//2,219,height)]
-book.append(pic('BookCursor','BookCursor',16,159,13,14))
+book.append(pic('BookCursor','BookCursor',16,ui_tracks.BOOK_ROWS['Share'][0],13,14))
 layers.append(panel('FaceBook',256,48,227,259,book))
 # Original h12 artwork at (256,64). Touch and mouse use the entire row.
 rim=[204,0,153,255]
 guide=[rect('GuideRim',0,0,227,259,rim),stone('GuideStone',3,3,221,253),
        rect('GuideDivider',3,128,221,3,rim),rect('GuideBorder',32,32,35,35,rim),
-       stone('GuidePortraitBG',35,35,29,29),actor('GuideFace','h12',33,33),
+       stone('GuidePortraitBG',35,35,29,29),portrait('GuideFace','h12',33,33),
        pic('CaveLabels','CaveLabels',68,6,128,243),pic('AdviceLabels','AdviceLabels',82,6,117,241),
-       text('GuideWelcome',76,33,12),pic('GuideCursor','BookCursor',38,145,13,14)]
+       text('GuideWelcome',76,33,12),pic('GuideCursor','BookCursor',38,ui_tracks.GUIDE_ROWS[0],13,14)]
 for i,(y,end) in enumerate([(131,163),(163,186),(186,208),(208,231),(231,256)],1):
     guide.append(hit('GuideHit'+str(i),3,y,221,end-y))
 layers.append(panel('SilverGuide',256,64,227,259,guide))
-layers.append(skin('Choice',217,159,302,102,[text('ChoiceText',151,16,16,white,.5),text('Yes',79,58,17,gold,.5),text('No',222,58,17,white,.5),
+layers.append(skin('Choice',217,159,302,102,[text('ChoiceText',151,16,16,white,.5),text('Yes',79,58,17,white,.5),text('No',222,58,17,white,.5),
     pic('ChoiceArrow','BookCursor',43,62,13,14),
     hit('ConfirmYes',0,48,151,54),hit('ConfirmNo',151,48,151,54)]))
-battle=[stone('Solo',180,127,88,64),text('BattlePartyHP',183,147,13,white,1),text('BattlePartyDEF',183,169,13,white,1),ui('EnemyArt','CharacterView',34,34,32,32,
-        texture='/Game/Assets/Characters/XX2/m32.png',textureRect=[0,0,32,32],size=[32,32],
-        characterScale=[1,1],animatable=True,switchInterval=2/26),text('MonsterTitle',12,7,15),
+battle=[stone('Solo',180,127,88,64),text('BattlePartyHP',183,147,13,white,1),text('BattlePartyDEF',183,169,13,white,1),
+    portrait('EnemyArt','m32',34,34),text('MonsterTitle',12,7,15),
     pic('MonsterEnergy','Charge',47,141,60,5,[0,0,60,3]),pic('HeroEnergy','Charge',318,147,60,2,[0,0,60,3]),
-    text('HitLeft',47,72,19,red,.5),text('HitRight',340,72,19,red,.5),text('Actions',105,161,13,gold)]
+    text('Actions',105,161,13,gold)]
 for i in range(5):battle.append(pic('Fire'+str(i+1),'Lamp1',317+i*12,131,12,14,[85,199,12,14]))
-for field,x in [('M',164),('P',211)]:
-    for i in range(4):battle.append(text(field+str(i),x,40+i*25,15,white,1 if field=='M' else 0))
+# battlewin uses the inside edge for each number column. The two smaller
+# attack/defence changes sit in the gaps above the corresponding values.
+for field,x,delta,align in [('M',137,125,0),('P',258,242,1)]:
+    for i,y in enumerate([40,63,88,113]):
+        battle.append(text(field+str(i),x,y,14,white,align))
+    for i,y in enumerate([54,79],1):
+        battle.append(text(field+str(i)+'Delta',delta,y,10,white,align))
 # battlewin extends just the two sides and bottom border before showing the
 # reward text. The existing strip still omits the manual Enter prompt.
 border=[204,0,153,255]
@@ -236,7 +253,8 @@ battle.append(panel('Win',0,0,387,229,[
         text('GainGold',124,7,16),text('GainXP',258,7,16)]),
 ]))
 # Keep the 195px fight art and allow room for the lower reward strip.
-combat=skin('Combat',175,100,387,195,battle,'Fight')
+combat_x,combat_y=175,100
+combat=skin('Combat',combat_x,combat_y,387,195,battle,'Fight')
 combat['properties']['size'][1]=229
 combat['slot']['offsets']['bottom']=229
 layers.append(combat)
@@ -256,7 +274,13 @@ for n,bitmap in enumerate((870,853,858,862,866)):asset('Part'+str(n),root/f'imag
 for n in range(1,4):asset('KingBall'+str(n),spr(839,n))
 asset('Grip',root/'images/3221.png')
 asset('BoxOuter',spr(3123))
-asset('BoxTarget',spr(3109,10))
+for key,source,frame in [
+        ('WaveButton',3165,6),('Clock',3204,1),('ClockLight',3204,28),
+        ('Beam',3235,1),('BeamLight',3235,5),('SlotLight',3385,1),('Sweep',3405,5)]:
+    asset('Trial/'+key,spr(source,frame))
+for n,symbol in enumerate((3385,3388,3390),1):
+    asset('Trial/Slot'+str(n),spr(symbol,5))
+    asset('Trial/Shooter'+str(n),spr(3269+(n-1)*3,2))
 asset('SwordGuide',spr('gspecial4',2))
 def token(name,i,x,y):
     return pic(name,'Relics',x,y,34,34,[(i-1)*40,0,34,34])
@@ -275,54 +299,92 @@ def window(n,x,y,w,h,source,kids):
     return panel('Trial'+str(n),x,y,w,h,art+kids)
 def empty(name):
     return pic(name,'Relics',0,0,34,34,[0,0,34,34])
+def trial_origin(number):
+    # The SWF attaches each game to battlewin. Only the visible frame is
+    # registered there. The wave has headroom and the road has side buttons.
+    code=('m37','m60','m61','m36','m88','m89','m86','m87')[number-1]
+    source=script(code)
+    assert f'attachMovie("gspecial{number}"' in source
+    x,y=map(int,re.findall(r'_loc\d+_\._[xy] = (-?\d+);',source))
+    return combat_x+x,combat_y+y
+
 trials=[]
-# Sprite 3129: separately sized orange target, opening ring, traced outline,
-# contracting blue square and the success animation. All lanes use the same art.
+# Each of the three lanes instantiates the same independently timed effects.
+effects=[
+    pic('Glow','Trial/BoxGlow',0,0,100,100),pic('Ring','Trial/BoxRing',0,0,100,100),
+    rect('Top',10,10,81,1,white),rect('Right',90,10,1,81,white),
+    rect('Bottom',10,90,81,1,white),rect('Left',10,10,1,81,white),
+    rect('Fill',10,10,80,80,white),pic('Star','Trial/SuccessStar',40,40,20,20),
+    pic('Square','Trial/SuccessFill',30,30,41,41)]
+timing=panel('Root',0,0,100,100,[hidden(control) for control in effects])
+del timing['slot']
+write('Data/UI/Parts/TowerOverlay/TimingBox.json',dict(
+    type='uiAsset',designSize=dict(width=100,height=100),root=timing,
+    palette=dict(exposed=True,displayName='Timing Box',category='Parts / TowerOverlay'),
+    animations=ui_tracks.timing_box()))
 kids=[]
 for i,x in enumerate([59,129,199],1):
-    for control,file,w in [('Target','BoxTarget',61),('Box','BoxOuter',81)]:
-        kids.append(pic(control+str(i),file,x-w//2,52-w//2,w,w))
-trials.append(window(1,254,208,259,131,[0,6,259,131],kids+keys('BoxKey',[59,129,199],2,70,127)))
-wave=window(2,0,120,227,131,[0,120,227,131],keys('WaveKey',[37,113,189],5,74,121))
+    target=hidden(anchored(rect('Target'+str(i),x,52,61,61,white),30.5,30.5))
+    outer=hidden(anchored(pic('Box'+str(i),'BoxOuter',x,52,81,81),40.5,40.5))
+    kids.extend([target,outer,ui('Timing'+str(i),'Project:Parts/TowerOverlay/TimingBox',x-50,2,100,100)])
+trials.append(window(1,*trial_origin(1),259,131,[0,6,259,131],kids+keys('BoxKey',[59,129,199],2,70,127)))
+buttons=[hidden(pic('WaveCue'+str(i),'Trial/WaveButton',x-30,y-30,60,60))
+         for i,(x,y) in enumerate([(33,97),(115,107),(194,97)],1)]
+wave=window(2,0,120,227,131,[0,120,227,131],buttons+keys('WaveKey',[37,113,189],5,74,121))
 wave['name']='WaveArea'
-trials.append(panel('Trial2',255,56,227,251,[wave]))
+wave_x,wave_y=trial_origin(2)
+trials.append(panel('Trial2',wave_x,wave_y-120,227,251,[wave]))
 # Clip the rolling queue and its departing sparks to the frame.
 pool=[]
 for prefix,file,count,w in [('Reserve','QueueDot',8,10),('Ball','KingBall1',5,40),('Leaving','QueueDot',8,10)]:
-    pool+=[pic(prefix+str(i+1),file,0,0,w,w) for i in range(count)]
-kids=[panel('BallPool',3,3,221,74,pool)]
-trials.append(window(3,255,177,227,131,[0,0,227,131],kids+keys('BallKey',[53,113,173],48,60,81)))
+    pool+=[anchored(pic(prefix+str(i+1),file,0,0,w,w),w/2,w/2) for i in range(count)]
+kids=[panel('BallPool',3,3,221,74,pool),panel('KingClock',15,80,197,6,[
+    pic('ClockBase','Trial/Clock',0,0,197,6),hidden(pic('ClockShine','Trial/ClockLight',0,0,197,6))])]
+trials.append(window(3,*trial_origin(3),227,131,[0,0,227,131],kids+keys('BallKey',[53,113,173],48,60,81)))
 # Frame 2 of 3238 places the guide on the right, with five lanes at
 # 20-pixel intervals starting at panel.x + 5, relative to the arena origin.
 kids=[pic('SwordGuide','SwordGuide',130,155,27,55,[161,235,27,55]),
-      panel('Aim',0,17,27,190,[]),
+      hidden(panel('Aim',0,17,27,190,[pic('AimBeam','Trial/Beam',0,0,27,190),
+          hidden(pic('AimGlow','Trial/BeamLight',0,0,27,190))])),
       pic('Grip','Grip',0,0,27,22)]
 kids+=[pic('Joined'+str(i),'Part'+str(i),0,0,w,h,[0,0,w,h])
        for i,(w,h) in enumerate([(9,10),(9,10),(9,10),(9,5)],1)]
 kids+=[empty('Drop'+str(i)) for i in range(1,6)]
 kids+=[token('GripKey'+str(i),i,x-17,222) for i,x in enumerate([23,83,142],1)]
 kids+=[hit('Lane'+str(i+1),x,3,w,210) for i,(x,w) in enumerate([(3,27),(30,20),(50,20),(70,20),(90,70)])]
-trials.append(window(4,273,178,163,259,[31,80,163,259],kids+keys('SwordKey',[23,83,142],214,42,44)))
+trials.append(window(4,*trial_origin(4),163,259,[31,80,163,259],kids+keys('SwordKey',[23,83,142],214,42,44)))
 kids=[panel('BombField',0,0,291,227,[])]
-for i in range(1,9):kids.extend([pic('BombTime'+str(i),'TrialTime',0,0,3,32),
+for i,x in enumerate([58,146,231],1):
+    kids.append(hidden(pic('BombCue'+str(i),'Trial/Shooter'+str(i),x-18,134,36,36)))
+for i in range(1,9):kids.extend([anchored(pic('BombTime'+str(i),'TrialTime',0,0,3,32),0,32),
                                text('Fuse'+str(i),0,0,15,[255,102,102,255])])
-trials.append(window(5,222,120,291,227,[83,4,291,227],kids+keys('BombKey',[57,145,231],145,86,78)))
+trials.append(window(5,*trial_origin(5),291,227,[83,4,291,227],kids+keys('BombKey',[57,145,231],145,86,78)))
 # 3300 uses two 137×235 masks at the same offset, one for the moving
 # floor, one for the obstacles. Keep the runner behind the shield.
 kids=[panel('RoadFloor',55,12,137,235,[pic('RoadScroll','RoadSurface',-12,-269,160,512)]),
       panel('RoadRunner',0,0,248,296,[]),
       panel('RoadTrack',55,12,137,235,[empty('RoadObj'+str(i)) for i in range(1,19)]),
       pic('RoadRim','RoadFrame',43,0,163,259),
-      pic('ShieldTime','TrialTime',0,0,3,32),text('RoadHeal',0,0,13,green,.5)]
+      anchored(pic('ShieldTime','TrialTime',0,0,3,32),0,32)]
+for i in range(1,4):
+    amount=text('RoadHeal'+str(i),124+(i-2)*50,208,20,white,.5)
+    amount['properties']['visible']=False
+    kids.append(amount)
 kids+=[hit('RoadLane'+str(i+1),49+50*i,6,50,241) for i in range(3)]
 kids+= [hit('RoadKey1',0,202,43,54),hit('RoadKey2',94,259,60,37),hit('RoadKey3',205,202,43,54)]
-trials.append(window(6,244,90,248,296,[0,0,248,296],kids))
-trials.append(window(7,11,166,547,131,[0,0,547,131],
+road_x,road_y=trial_origin(6)
+trials.append(window(6,road_x-43,road_y,248,296,[0,0,248,296],kids))
+trials.append(window(7,*trial_origin(7),547,131,[0,0,547,131],
     [panel('MageWard',0,0,547,131,[]),panel('MageActors',0,0,547,131,[])]+keys('MagicKey',[405,462,518],80,55,50)))
-kids=[panel('GemField',8,3,230,202,[]),panel('GemSlots',0,0,387,259,[])]
-trials.append(window(8,175,106,387,259,[3,9,387,259],kids+keys('GemKey',[118,175,232],207,52,50)))
+slots=[]
+for i,x in enumerate((9,40,71),1):
+    slots.extend([hidden(pic('SlotGem'+str(i),'Trial/Slot1',x,5,13,18)),
+                  hidden(pic('SlotShine'+str(i),'Trial/SlotLight',x,5,13,18))])
+slots.append(hidden(pic('GemSweep','Trial/Sweep',0,0,88,28,[10,23,88,28])))
+kids=[panel('GemField',8,3,230,202,[]),panel('GemSlots',8,218,88,28,slots)]
+trials.append(window(8,*trial_origin(8),387,259,[3,9,387,259],kids+keys('GemKey',[118,175,232],207,52,50)))
 layers.extend(trials)
-layers.append(panel('Death',0,0,570,460,[rect('Shade',0,0,570,460,[0,0,0,175]),pic('Over','Dead',210,170,327,149)]))
+layers.append(panel('Death',0,0,570,460,[rect('Shade',0,0,570,460,[0,0,0,175]),pic('Over','Dead',210,170,327,81)]))
 # The Canvas owns the presentation clock. Stretch its static fill to the
 # inside of each trial's frame, including the narrower road viewport.
 fill=rect('Tint',0,0,256,128,white)
@@ -349,8 +411,28 @@ for trial in trials:
     flashes.append(ui('TrialFlash'+str(number),'Project:Parts/TowerOverlay/TrialFlash',x,y,w,h))
 # Native canvas animations draw after their children. Keep damage above them.
 battle[7:7]=[panel(name,0,0,387,195,[]) for name in ('Strikes','StatusEffects')]
-layers.append(panel('TrialEffects',0,0,570,460,flashes+[panel('TrialStrikes',0,0,570,460,[]),
-    text('DamageShadow',0,0,19,[26,8,14,255]),text('TrialDamage',0,0,19,white)]))
+layers.append(panel('TrialEffects',0,0,570,460,flashes+[panel('TrialStrikes',0,0,570,460,[])]))
+# The three portrait anchors share a single native animation. Keep damage on
+# top of overlapping trial panels, without moving text in the gameplay tick.
+digits=[]
+for i in range(6):
+    digit=text('Digit'+str(i+1),2+10*i,2,14)
+    digit['properties'].update(outlineThickness=0.65,outlineColor=[26,8,14,255])
+    digits.append(digit)
+number=panel('Root',0,0,68,30,digits)
+del number['slot']
+number['properties']['visible']=False
+write('Data/UI/Parts/TowerOverlay/DamageNumber.json',dict(
+    type='uiAsset',designSize=dict(width=68,height=30),root=number,
+    palette=dict(exposed=True,displayName='Damage Number',category='Parts / TowerOverlay'),
+    animations=ui_tracks.damage_digits()))
+readouts=[ui(name,'Project:Parts/TowerOverlay/DamageNumber',x,y,68,30)
+          for name,x,y in [('HitLeft',33,67),('HitRight',319,67),('HitParty',201,126)]]
+for name,x,y in [('MonsterHeal',50,39),('HeroHeal',338,39),('PartyHeal',246,145)]:
+    amount=text(name,x,y,15,white,.5)
+    amount['properties']['visible']=False
+    readouts.append(amount)
+layers.append(panel('CombatNumbers',combat_x,combat_y,387,195,readouts))
 # Flash registration points for sword, shield, critical and breath.
 for i,(name,code,cx,cy,x,y,w,h) in enumerate([
         ('Critical',3585,370,103,358,82,29,46),('SwordSkill',3596,326,104,310,82,27,46),
@@ -377,7 +459,8 @@ layers.insert(0,panel('Unlock',0,0,570,460,[
         pic('UnlockBadge','Achievement1',343,183,50,50)]),
     pic('UnlockRing','Award/Ring',298,159,140,140),
     pic('UnlockSpark','Award/Spark',354,208,29,44)]))
-view('TowerOverlay',layers,ui_tracks.victory()+ui_tracks.award())
+view('TowerOverlay',layers,ui_tracks.victory()+ui_tracks.award()+ui_tracks.combat()+
+     ui_tracks.trial_prompts()+ui_tracks.menu_states())
 data=(root/'scripts/frame_7/DoAction.as').read_text()
 seeds=re.findall(r'seed\[\d+\] = new Array\(([\d, ]+)\)',data)
 assert seeds

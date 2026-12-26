@@ -13,6 +13,9 @@ local Seeds = require("Source.XX2.Seeds")
 local Battle = {}
 local FLASH_FPS = 26
 local MONSTER_X, HERO_X, PORTRAIT_Y = 49, 338, 49
+local INCREASE = sf.Color.new(0, 204, 255, 255)
+local WARNING = sf.Color.new(255, 51, 51, 255)
+local PARTY = sf.Color.new(255, 153, 204, 255)
 
 local function restoreSpeed(battle)
     if battle.previousSpeed ~= nil then
@@ -43,6 +46,14 @@ function Battle:init(view, actor)
     self.p = view.model.player
     self.v = self.p.xx
     self.unit = Ability.Stats(id, actor)
+    -- Flash compares with the unmodified stats, before hardening, dark
+    -- magic, weakness, or the display-only DEF bonus of the eight trials.
+    self.initial = {
+        M1 = self.unit.atk,
+        M2 = self.unit.defense,
+        P1 = self.p.attributes.ATK,
+        P2 = self.p.attributes.DEF,
+    }
     self.id = id
     self.actor = actor
     self.hp = self.unit.hp
@@ -87,8 +98,12 @@ function Battle:init(view, actor)
     self.c.EnemyArt:setCharacter(
         actor:getSpriteTexture(), sf.IntRect.new(0, 0, 32, 32), sf.Vector2f.new(1, 1), true, 2 / FLASH_FPS
     )
-    view:setText("HitLeft", "")
-    view:setText("HitRight", "")
+    for _, target in ipairs({ "HitLeft", "HitRight", "HitParty" }) do
+        view:requireAsset(target).root:setVisible(false)
+    end
+    for _, target in ipairs({ "MonsterHeal", "HeroHeal", "PartyHeal" }) do
+        self.c[target]:setVisible(false)
+    end
     self:refresh()
     view.view:reflow()
     self:refreshBars()
@@ -105,19 +120,31 @@ function Battle:refreshBars()
     Actions.ChargeBar(self.c.MonsterEnergy, self.energy, self.unit.limit, 5)
     Actions.ChargeBar(self.c.HeroEnergy, self.charge, self.v.maxcharge, 2)
 end
+local function stat(battle, field, value)
+    local delta = value - battle.initial[field]
+    local colour = delta > 0 and INCREASE or delta < 0 and sf.Color.Red or sf.Color.White
+    battle.view:setText(field, tostring(value))
+    battle.c[field]:setColour(colour)
+    battle.view:setText(field .. "Delta", delta == 0 and "" or string.format("%+d", delta))
+    battle.c[field .. "Delta"]:setColour(colour)
+end
+
 function Battle:refresh()
     self.view:setText("BattlePartyHP", self.v.princess and tostring(self.partyHP) or "")
     -- The Flash panel includes the hero's DEF in the displayed special
     -- attack. The trial itself inflicts the enemy's base ATK.
     local attack = self.unit.atk + (self.rules.slime and self.def or 0)
-    for i, num in ipairs({ self.hp, attack, self.unit.defense, self.tired }) do
-        self.view:setText("M" .. (i - 1), tostring(num))
-    end
-    for i, num in ipairs({ self.life, self.atk, self.def, self.fatigue }) do
-        self.view:setText("P" .. (i - 1), tostring(num))
-    end
-    self.c.P0:setColour(self.life <= 200 and sf.Color.new(255, 51, 51, 255) or self.life <= 600 and sf.Color.Yellow
-            or sf.Color.White)
+    self.view:setText("M0", tostring(self.hp))
+    self.view:setText("M3", tostring(self.tired))
+    self.view:setText("P0", tostring(self.life))
+    self.view:setText("P3", tostring(self.fatigue))
+    stat(self, "M1", attack)
+    stat(self, "M2", self.unit.defense)
+    stat(self, "P1", self.atk)
+    stat(self, "P2", self.def)
+    self.c.P0:setColour(self.life <= 200 and WARNING or self.life <= 600 and sf.Color.Yellow or sf.Color.White)
+    self.c.P3:setColour(self.fatigue >= self.v.maxtired and WARNING or sf.Color.White)
+    self.c.BattlePartyHP:setColour(self.partyHP <= 100 and WARNING or self.partyHP <= 200 and sf.Color.Yellow or PARTY)
     self:refreshBars()
     for i = 1, 5 do
         self.c["Fire" .. i]:setVisible(self.ki >= i)
@@ -227,7 +254,11 @@ end
 
 function Battle:counterEffects(damage, critical)
     local rules = self.rules
-    if rules.drain and damage>0 then self.hp=self.hp+round(damage/rules.drain) end
+    if rules.drain and damage > 0 then
+        local amount = round(damage / rules.drain)
+        self.hp = self.hp + amount
+        self.view:showRecovery("MonsterHeal", amount)
+    end
     if rules.chance and self:roll() < rules.chance then
         local loss = rules.suppress and 5 or rules.armorBreak or 0
         self.atk = math.max(0, self.atk - (rules.suppress or 0))
@@ -327,7 +358,7 @@ local function shieldMaster(battle, damage)
     else
         local reflected = round(damage / 4)
         battle.life = math.max(0, battle.life - reflected)
-        battle.view:setText("HitRight", tostring(reflected))
+        battle:showDamage("HitRight", reflected)
     end
     return damage
 end
@@ -382,7 +413,9 @@ function Battle:strike()
                 else
                     if slot == 3 then
                         damage = math.min(self.hp - 1, round(damage * .8))
-                        self.life = self.life + round(damage * .3)
+                        local amount = round(damage * .3)
+                        self.life = self.life + amount
+                        self.view:showRecovery("HeroHeal", amount)
                     elseif slot == 4 then
                         damage = round(damage * 1.8)
                         self.tired = self.tired + 15
@@ -462,7 +495,11 @@ function Battle:strike()
                     end
                 end
                 if slot == 5 then
-                    if damage>0 then self.partyHP=self.partyHP+round(damage*1.5) end
+                    if damage > 0 then
+                        local amount = round(damage * 1.5)
+                        self.partyHP = self.partyHP + amount
+                        self.view:showRecovery("PartyHeal", amount)
+                    end
                 else
                     damage = math.ceil(damage / (slot == 1 and 2.5 or slot == 2 and 1.5 or 1.3))
                 end
@@ -482,7 +519,9 @@ function Battle:strike()
             elseif swordPhase == 1 then
                 spendCharge(self, 30)
             else
-                self.hp = self.hp + round(damage / 5)
+                local amount = round(damage / 5)
+                self.hp = self.hp + amount
+                self.view:showRecovery("MonsterHeal", amount)
             end
         end
         if overload > 0 and fx ~= u.fx then
@@ -526,7 +565,6 @@ function Battle:strike()
     if damage==0 and partyHit==0 and not miss then fx="gcanthit" end
     self:animate(fx, left, critical, archer and partyHit or damage)
     local effect = assert(self.fx)
-    effect.party = archer == true
     if overload > 0 and self.v.princess then
         local times = {}
         for i = 1, 3 do
@@ -540,33 +578,43 @@ function Battle:strike()
 end
 function Battle:animate(name, left, critical, damage)
     local party = not left and self.rules.archer and self.v.princess
-    local x, y = left and MONSTER_X or party and 246 or HERO_X, party and 151 or PORTRAIT_Y
-    if self.trial then
-        x, y = x + 175, y + 100
-    end
+    local origin = self.trial and self.c.Combat:getPosition()
+    local x = (left and MONSTER_X or party and 246 or HERO_X) + (origin and origin.x or 0)
+    local y = (party and 151 or PORTRAIT_Y) + (origin and origin.y or 0)
     local clip = "Battle_" .. name .. (critical and name ~= "gcanthit" and "Critical" or "")
-    self:playStrike(clip, x, y, left, damage)
+    self:playStrike(clip, x, y, left, damage, party)
 end
-function Battle:playStrike(clip, x, y, left, damage)
+
+function Battle:showDamage(target, amount)
+    if amount <= 0 then return end
+    local number = self.view:requireAsset(target)
+    local value = (self.trial and "-" or "") .. tostring(math.floor(amount))
+    number.root:setVisible(true)
+    for i = 1, 6 do
+        local digit = "Digit" .. i
+        number.instance:setText(digit, value:sub(i, i == 6 and -1 or i))
+        if i <= #value then
+            number:playAnimation(
+                "Hit", digit,
+                i == 1
+                    and function ()
+                        number.root:setVisible(false)
+                    end or nil
+            )
+        end
+    end
+end
+
+function Battle:playStrike(clip, x, y, left, damage, party)
     local canvas = self.trial and self.c.TrialStrikes or self.c.Strikes
     if self.fx then
-        self.view:setText(self.fx.left and "HitLeft" or "HitRight", "")
         canvas:clearAnims()
     end
     local anim = Actions.Play(canvas, clip, x, y)
     local duration = anim:getVisualDuration()
-    self.fx = { animation = anim, canvas = canvas, name = clip, duration = duration, time = 0, left = left }
+    self.fx = { animation = anim, canvas = canvas, duration = duration, time = 0 }
     self.cooldown = (math.floor(duration * FLASH_FPS + .5) + 2) / FLASH_FPS
-    if self.trial then
-        self.view:setText("TrialDamage", "-" .. damage)
-        self.view:setText("DamageShadow", "-" .. damage)
-        self.c.TrialDamage:setColour(left and sf.Color.Yellow or sf.Color.new(255, 96, 75, 255))
-        local px = left and 213 or 500
-        self.c.TrialDamage:setPosition(sf.Vector2f.new(px, 168))
-        self.c.DamageShadow:setPosition(sf.Vector2f.new(px + 1, 169))
-    else
-        self.view:setText(left and "HitLeft" or "HitRight", damage > 0 and tostring(damage) or "")
-    end
+    self:showDamage(left and "HitLeft" or party and "HitParty" or "HitRight", damage)
 end
 -- Use native time tags for the follow-up hits. One slow frame, or the Debug
 -- speed key, may cross multiple contacts; consume each contact exactly once.
@@ -578,25 +626,19 @@ local function advanceRicochet(battle, fx)
             break
         end
         chain.damage = round(chain.damage * .8)
-        fx.party = chain.next ~= 2
-        fx.hitAt = chain.times[chain.next]
-        if fx.party then
+        local party = chain.next ~= 2
+        if party then
             hitPrincess(battle, chain.damage)
         else
             battle.life = math.max(0, battle.life - chain.damage)
         end
         chain.next = chain.next + 1
-        battle.view:setText("HitRight", tostring(chain.damage))
+        battle:showDamage(party and "HitParty" or "HitRight", chain.damage)
         battle:refresh()
     end
 end
 
 function Battle:tick(dt)
-    if self.state == "death" then
-        self.cooldown = self.cooldown - dt
-        if self.cooldown<=0 then self:returnTitle() end
-        return
-    end
     if self.state~="playing" then return end
     self.cooldown = self.cooldown - dt
     local fx = self.fx
@@ -606,23 +648,6 @@ function Battle:tick(dt)
         if fx.time + 1e-6 >= fx.duration then
             fx.canvas:clearAnims()
             self.fx = nil
-            if self.trial then
-                self.view:setText("TrialDamage", "")
-                self.view:setText("DamageShadow", "")
-            else
-                self.view:setText(fx.left and "HitLeft" or "HitRight", "")
-                if fx.left and self.id == "m83" then self.view:setText("HitRight", "") end
-            end
-        else
-            local y = (fx.party and 128 or 67) - 17 * math.sin(math.min((fx.time - (fx.hitAt or 0)) * 7, math.pi))
-            if self.trial then
-                local px = fx.left and 213 or 500
-                self.c.TrialDamage:setPosition(sf.Vector2f.new(px, 100 + y))
-                self.c.DamageShadow:setPosition(sf.Vector2f.new(px + 1, 101 + y))
-            else
-                local hit = fx.left and self.c.HitLeft or self.c.HitRight
-                hit:setPosition(sf.Vector2f.new(fx.left and 39 or fx.party and 201 or 330, y))
-            end
         end
     end
     if self.trial then
@@ -644,7 +669,6 @@ function Battle:tick(dt)
         restoreSpeed(self)
         self.c.StatusEffects:clearAnims()
         self.state = "death"
-        self.cooldown = 212 / 26
         self.view:display("Death")
         Actions.Sound("defeat")
     elseif self.hp <= 0 then
@@ -699,16 +723,9 @@ function Battle:finish(won)
     self.view:finish(won)
     self.scene._playerHUD:refresh()
 end
-function Battle:returnTitle()
-    self.state = "done"
-    local Title = require("Source.Scenes.SceneTitle")
-    Core.SceneManager.setScene(Title.new())
-end
 function Battle:input(ok, cancel, command)
-    if self.state == "win" then return end
-    if self.state == "death" then
-        if ok then self:returnTitle() end
-    elseif self.life > 0 and self.hp > 0 then
+    if self.state ~= "playing" then return end
+    if self.life > 0 and self.hp > 0 then
         if cancel or command == "Retreat" then
             self:finish(false)
         elseif self.trial then
