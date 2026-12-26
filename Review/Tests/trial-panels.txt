@@ -1,3 +1,4 @@
+Historical panel captures before the registration and UI track update. See Review/CombatUI.md for current positions.
 XXMT2 macOS arm64 Release | HUD and trial panels
 Eight trials at 1x, 1.5x and 2x. Frames captured with gameplay paused.
 For each pair, toggle Combat while leaving the trial in place.

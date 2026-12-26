@@ -97,6 +97,8 @@ Debug 客户端在普通或特殊战斗中按一次 Space 即可保持 10 倍速
 
 #### 白银之间专属战斗
 
+[查看八种特殊战斗窗口及攻防变化](Review/CombatUI.md)。战斗中，攻防上升时会以蓝色显示增量，降低时以红色显示减量。特殊战斗的攻击栏包含勇者防御，实际伤害仍按原有规则计算。
+
 这四种敌人从独立挑战第 6 层起有机会出现。战斗使用原作每秒 26 个逻辑帧的节奏。下表按本工程的 5 HP 计算，生成判定有机会落空，实际间隔会更长。
 
 | 敌人 | 出招规律 | 应对 |
@@ -169,8 +171,13 @@ tools="$LUDORK/.tools/Toolchain"
 | --- | --- |
 | [Title](Data/UI/Title.json) | `Opening` 控制森林渐显和题字滑入，`Prologue` 控制卷起背景与序章淡入。 |
 | [TowerOverlay](Data/UI/TowerOverlay.json) | `Victory` 展开胜利条，显示金币和经验 0.3 秒后自动结束。`Award` 控制成就的光晕、徽章、标题和名称。 |
+| [DamageNumber](Data/UI/Parts/TowerOverlay/DamageNumber.json) | `Hit` 让各位数字依次放大、变色和收回。怪物、勇者和公主共用该组件，分别播放。 |
+| [TimingBox](Data/UI/Parts/TowerOverlay/TimingBox.json) | `Open`、`Trace` 和 `Success` 控制黄金史莱姆的三个判定框。目标尺寸和收缩判定由战斗逻辑提供。 |
 | [TrialFlash](Data/UI/Parts/TowerOverlay/TrialFlash.json) | 七个特殊战斗面板共用 `Hurt` 颜色轨道，法师的紫球抵消使用 `Delay`。 |
+| [WindowTutorial](Data/UI/WindowTutorial.json) | `Open` 按高亮区域收拢遮罩，`Flash` 闪动边框。收拢时长可用 `tutorialShrinkDuration` 调整。 |
 | [Ending](Data/UI/Ending.json) | `Finale` 控制裂纹、放电、明暗过渡和剑的静画，随后依次播放 `Roll` 与 `Close`。 |
+
+菜单光标使用单个关键帧保持选中位置。战斗回血、战败演出、按键高亮、瞄准光柱及宝石入槽都在 `TowerOverlay` 中编辑。人物头像使用 `CharacterView`。碰撞位置、判定尺寸和实时进度由游戏状态驱动。
 
 战斗、熔岩和冰块的帧动画采用 60 FPS。用 Ludork 打开 [Battle_g17](Data/Animations/Battle_g17.json) 可查看多层受击动画。[KingReturn](Data/Animations/KingReturn.json)、[KingMiss](Data/Animations/KingMiss.json) 和 [SwordShoot](Data/Animations/SwordShoot.json) 的 `impact` 标签控制伤害时点。
 
