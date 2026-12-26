@@ -29,6 +29,14 @@ local function battle(command)
     end, { "battle" })
 end
 
+local function tool(mode)
+    return key(function (scene)
+        if not scene._windows:canOpenMenu() then return false end
+        scene.tower:shortcut(mode)
+        return true
+    end)
+end
+
 local K = sf.Keyboard.Key
 ---@type table<sf.Keyboard.Key, Source.Configs.HotKey.Binding | nil>
 local HotKey = {
@@ -46,12 +54,12 @@ local HotKey = {
     [K.RBracket] = key(SceneMap.openLoadUI),
     [K.W] = show("Blade"),
     [K.H] = show("Guard"),
-    [K.B] = show("Bag"),
+    [K.B] = tool("Bag"),
     [K.P] = show("Trophy"),
     [K.L] = show("Help"),
     [K.R] = show("Reset"),
-    [K.T] = show("Door"),
-    [K.G] = show("Transfer"),
+    [K.T] = tool("Door"),
+    [K.G] = tool("Transfer"),
     [K.S] = show("Music"),
     [K.C] = battle("Critical"),
     [K.Z] = battle("SwordSkill"),

@@ -3,6 +3,7 @@
 local Actions = require("Source.XX2.Actions")
 local MapBuilder = require("Source.SceneComponents.MapBuilder")
 local Maze = require("Source.XX2.SilverMaze")
+local Inventory = require("Source.XX2.Inventory")
 local Challenge = {}
 local mazePath = "Z.json"
 local walls = { w45 = "XX2Silver", w46 = "XX2Gold" }
@@ -11,7 +12,7 @@ local walls = { w45 = "XX2Silver", w46 = "XX2Gold" }
 function Challenge.Start(inst)
     local v = inst:getVariables()
     v.silver = { standalone = true, floor = 1, rank = 0 }
-    v.hasRelic, v.relic20, v.relic21, v.relic22, v.trinity = true, true, true, true, true
+    for _, id in ipairs(Inventory.Relics) do inst:getPlayer():addItem(id) end
     inst:getPlayer():setAttr("HP", 5000)
     inst:applyMapInfo("X21.json", sf.Vector2i.new(5, 10))
 end

@@ -104,7 +104,8 @@ function Controller:renderMedal() end
 
 ---@param mode  string
 ---@param back? fun()
-function Controller:open(mode, back) end
+---@param slot? integer
+function Controller:open(mode, back, slot) end
 
 ---@param actor Engine.Actor
 ---@param kind  string

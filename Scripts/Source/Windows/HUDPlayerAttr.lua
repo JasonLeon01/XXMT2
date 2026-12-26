@@ -2,6 +2,7 @@ local Engine = require("Engine")
 local Ui = require("Internal.UIBase.Ui")
 local View = require("Internal.UI.PlayerAttrHUD")
 local Actions = require("Source.XX2.Actions")
+local Inventory = require("Source.XX2.Inventory")
 local Locale = require("Source.Locale.Core")
 local EventKey = require("Enums.EventKey")
 local MotaEventKey = require("Enums.MotaEventKey")
@@ -45,10 +46,10 @@ function Controller:refresh()
     if not self._inst then return end
     local player = self:getPlayer()
     local v = self._inst:getVariables()
-    for i, id in ipairs({ 22, 20, 21 }) do
-        self.ui.controls["Relic" .. i]:setVisible(v.trinity == true or v["relic" .. id] == true)
+    for i, id in ipairs(Inventory.Relics) do
+        self.ui.controls["Relic" .. i]:setVisible(player:hasItem(id))
     end
-    self.ui.controls.BagButton:setVisible(v.bag == true)
+    self.ui.controls.BagButton:setVisible(player:hasItem(Inventory.Tools.Bag))
     self.ui.controls.Princess:setVisible(v.princess == true)
     self:setText("PartyHP", v.princess and tostring(v.princessHP or 500) or "")
     self:setText("PartyDEF", v.princess and tostring(v.princessDef) or "")

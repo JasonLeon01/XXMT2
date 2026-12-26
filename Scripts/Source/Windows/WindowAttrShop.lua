@@ -1,4 +1,6 @@
 local Engine = require("Engine")
+local Item = require("Enums.GeneralData.Item")
+local Inventory = require("Source.XX2.Inventory")
 local GameSystem = require("Source.System")
 local LocaleCore = require("Source.Locale.Core")
 local AttrShopRowController = require("Source.Windows.WindowAttrShop.AttrShopRow.Controller")
@@ -86,7 +88,10 @@ function Controller:open(shopActor, shopName, shopDescription, abilities, priceR
     for key, value in pairs(abilities) do
         self._abilities[tostring(key)] = math.trunc(tonumber(value) or 0)
     end
-    self._abilityKeys = table.orderedStringKeys(self._abilities, _ABILITY_ORDER)
+    self._shopNameSource = tostring(shopName or "")
+    self._xxShop = self._shopNameSource:match("^.XX_(%u+).$")
+    local order = self._xxShop == "COINS" and Inventory.Tokens or _ABILITY_ORDER
+    self._abilityKeys = table.orderedStringKeys(self._abilities, order)
     self._priceRef = priceRef
     if priceRef == nil then
         self._fallbackPrice = 0
@@ -96,8 +101,6 @@ function Controller:open(shopActor, shopName, shopDescription, abilities, priceR
     self:_getPrices()
     self._closed = false
     self:refreshAvatar(shopActor)
-    self._shopNameSource = tostring(shopName or "")
-    self._xxShop = self._shopNameSource:match("^.XX_(%u+).$")
     self._descriptionSource = tostring(shopDescription or "")
     self:_refreshLocale()
     self.host:resetSelection()
@@ -127,7 +130,7 @@ function Controller:refreshPriceText()
         })
         if self._xxShop == "DOOR" then
             self._priceTextValue = self._priceTextValue .. "    "
-                .. string.format(LOC("XX_DOOR_COUNT"), self._player.xx.door)
+                .. string.format(LOC("XX_DOOR_COUNT"), self._player:getItemCount(Item.TowerDoorSpell))
         end
     end
     self:setText("Price", self._priceTextValue)
@@ -251,9 +254,7 @@ function Controller:formatPurchaseText(abilityKey, delta, price, moneyDisplayNam
     if self._xxShop=="HERBS" then return LOC("XX_HERBS_OFFER") end
     if self._xxShop=="DOCTOR" then return LOC("XX_CURE") end
     if self._xxShop == "COINS" then
-        local v = self._player.xx
-        return abilityKey == "HP" and string.format(LOC("XX_SILVER_PAY"), v.silverCoin)
-            or string.format(LOC("XX_GOLD_PAY"), v.goldCoin)
+        return string.format(LOC("XX_PAY_" .. abilityKey), self._player:getItemCount(abilityKey), delta)
     end
     if (self._xxShop == "XP" or self._xxShop == "MXP" or self._xxShop == "LASTXP") and abilityKey == "LEVEL" then
         return tostring(price) .. " "
@@ -369,7 +370,6 @@ end
 
 local function canPurchase(player, shop, key)
     local v = player.xx
-    if shop=="COINS" then return (key=="HP" and v.silverCoin or v.goldCoin)>0 end
     if shop == "SELLKEYS" then return player:hasItem(saleKeys[key]) end
     if shop=="DOCTOR" then return v.poison or v.weak or false end
     if shop=="TRADE" then return not v.tradeSold end
@@ -382,12 +382,18 @@ function Controller:getOffers()
     local result = {}
     for index, key in ipairs(self._abilityKeys) do
         local price = assert(prices[index])
+        local available
+        if self._xxShop == "COINS" then
+            available = self._player:hasItem(key)
+        else
+            available = self._player.attributes[self._moneyName] ~= nil and self._player.attributes[key] ~= nil
+                and self._player.attributes[self._moneyName] >= price and canPurchase(self._player, self._xxShop, key)
+        end
         result[index] = {
             key = key,
             delta = self._abilities[key],
             price = price,
-            available = self._player.attributes[self._moneyName] ~= nil and self._player.attributes[key] ~= nil
-                and self._player.attributes[self._moneyName] >= price and canPurchase(self._player, self._xxShop, key),
+            available = available,
         }
     end
     return result
@@ -397,6 +403,11 @@ function Controller:purchaseAttribute(key)
     local abilityIndex = table.index(self._abilityKeys, key)
     if abilityIndex == nil then
         return false
+    end
+    if self._xxShop == "COINS" then
+        if not self._player:removeItem(key, 1) then return false end
+        self._player:addAttr("HP", self._abilities[key])
+        return true
     end
     local price = assert(self:_getPrices()[abilityIndex])
     if self._player.attributes[self._moneyName] == nil or self._player.attributes[self._moneyName] < price
@@ -412,13 +423,9 @@ function Controller:purchaseAttribute(key)
     elseif self._xxShop == "HERBS" then
         self._player:addItem("Herb", 10)
         v.herbsSold = true
-    elseif self._xxShop == "COINS" then
-        local coin = key == "HP" and "silverCoin" or "goldCoin"
-        v[coin] = v[coin] - 1
-        changedAttributes.HP = self._player:getAttr("HP", true) + self._abilities[key]
     elseif self._xxShop == "DOOR" then
-        v.door = v.door + 1
-        if v.door > 15 then
+        self._player:addItem(Item.TowerDoorSpell)
+        if self._player:getItemCount(Item.TowerDoorSpell) > 15 then
             local core = require("GlobalCore")
             local scene = core.SceneManager.requireScene()
             ---@cast scene Source.Scenes.SceneMap.SceneMap

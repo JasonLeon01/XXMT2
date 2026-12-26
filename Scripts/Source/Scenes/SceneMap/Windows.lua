@@ -195,8 +195,8 @@ function Windows:init(scene)
         window:setOnCloseCallback(function ()
             self:onItemClose()
         end)
-        window:setOnUseCallback(function ()
-            self:onHotkeyItemUsed()
+        window:setOnUseCallback(function (activate)
+            self:onHotkeyItemUsed(activate)
         end)
         bindFocusControl(groups.item, window)
         window:mount(manager)
@@ -742,14 +742,15 @@ function Windows:onEquipClose()
     self._equipMovement = nil
 end
 
-function Windows:onHotkeyItemUsed()
+function Windows:onHotkeyItemUsed(activate)
     local menu = self._windowMenu:peek()
     if menu ~= nil and menu:getVisible() then
-        menu:close()
+        menu:close(activate)
         return
     end
     restoreMovement(self, self._itemMovement, WINDOW_CLOSE_INPUT_BLOCK_FRAMES)
     self._itemMovement = nil
+    activate()
 end
 
 function Windows:onEnemyBookClose()

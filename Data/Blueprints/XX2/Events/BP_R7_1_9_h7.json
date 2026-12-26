@@ -19,9 +19,9 @@
       "onCollision": {
         "nodes": [
           {
-            "nodeFunction": "GlobalFunctions.Tower.Flag",
+            "nodeFunction": "GlobalFunctions.Tower.CheckRelics",
             "params": [
-              "trinity"
+              true
             ],
             "pos": [
               0,
@@ -131,7 +131,7 @@
       "    if not Runtime.Step() then",
       "        return",
       "    end",
-      "    local result2 = Tower.Flag(\"trinity\")",
+      "    local result2 = Tower.CheckRelics(true)",
       "    if result2 == 0 then",
       "        if not Runtime.Step() then",
       "            return",

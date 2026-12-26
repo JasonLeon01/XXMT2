@@ -167,7 +167,8 @@ function Windows:onItemClose() end
 function Windows:onEquipClose() end
 
 ---@private
-function Windows:onHotkeyItemUsed() end
+---@param activate fun()
+function Windows:onHotkeyItemUsed(activate) end
 
 ---@private
 function Windows:onEnemyBookClose() end

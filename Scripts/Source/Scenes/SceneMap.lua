@@ -58,12 +58,12 @@ function Scene:_createMapServices()
             shopRecords = bindSceneShortcut(sceneRef, Scene.showShopRecords),
             bag = bindSceneShortcut(sceneRef, function (scene)
                 if not scene._windows:canOpenMenu() then return false end
-                scene.tower:open("Bag")
+                scene.tower:shortcut("Bag")
                 return true
             end),
             transfer = bindSceneShortcut(sceneRef, function (scene)
                 if not scene._windows:canOpenMenu() then return false end
-                scene.tower:open("Transfer")
+                scene.tower:shortcut("Transfer")
                 return true
             end),
             help = bindSceneShortcut(sceneRef, function (scene)

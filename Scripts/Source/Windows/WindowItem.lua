@@ -3,6 +3,7 @@ local WindowTransitionProfile = require("Enums.WindowTransitionProfile")
 local GameSystem = require("Source.System")
 local Data = require("Source.Data")
 local Item = require("Enums.GeneralData.Item")
+local Inventory = require("Source.XX2.Inventory")
 local LocaleCore = require("Source.Locale.Core")
 local IconTexture = require("Internal.UIBase.IconTexture")
 local Ui = require("Internal.UIBase.Ui")
@@ -16,9 +17,15 @@ local TextLayout = Engine.TextLayout
 ---@type fun(value: string): string
 local LOC = LocaleCore.ApplyStringLocaleFormat
 
+-- Keep the frequently used tools together on the first page, even when
+-- a late-game save contains the full collection of skill books.
+local tools = {
+    Item.TowerDoorSpell, Item.EnemyBook, Item.Teleport, Item.AdventureBag,
+    Item.LifeConverter, Item.Herb, Item.StrongHerb,
+}
 local function orderedInventory(data, playerItems)
     local result = {}
-    for _, itemID in ipairs(table.orderedStringKeys(data)) do
+    for _, itemID in ipairs(table.orderedStringKeys(data, tools)) do
         if playerItems[itemID] ~= nil then
             result[#result + 1] = { itemID, playerItems[itemID] }
         end
@@ -96,9 +103,17 @@ function Controller:setOnUseCallback(callback)
     self._onUseCallback = callback
 end
 
-function Controller:onItemUsed()
+function Controller:onItemUsed(itemID)
+    local player = self:getPlayer()
+    local function activate()
+        if player ~= self:getPlayer() or player:isDestroyed() or not player:hasItem(itemID) then return end
+        local result = player:activateItem(itemID)
+        assert(result.ok, "Item Ability failed: " .. tostring(result.code))
+    end
     if self._onUseCallback ~= nil then
-        self._onUseCallback()
+        self._onUseCallback(activate)
+    else
+        activate()
     end
 end
 
@@ -176,13 +191,17 @@ function Controller:useSelectedItem()
         return
     end
     local itemID = assert(self._itemList[self.host.index + 1])[1]
+    if not Inventory.CanUse(self:getPlayer(), itemID) then
+        GameSystem.PlaySE(GameSystem.GetBuzzerSE())
+        return
+    end
     -- The herbs' onUse graphs play regen from either inventory.
     if itemID ~= Item.Herb and itemID ~= Item.StrongHerb then
         GameSystem.PlaySE(GameSystem.GetDecisionSE())
     end
-    local result = self:getPlayer():activateItem(itemID)
-    assert(result.ok, "Item Ability failed: " .. tostring(result.code))
-    self:close(self:bindCallback(Controller.onItemUsed))
+    -- Close both inventory entry paths before a tool takes ownership of
+    -- movement, input focus and the new panel's confirmation.
+    self:close(self:bindCallback(function (owner) owner:onItemUsed(itemID) end))
 end
 
 function Controller:closeByCancel()

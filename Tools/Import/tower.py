@@ -5,6 +5,7 @@ from PIL import Image
 from openpyxl import load_workbook
 from swf import sprites,frames,u
 import sounds
+import inventory
 root=P('Reference/xxmt2_output')
 def read(p):return json.loads(P(p).read_text())
 def write(p,d):
@@ -44,14 +45,26 @@ def meta(fn,params,ret='none'):
     elif ret!='none':r='{"result",result="'+ret+'"},Pure=true'
     return fn+'={type="function",parameters={'+''.join(luastr(k)+',' for k,v in p)+''.join(k+'='+luastr(v)+',' for k,v in p)+'},["return"]='+r+'},\n'
 def node(fn,*args):return (fn,list(args))
+def owned(key):
+    return node('HasItem',inventory.LEGACY[key])
+def grant(key,count=1):
+    return node('GlobalFunctions.Player.AddItem',inventory.LEGACY[key],count)
+def consume(key):
+    return node('GlobalFunctions.Player.RemoveItem',inventory.LEGACY[key],1)
 def link(i,j,outp=0,inp=0,kind='Exec'):
     return dict(left=i,right=j,leftOutPin=outp,rightInPin=inp,linkType=kind)
 class Graph:
     def __init__(self):self.nodes=[];self.links=[]
     def add(self,cmd,x,y):
         f,args=cmd
+        if f=='HasItem':
+            # Keep IF as the execution entry, with the native pure query on its input.
+            branch=self.add(node('GlobalFunctions.Utils.IF',False),x,y)
+            check=self.add(node('GlobalFunctions.Player.HasItem',*args),x,y+.5)
+            self.links.append(link(check,branch,kind='Params'))
+            return branch
         if '.' not in f:f='GlobalFunctions.Tower.'+f
-        self.nodes.append(dict(nodeFunction=f,params=args,pos=[x*480,y*320]))
+        self.nodes.append(dict(nodeFunction=f,params=args,pos=[int(x*480),int(y*320)]))
         return len(self.nodes)-1
     def chain(self,commands,prev=None,x=0,y=0,out=0):
         for cmd in commands:
@@ -262,11 +275,11 @@ def magic_npc(c,f,x,y):
         kind='trade' if f==17 else 'herbs'
         return [node('Flag',kind+'Sold'),dict(yes=say(1),no=[node('Shop',kind)])]
     if c=='h4' and f in [23,3]:
-        flag='bag' if f==23 else 'fairy3'
-        return [node('Flag',flag),dict(no=[node('SetFlag',flag)]+say(0),yes=say(1))]
+        if f==23:return [owned('bag'),dict(no=[grant('bag')]+say(0),yes=say(1))]
+        return [node('Flag','fairy3'),dict(no=[node('SetFlag','fairy3')]+say(0),yes=say(1))]
     if len(pieces)>1:
-        flag='iceBlock' if c=='h3' else 'trinity'
-        return [node('Flag',flag),dict(yes=say(0),no=say(1))]
+        test=owned('iceBlock') if c=='h3' else node('CheckRelics',True)
+        return [test,dict(yes=say(0),no=say(1))]
     return say(0)
 
 def extra_npc(c,key,x,y):
@@ -274,7 +287,7 @@ def extra_npc(c,key,x,y):
     part=script(c).split('mapkey == "'+k+'"')[1].split('else if(mapkey')[0]
     if key=='S10':
         yes,no=part.split('\n      else\n')
-        return [node('Flag','trinity'),dict(yes=lines(yes,k,c),no=lines(no,k+'_First',c,'妖精'))]
+        return [node('CheckRelics',True),dict(yes=lines(yes,k,c),no=lines(no,k+'_First',c,'妖精'))]
     return lines(part,k,c)
 def button_enter(symbol):
     return (root/f'scripts/DefineButton2_{symbol}/BUTTONCONDACTION on(keyPress Enter).as').read_text()
@@ -290,7 +303,7 @@ def silver_guide(key):
     if not rest:
         part=script('h12').split('mapkey == "p_8_11_2"')[1].split('else if(mapkey')[0]
         done,first=part.split('triggerEvent("manevent",16)')
-        finished=graph.add(node('Flag','rainbowCoin'),0,0)
+        finished=graph.add(owned('rainbowCoin'),0,0)
         graph.chain(lines(done,'caveWon','h12'),finished,1,0)
         met=graph.add(node('Flag','caveMet'),1,1)
         graph.links.append(link(finished,met,1))
@@ -302,7 +315,7 @@ def silver_guide(key):
         button=(3979 if rest else 3968)+index
         speech=lines(button_enter(button),f'cave{button}','h12')
         if not rest and index==3:
-            speech=[node('Flag','trinity'),dict(yes=speech+[node('EnterCave')],
+            speech=[node('CheckRelics',True),dict(yes=speech+[node('EnterCave')],
                 no=[node('MessageBox','{XX_TRINITY}')])]
         graph.chain(speech,select,x+1,y+index,index)
     return graph
@@ -334,9 +347,9 @@ def wing_elder():
     previous=check
     for i in range(1,4):
         speech=part.split(f'else if(_root.balleffect == {i})')[1].split('_root.balleffect = 4;')[0]
-        orb=choice.add(node('Flag','orb'+str(i)),i,0)
+        orb=choice.add(owned('orb'+str(i)),i,0)
         choice.links.append(link(previous,orb,0 if previous==check else 1))
-        choice.chain(lines(speech,'departureOrb'+str(i),'h2','识别老人')+[node('Attune',i)],orb,i+1,-i)
+        choice.chain(lines(speech,'departureOrb'+str(i),'h2','识别老人')+[consume('orb'+str(i)),node('Attune',i)],orb,i+1,-i)
         previous=orb
     supplies=choice.add(node('FlightSupplies'),4,0)
     choice.links.append(link(previous,supplies,1))
@@ -372,25 +385,25 @@ def defeat(c):
 def npc(c,f,x,y):
     if c=='h9':return [node('JoinPrincess')]+dialog(c,f,x,y)+[node('Remove')]
     if c=='h2' and f==25:
-        once=[node('SetFlag','converter')]+dialog(c,f,x,y)+[node('Place','Elder25',4,1),node('Remove')]
+        once=[grant('converter')]+dialog(c,f,x,y)+[node('Place','Elder25',4,1),node('Remove')]
         repeat=dialog(c,f,x,y,True)
         if x==5:
             talk=script('h2').split('mapkey == "m_25_5_2"')[1].split('else if(mapkey')[0]
             def branch(start,end,key):return lines(talk.split(start)[1].split(end)[0],key,'h2','识别老人')
             complete=branch('else if(_root.checkEvent("itemlist",6) &&','else if(_root.checkEvent("itemlist",6) ||','relicAll')
             incomplete=branch('else if(_root.checkEvent("itemlist",6) ||','\n      else\n','relicSome')
-            repeat=[node('Flag','trinity'),dict(yes=complete,no=[node('Flag','hasRelic'),dict(yes=incomplete,no=repeat)])]
+            repeat=[node('CheckRelics',True),dict(yes=complete,no=[node('CheckRelics',False),dict(yes=incomplete,no=repeat)])]
             for i in (3,2,1):
                 unlock=branch(f'if(_root.balleffect == {i})','_root.balleffect = 4;',f'crystal{i}')
-                repeat=[node('Flag','orb'+str(i)),dict(no=repeat,yes=unlock+[node('Attune',i)])]
+                repeat=[owned('orb'+str(i)),dict(no=repeat,yes=unlock+[consume('orb'+str(i)),node('Attune',i)])]
         # Both positions use BP_Elder25, including the older save's dynamically
         # placed elder. He moves to the entrance only after the wings are found.
         wings=script('h2').split('if(_root.checkEvent("itemlist",13))')[1].split('else if(mapkey')[0]
         escort=lines(wings,'wingsElder','h2','识别老人')+[node('SetFlag','flightReady'),node('Remove')]
         g=Graph()
         princess=g.add(node('Flag','princess'),0,0)
-        converter=g.add(node('Flag','converter'),1,0)
-        wings=g.add(node('Flag','wings'),2,0)
+        converter=g.add(owned('converter'),1,0)
+        wings=g.add(owned('wings'),2,0)
         g.links.extend([link(princess,converter),link(converter,wings)])
         g.chain(once,converter,2,1,1)
         g.chain(escort,wings,3,0)
@@ -409,8 +422,8 @@ def npc(c,f,x,y):
     if c=='h2' and f in [1,2,5,11]:
         flag='elder'+str(f)
         once=[node('SetFlag',flag)]
-        if f==2:once.append(node('Add','door',3))
-        if f==5:once.append(node('Give','Teleport',1))
+        if f==2:once.append(grant('door',3))
+        if f==5:once.append(node('GlobalFunctions.Player.AddItem','Teleport',1))
         once.extend(dialog(c,f,x,y))
         return [node('Flag',flag),dict(no=once,yes=[node('Shop','door')] if f==2 else dialog(c,f,x,y,True))]
     return dialog(c,f,x,y)
@@ -589,6 +602,18 @@ def generate():
     atlas([spr(c) for c in ground],len(ground),'Assets/Tilesets/XX2.png')
     write('Data/Tilesets/XX2.json',dict(type='tileset',name='XX2',dir4=[[True]*4 for c in ground],passable=[c.startswith('f') for c in ground],fileName='/Game/Assets/Tilesets/XX2.png',materials={},surfaceProperties={},materialParameters={}))
     items=read('Data/General/Item.json')
+    def item_graph(item,commands):
+        use=Graph()
+        use.chain(commands)
+        graph=use.graph('onUse')
+        previous=items['members'].get(item,{}).get('_graph',{})
+        if {k:v for k,v in previous.items() if k!='compiledContent'}==graph:
+            return previous
+        return graph
+    token_hp={inventory.BY_CODE['i'+str(43+i)]:int(re.search(r'myhp \+= (\d+)',button_enter(3956+i))[1])
+              for i in range(4)}
+    inventory.define(items,loc,spr,token_hp,lambda item,panel,slot:
+        item_graph(item,[node('OpenTool',panel,slot)]))
     # The supplied Flash build sets all challenge HP to one. H5Mota has
     # special 80–83 only. The four exclusive enemies override HP alone.
     silver=read('Tools/Import/SilverStats.json')
@@ -597,6 +622,8 @@ def generate():
         monsters['params'][field]=dict(type={int:'int',str:'string',bool:'bool'}[type(default)],defaultValue=default,comment='XXMT2 '+field)
         for row in monsters['members'].values():row.setdefault(field,default)
     db={'units':{},'stairs':{},'eyes':{},'shops':{},'sfx':sounds.paths}
+    db['legacyItems']=inventory.LEGACY
+    db['tokenHP']=token_hp
     db['noSave']={key+'.json':True for key,cells in maps.items() if 'f37' in cells}
     db['noSave']['Z.json']=True
     # Preserve the short source HUD names. The feather needs unique entries.
@@ -639,42 +666,38 @@ def generate():
             after=defeat(c)
             bp('Enemies/BP_'+c,c,after,'Source.MapActors.Enemy',event='onDefeat' if after else 'onCollision',ID=c)
         elif c.startswith('i'):
-            effects={'i1':[('Give','KEY_Y',1)],'i2':[('Give','KEY_B',1)],'i3':[('Give','KEY_R',1)],'i4':[('Add','ATK',2)],'i5':[('Add','DEF',2)],'i6':[('Add','maxcharge',-1)],'i7':[('Add','HP',150)],'i8':[('Add','HP',400)],'i9':[('Clear','weak')],'i10':[('Clear','poison')],'i11':[('Add','GOLD',200)],'i18':[('Add','LEVEL',1),('Add','HP',400),('Add','ATK',5),('Add','DEF',5)],'i24':[('Add','EXP',5)],'i35':[('Add','ATK',5),('Add','criatk',6),('SetFlag','book'),('Prize','n26')],'i41':[('Add','regen',2)]}
-            effects.update(i15=[('SetFlag','eternalIce'),('Prize','n0')],i13=[('SetFlag','pickaxe'),('Prize','n16')],i40=[('SetFlag','iceBlock'),('Prize','n5')],
-                           i19=[('HolyWater',)],i45=[('Add','silverBar',1)],i46=[('Add','goldBar',1)])
-            for part in (20,21,22):effects['i'+str(part)]=[('Relic',part)]
-            for ball in (25,26,27):effects['i'+str(ball)]=[('Orb',ball-24),('Prize','n1')]
-            effects.update(i17=[('Add','princessDef',5)],i23=[('SetFlag','wings')],
-                          i43=[('Add','silverCoin',1)],i44=[('Add','goldCoin',1)])
-            effects['i47']=[('SpiritFlame',)]
-            effects['i48']=[('SetFlag','rainbowCoin'),('Prize','g0')]
+            effects={'i1':[('GlobalFunctions.Player.AddItem','KEY_Y',1)],'i2':[('GlobalFunctions.Player.AddItem','KEY_B',1)],'i3':[('GlobalFunctions.Player.AddItem','KEY_R',1)],'i4':[('Add','ATK',2)],'i5':[('Add','DEF',2)],'i6':[('Add','maxcharge',-1)],'i7':[('Add','HP',150)],'i8':[('Add','HP',400)],'i9':[('Clear','weak')],'i10':[('Clear','poison')],'i11':[('Add','GOLD',200)],'i18':[('Add','LEVEL',1),('Add','HP',400),('Add','ATK',5),('Add','DEF',5)],'i24':[('Add','EXP',5)],'i35':[('Add','ATK',5),('Add','criatk',6),('SetFlag','book'),('Prize','n26')],'i41':[('Add','regen',2)]}
+            effects.update(i17=[('Add','princessDef',5)],i19=[('HolyWater',)],i47=[('SpiritFlame',)])
+            # Add real inventory items before running acquisition effects. The
+            # effects are never replayed when converting an older save.
+            for code,item_id in inventory.BY_CODE.items():
+                effects[code]=[('GlobalFunctions.Player.AddItem',item_id,1)]
+            for code,award in [('i13','n16'),('i14','n13'),('i15','n0'),('i16','n4'),('i40','n5'),('i48','g0')]:
+                effects[code].append(('Prize',award))
+            for part in (20,21,22):effects['i'+str(part)].append(('Relic',))
+            for ball in (25,26,27):effects['i'+str(ball)]+=[('Orb',ball-24),('Prize','n1')]
             if c in ('i28','i29'):
                 bag,direct=re.findall(r'showMsgBox\("([^"]+)"',script(c))
                 item,heal,status,name=(('Herb',80,'poison','草药精华') if c=='i28' else
                                        ('StrongHerb',180,'weak','高级草药精华'))
                 effect=[node('Add','HP',heal),node('Clear',status)]
                 # Both inventory and the adventure bag activate the same player ability.
-                use=Graph()
-                use.chain([node('GlobalFunctions.Player.RemoveItem',item,1)]+effect+
-                          [node('GlobalFunctions.Audio.PlaySound',sounds.paths['regen'],False)])
-                graph=use.graph('onUse')
-                previous=items['members'].get(item,{}).get('_graph',{})
-                if {k:v for k,v in previous.items() if k!='compiledContent'}==graph:
-                    graph=previous
+                graph=item_graph(item,[node('GlobalFunctions.Player.RemoveItem',item,1)]+effect+
+                                 [node('GlobalFunctions.Audio.PlaySound',sounds.paths['regen'],False)])
                 items['members'][item]=dict(name=loc('XX_ITEM_'+c+'_Name',name),
                     desc='{XX_BAG_HERB}' if c=='i28' else '{XX_BAG_TONIC}',usable=True,price=0,
                     icon='/Game/Assets/Characters/XX2/'+c+'.png',cost=True,_graph=graph)
                 def notify(suffix,label):return [node('NotifyPickup',c+suffix,loc('XX_ITEM_'+c+suffix,label)),node('Remove')]
-                bp('Items/BP_'+c,c,[node('Flag','bag'),dict(
-                    yes=[node('Give',item,1)]+notify('_Bag',bag),
+                bp('Items/BP_'+c,c,[owned('bag'),dict(
+                    yes=[node('GlobalFunctions.Player.AddItem',item,1)]+notify('_Bag',bag),
                     no=effect+notify('',direct))])
                 continue
-            effects.update(i14=[('SetFlag','gemPickaxe'),('Prize','n13')],i16=[('SetFlag','swordCharm'),('Prize','n4')])
-            effects.update(i12=[('Give','KEY_Y',1),('Give','KEY_B',1),('Give','KEY_R',1)],i42=[('Add','maxtired',2)])
-            for book,flag in [('i30','shield'),('i31','crystal'),('i32','reflect'),('i33','spirit'),('i36','drain'),('i37','crimson'),('i34','sage'),('i38','heaven'),('i39','royal')]:
-                guard=book in ('i30','i31','i32','i33','i34')
-                effects[book]=[('Add','DEF' if guard else 'ATK',5),('Add','cridef' if guard else 'criatk',-6 if guard else 6),
-                               ('SetFlag',flag),('Prize','n27' if guard else 'n26')]
+            effects.update(i12=[('GlobalFunctions.Player.AddItem','KEY_Y',1),('GlobalFunctions.Player.AddItem','KEY_B',1),('GlobalFunctions.Player.AddItem','KEY_R',1)],i42=[('Add','maxtired',2)])
+            for book in range(30,40):
+                guard=book<35
+                effects['i'+str(book)]+=[('Add','DEF' if guard else 'ATK',5),
+                    ('Add','cridef' if guard else 'criatk',-6 if guard else 6),
+                    ('CheckBooks','Guard' if guard else 'Blade'),('Prize','n27' if guard else 'n26')]
             label=re.search(r'showMsgBox\("([^"]+)"',script(c))[1]
             bp('Items/BP_'+c,c,[node(*a) for a in effects[c]]+[node('NotifyPickup',c,loc('XX_ITEM_'+c,label)),node('Remove')])
     write('Data/General/Enemy.json',monsters)
@@ -720,16 +743,16 @@ def generate():
             portal('Secret_'+tag,*dest)
     frost=script('f5').split('mapkey == "x_14_6_5"')[1].split('else if(mapkey')[0]
     spring=Graph()
-    spring.chain([node('Flag','iceBlock'),dict(
-        yes=lines(frost,'fountain','h10')+[node('Clear','iceBlock'),
+    spring.chain([owned('iceBlock'),dict(
+        yes=lines(frost,'fountain','h10')+[consume('iceBlock'),
             node('GlobalFunctions.Scene.DestroyTerrainList','floor',[],0),
             node('SetFlag','springFrozen'),node('Remove')],no=[])])
     freeze=next(i for i,n in enumerate(spring.nodes) if n['nodeFunction'].endswith('.DestroyTerrainList'))
     water=spring.add(node('GlobalFunctions.Scene.GetTerrainTilePositions','floor','XX2Water'),freeze-1,1)
     spring.links.append(link(water,freeze,0,1,'Params'))
     bp('Events/BP_Fountain','f5',spring)
-    bp('Events/BP_Forge','f8',[node('Flag','pickaxe'),dict(
-        yes=lines(script('f8'),'forge','h10')+[node('Forge')],no=[])])
+    bp('Events/BP_Forge','f8',[owned('pickaxe'),dict(
+        yes=lines(script('f8'),'forge','h10')+[consume('pickaxe'),node('Forge')],no=[])])
     loc('XX_END','取得风之翼。')
     boss=script('f5').split('mapkey == "r_1_6_2"')[1].split('else if(mapkey')[0]
     bp('Events/BP_DemonIntro','f5',lines(boss,'demonIntro','m62')+[node('Remove')])
@@ -837,8 +860,8 @@ def generate():
             elif c=='f5' and f==17:
                 bpname='Events/BP_DragonPath'
                 message=lines(dragon_event(),'goldDragon','m2')
-                transform=[node('Clear','gemPickaxe'),node('SetFlag','dragonTransformed')]+message+[node('DragonTiles','gold')]
-                bp(bpname,c,[node('Flag','gemPickaxe'),dict(no=[],yes=[
+                transform=[consume('gemPickaxe'),node('SetFlag','dragonTransformed')]+message+[node('DragonTiles','gold')]
+                bp(bpname,c,[owned('gemPickaxe'),dict(no=[],yes=[
                     node('DragonReady'),dict(no=[],yes=transform)])])
             elif tag=='M1_4_2_m32':bpname='Enemies/BP_EntranceSlime'
             elif tag=='R25_1_3_m33':bpname='Events/BP_RedSlime'

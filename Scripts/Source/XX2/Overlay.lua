@@ -1,7 +1,8 @@
 local Engine = require("Engine")
 local Core = require("GlobalCore")
-local Data = require("Global.Data")
-local PlayerNodes = require("GlobalFunctions.Player")
+local Item = require("Enums.GeneralData.Item")
+local Inventory = require("Source.XX2.Inventory")
+local Catalog = require("Source.XX2.Catalog")
 local SceneNodes = require("GlobalFunctions.Scene")
 local Ui = require("Internal.UIBase.Ui")
 local View = require("Internal.UI.TowerOverlay")
@@ -332,27 +333,11 @@ function Controller:renderMedal()
     self:setProperty("MedalIcon", "texture", "/Game/Assets/System/XX2/Achievement" .. awardIcon(key) .. ".png")
     self.c.MedalIcon:setColour(sf.Color.new(255, 255, 255, earned[key] and 255 or 26))
 end
--- Use the same facing and topmost collision query as movement. The
--- underlying door, pickup or teleporter already belongs to the map.
----@param scene Source.Scenes.SceneMap.SceneMap
----@return Engine.Actor | nil
-local function frontWall(scene)
-    local cell = PlayerNodes.GetPlayerFrontPosition()
-    if not cell then return nil end
-    local map = scene:getGameMap()
-    local size = map:getSize()
-    if cell.x < 0 or cell.y < 0 or cell.x >= size.x or cell.y >= size.y then return nil end
-    local wallClass = assert(Data.GetClass("Data.Blueprints.XX2.Doors.BP_PortableWall"))
-    for _, actor in ipairs(map:getCollision(scene.player, cell)) do
-        if Class.isInstance(actor, wallClass) then return actor end
-    end
-    return nil
-end
-function Controller:open(mode, back)
+function Controller:open(mode, back, slot)
     local v = self.model.inst:getVariables()
     local p = self.model.player
     if mode == "Bag" then
-        if not v.bag then
+        if not p:hasItem(Item.AdventureBag) then
             Actions.Sound("error")
             return
         end
@@ -363,7 +348,7 @@ function Controller:open(mode, back)
         return
     end
     if mode == "Transfer" then
-        if not v.converter or not v.princess then
+        if not Inventory.CanUse(p, Item.LifeConverter) then
             Actions.Sound("error")
             return
         end
@@ -386,21 +371,21 @@ function Controller:open(mode, back)
         return
     end
     if mode == "Door" then
-        local wall = frontWall(self.model)
-        if not wall then
+        local wall = Inventory.FrontWall(p)
+        if not wall or not p:hasItem(Item.TowerDoorSpell) then
             Actions.Sound("error")
             return
         end
         self:begin("Door", function (ok)
-            if not ok or v.door <= 0 or frontWall(self.model) ~= wall then return end
+            if not ok or p ~= self.model:getPlayer() or Inventory.FrontWall(p) ~= wall then return end
+            if not p:removeItem(Item.TowerDoorSpell, 1) then return end
             Actions.Sound("ok")
             SceneNodes.RecordAndDestroyActor(wall)
-            v.door = v.door - 1
             self.model:clearFloorMapPreviewCache()
             self.model._playerHUD:refresh()
         end)
         self.yes = true
-        self:setText("DoorCount", tostring(v.door))
+        self:setText("DoorCount", tostring(p:getItemCount(Item.TowerDoorSpell)))
         self:choiceLabels()
         return
     end
@@ -418,10 +403,10 @@ function Controller:open(mode, back)
         end
         if not gamepad and not touch then
             if p:hasItem("Teleport") then rows[#rows+1]=loc("FLY") end
-            if v.book or v.drain or v.crimson then rows[#rows+1]=loc("W") end
-            if v.shield or v.crystal or v.reflect or v.spirit then rows[#rows+1]=loc("H") end
+            if Skills.next(p, "Blade", 0, 1) > 0 then rows[#rows+1]=loc("W") end
+            if Skills.next(p, "Guard", 0, 1) > 0 then rows[#rows+1]=loc("H") end
         end
-        if v.converter then
+        if p:hasItem(Item.LifeConverter) then
             rows[#rows + 1] = gamepad and loc("TRANSFER_PAD") or touch and loc("TRANSFER_TOUCH") or loc("TRANSFER")
         end
         for i = 0, 13 do
@@ -429,7 +414,7 @@ function Controller:open(mode, back)
         end
         local keys = gamepad and { "X", "Y", "LB", "RB" } or { "D", "F", "V", "T" }
         local flight = p:hasItem("Teleport") and TowerFlight.CanDepart(self.model.inst)
-        local available = { p:hasItem("EnemyBook"), flight, flight and #self.model.inst:getShops() > 0, v.door > 0 }
+        local available = { p:hasItem("EnemyBook"), flight, flight and #self.model.inst:getShops() > 0, p:hasItem(Item.TowerDoorSpell) }
         local i = 0
         for label in loc("SHORTCUTS"):gmatch("[^|]+") do
             local enabled = available[i + 1]
@@ -440,7 +425,7 @@ function Controller:open(mode, back)
         end
         self.view:reflow()
     else
-        self.skill = Skills.equipped(v, mode) or Skills.next(v, mode, 0, 1)
+        self.skill = slot or Skills.equipped(v, mode) or Skills.next(p, mode, 0, 1)
         self:renderSkill()
     end
 end
@@ -465,8 +450,9 @@ function Controller:renderSkill()
         self:setText(m .. "Desc" .. j, lines[j + 1] or "")
     end
     for i, book in ipairs(Skills.books(m)) do
-        self.c[m .. "Icon" .. (i - 1)]:setVisible(v[book.flag] == true)
-        self.c[m .. "Slot" .. (i - 1)]:setActive(v[book.flag] == true)
+        local owned = self.model.player:hasItem(book.item)
+        self.c[m .. "Icon" .. (i - 1)]:setVisible(owned)
+        self.c[m .. "Slot" .. (i - 1)]:setActive(owned)
     end
     self.c[m .. "Cursor"]:setVisible(entry ~= nil)
     self.c[m .. "Equipped"]:setVisible(equipped ~= nil)
@@ -479,7 +465,7 @@ function Controller:chooseSkill(command, ok)
     local m = assert(self.mode)
     local step = Actions.Step()
     local selected = command and tonumber(command:match("^Skill(%d+)$"))
-    if step~=0 then selected=Skills.next(v,m,self.skill,step) end
+    if step~=0 then selected=Skills.next(self.model.player,m,self.skill,step) end
     if selected and selected ~= self.skill then
         self.skill = selected
         self:renderSkill()
@@ -490,7 +476,7 @@ function Controller:chooseSkill(command, ok)
     local entry = Skills.books(m)[self.skill]
     local p = self.model.player
     local free = v.blessing == 3 or (m == "Blade" and v.blessing == 1) or (m == "Guard" and v.blessing == 2)
-    if not entry or not v[entry.flag] or (not free and p.attributes.HP <= 50) or p.attributes.LEVEL < entry.level then
+    if not entry or not p:hasItem(entry.item) or (not free and p.attributes.HP <= 50) or p.attributes.LEVEL < entry.level then
         Actions.Sound("error")
         return
     end
@@ -613,7 +599,7 @@ function Controller:poisonStep()
 end
 function Controller:burn(cell)
     local pos = self.model:getGameMap():worldToUIScreenPosition(sf.Vector2f.new(cell.x * 32 + 16, cell.y * 32 + 16))
-    Actions.Play(self.c.FieldEffects, self.model.player.xx.eternalIce and "FieldIce" or "FieldFire", pos.x, pos.y)
+    Actions.Play(self.c.FieldEffects, self.model.player:hasItem(Item.TowerIceCharm) and "FieldIce" or "FieldFire", pos.x, pos.y)
     if self.model.player.attributes.HP <= 0 then
         self:begin("Death")
         self.delay = 0.2
@@ -632,7 +618,7 @@ function Controller:shop(actor, kind)
         trade = { { EXP = 190 }, 190, 0, "GOLD" },
         herbs = { { HP = 10 }, 300, 0, "GOLD" },
         doctor = { { HP = 1 }, 100, 0, "GOLD" },
-        coins = { { HP = 200, EXP = 400 }, { 0, 0 }, 0, "GOLD" },
+        coins = { Catalog.tokenHP, { 0, 0, 0, 0 }, 0, "GOLD" },
         gold = { { HP = 400, ATK = 3, DEF = 3 }, "ShopPrice", 1, "GOLD" },
         xp = { { LEVEL = 1, ATK = 1, DEF = 2 }, { 70, 20, 20 }, 0, "EXP" },
         door = { { HP = 1 }, 30, 0, "GOLD" },
@@ -647,8 +633,8 @@ function Controller:shop(actor, kind)
     )
 end
 function Controller:battle(actor, onResolved)
-    local rule = require("Source.XX2.Catalog").units[actor.ID]
-    if rule and rule.slime and not self.model.player.xx.trinity then
+    local rule = Catalog.units[actor.ID]
+    if rule and rule.slime and not Inventory.HasRelics(self.model.player, true) then
         self:notice("{XX_TRINITY}")
         return
     end
@@ -663,8 +649,15 @@ function Controller:shortcut(action)
         self.model:showFloorTeleporter()
     elseif action == "Shop" then
         self.model:showShopRecords()
-    elseif action == "Door" then
-        self:open("Door")
+    else
+        local id = Inventory.Tools[action]
+        local player = self.model.player
+        if not id or not Inventory.CanUse(player, id) then
+            Actions.Sound("error")
+            return
+        end
+        local result = player:activateItem(id)
+        assert(result.ok, "Item Ability failed: " .. tostring(result.code))
     end
 end
 function Controller:input(command)
@@ -676,11 +669,11 @@ function Controller:input(command)
             return true
         end
         if Input.isAnyJoystickButtonTriggered(pad.getLS(), true) then
-            self:open("Bag")
+            self:shortcut("Bag")
             return true
         end
         if Input.isAnyJoystickButtonTriggered(pad.getRS(), true) then
-            self:open("Transfer")
+            self:shortcut("Transfer")
             return true
         end
         local shortcut = padShortcut()
@@ -694,7 +687,10 @@ function Controller:input(command)
     end
     local ok = command == "Confirm" or Actions.Confirm()
     local cancel = command == "Cancel" or Actions.Back()
-    if self.delay>0 then return true end
+    -- The inventory has already closed before these buttons are shown.
+    -- An explicit tap is distinct from a held keyboard or gamepad confirm.
+    local doorTap = m == "Door" and (command == "Yes" or command == "No")
+    if self.delay > 0 and not doorTap then return true end
     if m == "Death" and not self.fight then
         if ok then Core.SceneManager.setScene(require("Source.Scenes.SceneTitle").new()) end
         return true
@@ -735,7 +731,7 @@ function Controller:input(command)
             if m == "Door" then Actions.Sound("option") end
             self:choiceLabels()
         end
-        if m == "Door" and ok and self.yes and self.model.inst:getVariable("door") <= 0 then
+        if m == "Door" and ok and self.yes and not self.model.player:hasItem(Item.TowerDoorSpell) then
             Actions.Sound("error")
             return true
         end
@@ -815,7 +811,7 @@ function Controller:update(dt)
         local p = self.model.player
         local a = p.attributes
         local v = p.xx
-        if v.silverCoin + v.goldCoin + v.silverBar + v.goldBar > 90 then self:award("g1") end
+        if Inventory.SlimeTokens(p) > 90 then self:award("g1") end
         if a.HP>5000 then self:award("g3") end
         if a.EXP>280 then self:award("n37") end
         if a.GOLD>1000 then self:award("n38") end

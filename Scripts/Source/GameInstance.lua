@@ -13,10 +13,6 @@ local function initMagic(v)
     v.princessDef = v.princessDef or 100
     v.MagicPrice = v.MagicPrice or 50
     v.rescues = v.rescues or 0
-    v.silverBar = v.silverBar or 0
-    v.goldBar = v.goldBar or 0
-    v.silverCoin = v.silverCoin or 0
-    v.goldCoin = v.goldCoin or 0
     -- Actor conditions require a definite boolean, including on pre-palace saves.
     v.westGuard = v.westGuard or false
     v.eastGuard = v.eastGuard or false
@@ -31,7 +27,7 @@ function GameInstance:init(skipDefaultPlayer)
     self._triggeredTutorials = list()
     if not skipDefaultPlayer then
         local v = self:getVariables()
-        v.criatk, v.cridef, v.charge, v.maxcharge, v.ki, v.door, v.regen = 10, 40, 0, 40, 0, 0, 5
+        v.criatk, v.cridef, v.charge, v.maxcharge, v.ki, v.regen = 10, 40, 0, 40, 0, 5
         v.seedtimes, v.addseed, v.kills = 0, math.random(0, 999), 0
         v.maxtired = 20
         v.journeySeconds = 0
@@ -219,6 +215,7 @@ function GameInstance:restoreFromData(data)
     initMagic(v)
     local player = self:getPlayer()
     player.xx = v
+    require("Source.XX2.Inventory").Migrate(player)
     -- The preview stored both potions as counters. Move them exactly once.
     if (v.herb or 0) > 0 then player:addItem("Herb", v.herb) end
     if (v.tonic or 0) > 0 then player:addItem("StrongHerb", v.tonic) end

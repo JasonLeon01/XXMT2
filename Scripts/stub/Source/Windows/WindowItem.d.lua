@@ -59,7 +59,8 @@ function Controller:setOnCloseCallback(callback) end
 ---@param callback function | nil
 function Controller:setOnUseCallback(callback) end
 
-function Controller:onItemUsed() end
+---@param itemID string
+function Controller:onItemUsed(itemID) end
 
 function Controller:notifyClosed() end
 

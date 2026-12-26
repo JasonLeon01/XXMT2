@@ -2,6 +2,7 @@
 -- encounter, including its random stream and provisional damage.
 local Engine = require("Engine")
 local Actions = require("Source.XX2.Actions")
+local Item = require("Enums.GeneralData.Item")
 local Kings = require("Source.XX2.SlimeKings")
 local Elite = require("Source.XX2.SilverElite")
 local Input = Engine.Input
@@ -68,7 +69,7 @@ end
 function Trial:hit()
     local b = self.b
     if b.hp <= 0 or b.life <= 0 then return end
-    local damage = b.v.swordCharm and b.hp or 1
+    local damage = b.p:hasItem(Item.SwordCharm) and b.hp or 1
     b.hp = math.max(0, b.hp - damage)
     b:refresh()
     if self.kind <= 4 then

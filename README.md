@@ -24,6 +24,8 @@ Debug 客户端在普通或特殊战斗中按一次 Space 即可保持 10 倍速
 
 按 F 选择楼层，再选择走过的[楼梯点位](Review/Images/StairPoints.png)。同层的不同楼梯可分别选择，往返同一座楼梯不会重复记点。自动记录的楼梯、回程法阵和[随意门揭开的暗道](Review/Images/HiddenPortal.png)统一按点位编号显示。旧存档无需转换。
 
+**从背包使用道具**。点击左上角勇者头像，打开「物品道具」，也可以在地图上按 I。触摸时先选中道具，再轻触一次确认。随意门排在常用道具的最前面，使用前先面向目标墙。选择冒险袋、能量转换器或技能书会打开相应窗口，技能书直接定位到对应技能。
+
 普通存档和快速存档成功后会显示短消息。确认后继续游戏。随意门数量在商店和使用确认框中显示。
 
 先选中手册中的怪物再确认，即可查看详情。黄金色羽根需要在第 5 层修复。随意门只作用于勇士正前方一格。确认拆墙消耗一件随意门，露出黄门时才需要另外用黄钥匙开门。第 12 层可取得镜膜盾，第 23 层的另一条路线可取得结晶盾。装备后战斗中按 X 或 LB 使用。公主加入后，顶层老人识别能量转换器，按 G、手柄右摇杆或点击公主头像打开。标题的「白银之间」直接开始独立挑战。
@@ -99,7 +101,9 @@ Debug 客户端在普通或特殊战斗中按一次 Space 即可保持 10 倍速
 - `Reference/xxmt2` 与 `Reference/xxmt2_output` 保存用户提供的 SWF 和解包资料。运行时不依赖 Flash，打包时不带参考目录。
 - `Data/Maps/M1.json` 至 `M25.json` 是实际楼层。第 6～9 层和第 21～23 层各一张图，Ludork 用 `hideDisconnectedRegions` 按地形分隔显示。楼梯继承 Ludork 的 `BP_Upstair` 和 `BP_Downstair` 蓝图，每次通行时按楼层和坐标记录两端的传送点。第 1 层的 `normal`、`gledi` 和 `departure` 图层分别保存初始场景、格勒第和离塔场景。常驻的无纹理 Actor `BP_Entrance` 在 `onCreate` 中读取 `mageDead` 与 `flightReady`，用 Ludork 的 `SetLayerVisible` 节点切换。第 25 层的后续变化使用持久化地形与 Actor 记录。
 - `Tools/Import/rooms.py` 从原作传送表计算拼接坐标。密室与皇宫分别在 `Data/Maps/Vault*/_world.json` 和 `Data/Maps/Palace*/_world.json` 记录子图位置。特殊战斗共用 `Scripts/Source/XX2/Silver.lua`，战斗胜利后由敌人蓝图处理掉落。
-- 魔塔地图为 `Data/Maps/R25.json` 至 `R1.json`，独立区域为 `Magic`。两种药品在 `Data/General/Item.json` 中使用 `onUse` 节点图，商人和拾取事件都把药品加入玩家物品栏。
+- 魔塔地图为 `Data/Maps/R25.json` 至 `R1.json`，独立区域为 `Magic`。
+- [道具表](Data/General/Item.json)管理随意门、冒险袋、能量转换器、技能书、三件神器、剧情道具和兑换物等。可主动使用的道具由 `onUse` 节点图接入现有窗口。地图事件通过 `Player.AddItem`、`Player.HasItem` 和 `Player.RemoveItem` 节点读写库存。商店、快捷键与背包共用这份库存。
+- [道具导入表](Tools/Import/inventory.py)同时记录旧版存档的字段名。[库存迁移](Scripts/Source/XX2/Inventory.lua)在读档时转换旧数量和持有标记，保留角色属性、已装备的技能和已经生效的祝福。
 - 第 17 层恶龙下方的触发点由 `BP_DragonPath` 管理。取得宝石锄头的道具蓝图是 `BP_i14`，条件成立后消耗一次，黄金龙击败事件负责掉落与成就。
 - `Data/General/Enemy.json` 管理属性、经验、金币和攻击表现。普通敌人继承 `Source.MapActors.Enemy`，胜利后统一结算。独有事件可使用 `onDefeat`。
 - `Data/Maps/X21.json` 至 `X24.json` 为白银挑战的起点、休息室和两处奖励室。[SilverMaze.lua](Scripts/Source/XX2/SilverMaze.lua) 在每次进入 [Z.json](Data/Maps/Z.json) 时生成一层，沿用普通敌人、伤药和落穴蓝图。上一层的临时 Actor 记录在离开时清理。

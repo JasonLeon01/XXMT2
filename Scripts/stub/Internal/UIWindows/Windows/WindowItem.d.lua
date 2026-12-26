@@ -38,7 +38,8 @@ function Window:getPlayer() end
 
 function Window:notifyClosed() end
 
-function Window:onItemUsed() end
+---@param itemID string
+function Window:onItemUsed(itemID) end
 
 ---@brief Close the item window through its cancel path.
 function Window:onReturn() end

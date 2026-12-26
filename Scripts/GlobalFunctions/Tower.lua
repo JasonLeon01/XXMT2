@@ -1,5 +1,7 @@
 -- Project-specific pins shared by the tower event graphs. No per-actor mixins.
 local Tower = {}
+local Item = require("Enums.GeneralData.Item")
+local Inventory = require("Source.XX2.Inventory")
 
 local function context()
     return require("GlobalFunctions.Context")
@@ -49,13 +51,16 @@ function Tower.Flag(key)
 end
 function Tower.SetFlag(key)
     state()[key] = true
-    local v = state()
-    if v.book and v.drain and v.crimson and v.heaven and v.royal then Tower.Prize("n7") end
-    if v.shield and v.crystal and v.reflect and v.spirit and v.sage then Tower.Prize("n8") end
-    if key == "bag" then scene()._playerHUD:refresh() end
 end
-function Tower.Give(item, count)
-    scene().player:addItem(item, count)
+function Tower.OpenTool(mode, slot)
+    scene().tower:open(mode, nil, slot > 0 and slot or nil)
+end
+function Tower.CheckBooks(mode)
+    local player = scene().player
+    for _, book in ipairs(require("Source.XX2.Skills").books(mode)) do
+        if not player:hasItem(book.item) then return end
+    end
+    Tower.Prize(mode == "Blade" and "n7" or "n8")
 end
 function Tower.Add(field, delta)
     local v = state()
@@ -182,24 +187,17 @@ function Tower.HolyWater()
     player:addAttr("HP", math.floor((player.attributes.HP + 1) / 2))
     Tower.Prize(state().achievements.n28 and "n29" or "n28")
 end
-function Tower.Relic(id)
-    local v = state()
-    v.hasRelic = true
-    v["relic" .. id] = true
-    if v.relic20 and v.relic21 and v.relic22 then
-        v.trinity = true
-        Tower.Prize("n6")
-    end
-    scene()._playerHUD:refresh()
+function Tower.CheckRelics(complete)
+    return Inventory.HasRelics(scene().player, complete) and 0 or 1
+end
+function Tower.Relic()
+    if Inventory.HasRelics(scene().player, true) then Tower.Prize("n6") end
 end
 function Tower.Attune(kind)
-    local v = state()
-    v["orb" .. kind] = false
-    v.blessing = kind
+    state().blessing = kind
 end
 function Tower.Orb(kind)
     local current = scene()
-    state()["orb" .. kind] = true
     for i, pos in ipairs({ { 10, 5 }, { 0, 5 }, { 5, 10 } }) do
         if i ~= kind then
             local other = current:getGameMap():getActorByTag("X7_" .. (pos[1] + 1)
@@ -214,7 +212,6 @@ function Tower.Orb(kind)
     end
 end
 function Tower.Forge()
-    state().pickaxe = false
     local pos = owner():getMapCell()
     place("Items/BP_i14", "X16_2_6_i14", pos.x - 4, pos.y + 5)
 end
@@ -347,7 +344,7 @@ function Tower.Lava()
     local current = scene()
     local cell = owner():getMapCell()
     local player = current.player
-    local icy = player.xx.eternalIce
+    local icy = player:hasItem(Item.TowerIceCharm)
     player:setAttr("HP", math.max(0, player.attributes.HP - (icy and 10 or 50)))
     if icy then Tower.Remove() end
     current._playerHUD:refresh()
@@ -370,7 +367,8 @@ function Tower.NotifyPickup(itemID, text)
     scene().tower:notice(text, "XX2." .. itemID)
 end
 function Tower.FlightSupplies()
-    return scene().player:getItemCount("KEY_B") >= 3 and state().door >= 4 and 0 or 1
+    local player = scene().player
+    return player:getItemCount(Item.KEY_B) >= 3 and player:getItemCount(Item.TowerDoorSpell) >= 4 and 0 or 1
 end
 function Tower.SpiritFlame()
     local v = state()
