@@ -82,6 +82,151 @@
       "name": "{S_FIXDMG}",
       "desc": "{S_FIXDMG_DESC}",
       "icon": "/Game/Assets/Icons/Specials/FixDmg.png"
+    },
+    "XX2FireBody": {
+      "name": "{XX_SPEC_FireBody}",
+      "desc": "{XX_SPEC_FireBody_DESC}",
+      "icon": "/Game/Assets/Icons/Specials/FireBody.png"
+    },
+    "XX2StickyFist": {
+      "name": "{XX_SPEC_StickyFist}",
+      "desc": "{XX_SPEC_StickyFist_DESC}",
+      "icon": ""
+    },
+    "XX2MercuryFist": {
+      "name": "{XX_SPEC_MercuryFist}",
+      "desc": "{XX_SPEC_MercuryFist_DESC}",
+      "icon": ""
+    },
+    "XX2KillingSword": {
+      "name": "{XX_SPEC_KillingSword}",
+      "desc": "{XX_SPEC_KillingSword_DESC}",
+      "icon": "/Game/Assets/Icons/Specials/KillingSword.png"
+    },
+    "XX2DarkMagic": {
+      "name": "{XX_SPEC_DarkMagic}",
+      "desc": "{XX_SPEC_DarkMagic_DESC}",
+      "icon": "/Game/Assets/Icons/Specials/DarkMagic.png"
+    },
+    "XX2TimingBattle": {
+      "name": "{XX_SPEC_TimingBattle}",
+      "desc": "{XX_SPEC_TimingBattle_DESC}",
+      "icon": "/Game/Assets/Icons/Specials/TimingBattle.png"
+    },
+    "XX2AreaAttack": {
+      "name": "{XX_SPEC_AreaAttack}",
+      "desc": "{XX_SPEC_AreaAttack_DESC}",
+      "icon": "/Game/Assets/Icons/Specials/AreaAttack.png"
+    },
+    "XX2WindMagic": {
+      "name": "{XX_SPEC_WindMagic}",
+      "desc": "{XX_SPEC_WindMagic_DESC}",
+      "icon": ""
+    },
+    "XX2Thunder": {
+      "name": "{XX_SPEC_Thunder}",
+      "desc": "{XX_SPEC_Thunder_DESC}",
+      "icon": ""
+    },
+    "XX2FrostBody": {
+      "name": "{XX_SPEC_FrostBody}",
+      "desc": "{XX_SPEC_FrostBody_DESC}",
+      "icon": "/Game/Assets/Icons/Specials/FrostBody.png"
+    },
+    "XX2Snipe": {
+      "name": "{XX_SPEC_Snipe}",
+      "desc": "{XX_SPEC_Snipe_DESC}",
+      "icon": "/Game/Assets/Icons/Specials/Snipe.png"
+    },
+    "XX2WildFist": {
+      "name": "{XX_SPEC_WildFist}",
+      "desc": "{XX_SPEC_WildFist_DESC}",
+      "icon": ""
+    },
+    "XX2BerserkFist": {
+      "name": "{XX_SPEC_BerserkFist}",
+      "desc": "{XX_SPEC_BerserkFist_DESC}",
+      "icon": ""
+    },
+    "XX2EvilEye": {
+      "name": "{XX_SPEC_EvilEye}",
+      "desc": "{XX_SPEC_EvilEye_DESC}",
+      "icon": ""
+    },
+    "XX2Silence": {
+      "name": "{XX_SPEC_Silence}",
+      "desc": "{XX_SPEC_Silence_DESC}",
+      "icon": "/Game/Assets/Icons/Specials/Silence.png"
+    },
+    "XX2DestructionSword": {
+      "name": "{XX_SPEC_DestructionSword}",
+      "desc": "{XX_SPEC_DestructionSword_DESC}",
+      "icon": ""
+    },
+    "XX2SpiritStrike": {
+      "name": "{XX_SPEC_SpiritStrike}",
+      "desc": "{XX_SPEC_SpiritStrike_DESC}",
+      "icon": ""
+    },
+    "XX2BlazingBody": {
+      "name": "{XX_SPEC_BlazingBody}",
+      "desc": "{XX_SPEC_BlazingBody_DESC}",
+      "icon": "/Game/Assets/Icons/Specials/BlazingBody.png"
+    },
+    "XX2IceBody": {
+      "name": "{XX_SPEC_IceBody}",
+      "desc": "{XX_SPEC_IceBody_DESC}",
+      "icon": ""
+    },
+    "XX2GoldenBody": {
+      "name": "{XX_SPEC_GoldenBody}",
+      "desc": "{XX_SPEC_GoldenBody_DESC}",
+      "icon": ""
+    },
+    "XX2Suppress": {
+      "name": "{XX_SPEC_Suppress}",
+      "desc": "{XX_SPEC_Suppress_DESC}",
+      "icon": ""
+    },
+    "XX2ArmorBreak": {
+      "name": "{XX_SPEC_ArmorBreak}",
+      "desc": "{XX_SPEC_ArmorBreak_DESC}",
+      "icon": ""
+    },
+    "XX2BreathDrain": {
+      "name": "{XX_SPEC_BreathDrain}",
+      "desc": "{XX_SPEC_BreathDrain_DESC}",
+      "icon": "/Game/Assets/Icons/Specials/BreathDrain.png"
+    },
+    "XX2Hypnosis": {
+      "name": "{XX_SPEC_Hypnosis}",
+      "desc": "{XX_SPEC_Hypnosis_DESC}",
+      "icon": ""
+    },
+    "XX2DeathBreath": {
+      "name": "{XX_SPEC_DeathBreath}",
+      "desc": "{XX_SPEC_DeathBreath_DESC}",
+      "icon": ""
+    },
+    "XX2Frenzy": {
+      "name": "{XX_SPEC_Frenzy}",
+      "desc": "{XX_SPEC_Frenzy_DESC}",
+      "icon": ""
+    },
+    "XX2ShieldMaster": {
+      "name": "{XX_SPEC_ShieldMaster}",
+      "desc": "{XX_SPEC_ShieldMaster_DESC}",
+      "icon": "/Game/Assets/Icons/Specials/ShieldMaster.png"
+    },
+    "XX2SwordMaster": {
+      "name": "{XX_SPEC_SwordMaster}",
+      "desc": "{XX_SPEC_SwordMaster_DESC}",
+      "icon": "/Game/Assets/Icons/Specials/SwordMaster.png"
+    },
+    "XX2Overload": {
+      "name": "{XX_SPEC_Overload}",
+      "desc": "{XX_SPEC_Overload_DESC}",
+      "icon": ""
     }
   }
 }

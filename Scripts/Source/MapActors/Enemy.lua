@@ -14,6 +14,7 @@ local GeneralDataGraphAbility = require("Source.Gameplay.GeneralDataGraphAbility
 local GameplayScene = require("Source.Gameplay.GameplayScene")
 local Player = require("Source.MapActors.Player")
 local MotaBattleAbility = require("Source.Gameplay.MotaBattleAbility")
+local Catalog = require("Source.XX2.Catalog")
 local SpecialAbilities = require("Source.Gameplay.SpecialAbilities")
 local GameplayConstants = require("Source.Configs.GameplayConstants")
 local GeneralDataKey = require("Enums.GeneralDataKey")
@@ -64,15 +65,20 @@ function Enemy:init(texture, rect, tag)
     self._defeatFinalised = false
     local abilitySystem = self:getAbilitySystemComponent()
     abilitySystem:giveAbility(MotaBattleAbility.new(), "Builtin.MotaBattle")
+    -- XXMT2 resolves status rolls during strikes and rebirth in the defeat graph.
+    -- Its other handbook entries must not grant a second set of template effects.
+    local imported = Catalog.units[self.ID] ~= nil
     for _, specialID in ipairs(table.orderedStringKeys(self.attributes.special)) do
         ---@cast specialID Enums.GeneralData.Special
-        local effect = SpecialAbilities.CreateEffect(specialID, self.attributes.special[specialID])
-        abilitySystem:applyGameplayEffectSpec(
-            GameplayEffectSpec.new(
-                effect, GameplayEventData.new(self, self, GameplayConstants.SPECIAL_INITIALISE_EVENT), 1,
-                GameplayConstants.SPECIAL_PREFIX .. specialID
+        if not imported or specialID == Special.Magic or specialID == Special.MultiHit then
+            local effect = SpecialAbilities.CreateEffect(specialID, self.attributes.special[specialID])
+            abilitySystem:applyGameplayEffectSpec(
+                GameplayEffectSpec.new(
+                    effect, GameplayEventData.new(self, self, GameplayConstants.SPECIAL_INITIALISE_EVENT), 1,
+                    GameplayConstants.SPECIAL_PREFIX .. specialID
+                )
             )
-        )
+        end
     end
 end
 

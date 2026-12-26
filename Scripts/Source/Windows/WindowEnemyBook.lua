@@ -36,9 +36,8 @@ local function formatSpecialDescription(descSource, specialID, value)
     if specialID == Special.FixDmg then
         valueText = string.replace(valueText, "{m", "{m}{")
         valueText = string.replace(valueText, "{e", "{e}{")
-        valueText = LOC(valueText)
     end
-    return string.pformat(Controller.FormatLocaleText(descSource), { value = valueText })
+    return string.pformat(Controller.FormatLocaleText(descSource), { value = LOC(valueText) })
 end
 
 ---@param text string | nil

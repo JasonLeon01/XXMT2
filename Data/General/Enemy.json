@@ -316,7 +316,7 @@
     },
     "m1": {
       "name": "{XX_MON_m1}",
-      "desc": "{XX_SPEC_m1}",
+      "desc": "",
       "MAXHP": 50,
       "ATK": 18,
       "DEF": 4,
@@ -335,7 +335,7 @@
     },
     "m11": {
       "name": "{XX_MON_m11}",
-      "desc": "{XX_SPEC_m11}",
+      "desc": "",
       "MAXHP": 20,
       "ATK": 50,
       "DEF": 36,
@@ -352,7 +352,7 @@
     },
     "m12": {
       "name": "{XX_MON_m12}",
-      "desc": "{XX_SPEC_m12}",
+      "desc": "",
       "MAXHP": 210,
       "ATK": 120,
       "DEF": 118,
@@ -369,14 +369,16 @@
     },
     "m14": {
       "name": "{XX_MON_m14}",
-      "desc": "{XX_SPEC_m14}",
+      "desc": "",
       "MAXHP": 176,
       "ATK": 98,
       "DEF": 66,
       "EXP": 2,
       "GOLD": 12,
       "drops": {},
-      "special": {},
+      "special": {
+        "XX2StickyFist": true
+      },
       "animationKey": "",
       "particleKey": "",
       "chargeLimit": 31,
@@ -386,7 +388,7 @@
     },
     "m16": {
       "name": "{XX_MON_m16}",
-      "desc": "{XX_SPEC_m16}",
+      "desc": "",
       "MAXHP": 110,
       "ATK": 90,
       "DEF": 30,
@@ -403,7 +405,7 @@
     },
     "m17": {
       "name": "{XX_MON_m17}",
-      "desc": "{XX_SPEC_m17}",
+      "desc": "",
       "MAXHP": 535,
       "ATK": 305,
       "DEF": 180,
@@ -420,7 +422,7 @@
     },
     "m19": {
       "name": "{XX_MON_m19}",
-      "desc": "{XX_SPEC_m19}",
+      "desc": "",
       "MAXHP": 10,
       "ATK": 70,
       "DEF": 110,
@@ -437,7 +439,7 @@
     },
     "m25": {
       "name": "{XX_MON_m25}",
-      "desc": "{XX_SPEC_m25}",
+      "desc": "",
       "MAXHP": 70,
       "ATK": 80,
       "DEF": 0,
@@ -454,7 +456,7 @@
     },
     "m27": {
       "name": "{XX_MON_m27}",
-      "desc": "{XX_SPEC_m27}",
+      "desc": "",
       "MAXHP": 500,
       "ATK": 330,
       "DEF": 34,
@@ -471,14 +473,16 @@
     },
     "m29": {
       "name": "{XX_MON_m29}",
-      "desc": "{XX_SPEC_m29}",
+      "desc": "",
       "MAXHP": 210,
       "ATK": 91,
       "DEF": 47,
       "EXP": 2,
       "GOLD": 12,
       "drops": {},
-      "special": {},
+      "special": {
+        "XX2KillingSword": true
+      },
       "animationKey": "",
       "particleKey": "",
       "chargeLimit": 31,
@@ -488,7 +492,7 @@
     },
     "m32": {
       "name": "{XX_MON_m32}",
-      "desc": "{XX_SPEC_m32}",
+      "desc": "",
       "MAXHP": 35,
       "ATK": 19,
       "DEF": 2,
@@ -505,7 +509,7 @@
     },
     "m33": {
       "name": "{XX_MON_m33}",
-      "desc": "{XX_SPEC_m33}",
+      "desc": "",
       "MAXHP": 45,
       "ATK": 23,
       "DEF": 3,
@@ -522,7 +526,7 @@
     },
     "m34": {
       "name": "{XX_MON_m34}",
-      "desc": "{XX_SPEC_m34}",
+      "desc": "",
       "MAXHP": 70,
       "ATK": 45,
       "DEF": 15,
@@ -539,7 +543,7 @@
     },
     "m35": {
       "name": "{XX_MON_m35}",
-      "desc": "{XX_SPEC_m35}",
+      "desc": "",
       "MAXHP": 400,
       "ATK": 149,
       "DEF": 94,
@@ -556,7 +560,7 @@
     },
     "m43": {
       "name": "{XX_MON_m43}",
-      "desc": "{XX_SPEC_m43}",
+      "desc": "",
       "MAXHP": 35,
       "ATK": 30,
       "DEF": 3,
@@ -573,7 +577,7 @@
     },
     "m44": {
       "name": "{XX_MON_m44}",
-      "desc": "{XX_SPEC_m44}",
+      "desc": "",
       "MAXHP": 70,
       "ATK": 61,
       "DEF": 29,
@@ -592,7 +596,7 @@
     },
     "m5": {
       "name": "{XX_MON_m5}",
-      "desc": "{XX_SPEC_m5}",
+      "desc": "",
       "MAXHP": 160,
       "ATK": 30,
       "DEF": 37,
@@ -611,7 +615,7 @@
     },
     "m6": {
       "name": "{XX_MON_m6}",
-      "desc": "{XX_SPEC_m6}",
+      "desc": "",
       "MAXHP": 330,
       "ATK": 90,
       "DEF": 170,
@@ -630,7 +634,7 @@
     },
     "m9": {
       "name": "{XX_MON_m9}",
-      "desc": "{XX_SPEC_m9}",
+      "desc": "",
       "MAXHP": 180,
       "ATK": 123,
       "DEF": 81,
@@ -649,7 +653,7 @@
     },
     "m2": {
       "name": "{XX_MON_m2}",
-      "desc": "{XX_SPEC_m2}",
+      "desc": "",
       "MAXHP": 1200,
       "ATK": 608,
       "DEF": 452,
@@ -666,7 +670,7 @@
     },
     "m24": {
       "name": "{XX_MON_m24}",
-      "desc": "{XX_SPEC_m24}",
+      "desc": "",
       "MAXHP": 700,
       "ATK": 120,
       "DEF": 120,
@@ -674,7 +678,8 @@
       "GOLD": 300,
       "drops": {},
       "special": {
-        "Magic": true
+        "Magic": true,
+        "XX2DarkMagic": true
       },
       "animationKey": "",
       "particleKey": "",
@@ -685,7 +690,7 @@
     },
     "m26": {
       "name": "{XX_MON_m26}",
-      "desc": "{XX_SPEC_m26}",
+      "desc": "",
       "MAXHP": 320,
       "ATK": 189,
       "DEF": 15,
@@ -702,14 +707,16 @@
     },
     "m30": {
       "name": "{XX_MON_m30}",
-      "desc": "{XX_SPEC_m30}",
+      "desc": "",
       "MAXHP": 370,
       "ATK": 213,
       "DEF": 130,
       "EXP": 3,
       "GOLD": 27,
       "drops": {},
-      "special": {},
+      "special": {
+        "XX2KillingSword": true
+      },
       "animationKey": "",
       "particleKey": "",
       "chargeLimit": 27,
@@ -719,7 +726,7 @@
     },
     "m42": {
       "name": "{XX_MON_m42}",
-      "desc": "{XX_SPEC_m42}",
+      "desc": "",
       "MAXHP": 600,
       "ATK": 279,
       "DEF": 190,
@@ -738,7 +745,7 @@
     },
     "m45": {
       "name": "{XX_MON_m45}",
-      "desc": "{XX_SPEC_m45}",
+      "desc": "",
       "MAXHP": 200,
       "ATK": 201,
       "DEF": 119,
@@ -757,7 +764,7 @@
     },
     "m49": {
       "name": "{XX_MON_m49}",
-      "desc": "{XX_SPEC_m49}",
+      "desc": "",
       "MAXHP": 300,
       "ATK": 188,
       "DEF": 150,
@@ -774,14 +781,16 @@
     },
     "m56": {
       "name": "{XX_MON_m56}",
-      "desc": "{XX_SPEC_m56}",
+      "desc": "",
       "MAXHP": 280,
       "ATK": 234,
       "DEF": 164,
       "EXP": 4,
       "GOLD": 36,
       "drops": {},
-      "special": {},
+      "special": {
+        "XX2WildFist": true
+      },
       "animationKey": "",
       "particleKey": "",
       "chargeLimit": 52,
@@ -791,7 +800,7 @@
     },
     "m66": {
       "name": "{XX_MON_m66}",
-      "desc": "{XX_SPEC_m66}",
+      "desc": "",
       "MAXHP": 210,
       "ATK": 140,
       "DEF": 102,
@@ -808,14 +817,16 @@
     },
     "m71": {
       "name": "{XX_MON_m71}",
-      "desc": "{XX_SPEC_m71}",
+      "desc": "",
       "MAXHP": 3000,
       "ATK": 1530,
       "DEF": 1240,
       "EXP": 180,
       "GOLD": 200,
       "drops": {},
-      "special": {},
+      "special": {
+        "XX2GoldenBody": true
+      },
       "animationKey": "",
       "particleKey": "",
       "chargeLimit": 110,
@@ -825,7 +836,7 @@
     },
     "m10": {
       "name": "{XX_MON_m10}",
-      "desc": "{XX_SPEC_m10}",
+      "desc": "",
       "MAXHP": 920,
       "ATK": 1020,
       "DEF": 620,
@@ -844,7 +855,7 @@
     },
     "m13": {
       "name": "{XX_MON_m13}",
-      "desc": "{XX_SPEC_m13}",
+      "desc": "",
       "MAXHP": 310,
       "ATK": 724,
       "DEF": 700,
@@ -861,14 +872,16 @@
     },
     "m15": {
       "name": "{XX_MON_m15}",
-      "desc": "{XX_SPEC_m15}",
+      "desc": "",
       "MAXHP": 888,
       "ATK": 661,
       "DEF": 502,
       "EXP": 6,
       "GOLD": 59,
       "drops": {},
-      "special": {},
+      "special": {
+        "XX2MercuryFist": true
+      },
       "animationKey": "",
       "particleKey": "",
       "chargeLimit": 90,
@@ -878,14 +891,16 @@
     },
     "m18": {
       "name": "{XX_MON_m18}",
-      "desc": "{XX_SPEC_m18}",
+      "desc": "",
       "MAXHP": 660,
       "ATK": 500,
       "DEF": 387,
       "EXP": 5,
       "GOLD": 48,
       "drops": {},
-      "special": {},
+      "special": {
+        "Poisoning": true
+      },
       "animationKey": "",
       "particleKey": "",
       "chargeLimit": 70,
@@ -895,14 +910,16 @@
     },
     "m20": {
       "name": "{XX_MON_m20}",
-      "desc": "{XX_SPEC_m20}",
+      "desc": "",
       "MAXHP": 20,
       "ATK": 688,
       "DEF": 800,
       "EXP": 6,
       "GOLD": 57,
       "drops": {},
-      "special": {},
+      "special": {
+        "Hard": true
+      },
       "animationKey": "",
       "particleKey": "",
       "chargeLimit": 30,
@@ -912,14 +929,16 @@
     },
     "m21": {
       "name": "{XX_MON_m21}",
-      "desc": "{XX_SPEC_m21}",
+      "desc": "",
       "MAXHP": 1400,
       "ATK": 1400,
       "DEF": 601,
       "EXP": 4,
       "GOLD": 33,
       "drops": {},
-      "special": {},
+      "special": {
+        "Vampire": "{XX_SPEC_Part}"
+      },
       "animationKey": "",
       "particleKey": "",
       "chargeLimit": 80,
@@ -929,14 +948,17 @@
     },
     "m22": {
       "name": "{XX_MON_m22}",
-      "desc": "{XX_SPEC_m22}",
+      "desc": "",
       "MAXHP": 1100,
       "ATK": 1240,
       "DEF": 800,
       "EXP": 3,
       "GOLD": 22,
       "drops": {},
-      "special": {},
+      "special": {
+        "Weaken": true,
+        "Reborn": "Data.Blueprints.XX2.Enemies.BP_m21"
+      },
       "animationKey": "",
       "particleKey": "",
       "chargeLimit": 100,
@@ -946,14 +968,17 @@
     },
     "m23": {
       "name": "{XX_MON_m23}",
-      "desc": "{XX_SPEC_m23}",
+      "desc": "",
       "MAXHP": 1300,
       "ATK": 1120,
       "DEF": 890,
       "EXP": 3,
       "GOLD": 40,
       "drops": {},
-      "special": {},
+      "special": {
+        "XX2KillingSword": true,
+        "Reborn": "Data.Blueprints.XX2.Enemies.BP_m22"
+      },
       "animationKey": "",
       "particleKey": "",
       "chargeLimit": 140,
@@ -963,14 +988,16 @@
     },
     "m28": {
       "name": "{XX_MON_m28}",
-      "desc": "{XX_SPEC_m28}",
+      "desc": "",
       "MAXHP": 999,
       "ATK": 692,
       "DEF": 90,
       "EXP": 6,
       "GOLD": 50,
       "drops": {},
-      "special": {},
+      "special": {
+        "Weaken": true
+      },
       "animationKey": "",
       "particleKey": "",
       "chargeLimit": 93,
@@ -980,14 +1007,16 @@
     },
     "m31": {
       "name": "{XX_MON_m31}",
-      "desc": "{XX_SPEC_m31}",
+      "desc": "",
       "MAXHP": 1002,
       "ATK": 777,
       "DEF": 592,
       "EXP": 7,
       "GOLD": 66,
       "drops": {},
-      "special": {},
+      "special": {
+        "XX2KillingSword": true
+      },
       "animationKey": "",
       "particleKey": "",
       "chargeLimit": 40,
@@ -997,14 +1026,16 @@
     },
     "m36": {
       "name": "{XX_MON_m36}",
-      "desc": "{XX_SPEC_m36}",
+      "desc": "",
       "MAXHP": 2,
       "ATK": 50,
       "DEF": 9999,
       "EXP": 1,
       "GOLD": 1,
       "drops": {},
-      "special": {},
+      "special": {
+        "XX2TimingBattle": true
+      },
       "animationKey": "",
       "particleKey": "",
       "chargeLimit": 0,
@@ -1014,14 +1045,16 @@
     },
     "m37": {
       "name": "{XX_MON_m37}",
-      "desc": "{XX_SPEC_m37}",
+      "desc": "",
       "MAXHP": 9,
       "ATK": 150,
       "DEF": 9999,
       "EXP": 1,
       "GOLD": 1,
       "drops": {},
-      "special": {},
+      "special": {
+        "XX2TimingBattle": true
+      },
       "animationKey": "",
       "particleKey": "",
       "chargeLimit": 0,
@@ -1031,7 +1064,7 @@
     },
     "m38": {
       "name": "{XX_MON_m38}",
-      "desc": "{XX_SPEC_m38}",
+      "desc": "",
       "MAXHP": 610,
       "ATK": 120,
       "DEF": 210,
@@ -1039,7 +1072,9 @@
       "GOLD": 44,
       "drops": {},
       "special": {
-        "Magic": true
+        "Magic": true,
+        "Poisoning": true,
+        "XX2AreaAttack": true
       },
       "animationKey": "",
       "particleKey": "",
@@ -1050,7 +1085,7 @@
     },
     "m39": {
       "name": "{XX_MON_m39}",
-      "desc": "{XX_SPEC_m39}",
+      "desc": "",
       "MAXHP": 737,
       "ATK": 155,
       "DEF": 402,
@@ -1058,7 +1093,9 @@
       "GOLD": 57,
       "drops": {},
       "special": {
-        "Magic": true
+        "Magic": true,
+        "XX2AreaAttack": true,
+        "XX2WindMagic": true
       },
       "animationKey": "",
       "particleKey": "",
@@ -1069,7 +1106,7 @@
     },
     "m4": {
       "name": "{XX_MON_m4}",
-      "desc": "{XX_SPEC_m4}",
+      "desc": "",
       "MAXHP": 2008,
       "ATK": 880,
       "DEF": 700,
@@ -1086,14 +1123,16 @@
     },
     "m40": {
       "name": "{XX_MON_m40}",
-      "desc": "{XX_SPEC_m40}",
+      "desc": "",
       "MAXHP": 1220,
       "ATK": 880,
       "DEF": 612,
       "EXP": 8,
       "GOLD": 70,
       "drops": {},
-      "special": {},
+      "special": {
+        "XX2Thunder": true
+      },
       "animationKey": "",
       "particleKey": "",
       "chargeLimit": 119,
@@ -1103,7 +1142,7 @@
     },
     "m41": {
       "name": "{XX_MON_m41}",
-      "desc": "{XX_SPEC_m41}",
+      "desc": "",
       "MAXHP": 1029,
       "ATK": 210,
       "DEF": 705,
@@ -1111,7 +1150,8 @@
       "GOLD": 82,
       "drops": {},
       "special": {
-        "Magic": true
+        "Magic": true,
+        "XX2AreaAttack": true
       },
       "animationKey": "",
       "particleKey": "",
@@ -1122,7 +1162,7 @@
     },
     "m46": {
       "name": "{XX_MON_m46}",
-      "desc": "{XX_SPEC_m46}",
+      "desc": "",
       "MAXHP": 402,
       "ATK": 426,
       "DEF": 245,
@@ -1130,7 +1170,8 @@
       "GOLD": 46,
       "drops": {},
       "special": {
-        "MultiHit": 2
+        "MultiHit": 2,
+        "Poisoning": true
       },
       "animationKey": "",
       "particleKey": "",
@@ -1141,7 +1182,7 @@
     },
     "m48": {
       "name": "{XX_MON_m48}",
-      "desc": "{XX_SPEC_m48}",
+      "desc": "",
       "MAXHP": 708,
       "ATK": 250,
       "DEF": 1110,
@@ -1149,7 +1190,8 @@
       "GOLD": 92,
       "drops": {},
       "special": {
-        "Magic": true
+        "Magic": true,
+        "Vampire": "{XX_SPEC_Part}"
       },
       "animationKey": "",
       "particleKey": "",
@@ -1160,14 +1202,16 @@
     },
     "m50": {
       "name": "{XX_MON_m50}",
-      "desc": "{XX_SPEC_m50}",
+      "desc": "",
       "MAXHP": 938,
       "ATK": 530,
       "DEF": 400,
       "EXP": 5,
       "GOLD": 49,
       "drops": {},
-      "special": {},
+      "special": {
+        "Poisoning": true
+      },
       "animationKey": "",
       "particleKey": "",
       "chargeLimit": 80,
@@ -1177,14 +1221,16 @@
     },
     "m52": {
       "name": "{XX_MON_m52}",
-      "desc": "{XX_SPEC_m52}",
+      "desc": "",
       "MAXHP": 380,
       "ATK": 10,
       "DEF": 200,
       "EXP": 4,
       "GOLD": 37,
       "drops": {},
-      "special": {},
+      "special": {
+        "XX2Snipe": true
+      },
       "animationKey": "",
       "particleKey": "",
       "chargeLimit": 60,
@@ -1194,14 +1240,16 @@
     },
     "m53": {
       "name": "{XX_MON_m53}",
-      "desc": "{XX_SPEC_m53}",
+      "desc": "",
       "MAXHP": 620,
       "ATK": 35,
       "DEF": 502,
       "EXP": 7,
       "GOLD": 61,
       "drops": {},
-      "special": {},
+      "special": {
+        "XX2Snipe": true
+      },
       "animationKey": "",
       "particleKey": "",
       "chargeLimit": 130,
@@ -1211,7 +1259,7 @@
     },
     "m54": {
       "name": "{XX_MON_m54}",
-      "desc": "{XX_SPEC_m54}",
+      "desc": "",
       "MAXHP": 850,
       "ATK": 175,
       "DEF": 490,
@@ -1219,7 +1267,8 @@
       "GOLD": 63,
       "drops": {},
       "special": {
-        "Magic": true
+        "Magic": true,
+        "XX2DarkMagic": true
       },
       "animationKey": "",
       "particleKey": "",
@@ -1230,14 +1279,16 @@
     },
     "m59": {
       "name": "{XX_MON_m59}",
-      "desc": "{XX_SPEC_m59}",
+      "desc": "",
       "MAXHP": 932,
       "ATK": 621,
       "DEF": 404,
       "EXP": 6,
       "GOLD": 55,
       "drops": {},
-      "special": {},
+      "special": {
+        "XX2EvilEye": true
+      },
       "animationKey": "",
       "particleKey": "",
       "chargeLimit": 70,
@@ -1247,7 +1298,7 @@
     },
     "m62": {
       "name": "{XX_MON_m62}",
-      "desc": "{XX_SPEC_m62}",
+      "desc": "",
       "MAXHP": 1630,
       "ATK": 310,
       "DEF": 1104,
@@ -1255,7 +1306,9 @@
       "GOLD": 700,
       "drops": {},
       "special": {
-        "Magic": true
+        "Magic": true,
+        "XX2AreaAttack": true,
+        "XX2Silence": true
       },
       "animationKey": "",
       "particleKey": "",
@@ -1266,14 +1319,16 @@
     },
     "m63": {
       "name": "{XX_MON_m63}",
-      "desc": "{XX_SPEC_m63}",
+      "desc": "",
       "MAXHP": 1320,
       "ATK": 1410,
       "DEF": 1090,
       "EXP": 190,
       "GOLD": 800,
       "drops": {},
-      "special": {},
+      "special": {
+        "XX2DestructionSword": true
+      },
       "animationKey": "",
       "particleKey": "",
       "chargeLimit": 60,
@@ -1283,14 +1338,16 @@
     },
     "m64": {
       "name": "{XX_MON_m64}",
-      "desc": "{XX_SPEC_m64}",
+      "desc": "",
       "MAXHP": 2110,
       "ATK": 1287,
       "DEF": 1010,
       "EXP": 190,
       "GOLD": 800,
       "drops": {},
-      "special": {},
+      "special": {
+        "XX2SpiritStrike": true
+      },
       "animationKey": "",
       "particleKey": "",
       "chargeLimit": 90,
@@ -1300,14 +1357,16 @@
     },
     "m65": {
       "name": "{XX_MON_m65}",
-      "desc": "{XX_SPEC_m65}",
+      "desc": "",
       "MAXHP": 2330,
       "ATK": 155,
       "DEF": 1110,
       "EXP": 190,
       "GOLD": 800,
       "drops": {},
-      "special": {},
+      "special": {
+        "XX2Snipe": true
+      },
       "animationKey": "",
       "particleKey": "",
       "chargeLimit": 110,
@@ -1317,14 +1376,16 @@
     },
     "m67": {
       "name": "{XX_MON_m67}",
-      "desc": "{XX_SPEC_m67}",
+      "desc": "",
       "MAXHP": 800,
       "ATK": 610,
       "DEF": 320,
       "EXP": 4,
       "GOLD": 30,
       "drops": {},
-      "special": {},
+      "special": {
+        "Vampire": "{XX_SPEC_Part}"
+      },
       "animationKey": "",
       "particleKey": "",
       "chargeLimit": 50,
@@ -1334,14 +1395,17 @@
     },
     "m68": {
       "name": "{XX_MON_m68}",
-      "desc": "{XX_SPEC_m68}",
+      "desc": "",
       "MAXHP": 830,
       "ATK": 570,
       "DEF": 390,
       "EXP": 3,
       "GOLD": 20,
       "drops": {},
-      "special": {},
+      "special": {
+        "Weaken": true,
+        "Reborn": "Data.Blueprints.XX2.Enemies.BP_m67"
+      },
       "animationKey": "",
       "particleKey": "",
       "chargeLimit": 76,
@@ -1351,7 +1415,7 @@
     },
     "m7": {
       "name": "{XX_MON_m7}",
-      "desc": "{XX_SPEC_m7}",
+      "desc": "",
       "MAXHP": 496,
       "ATK": 112,
       "DEF": 182,
@@ -1370,14 +1434,16 @@
     },
     "m70": {
       "name": "{XX_MON_m70}",
-      "desc": "{XX_SPEC_m70}",
+      "desc": "",
       "MAXHP": 1080,
       "ATK": 911,
       "DEF": 593,
       "EXP": 7,
       "GOLD": 68,
       "drops": {},
-      "special": {},
+      "special": {
+        "XX2IceBody": true
+      },
       "animationKey": "",
       "particleKey": "",
       "chargeLimit": 110,
@@ -1387,7 +1453,7 @@
     },
     "m77": {
       "name": "{XX_MON_m77}",
-      "desc": "{XX_SPEC_m77}",
+      "desc": "",
       "MAXHP": 592,
       "ATK": 874,
       "DEF": 794,
@@ -1406,7 +1472,7 @@
     },
     "m8": {
       "name": "{XX_MON_m8}",
-      "desc": "{XX_SPEC_m8}",
+      "desc": "",
       "MAXHP": 1130,
       "ATK": 202,
       "DEF": 540,
@@ -1414,7 +1480,8 @@
       "GOLD": 67,
       "drops": {},
       "special": {
-        "Magic": true
+        "Magic": true,
+        "XX2FireBody": true
       },
       "animationKey": "",
       "particleKey": "",
@@ -1425,14 +1492,16 @@
     },
     "m3": {
       "name": "{XX_MON_m3}",
-      "desc": "{XX_SPEC_m3}",
+      "desc": "",
       "MAXHP": 2500,
       "ATK": 1346,
       "DEF": 999,
       "EXP": 150,
       "GOLD": 700,
       "drops": {},
-      "special": {},
+      "special": {
+        "Poisoning": true
+      },
       "animationKey": "",
       "particleKey": "",
       "chargeLimit": 120,
@@ -1442,7 +1511,7 @@
     },
     "m47": {
       "name": "{XX_MON_m47}",
-      "desc": "{XX_SPEC_m47}",
+      "desc": "",
       "MAXHP": 868,
       "ATK": 155,
       "DEF": 720,
@@ -1450,7 +1519,8 @@
       "GOLD": 84,
       "drops": {},
       "special": {
-        "Magic": true
+        "Magic": true,
+        "XX2FrostBody": true
       },
       "animationKey": "",
       "particleKey": "",
@@ -1461,14 +1531,16 @@
     },
     "m51": {
       "name": "{XX_MON_m51}",
-      "desc": "{XX_SPEC_m51}",
+      "desc": "",
       "MAXHP": 1044,
       "ATK": 999,
       "DEF": 826,
       "EXP": 8,
       "GOLD": 74,
       "drops": {},
-      "special": {},
+      "special": {
+        "Weaken": true
+      },
       "animationKey": "",
       "particleKey": "",
       "chargeLimit": 120,
@@ -1478,7 +1550,7 @@
     },
     "m55": {
       "name": "{XX_MON_m55}",
-      "desc": "{XX_SPEC_m55}",
+      "desc": "",
       "MAXHP": 905,
       "ATK": 200,
       "DEF": 750,
@@ -1486,7 +1558,8 @@
       "GOLD": 89,
       "drops": {},
       "special": {
-        "Magic": true
+        "Magic": true,
+        "XX2DarkMagic": true
       },
       "animationKey": "",
       "particleKey": "",
@@ -1497,14 +1570,18 @@
     },
     "m58": {
       "name": "{XX_MON_m58}",
-      "desc": "{XX_SPEC_m58}",
+      "desc": "",
       "MAXHP": 30,
       "ATK": 999,
       "DEF": 999,
       "EXP": 9,
       "GOLD": 99,
       "drops": {},
-      "special": {},
+      "special": {
+        "XX2EvilEye": true,
+        "Hard": true,
+        "Compete": true
+      },
       "animationKey": "",
       "particleKey": "",
       "chargeLimit": 120,
@@ -1514,14 +1591,16 @@
     },
     "m60": {
       "name": "{XX_MON_m60}",
-      "desc": "{XX_SPEC_m60}",
+      "desc": "",
       "MAXHP": 7,
       "ATK": 150,
       "DEF": 9999,
       "EXP": 1,
       "GOLD": 1,
       "drops": {},
-      "special": {},
+      "special": {
+        "XX2TimingBattle": true
+      },
       "animationKey": "",
       "particleKey": "",
       "chargeLimit": 0,
@@ -1531,14 +1610,16 @@
     },
     "m61": {
       "name": "{XX_MON_m61}",
-      "desc": "{XX_SPEC_m61}",
+      "desc": "",
       "MAXHP": 7,
       "ATK": 200,
       "DEF": 9999,
       "EXP": 1,
       "GOLD": 1,
       "drops": {},
-      "special": {},
+      "special": {
+        "XX2TimingBattle": true
+      },
       "animationKey": "",
       "particleKey": "",
       "chargeLimit": 0,
@@ -1548,14 +1629,16 @@
     },
     "m69": {
       "name": "{XX_MON_m69}",
-      "desc": "{XX_SPEC_m69}",
+      "desc": "",
       "MAXHP": 1097,
       "ATK": 1024,
       "DEF": 789,
       "EXP": 8,
       "GOLD": 80,
       "drops": {},
-      "special": {},
+      "special": {
+        "XX2BlazingBody": true
+      },
       "animationKey": "",
       "particleKey": "",
       "chargeLimit": 100,
@@ -1565,14 +1648,16 @@
     },
     "m86": {
       "name": "{XX_MON_m86}",
-      "desc": "{XX_SPEC_m86}",
+      "desc": "",
       "MAXHP": 5,
       "ATK": 150,
       "DEF": 9999,
       "EXP": 1,
       "GOLD": 1,
       "drops": {},
-      "special": {},
+      "special": {
+        "XX2TimingBattle": true
+      },
       "animationKey": "",
       "particleKey": "",
       "chargeLimit": 0,
@@ -1582,14 +1667,16 @@
     },
     "m87": {
       "name": "{XX_MON_m87}",
-      "desc": "{XX_SPEC_m87}",
+      "desc": "",
       "MAXHP": 5,
       "ATK": 200,
       "DEF": 9999,
       "EXP": 1,
       "GOLD": 1,
       "drops": {},
-      "special": {},
+      "special": {
+        "XX2TimingBattle": true
+      },
       "animationKey": "",
       "particleKey": "",
       "chargeLimit": 0,
@@ -1599,14 +1686,16 @@
     },
     "m88": {
       "name": "{XX_MON_m88}",
-      "desc": "{XX_SPEC_m88}",
+      "desc": "",
       "MAXHP": 5,
       "ATK": 250,
       "DEF": 9999,
       "EXP": 1,
       "GOLD": 1,
       "drops": {},
-      "special": {},
+      "special": {
+        "XX2TimingBattle": true
+      },
       "animationKey": "",
       "particleKey": "",
       "chargeLimit": 0,
@@ -1616,14 +1705,16 @@
     },
     "m89": {
       "name": "{XX_MON_m89}",
-      "desc": "{XX_SPEC_m89}",
+      "desc": "",
       "MAXHP": 5,
       "ATK": 300,
       "DEF": 9999,
       "EXP": 1,
       "GOLD": 1,
       "drops": {},
-      "special": {},
+      "special": {
+        "XX2TimingBattle": true
+      },
       "animationKey": "",
       "particleKey": "",
       "chargeLimit": 0,
@@ -1633,14 +1724,16 @@
     },
     "m57": {
       "name": "{XX_MON_m57}",
-      "desc": "{XX_SPEC_m57}",
+      "desc": "",
       "MAXHP": 1440,
       "ATK": 1579,
       "DEF": 1211,
       "EXP": 11,
       "GOLD": 97,
       "drops": {},
-      "special": {},
+      "special": {
+        "XX2BerserkFist": true
+      },
       "animationKey": "",
       "particleKey": "",
       "chargeLimit": 110,
@@ -1650,14 +1743,16 @@
     },
     "m72": {
       "name": "{XX_MON_m72}",
-      "desc": "{XX_SPEC_m72}",
+      "desc": "",
       "MAXHP": 1390,
       "ATK": 1700,
       "DEF": 1523,
       "EXP": 12,
       "GOLD": 111,
       "drops": {},
-      "special": {},
+      "special": {
+        "XX2Suppress": true
+      },
       "animationKey": "",
       "particleKey": "",
       "chargeLimit": 130,
@@ -1667,14 +1762,16 @@
     },
     "m73": {
       "name": "{XX_MON_m73}",
-      "desc": "{XX_SPEC_m73}",
+      "desc": "",
       "MAXHP": 1108,
       "ATK": 1393,
       "DEF": 1339,
       "EXP": 10,
       "GOLD": 88,
       "drops": {},
-      "special": {},
+      "special": {
+        "XX2ArmorBreak": true
+      },
       "animationKey": "",
       "particleKey": "",
       "chargeLimit": 90,
@@ -1684,7 +1781,7 @@
     },
     "m74": {
       "name": "{XX_MON_m74}",
-      "desc": "{XX_SPEC_m74}",
+      "desc": "",
       "MAXHP": 872,
       "ATK": 162,
       "DEF": 1531,
@@ -1692,7 +1789,8 @@
       "GOLD": 109,
       "drops": {},
       "special": {
-        "Magic": true
+        "Magic": true,
+        "XX2BreathDrain": true
       },
       "animationKey": "",
       "particleKey": "",
@@ -1703,14 +1801,16 @@
     },
     "m75": {
       "name": "{XX_MON_m75}",
-      "desc": "{XX_SPEC_m75}",
+      "desc": "",
       "MAXHP": 2000,
       "ATK": 1497,
       "DEF": 1080,
       "EXP": 10,
       "GOLD": 98,
       "drops": {},
-      "special": {},
+      "special": {
+        "FixDmg": 100
+      },
       "animationKey": "",
       "particleKey": "",
       "chargeLimit": 180,
@@ -1720,14 +1820,16 @@
     },
     "m76": {
       "name": "{XX_MON_m76}",
-      "desc": "{XX_SPEC_m76}",
+      "desc": "",
       "MAXHP": 994,
       "ATK": 0,
       "DEF": 1343,
       "EXP": 10,
       "GOLD": 94,
       "drops": {},
-      "special": {},
+      "special": {
+        "XX2Hypnosis": true
+      },
       "animationKey": "",
       "particleKey": "",
       "chargeLimit": 10,
@@ -1737,14 +1839,17 @@
     },
     "m78": {
       "name": "{XX_MON_m78}",
-      "desc": "{XX_SPEC_m78}",
+      "desc": "",
       "MAXHP": 1800,
       "ATK": 133,
       "DEF": 1411,
       "EXP": 15,
       "GOLD": 130,
       "drops": {},
-      "special": {},
+      "special": {
+        "XX2Snipe": true,
+        "Vampire": "{XX_SPEC_Half}"
+      },
       "animationKey": "",
       "particleKey": "",
       "chargeLimit": 160,
@@ -1754,14 +1859,16 @@
     },
     "m79": {
       "name": "{XX_MON_m79}",
-      "desc": "{XX_SPEC_m79}",
+      "desc": "",
       "MAXHP": 1002,
       "ATK": 1660,
       "DEF": 1368,
       "EXP": 11,
       "GOLD": 101,
       "drops": {},
-      "special": {},
+      "special": {
+        "XX2DeathBreath": true
+      },
       "animationKey": "",
       "particleKey": "",
       "chargeLimit": 100,
@@ -1771,7 +1878,7 @@
     },
     "m80": {
       "name": "{XX_MON_m80}",
-      "desc": "{XX_SPEC_m80}",
+      "desc": "",
       "MAXHP": 1900,
       "ATK": 280,
       "DEF": 1241,
@@ -1779,7 +1886,9 @@
       "GOLD": 140,
       "drops": {},
       "special": {
-        "Magic": true
+        "Magic": true,
+        "XX2AreaAttack": true,
+        "Vampire": "{XX_SPEC_Half}"
       },
       "animationKey": "",
       "particleKey": "",
@@ -1790,7 +1899,7 @@
     },
     "m81": {
       "name": "{XX_MON_m81}",
-      "desc": "{XX_SPEC_m81}",
+      "desc": "",
       "MAXHP": 600,
       "ATK": 1634,
       "DEF": 1616,
@@ -1798,7 +1907,8 @@
       "GOLD": 105,
       "drops": {},
       "special": {
-        "MultiHit": 6
+        "MultiHit": 6,
+        "Weaken": true
       },
       "animationKey": "",
       "particleKey": "",
@@ -1809,7 +1919,7 @@
     },
     "m82": {
       "name": "{XX_MON_m82}",
-      "desc": "{XX_SPEC_m82}",
+      "desc": "",
       "MAXHP": 1247,
       "ATK": 1501,
       "DEF": 1307,
@@ -1817,7 +1927,9 @@
       "GOLD": 95,
       "drops": {},
       "special": {
-        "MultiHit": 2
+        "MultiHit": 2,
+        "Poisoning": true,
+        "XX2Frenzy": true
       },
       "animationKey": "",
       "particleKey": "",
@@ -1828,14 +1940,16 @@
     },
     "m83": {
       "name": "{XX_MON_m83}",
-      "desc": "{XX_SPEC_m83}",
+      "desc": "",
       "MAXHP": 3300,
       "ATK": 1880,
       "DEF": 1619,
       "EXP": 0,
       "GOLD": 0,
       "drops": {},
-      "special": {},
+      "special": {
+        "XX2ShieldMaster": true
+      },
       "animationKey": "",
       "particleKey": "",
       "chargeLimit": 0,
@@ -1845,14 +1959,16 @@
     },
     "m84": {
       "name": "{XX_MON_m84}",
-      "desc": "{XX_SPEC_m84}",
+      "desc": "",
       "MAXHP": 3000,
       "ATK": 2019,
       "DEF": 1479,
       "EXP": 0,
       "GOLD": 0,
       "drops": {},
-      "special": {},
+      "special": {
+        "XX2SwordMaster": true
+      },
       "animationKey": "",
       "particleKey": "",
       "chargeLimit": 0,
@@ -1862,14 +1978,16 @@
     },
     "m85": {
       "name": "{XX_MON_m85}",
-      "desc": "{XX_SPEC_m85}",
+      "desc": "",
       "MAXHP": 5000,
       "ATK": 1966,
       "DEF": 1542,
       "EXP": 0,
       "GOLD": 0,
       "drops": {},
-      "special": {},
+      "special": {
+        "XX2Overload": true
+      },
       "animationKey": "",
       "particleKey": "",
       "chargeLimit": 160,

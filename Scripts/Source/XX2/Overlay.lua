@@ -7,6 +7,7 @@ local SceneNodes = require("GlobalFunctions.Scene")
 local Ui = require("Internal.UIBase.Ui")
 local View = require("Internal.UI.TowerOverlay")
 local Locale = require("Source.Locale.Core")
+local MapDisplayName = require("Source.Utils.MapDisplayName")
 local FaceBook = require("Source.XX2.FaceBook")
 local Actions = require("Source.XX2.Actions")
 ---@class Source.XX2.Overlay: Internal.UIBase.UiController
@@ -183,7 +184,9 @@ end
 function Controller:showVaultNotice(cell)
     self:begin("VaultNotice")
     local map = self.model:getGameMap()
-    self:setText("VaultMessage", string.format(loc("VAULT_HINT"), tr(map.mapName)))
+    local current = assert(self.model.inst:getCurrentMapPath())
+    local name = MapDisplayName.GetCached(current, current, Locale.DEFAULT_LANGUAGE)
+    self:setText("VaultMessage", string.format(loc("VAULT_HINT"), name))
     self.view:reflow()
     -- Keep the first point's animation visible, even at the lower edge of the map.
     local pos = map:worldToUIScreenPosition(sf.Vector2f.new(cell.x * 32 + 16, cell.y * 32 + 16))

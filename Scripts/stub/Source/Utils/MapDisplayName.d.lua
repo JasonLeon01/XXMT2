@@ -20,8 +20,9 @@ function MapDisplayName.Store(mapPath, name) end
 
 ---@param mapKey         string
 ---@param currentMapPath string | nil
+---@param language?      string
 ---@return string
-function MapDisplayName.GetCached(mapKey, currentMapPath) end
+function MapDisplayName.GetCached(mapKey, currentMapPath, language) end
 
 --- Read uncached names for rows whose first element is the map key.
 ---@param entries        table

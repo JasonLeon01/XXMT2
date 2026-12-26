@@ -65,7 +65,7 @@ end
 
 function Controller:formatShopName(shop)
     local label = Catalog.shops[shop[2]]
-    return MapDisplayName.GetCached(shop[1], self._currentMapPath) .. " "
+    return MapDisplayName.GetCached(shop[1], self._currentMapPath, LocaleCore.DEFAULT_LANGUAGE) .. " "
         .. (label and LocaleCore.GetContent("XX_" .. label) or LocaleCore.ApplyStringLocaleFormat(shop[2]))
 end
 

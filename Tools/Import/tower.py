@@ -6,6 +6,7 @@ from openpyxl import load_workbook
 from swf import sprites,frames,u
 import sounds
 import inventory
+import specials
 root=P('Reference/xxmt2_output')
 def read(p):return json.loads(P(p).read_text())
 def write(p,d):
@@ -109,6 +110,7 @@ def bp(name,c,cmds,parent='Source.MapActors.ConditionalActor.ConditionalActor',e
         attrs.update(animatable=True)
     write('Data/Blueprints/XX2/'+name+'.json',dict(type='blueprint',parent=parent,attrs=attrs,graph=g.graph(event)))
 words={}
+gift_notices=set()
 def loc(k,v):
     if k in words:assert words[k]==v,(k,v)
     words[k]=v
@@ -196,6 +198,9 @@ def lines(s,k,face,name=None):
             v=v.replace('按了 D 后再按一次 D','按 D 打开心镜，选中怪物再确认').replace('再确认 。','再确认。')
         key='XX_'+k+'_'+str(sum(cmd[0] in ('Say','MessageBox') for cmd in out))
         if who=='9':
+            # These are inventory notices. The adjacent Say lines are dialogue.
+            if v.startswith(('取得','获得','修理好','识别了','按 b 能查看冒险袋')):
+                gift_notices.add(key)
             out.append(node('MessageBox',loc(key,v)))
             continue
         speaker,portrait=speakers.get(who,(name,face))
@@ -662,6 +667,8 @@ def generate():
     # The supplied Flash build sets all challenge HP to one. H5Mota has
     # special 80–83 only. The four exclusive enemies override HP alone.
     silver=read('Tools/Import/SilverStats.json')
+    special_data=read('Data/General/Special.json')
+    specials.define(special_data,loc,root)
     monsters=read('Data/General/Enemy.json')
     for field,default in [('chargeLimit',40),('strikeEffect','g2'),('stickyHit',False),('criticalPercent',200)]:
         monsters['params'][field]=dict(type={int:'int',str:'string',bool:'bool'}[type(default)],defaultValue=default,comment='XXMT2 '+field)
@@ -704,7 +711,10 @@ def generate():
             if c=='m73':rules.update(armorBreak=int(params['effdef']),chance=int(chance[1]))
             if c=='m82':rules['frenzy']=60
             db['units'][c]=rules
-            d=dict(name=loc('XX_MON_'+c,name),desc=loc('XX_SPEC_'+c,spec),MAXHP=info['hp'],ATK=info['atk'],DEF=info['defense'],EXP=info['xp'],GOLD=info['gold'],drops={},special={'MultiHit':info['hits']} if info['hits']>1 else ({'Magic':True} if info['magic'] else {}),animationKey='',particleKey='')
+            traits=specials.for_enemy(c,vals,info,rules)
+            assert traits.keys() <= special_data['members'].keys(), (c,traits)
+            d=dict(name=loc('XX_MON_'+c,name),desc='',MAXHP=info['hp'],ATK=info['atk'],DEF=info['defense'],
+                   EXP=info['xp'],GOLD=info['gold'],drops={},special=traits,animationKey='',particleKey='')
             d.update(chargeLimit=info['limit'],strikeEffect=info['fx'],stickyHit=c in ('m14','m56'),criticalPercent=400 if c=='m63' else 250 if '必杀' in spec else 200)
             monsters['members'][c]=d
             after=defeat(c)
@@ -744,6 +754,7 @@ def generate():
             label=re.search(r'showMsgBox\("([^"]+)"',script(c))[1]
             bp('Items/BP_'+c,c,[node(*a) for a in effects[c]]+[node('NotifyPickup',c,loc('XX_ITEM_'+c,label)),node('Remove')])
     write('Data/General/Enemy.json',monsters)
+    write('Data/General/Special.json',special_data)
     write('Data/General/Item.json',items)
     # Only this instance of m32 affects the reunion in the other tower.
     bp('Enemies/BP_EntranceSlime','m32',[node('RemoveOnMap','R25.json','R25_1_3_m33')],
@@ -971,24 +982,43 @@ def generate():
         ''.join(f'    {name} = {lua(entries)},\n' for name,entries in regions.items())+'}\n')
     for k,i,v in re.findall(r'\b([gnb]achievement(?:_desc)?)\[(\d+)\] = "([^"]*)";',source):loc('XX_'+k+'_'+i,v)
     P('Scripts/Source/XX2/Catalog.lua').write_text('-- Source tables from mting.swf. Rebuild via Tools/Import/tower.py.\nreturn '+lua(db).replace('},[','},\n[')+'\n')
+def dynamic_text(key):
+    # Only Flash's variable text uses the Big5/GBK reading. In particular, a
+    # merchant's offer, a travel label and the item itself use different keys.
+    if key in gift_notices or key in ('Palace','Secret','XX_Z','XX_END','XX_CRIT'):
+        return True
+    if key.startswith(('XX_MON_','XX_SPEC_','XX_ITEM_','XX_STATUS_','XX_BAG_','XX_SKILL_')):
+        return True
+    if re.fullmatch(r'XX_(?:[MRSXOP][0-9_]+|[bgn]achievement(?:_desc)?_\d+)',key):
+        return True
+    # Equipment panels bind text fields independently of the inventory IDs.
+    return bool(re.fullmatch(r'XX_(BLADE|DRAIN|CRIMSON|HEAVEN|ROYAL|MIRROR|CRYSTAL|REFLECT|SPIRIT|SAGE)_(NAME|DESC)',key))
+
 def workbook():
+    from opencc import OpenCC
+    cc=OpenCC('s2tw')
+    def egg(text):
+        # Taiwanese forms (e.g. 為) are encodable in CP950. Fail the import
+        # instead of silently replacing a character or placeholder with '?'.
+        prefix=text[:2] if text.startswith(('取得','获得')) else ''
+        return prefix+cc.convert(text[len(prefix):]).encode('cp950').decode('gb18030')
+
     wb=load_workbook('Tools/Import/Base.xlsx')
     for sh in wb:
         for row in sh:
             if row[0].value=='QUICK_SAVE':row[2].value='数据 {slot} 保存成功！'
+            if row[0].value in specials.DESCRIPTIONS:row[2].value=specials.DESCRIPTIONS[row[0].value]
             row[1].value=row[2].value
+            if row[0].value!='ID' and (sh.title in ('Items','States') or row[0].value.startswith('S_')):
+                row[2].value=egg(row[1].value)
         sh.cell(1,2).value='zh_CN';sh.cell(1,3).value='zh_ZHIE'
     words.update(zh_ZHIE='臸娥语',Magic='魔塔',Side='侧塔',Secret='密室',Palace='皇宫',Silver='白银')
     sh=wb.create_sheet('XX2');sh.append(['ID','zh_CN','zh_ZHIE'])
     for k,v in sorted(words.items()):
-        alt=v
-        if k.startswith(('XX_MON_','XX_SPEC_','XX_ITEM_','XX_STATUS_')) or re.fullmatch('XX_[MRSXOP][0-9_]+',k):
-            alt=cc.convert(v).encode('cp950','replace').decode('gb18030','replace')
+        alt=egg(v) if dynamic_text(k) else v
         sh.append((k,v or ' ',alt or ' '))
     wb.save('Data/Locale/Locale.xlsx')
 if __name__=='__main__':
     generate()
-    from opencc import OpenCC
-    cc = OpenCC('s2t')
     if P('Tools/Import/words.json').exists():words.update(read('Tools/Import/words.json'))
     workbook()

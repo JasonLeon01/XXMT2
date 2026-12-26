@@ -12,12 +12,17 @@ function MapDisplayName.Store(mapPath, name)
     names[MapPath.Normalise(mapPath)] = name or ""
 end
 
-function MapDisplayName.GetCached(mapKey, currentMapPath)
+function MapDisplayName.GetCached(mapKey, currentMapPath, language)
     for _, path in ipairs(MapDataParser.GetPathCandidates(mapKey, currentMapPath)) do
         local name = names[path]
         if name == nil then
             break
         elseif name ~= false then
+            -- Shop and tutorial text use the readable label of the same map.
+            local key = language and name:match("^%{([%w_]+)%}$")
+            if key then
+                return LocaleCore.GetLocaleContent(language, key)
+            end
             return LocaleCore.ApplyStringLocaleFormat(bool(name) and name or mapKey)
         end
     end
