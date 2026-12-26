@@ -95,7 +95,6 @@ function Battle:init(view, actor)
     if hardened then
         Actions.Play(self.c.StatusEffects, "Battle_gupstat", MONSTER_X, PORTRAIT_Y)
     end
-    if self.rules.slime then self.trial=require("Source.XX2.Silver").Begin(self) end
 end
 local function commandState(controls, index, visible, available, queued)
     controls["Action" .. index]:setVisible(visible and not available and not queued)
@@ -108,7 +107,10 @@ function Battle:refreshBars()
 end
 function Battle:refresh()
     self.view:setText("BattlePartyHP", self.v.princess and tostring(self.partyHP) or "")
-    for i, num in ipairs({ self.hp, self.unit.atk, self.unit.defense, self.tired }) do
+    -- The Flash panel includes the hero's DEF in the displayed special
+    -- attack. The trial itself inflicts the enemy's base ATK.
+    local attack = self.unit.atk + (self.rules.slime and self.def or 0)
+    for i, num in ipairs({ self.hp, attack, self.unit.defense, self.tired }) do
         self.view:setText("M" .. (i - 1), tostring(num))
     end
     for i, num in ipairs({ self.life, self.atk, self.def, self.fatigue }) do
@@ -170,7 +172,7 @@ function Battle:gain(amount)
     if self.ki==5 and self.charge==self.v.maxcharge then self:queueAward("n35") end
 end
 function Battle:command(action)
-    if self.ki<=0 or self.life<=0 or self.state~="playing" then return end
+    if self.rules.slime or self.ki<=0 or self.life<=0 or self.state~="playing" then return end
     if action == 4 then
         local guard = self.v.guard and Skills.Guard[self.v.guard]
         if not guard or self.shield or self.ki<guard.ki or self.fatigue>=self.v.maxtired then return end
@@ -658,6 +660,10 @@ function Battle:tick(dt)
         self.view:setText("GainGold", tostring(self.actor.attributes.GOLD))
         self.view:setText("GainXP", tostring(self.actor.attributes.EXP))
         Actions.Sound("victory")
+    elseif self.rules.slime and self.combo > 0 then
+        -- battlewin frames 7–10 run the normal hero strike first. The
+        -- monster's action opens its trial after that animation finishes.
+        self.trial = require("Source.XX2.Silver").Begin(self)
     else
         self:strike()
     end
