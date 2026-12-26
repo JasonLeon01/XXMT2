@@ -1,0 +1,7 @@
+{
+  "type": "autoTile",
+  "name": "XX2Gold",
+  "fileName": "/Game/Assets/Autotiles/XX2Gold.png",
+  "passable": false,
+  "material": ""
+}

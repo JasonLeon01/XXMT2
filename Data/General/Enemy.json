@@ -1566,7 +1566,7 @@
     "m86": {
       "name": "{XX_MON_m86}",
       "desc": "{XX_SPEC_m86}",
-      "MAXHP": 1,
+      "MAXHP": 5,
       "ATK": 150,
       "DEF": 9999,
       "EXP": 1,
@@ -1583,7 +1583,7 @@
     "m87": {
       "name": "{XX_MON_m87}",
       "desc": "{XX_SPEC_m87}",
-      "MAXHP": 1,
+      "MAXHP": 5,
       "ATK": 200,
       "DEF": 9999,
       "EXP": 1,
@@ -1600,7 +1600,7 @@
     "m88": {
       "name": "{XX_MON_m88}",
       "desc": "{XX_SPEC_m88}",
-      "MAXHP": 1,
+      "MAXHP": 5,
       "ATK": 250,
       "DEF": 9999,
       "EXP": 1,
@@ -1617,7 +1617,7 @@
     "m89": {
       "name": "{XX_MON_m89}",
       "desc": "{XX_SPEC_m89}",
-      "MAXHP": 1,
+      "MAXHP": 5,
       "ATK": 300,
       "DEF": 9999,
       "EXP": 1,

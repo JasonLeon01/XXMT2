@@ -1,0 +1,164 @@
+{
+  "type": "animation",
+  "name": "BombBurst",
+  "frameRate": 60,
+  "assets": [
+    "/Game/Assets/Animations/XX2/Images/1102.png",
+    "/Game/Assets/Animations/XX2/Images/1105.png",
+    "/Game/Assets/Animations/XX2/Images/1107.png",
+    "/Game/Assets/Animations/XX2/Images/1109.png",
+    "/Game/Assets/Sounds/XX2/1104.mp3"
+  ],
+  "timeLines": [
+    {
+      "timeSegments": [
+        {
+          "type": "frame",
+          "asset": 0,
+          "startFrame": {
+            "time": 0.0,
+            "position": [
+              2.05,
+              -4.7
+            ],
+            "rotation": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "endFrame": {
+            "time": 0.03333166666666667,
+            "position": [
+              2.05,
+              -4.7
+            ],
+            "rotation": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "type": "frame",
+          "asset": 1,
+          "startFrame": {
+            "time": 0.03333333333333333,
+            "position": [
+              2.3,
+              -3.65
+            ],
+            "rotation": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "endFrame": {
+            "time": 0.08333166666666666,
+            "position": [
+              2.3,
+              -3.65
+            ],
+            "rotation": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "type": "frame",
+          "asset": 2,
+          "startFrame": {
+            "time": 0.08333333333333333,
+            "position": [
+              2.7,
+              -3.35
+            ],
+            "rotation": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "endFrame": {
+            "time": 0.116665,
+            "position": [
+              2.7,
+              -3.35
+            ],
+            "rotation": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "type": "frame",
+          "asset": 3,
+          "startFrame": {
+            "time": 0.11666666666666667,
+            "position": [
+              2.65,
+              -3.75
+            ],
+            "rotation": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "endFrame": {
+            "time": 0.14999833333333332,
+            "position": [
+              2.65,
+              -3.75
+            ],
+            "rotation": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "timeSegments": [
+        {
+          "type": "sound",
+          "asset": 4,
+          "startFrame": {
+            "time": 0.0,
+            "position": [
+              0,
+              0
+            ],
+            "rotation": 0,
+            "scale": [
+              1,
+              1
+            ]
+          },
+          "endFrame": {
+            "time": 0.7836734693877551,
+            "position": [
+              0,
+              0
+            ],
+            "rotation": 0,
+            "scale": [
+              1,
+              1
+            ]
+          },
+          "originalDuration": 0.7836734693877551
+        }
+      ]
+    }
+  ],
+  "timeTags": []
+}

@@ -251,6 +251,15 @@ function GameInstance:restoreFromData(data)
     self._triggeredTutorials = normaliseTriggeredTutorials(data.triggeredTutorials)
 end
 
+-- A generated floor is never revisited. Its collected items and slain enemies
+-- must not be replayed into the next instance of the same Z template.
+function GameInstance:discardSilverFloor()
+    self._cachedAddedActors["Z.json"] = nil
+    self._cachedDestroyedActors["Z.json"] = nil
+    self._cachedActorPositions["Z.json"] = nil
+    self._cachedTerrainDestructions["Z.json"] = nil
+end
+
 function GameInstance:getVisitedMapPaths()
     return table.orderedStringKeys(self._cachedTelepoints)
 end

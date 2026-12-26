@@ -1,0 +1,43 @@
+{
+  "type": "animation",
+  "name": "MageHero",
+  "frameRate": 60,
+  "assets": [
+    "/Game/Assets/Animations/XX2/Images/3350.png"
+  ],
+  "timeLines": [
+    {
+      "timeSegments": [
+        {
+          "type": "frame",
+          "asset": 0,
+          "startFrame": {
+            "time": 0.0,
+            "position": [
+              0.0,
+              0.0
+            ],
+            "rotation": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          },
+          "endFrame": {
+            "time": 2.3499983333333336,
+            "position": [
+              0.0,
+              0.0
+            ],
+            "rotation": 0.0,
+            "scale": [
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "timeTags": []
+}

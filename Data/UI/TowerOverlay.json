@@ -6322,6 +6322,580 @@
         }
       },
       {
+        "name": "SilverGuide",
+        "controlId": "Engine.Canvas",
+        "properties": {
+          "size": [
+            227,
+            259
+          ]
+        },
+        "editor": {},
+        "children": [
+          {
+            "name": "GuideRim",
+            "controlId": "Engine.SolidRect",
+            "properties": {
+              "size": [
+                227,
+                259
+              ],
+              "fillColor": [
+                204,
+                0,
+                153,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 0,
+                "top": 0,
+                "right": 227,
+                "bottom": 259
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "GuideStone",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/XX2/Stone.png",
+              "drawAs": "Tile"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 3,
+                "top": 3,
+                "right": 221,
+                "bottom": 253
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "GuideDivider",
+            "controlId": "Engine.SolidRect",
+            "properties": {
+              "size": [
+                221,
+                3
+              ],
+              "fillColor": [
+                204,
+                0,
+                153,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 3,
+                "top": 128,
+                "right": 221,
+                "bottom": 3
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "GuideBorder",
+            "controlId": "Engine.SolidRect",
+            "properties": {
+              "size": [
+                35,
+                35
+              ],
+              "fillColor": [
+                204,
+                0,
+                153,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 32,
+                "top": 32,
+                "right": 35,
+                "bottom": 35
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "GuidePortraitBG",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/XX2/Stone.png",
+              "drawAs": "Tile"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 35,
+                "top": 35,
+                "right": 29,
+                "bottom": 29
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "GuideFace",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/Characters/XX2/h12.png",
+              "textureRect": [
+                0,
+                0,
+                32,
+                32
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 33,
+                "top": 33,
+                "right": 32,
+                "bottom": 32
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "CaveLabels",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/XX2/CaveLabels.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 68,
+                "top": 6,
+                "right": 128,
+                "bottom": 243
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "AdviceLabels",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/XX2/AdviceLabels.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 82,
+                "top": 6,
+                "right": 117,
+                "bottom": 241
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "GuideWelcome",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "text": "",
+              "characterSize": 12,
+              "colour": [
+                255,
+                255,
+                255,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 76,
+                "top": 33,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": true,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "GuideCursor",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/XX2/BookCursor.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 38,
+                "top": 145,
+                "right": 13,
+                "bottom": 14
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "GuideHit1",
+            "controlId": "Engine.Button",
+            "properties": {
+              "texture": "/Game/Assets/System/XX2/Hit.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 3,
+                "top": 131,
+                "right": 221,
+                "bottom": 32
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 10
+            }
+          },
+          {
+            "name": "GuideHit2",
+            "controlId": "Engine.Button",
+            "properties": {
+              "texture": "/Game/Assets/System/XX2/Hit.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 3,
+                "top": 163,
+                "right": 221,
+                "bottom": 23
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 10
+            }
+          },
+          {
+            "name": "GuideHit3",
+            "controlId": "Engine.Button",
+            "properties": {
+              "texture": "/Game/Assets/System/XX2/Hit.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 3,
+                "top": 186,
+                "right": 221,
+                "bottom": 22
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 10
+            }
+          },
+          {
+            "name": "GuideHit4",
+            "controlId": "Engine.Button",
+            "properties": {
+              "texture": "/Game/Assets/System/XX2/Hit.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 3,
+                "top": 208,
+                "right": 221,
+                "bottom": 23
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 10
+            }
+          },
+          {
+            "name": "GuideHit5",
+            "controlId": "Engine.Button",
+            "properties": {
+              "texture": "/Game/Assets/System/XX2/Hit.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 3,
+                "top": 231,
+                "right": 221,
+                "bottom": 25
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 10
+            }
+          }
+        ],
+        "slot": {
+          "anchors": {
+            "min": [
+              0,
+              0
+            ],
+            "max": [
+              0,
+              0
+            ]
+          },
+          "offsets": {
+            "left": 256,
+            "top": 64,
+            "right": 227,
+            "bottom": 259
+          },
+          "alignment": [
+            0,
+            0
+          ],
+          "autoSize": false,
+          "zOrder": 0
+        }
+      },
+      {
         "name": "Choice",
         "controlId": "Engine.Canvas",
         "properties": {
@@ -11103,15 +11677,12 @@
             }
           },
           {
-            "name": "Bomb1",
-            "controlId": "Engine.Image",
+            "name": "BombField",
+            "controlId": "Engine.Canvas",
             "properties": {
-              "texture": "/Game/Assets/System/XX2/Relics.png",
-              "textureRect": [
-                0,
-                0,
-                34,
-                34
+              "size": [
+                291,
+                227
               ]
             },
             "editor": {},
@@ -11130,8 +11701,41 @@
               "offsets": {
                 "left": 0,
                 "top": 0,
-                "right": 34,
-                "bottom": 34
+                "right": 291,
+                "bottom": 227
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "BombTime1",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/XX2/TrialTime.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 0,
+                "top": 0,
+                "right": 3,
+                "bottom": 32
               },
               "alignment": [
                 0,
@@ -11146,11 +11750,11 @@
             "controlId": "Engine.PlainText",
             "properties": {
               "text": "",
-              "characterSize": 13,
+              "characterSize": 15,
               "colour": [
                 255,
-                243,
-                83,
+                102,
+                102,
                 255
               ]
             },
@@ -11174,7 +11778,7 @@
                 "bottom": 0
               },
               "alignment": [
-                0.5,
+                0,
                 0
               ],
               "autoSize": true,
@@ -11182,16 +11786,10 @@
             }
           },
           {
-            "name": "Bomb2",
+            "name": "BombTime2",
             "controlId": "Engine.Image",
             "properties": {
-              "texture": "/Game/Assets/System/XX2/Relics.png",
-              "textureRect": [
-                0,
-                0,
-                34,
-                34
-              ]
+              "texture": "/Game/Assets/System/XX2/TrialTime.png"
             },
             "editor": {},
             "children": [],
@@ -11209,8 +11807,8 @@
               "offsets": {
                 "left": 0,
                 "top": 0,
-                "right": 34,
-                "bottom": 34
+                "right": 3,
+                "bottom": 32
               },
               "alignment": [
                 0,
@@ -11225,11 +11823,11 @@
             "controlId": "Engine.PlainText",
             "properties": {
               "text": "",
-              "characterSize": 13,
+              "characterSize": 15,
               "colour": [
                 255,
-                243,
-                83,
+                102,
+                102,
                 255
               ]
             },
@@ -11253,7 +11851,7 @@
                 "bottom": 0
               },
               "alignment": [
-                0.5,
+                0,
                 0
               ],
               "autoSize": true,
@@ -11261,16 +11859,10 @@
             }
           },
           {
-            "name": "Bomb3",
+            "name": "BombTime3",
             "controlId": "Engine.Image",
             "properties": {
-              "texture": "/Game/Assets/System/XX2/Relics.png",
-              "textureRect": [
-                0,
-                0,
-                34,
-                34
-              ]
+              "texture": "/Game/Assets/System/XX2/TrialTime.png"
             },
             "editor": {},
             "children": [],
@@ -11288,8 +11880,8 @@
               "offsets": {
                 "left": 0,
                 "top": 0,
-                "right": 34,
-                "bottom": 34
+                "right": 3,
+                "bottom": 32
               },
               "alignment": [
                 0,
@@ -11304,11 +11896,11 @@
             "controlId": "Engine.PlainText",
             "properties": {
               "text": "",
-              "characterSize": 13,
+              "characterSize": 15,
               "colour": [
                 255,
-                243,
-                83,
+                102,
+                102,
                 255
               ]
             },
@@ -11332,7 +11924,7 @@
                 "bottom": 0
               },
               "alignment": [
-                0.5,
+                0,
                 0
               ],
               "autoSize": true,
@@ -11340,16 +11932,10 @@
             }
           },
           {
-            "name": "Bomb4",
+            "name": "BombTime4",
             "controlId": "Engine.Image",
             "properties": {
-              "texture": "/Game/Assets/System/XX2/Relics.png",
-              "textureRect": [
-                0,
-                0,
-                34,
-                34
-              ]
+              "texture": "/Game/Assets/System/XX2/TrialTime.png"
             },
             "editor": {},
             "children": [],
@@ -11367,8 +11953,8 @@
               "offsets": {
                 "left": 0,
                 "top": 0,
-                "right": 34,
-                "bottom": 34
+                "right": 3,
+                "bottom": 32
               },
               "alignment": [
                 0,
@@ -11383,11 +11969,11 @@
             "controlId": "Engine.PlainText",
             "properties": {
               "text": "",
-              "characterSize": 13,
+              "characterSize": 15,
               "colour": [
                 255,
-                243,
-                83,
+                102,
+                102,
                 255
               ]
             },
@@ -11411,7 +11997,7 @@
                 "bottom": 0
               },
               "alignment": [
-                0.5,
+                0,
                 0
               ],
               "autoSize": true,
@@ -11419,16 +12005,10 @@
             }
           },
           {
-            "name": "Bomb5",
+            "name": "BombTime5",
             "controlId": "Engine.Image",
             "properties": {
-              "texture": "/Game/Assets/System/XX2/Relics.png",
-              "textureRect": [
-                0,
-                0,
-                34,
-                34
-              ]
+              "texture": "/Game/Assets/System/XX2/TrialTime.png"
             },
             "editor": {},
             "children": [],
@@ -11446,8 +12026,8 @@
               "offsets": {
                 "left": 0,
                 "top": 0,
-                "right": 34,
-                "bottom": 34
+                "right": 3,
+                "bottom": 32
               },
               "alignment": [
                 0,
@@ -11462,11 +12042,11 @@
             "controlId": "Engine.PlainText",
             "properties": {
               "text": "",
-              "characterSize": 13,
+              "characterSize": 15,
               "colour": [
                 255,
-                243,
-                83,
+                102,
+                102,
                 255
               ]
             },
@@ -11490,7 +12070,7 @@
                 "bottom": 0
               },
               "alignment": [
-                0.5,
+                0,
                 0
               ],
               "autoSize": true,
@@ -11498,16 +12078,10 @@
             }
           },
           {
-            "name": "Bomb6",
+            "name": "BombTime6",
             "controlId": "Engine.Image",
             "properties": {
-              "texture": "/Game/Assets/System/XX2/Relics.png",
-              "textureRect": [
-                0,
-                0,
-                34,
-                34
-              ]
+              "texture": "/Game/Assets/System/XX2/TrialTime.png"
             },
             "editor": {},
             "children": [],
@@ -11525,8 +12099,8 @@
               "offsets": {
                 "left": 0,
                 "top": 0,
-                "right": 34,
-                "bottom": 34
+                "right": 3,
+                "bottom": 32
               },
               "alignment": [
                 0,
@@ -11541,11 +12115,11 @@
             "controlId": "Engine.PlainText",
             "properties": {
               "text": "",
-              "characterSize": 13,
+              "characterSize": 15,
               "colour": [
                 255,
-                243,
-                83,
+                102,
+                102,
                 255
               ]
             },
@@ -11569,7 +12143,7 @@
                 "bottom": 0
               },
               "alignment": [
-                0.5,
+                0,
                 0
               ],
               "autoSize": true,
@@ -11577,16 +12151,10 @@
             }
           },
           {
-            "name": "Bomb7",
+            "name": "BombTime7",
             "controlId": "Engine.Image",
             "properties": {
-              "texture": "/Game/Assets/System/XX2/Relics.png",
-              "textureRect": [
-                0,
-                0,
-                34,
-                34
-              ]
+              "texture": "/Game/Assets/System/XX2/TrialTime.png"
             },
             "editor": {},
             "children": [],
@@ -11604,8 +12172,8 @@
               "offsets": {
                 "left": 0,
                 "top": 0,
-                "right": 34,
-                "bottom": 34
+                "right": 3,
+                "bottom": 32
               },
               "alignment": [
                 0,
@@ -11620,11 +12188,11 @@
             "controlId": "Engine.PlainText",
             "properties": {
               "text": "",
-              "characterSize": 13,
+              "characterSize": 15,
               "colour": [
                 255,
-                243,
-                83,
+                102,
+                102,
                 255
               ]
             },
@@ -11648,7 +12216,7 @@
                 "bottom": 0
               },
               "alignment": [
-                0.5,
+                0,
                 0
               ],
               "autoSize": true,
@@ -11656,16 +12224,10 @@
             }
           },
           {
-            "name": "Bomb8",
+            "name": "BombTime8",
             "controlId": "Engine.Image",
             "properties": {
-              "texture": "/Game/Assets/System/XX2/Relics.png",
-              "textureRect": [
-                0,
-                0,
-                34,
-                34
-              ]
+              "texture": "/Game/Assets/System/XX2/TrialTime.png"
             },
             "editor": {},
             "children": [],
@@ -11683,8 +12245,8 @@
               "offsets": {
                 "left": 0,
                 "top": 0,
-                "right": 34,
-                "bottom": 34
+                "right": 3,
+                "bottom": 32
               },
               "alignment": [
                 0,
@@ -11699,11 +12261,11 @@
             "controlId": "Engine.PlainText",
             "properties": {
               "text": "",
-              "characterSize": 13,
+              "characterSize": 15,
               "colour": [
                 255,
-                243,
-                83,
+                102,
+                102,
                 255
               ]
             },
@@ -11727,7 +12289,7 @@
                 "bottom": 0
               },
               "alignment": [
-                0.5,
+                0,
                 0
               ],
               "autoSize": true,
@@ -11877,7 +12439,7 @@
               "texture": "/Game/Assets/System/XX2/TrialArt6.png",
               "textureRect": [
                 0,
-                256,
+                0,
                 248,
                 296
               ]
@@ -11910,10 +12472,83 @@
             }
           },
           {
-            "name": "RoadHero",
-            "controlId": "Engine.Image",
+            "name": "RoadFloor",
+            "controlId": "Engine.Canvas",
             "properties": {
-              "texture": "/Game/Assets/System/XX2/RoadHero.png"
+              "size": [
+                137,
+                235
+              ]
+            },
+            "editor": {},
+            "children": [
+              {
+                "name": "RoadScroll",
+                "controlId": "Engine.Image",
+                "properties": {
+                  "texture": "/Game/Assets/System/XX2/RoadSurface.png"
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": -12,
+                    "top": -269,
+                    "right": 160,
+                    "bottom": 512
+                  },
+                  "alignment": [
+                    0,
+                    0
+                  ],
+                  "autoSize": false,
+                  "zOrder": 0
+                }
+              }
+            ],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 55,
+                "top": 12,
+                "right": 137,
+                "bottom": 235
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "RoadRunner",
+            "controlId": "Engine.Canvas",
+            "properties": {
+              "size": [
+                248,
+                296
+              ]
             },
             "editor": {},
             "children": [],
@@ -11929,9 +12564,814 @@
                 ]
               },
               "offsets": {
-                "left": 65,
-                "top": 211,
-                "right": 32,
+                "left": 0,
+                "top": 0,
+                "right": 248,
+                "bottom": 296
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "RoadTrack",
+            "controlId": "Engine.Canvas",
+            "properties": {
+              "size": [
+                137,
+                235
+              ]
+            },
+            "editor": {},
+            "children": [
+              {
+                "name": "RoadObj1",
+                "controlId": "Engine.Image",
+                "properties": {
+                  "texture": "/Game/Assets/System/XX2/Relics.png",
+                  "textureRect": [
+                    0,
+                    0,
+                    34,
+                    34
+                  ]
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 0,
+                    "top": 0,
+                    "right": 34,
+                    "bottom": 34
+                  },
+                  "alignment": [
+                    0,
+                    0
+                  ],
+                  "autoSize": false,
+                  "zOrder": 0
+                }
+              },
+              {
+                "name": "RoadObj2",
+                "controlId": "Engine.Image",
+                "properties": {
+                  "texture": "/Game/Assets/System/XX2/Relics.png",
+                  "textureRect": [
+                    0,
+                    0,
+                    34,
+                    34
+                  ]
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 0,
+                    "top": 0,
+                    "right": 34,
+                    "bottom": 34
+                  },
+                  "alignment": [
+                    0,
+                    0
+                  ],
+                  "autoSize": false,
+                  "zOrder": 0
+                }
+              },
+              {
+                "name": "RoadObj3",
+                "controlId": "Engine.Image",
+                "properties": {
+                  "texture": "/Game/Assets/System/XX2/Relics.png",
+                  "textureRect": [
+                    0,
+                    0,
+                    34,
+                    34
+                  ]
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 0,
+                    "top": 0,
+                    "right": 34,
+                    "bottom": 34
+                  },
+                  "alignment": [
+                    0,
+                    0
+                  ],
+                  "autoSize": false,
+                  "zOrder": 0
+                }
+              },
+              {
+                "name": "RoadObj4",
+                "controlId": "Engine.Image",
+                "properties": {
+                  "texture": "/Game/Assets/System/XX2/Relics.png",
+                  "textureRect": [
+                    0,
+                    0,
+                    34,
+                    34
+                  ]
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 0,
+                    "top": 0,
+                    "right": 34,
+                    "bottom": 34
+                  },
+                  "alignment": [
+                    0,
+                    0
+                  ],
+                  "autoSize": false,
+                  "zOrder": 0
+                }
+              },
+              {
+                "name": "RoadObj5",
+                "controlId": "Engine.Image",
+                "properties": {
+                  "texture": "/Game/Assets/System/XX2/Relics.png",
+                  "textureRect": [
+                    0,
+                    0,
+                    34,
+                    34
+                  ]
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 0,
+                    "top": 0,
+                    "right": 34,
+                    "bottom": 34
+                  },
+                  "alignment": [
+                    0,
+                    0
+                  ],
+                  "autoSize": false,
+                  "zOrder": 0
+                }
+              },
+              {
+                "name": "RoadObj6",
+                "controlId": "Engine.Image",
+                "properties": {
+                  "texture": "/Game/Assets/System/XX2/Relics.png",
+                  "textureRect": [
+                    0,
+                    0,
+                    34,
+                    34
+                  ]
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 0,
+                    "top": 0,
+                    "right": 34,
+                    "bottom": 34
+                  },
+                  "alignment": [
+                    0,
+                    0
+                  ],
+                  "autoSize": false,
+                  "zOrder": 0
+                }
+              },
+              {
+                "name": "RoadObj7",
+                "controlId": "Engine.Image",
+                "properties": {
+                  "texture": "/Game/Assets/System/XX2/Relics.png",
+                  "textureRect": [
+                    0,
+                    0,
+                    34,
+                    34
+                  ]
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 0,
+                    "top": 0,
+                    "right": 34,
+                    "bottom": 34
+                  },
+                  "alignment": [
+                    0,
+                    0
+                  ],
+                  "autoSize": false,
+                  "zOrder": 0
+                }
+              },
+              {
+                "name": "RoadObj8",
+                "controlId": "Engine.Image",
+                "properties": {
+                  "texture": "/Game/Assets/System/XX2/Relics.png",
+                  "textureRect": [
+                    0,
+                    0,
+                    34,
+                    34
+                  ]
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 0,
+                    "top": 0,
+                    "right": 34,
+                    "bottom": 34
+                  },
+                  "alignment": [
+                    0,
+                    0
+                  ],
+                  "autoSize": false,
+                  "zOrder": 0
+                }
+              },
+              {
+                "name": "RoadObj9",
+                "controlId": "Engine.Image",
+                "properties": {
+                  "texture": "/Game/Assets/System/XX2/Relics.png",
+                  "textureRect": [
+                    0,
+                    0,
+                    34,
+                    34
+                  ]
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 0,
+                    "top": 0,
+                    "right": 34,
+                    "bottom": 34
+                  },
+                  "alignment": [
+                    0,
+                    0
+                  ],
+                  "autoSize": false,
+                  "zOrder": 0
+                }
+              },
+              {
+                "name": "RoadObj10",
+                "controlId": "Engine.Image",
+                "properties": {
+                  "texture": "/Game/Assets/System/XX2/Relics.png",
+                  "textureRect": [
+                    0,
+                    0,
+                    34,
+                    34
+                  ]
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 0,
+                    "top": 0,
+                    "right": 34,
+                    "bottom": 34
+                  },
+                  "alignment": [
+                    0,
+                    0
+                  ],
+                  "autoSize": false,
+                  "zOrder": 0
+                }
+              },
+              {
+                "name": "RoadObj11",
+                "controlId": "Engine.Image",
+                "properties": {
+                  "texture": "/Game/Assets/System/XX2/Relics.png",
+                  "textureRect": [
+                    0,
+                    0,
+                    34,
+                    34
+                  ]
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 0,
+                    "top": 0,
+                    "right": 34,
+                    "bottom": 34
+                  },
+                  "alignment": [
+                    0,
+                    0
+                  ],
+                  "autoSize": false,
+                  "zOrder": 0
+                }
+              },
+              {
+                "name": "RoadObj12",
+                "controlId": "Engine.Image",
+                "properties": {
+                  "texture": "/Game/Assets/System/XX2/Relics.png",
+                  "textureRect": [
+                    0,
+                    0,
+                    34,
+                    34
+                  ]
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 0,
+                    "top": 0,
+                    "right": 34,
+                    "bottom": 34
+                  },
+                  "alignment": [
+                    0,
+                    0
+                  ],
+                  "autoSize": false,
+                  "zOrder": 0
+                }
+              },
+              {
+                "name": "RoadObj13",
+                "controlId": "Engine.Image",
+                "properties": {
+                  "texture": "/Game/Assets/System/XX2/Relics.png",
+                  "textureRect": [
+                    0,
+                    0,
+                    34,
+                    34
+                  ]
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 0,
+                    "top": 0,
+                    "right": 34,
+                    "bottom": 34
+                  },
+                  "alignment": [
+                    0,
+                    0
+                  ],
+                  "autoSize": false,
+                  "zOrder": 0
+                }
+              },
+              {
+                "name": "RoadObj14",
+                "controlId": "Engine.Image",
+                "properties": {
+                  "texture": "/Game/Assets/System/XX2/Relics.png",
+                  "textureRect": [
+                    0,
+                    0,
+                    34,
+                    34
+                  ]
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 0,
+                    "top": 0,
+                    "right": 34,
+                    "bottom": 34
+                  },
+                  "alignment": [
+                    0,
+                    0
+                  ],
+                  "autoSize": false,
+                  "zOrder": 0
+                }
+              },
+              {
+                "name": "RoadObj15",
+                "controlId": "Engine.Image",
+                "properties": {
+                  "texture": "/Game/Assets/System/XX2/Relics.png",
+                  "textureRect": [
+                    0,
+                    0,
+                    34,
+                    34
+                  ]
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 0,
+                    "top": 0,
+                    "right": 34,
+                    "bottom": 34
+                  },
+                  "alignment": [
+                    0,
+                    0
+                  ],
+                  "autoSize": false,
+                  "zOrder": 0
+                }
+              },
+              {
+                "name": "RoadObj16",
+                "controlId": "Engine.Image",
+                "properties": {
+                  "texture": "/Game/Assets/System/XX2/Relics.png",
+                  "textureRect": [
+                    0,
+                    0,
+                    34,
+                    34
+                  ]
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 0,
+                    "top": 0,
+                    "right": 34,
+                    "bottom": 34
+                  },
+                  "alignment": [
+                    0,
+                    0
+                  ],
+                  "autoSize": false,
+                  "zOrder": 0
+                }
+              },
+              {
+                "name": "RoadObj17",
+                "controlId": "Engine.Image",
+                "properties": {
+                  "texture": "/Game/Assets/System/XX2/Relics.png",
+                  "textureRect": [
+                    0,
+                    0,
+                    34,
+                    34
+                  ]
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 0,
+                    "top": 0,
+                    "right": 34,
+                    "bottom": 34
+                  },
+                  "alignment": [
+                    0,
+                    0
+                  ],
+                  "autoSize": false,
+                  "zOrder": 0
+                }
+              },
+              {
+                "name": "RoadObj18",
+                "controlId": "Engine.Image",
+                "properties": {
+                  "texture": "/Game/Assets/System/XX2/Relics.png",
+                  "textureRect": [
+                    0,
+                    0,
+                    34,
+                    34
+                  ]
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 0,
+                    "top": 0,
+                    "right": 34,
+                    "bottom": 34
+                  },
+                  "alignment": [
+                    0,
+                    0
+                  ],
+                  "autoSize": false,
+                  "zOrder": 0
+                }
+              }
+            ],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 55,
+                "top": 12,
+                "right": 137,
+                "bottom": 235
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "RoadRim",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/XX2/RoadFrame.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 43,
+                "top": 0,
+                "right": 163,
+                "bottom": 259
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "ShieldTime",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/XX2/TrialTime.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 0,
+                "top": 0,
+                "right": 3,
                 "bottom": 32
               },
               "alignment": [
@@ -11943,48 +13383,16 @@
             }
           },
           {
-            "name": "Bubble",
-            "controlId": "Engine.Image",
+            "name": "RoadHeal",
+            "controlId": "Engine.PlainText",
             "properties": {
-              "texture": "/Game/Assets/System/XX2/Bubble.png"
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 0,
-                "right": 102,
-                "bottom": 103
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "RoadObj1",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/XX2/Relics.png",
-              "textureRect": [
-                0,
-                0,
-                34,
-                34
+              "text": "",
+              "characterSize": 13,
+              "colour": [
+                117,
+                255,
+                162,
+                255
               ]
             },
             "editor": {},
@@ -12003,677 +13411,14 @@
               "offsets": {
                 "left": 0,
                 "top": 0,
-                "right": 34,
-                "bottom": 34
+                "right": 0,
+                "bottom": 0
               },
               "alignment": [
-                0,
+                0.5,
                 0
               ],
-              "autoSize": false,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "RoadObj2",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/XX2/Relics.png",
-              "textureRect": [
-                0,
-                0,
-                34,
-                34
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 0,
-                "right": 34,
-                "bottom": 34
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "RoadObj3",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/XX2/Relics.png",
-              "textureRect": [
-                0,
-                0,
-                34,
-                34
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 0,
-                "right": 34,
-                "bottom": 34
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "RoadObj4",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/XX2/Relics.png",
-              "textureRect": [
-                0,
-                0,
-                34,
-                34
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 0,
-                "right": 34,
-                "bottom": 34
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "RoadObj5",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/XX2/Relics.png",
-              "textureRect": [
-                0,
-                0,
-                34,
-                34
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 0,
-                "right": 34,
-                "bottom": 34
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "RoadObj6",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/XX2/Relics.png",
-              "textureRect": [
-                0,
-                0,
-                34,
-                34
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 0,
-                "right": 34,
-                "bottom": 34
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "RoadObj7",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/XX2/Relics.png",
-              "textureRect": [
-                0,
-                0,
-                34,
-                34
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 0,
-                "right": 34,
-                "bottom": 34
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "RoadObj8",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/XX2/Relics.png",
-              "textureRect": [
-                0,
-                0,
-                34,
-                34
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 0,
-                "right": 34,
-                "bottom": 34
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "RoadObj9",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/XX2/Relics.png",
-              "textureRect": [
-                0,
-                0,
-                34,
-                34
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 0,
-                "right": 34,
-                "bottom": 34
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "RoadObj10",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/XX2/Relics.png",
-              "textureRect": [
-                0,
-                0,
-                34,
-                34
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 0,
-                "right": 34,
-                "bottom": 34
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "RoadObj11",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/XX2/Relics.png",
-              "textureRect": [
-                0,
-                0,
-                34,
-                34
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 0,
-                "right": 34,
-                "bottom": 34
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "RoadObj12",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/XX2/Relics.png",
-              "textureRect": [
-                0,
-                0,
-                34,
-                34
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 0,
-                "right": 34,
-                "bottom": 34
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "RoadObj13",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/XX2/Relics.png",
-              "textureRect": [
-                0,
-                0,
-                34,
-                34
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 0,
-                "right": 34,
-                "bottom": 34
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "RoadObj14",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/XX2/Relics.png",
-              "textureRect": [
-                0,
-                0,
-                34,
-                34
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 0,
-                "right": 34,
-                "bottom": 34
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "RoadObj15",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/XX2/Relics.png",
-              "textureRect": [
-                0,
-                0,
-                34,
-                34
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 0,
-                "right": 34,
-                "bottom": 34
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "RoadObj16",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/XX2/Relics.png",
-              "textureRect": [
-                0,
-                0,
-                34,
-                34
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 0,
-                "right": 34,
-                "bottom": 34
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "RoadObj17",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/XX2/Relics.png",
-              "textureRect": [
-                0,
-                0,
-                34,
-                34
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 0,
-                "right": 34,
-                "bottom": 34
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "RoadObj18",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/XX2/Relics.png",
-              "textureRect": [
-                0,
-                0,
-                34,
-                34
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 0,
-                "right": 34,
-                "bottom": 34
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
+              "autoSize": true,
               "zOrder": 0
             }
           },
@@ -12952,8 +13697,8 @@
             "properties": {
               "texture": "/Game/Assets/System/XX2/TrialArt7.png",
               "textureRect": [
-                13,
-                8,
+                0,
+                0,
                 547,
                 131
               ]
@@ -12986,81 +13731,12 @@
             }
           },
           {
-            "name": "Ward1",
-            "controlId": "Engine.Image",
+            "name": "MageWard",
+            "controlId": "Engine.Canvas",
             "properties": {
-              "texture": "/Game/Assets/System/XX2/Ward1.png"
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 0,
-                "right": 163,
-                "bottom": 137
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "Ward3",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/XX2/Ward3.png"
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 0,
-                "right": 163,
-                "bottom": 137
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "Shot1",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/XX2/Relics.png",
-              "textureRect": [
-                0,
-                0,
-                34,
-                34
+              "size": [
+                547,
+                131
               ]
             },
             "editor": {},
@@ -13079,8 +13755,8 @@
               "offsets": {
                 "left": 0,
                 "top": 0,
-                "right": 34,
-                "bottom": 34
+                "right": 547,
+                "bottom": 131
               },
               "alignment": [
                 0,
@@ -13091,15 +13767,12 @@
             }
           },
           {
-            "name": "Shot2",
-            "controlId": "Engine.Image",
+            "name": "MageActors",
+            "controlId": "Engine.Canvas",
             "properties": {
-              "texture": "/Game/Assets/System/XX2/Relics.png",
-              "textureRect": [
-                0,
-                0,
-                34,
-                34
+              "size": [
+                547,
+                131
               ]
             },
             "editor": {},
@@ -13118,710 +13791,8 @@
               "offsets": {
                 "left": 0,
                 "top": 0,
-                "right": 34,
-                "bottom": 34
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "Shot3",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/XX2/Relics.png",
-              "textureRect": [
-                0,
-                0,
-                34,
-                34
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 0,
-                "right": 34,
-                "bottom": 34
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "Shot4",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/XX2/Relics.png",
-              "textureRect": [
-                0,
-                0,
-                34,
-                34
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 0,
-                "right": 34,
-                "bottom": 34
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "Shot5",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/XX2/Relics.png",
-              "textureRect": [
-                0,
-                0,
-                34,
-                34
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 0,
-                "right": 34,
-                "bottom": 34
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "Shot6",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/XX2/Relics.png",
-              "textureRect": [
-                0,
-                0,
-                34,
-                34
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 0,
-                "right": 34,
-                "bottom": 34
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "Shot7",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/XX2/Relics.png",
-              "textureRect": [
-                0,
-                0,
-                34,
-                34
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 0,
-                "right": 34,
-                "bottom": 34
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "Shot8",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/XX2/Relics.png",
-              "textureRect": [
-                0,
-                0,
-                34,
-                34
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 0,
-                "right": 34,
-                "bottom": 34
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "Shot9",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/XX2/Relics.png",
-              "textureRect": [
-                0,
-                0,
-                34,
-                34
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 0,
-                "right": 34,
-                "bottom": 34
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "Shot10",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/XX2/Relics.png",
-              "textureRect": [
-                0,
-                0,
-                34,
-                34
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 0,
-                "right": 34,
-                "bottom": 34
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "Shot11",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/XX2/Relics.png",
-              "textureRect": [
-                0,
-                0,
-                34,
-                34
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 0,
-                "right": 34,
-                "bottom": 34
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "Shot12",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/XX2/Relics.png",
-              "textureRect": [
-                0,
-                0,
-                34,
-                34
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 0,
-                "right": 34,
-                "bottom": 34
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "Shot13",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/XX2/Relics.png",
-              "textureRect": [
-                0,
-                0,
-                34,
-                34
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 0,
-                "right": 34,
-                "bottom": 34
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "Shot14",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/XX2/Relics.png",
-              "textureRect": [
-                0,
-                0,
-                34,
-                34
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 0,
-                "right": 34,
-                "bottom": 34
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "Shot15",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/XX2/Relics.png",
-              "textureRect": [
-                0,
-                0,
-                34,
-                34
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 0,
-                "right": 34,
-                "bottom": 34
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "Shot16",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/XX2/Relics.png",
-              "textureRect": [
-                0,
-                0,
-                34,
-                34
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 0,
-                "right": 34,
-                "bottom": 34
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "Shot17",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/XX2/Relics.png",
-              "textureRect": [
-                0,
-                0,
-                34,
-                34
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 0,
-                "right": 34,
-                "bottom": 34
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "Shot18",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/XX2/Relics.png",
-              "textureRect": [
-                0,
-                0,
-                34,
-                34
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 0,
-                "right": 34,
-                "bottom": 34
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "Shot19",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/XX2/Relics.png",
-              "textureRect": [
-                0,
-                0,
-                34,
-                34
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 0,
-                "right": 34,
-                "bottom": 34
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "Shot20",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/XX2/Relics.png",
-              "textureRect": [
-                0,
-                0,
-                34,
-                34
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 0,
-                "right": 34,
-                "bottom": 34
+                "right": 547,
+                "bottom": 131
               },
               "alignment": [
                 0,
@@ -14041,15 +14012,48 @@
             }
           },
           {
-            "name": "Gem1",
-            "controlId": "Engine.Image",
+            "name": "GemField",
+            "controlId": "Engine.Canvas",
             "properties": {
-              "texture": "/Game/Assets/System/XX2/Relics.png",
-              "textureRect": [
+              "size": [
+                230,
+                202
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 8,
+                "top": 3,
+                "right": 230,
+                "bottom": 202
+              },
+              "alignment": [
                 0,
-                0,
-                34,
-                34
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "GemSlots",
+            "controlId": "Engine.Canvas",
+            "properties": {
+              "size": [
+                387,
+                259
               ]
             },
             "editor": {},
@@ -14068,692 +14072,8 @@
               "offsets": {
                 "left": 0,
                 "top": 0,
-                "right": 34,
-                "bottom": 34
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "Gem2",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/XX2/Relics.png",
-              "textureRect": [
-                0,
-                0,
-                34,
-                34
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 0,
-                "right": 34,
-                "bottom": 34
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "Gem3",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/XX2/Relics.png",
-              "textureRect": [
-                0,
-                0,
-                34,
-                34
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 0,
-                "right": 34,
-                "bottom": 34
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "Gem4",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/XX2/Relics.png",
-              "textureRect": [
-                0,
-                0,
-                34,
-                34
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 0,
-                "right": 34,
-                "bottom": 34
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "Gem5",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/XX2/Relics.png",
-              "textureRect": [
-                0,
-                0,
-                34,
-                34
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 0,
-                "right": 34,
-                "bottom": 34
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "Gem6",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/XX2/Relics.png",
-              "textureRect": [
-                0,
-                0,
-                34,
-                34
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 0,
-                "right": 34,
-                "bottom": 34
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "Gem7",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/XX2/Relics.png",
-              "textureRect": [
-                0,
-                0,
-                34,
-                34
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 0,
-                "right": 34,
-                "bottom": 34
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "Gem8",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/XX2/Relics.png",
-              "textureRect": [
-                0,
-                0,
-                34,
-                34
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 0,
-                "right": 34,
-                "bottom": 34
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "Gem9",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/XX2/Relics.png",
-              "textureRect": [
-                0,
-                0,
-                34,
-                34
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 0,
-                "right": 34,
-                "bottom": 34
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "Gem10",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/XX2/Relics.png",
-              "textureRect": [
-                0,
-                0,
-                34,
-                34
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 0,
-                "right": 34,
-                "bottom": 34
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "Gem11",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/XX2/Relics.png",
-              "textureRect": [
-                0,
-                0,
-                34,
-                34
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 0,
-                "right": 34,
-                "bottom": 34
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "Gem12",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/XX2/Relics.png",
-              "textureRect": [
-                0,
-                0,
-                34,
-                34
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 0,
-                "right": 34,
-                "bottom": 34
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "Gem13",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/XX2/Relics.png",
-              "textureRect": [
-                0,
-                0,
-                34,
-                34
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 0,
-                "right": 34,
-                "bottom": 34
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "Gem14",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/XX2/Relics.png",
-              "textureRect": [
-                0,
-                0,
-                34,
-                34
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 0,
-                "right": 34,
-                "bottom": 34
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "Gem15",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/XX2/Relics.png",
-              "textureRect": [
-                0,
-                0,
-                34,
-                34
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 0,
-                "right": 34,
-                "bottom": 34
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "Gem16",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/XX2/Relics.png",
-              "textureRect": [
-                0,
-                0,
-                34,
-                34
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 0,
-                "right": 34,
-                "bottom": 34
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "Socket1",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/XX2/TrialSlot1.png"
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 17,
-                "top": 223,
-                "right": 13,
-                "bottom": 18
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "Socket2",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/XX2/TrialSlot1.png"
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 48,
-                "top": 223,
-                "right": 13,
-                "bottom": 18
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "Socket3",
-            "controlId": "Engine.Image",
-            "properties": {
-              "texture": "/Game/Assets/System/XX2/TrialSlot1.png"
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 78,
-                "top": 223,
-                "right": 13,
-                "bottom": 18
+                "right": 387,
+                "bottom": 259
               },
               "alignment": [
                 0,

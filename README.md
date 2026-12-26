@@ -1,4 +1,4 @@
-# 新新魔塔2 · 主塔、魔塔、侧塔、密室、城外与皇宫
+# 新新魔塔2 · 主塔、魔塔、侧塔、密室、城外、皇宫与白银挑战
 
 本地单机试玩工程采用 Ludork MOTA C++ Source 模板。用 Ludork 编辑器打开 [Main.proj](Main.proj) 并运行当前源码。[试玩说明与验证记录](Review/README.md) 包含存档位置、路线和蓝图性能测试。
 
@@ -26,7 +26,7 @@ Debug 客户端在普通或特殊战斗中按一次 Space 即可保持 10 倍速
 
 普通存档和快速存档成功后会显示短消息。确认后继续游戏。随意门数量在商店和使用确认框中显示。
 
-先选中手册中的怪物再确认，即可查看详情。黄金色羽根需要在第 5 层修复。随意门只作用于勇士正前方一格。确认拆墙消耗一件随意门，露出黄门时才需要另外用黄钥匙开门。第 12 层可取得镜膜盾，第 23 层的另一条路线可取得结晶盾。装备后战斗中按 X 或 LB 使用。公主加入后，顶层老人识别能量转换器，按 G、手柄右摇杆或点击公主头像打开。标题的「白银之间」保留入口，本期未开放。
+先选中手册中的怪物再确认，即可查看详情。黄金色羽根需要在第 5 层修复。随意门只作用于勇士正前方一格。确认拆墙消耗一件随意门，露出黄门时才需要另外用黄钥匙开门。第 12 层可取得镜膜盾，第 23 层的另一条路线可取得结晶盾。装备后战斗中按 X 或 LB 使用。公主加入后，顶层老人识别能量转换器，按 G、手柄右摇杆或点击公主头像打开。标题的「白银之间」直接开始独立挑战。
 
 战斗胜利后，金币和经验栏显示 0.3 秒，随后自动结算并返回地图。撤退会保留战前的 HP、状态、气息格和充能进度，也不会提交战斗期间的成就。同一局内每种地图道具仅在首次拾取时弹窗。重复拾取仍会播放音效并应用道具效果。
 
@@ -78,7 +78,14 @@ Debug 客户端在普通或特殊战斗中按一次 Space 即可保持 10 倍速
 
 [皇宫主区](Data/Maps/Palace1/_world.json)由 10 间原图组成，[地下区](Data/Maps/Palace5/_world.json)由 4 间组成。[查看皇宫全图](Review/Images/PalaceWorlds.png)。同一区域内的通道可以直接走过。两组楼梯连接主区和地下区，主区的落穴能直达地下。第 14 间通往[决战厅](Data/Maps/P15.json)的入口为单向通行，进去之前请先做好准备。
 
-拾取亡灵之火补充一颗气息，已有五颗时补满充能条。白银史莱姆会介绍白银之穴，洞穴与标题里的白银之间暂未开放。决战厅两名守卫分别守着两侧的奖励，击败两人后可以打开中央门挑战古顿。片尾可点击 SKIP 或用确认、返回键跳过，结束后回到标题。
+拾取亡灵之火补充一颗气息，已有五颗时补满充能条。柏奇依次使用镜膜盾、结晶盾、反射盾，反射盾将本次伤害的四分之一反弹给勇者，结果四舍五入。决战厅两名守卫分别守着两侧的奖励，击败两人后可以打开中央门挑战古顿。片尾可点击 SKIP 或用确认、返回键跳过，结束后回到标题。
+
+### 白银之穴与白银之间
+
+- **白银之穴** · 在皇宫第 8 间右上角与白银史莱姆交谈。听完介绍，再次交谈后在[向导菜单](Review/Images/SilverCaveMenu.png)选「进去！」。需要三相之力，建议先存档。连续通过 15 层，在奖励室领取幻之史莱姆虹币。走到传送阵前恢复入洞时的体力，回到皇宫后不能再次挑战。
+- **白银之间** · 标题第四项开启独立游戏。初始体力 5000，三枚印记齐全。第 5、10、15、20、25、30 层前会进入休息室。向右找白银史莱姆查看[四种战斗说明](Review/Images/SilverAdvice.png)，向左可与脸书交谈。通过 30 层后领取虹币，走进法阵查看本局战斗奖励，确认后回到标题。没有在线排名。
+- 两种模式共用随机生成的 11×11 单通路地图。上层失血情况影响下一层伤药的出现概率。楼层传送器和快捷商店均不可用，落穴不记录传送点。存读档只在独立挑战的休息室开放，包括普通和快速存读档。
+- 按 P 或从菜单进入「成就」。独立挑战显示 6 项通用成就和 5 项专属成就，主线仍有 45 项。向导菜单可以用方向键和确认键、手柄十字键和 A，或直接点击、轻触选项。按 Esc 或手柄 B 取消。
 
 ### 通行和传送记录
 
@@ -93,6 +100,7 @@ Debug 客户端在普通或特殊战斗中按一次 Space 即可保持 10 倍速
 - 魔塔地图为 `Data/Maps/R25.json` 至 `R1.json`，独立区域为 `Magic`。两种药品在 `Data/General/Item.json` 中使用 `onUse` 节点图，商人和拾取事件都把药品加入玩家物品栏。
 - 第 17 层恶龙下方的触发点由 `BP_DragonPath` 管理。取得宝石锄头的道具蓝图是 `BP_i14`，条件成立后消耗一次，黄金龙击败事件负责掉落与成就。
 - `Data/General/Enemy.json` 管理属性、经验、金币和攻击表现。普通敌人继承 `Source.MapActors.Enemy`，胜利后统一结算。独有事件可使用 `onDefeat`。
+- `Data/Maps/X21.json` 至 `X24.json` 为白银挑战的起点、休息室和两处奖励室。[SilverMaze.lua](Scripts/Source/XX2/SilverMaze.lua) 在每次进入 [Z.json](Data/Maps/Z.json) 时生成一层，沿用普通敌人、伤药和落穴蓝图。上一层的临时 Actor 记录在离开时清理。
 - `Data/Blueprints/XX2` 管理入口、对白、物品、门和商店事件。两份 `Data/CommonFunctions/XX2*.json` 计算预估与单次交锋。Lua 处理窗口、输入和战斗判定，画布负责帧动画播放。
 - 黄门、蓝门和铁门直接继承模板的 `BP_Door_Y`、`BP_Door_B`、`BP_Door_General`，复用模板的门脚本。守卫门由条件节点调用 `DoorBase.openDoor`。
 - `Data/UI` 保存界面。`Data/Locale/Locale.xlsx` 管理运行时文案。默认简体中文，设置内的「臸娥语」模拟 XXMT1 的特定动态文本错码。原图上的繁体字保留。
@@ -115,7 +123,7 @@ tools="$LUDORK/.tools/Toolchain"
 
 `Tools/Import` 中的 Python 脚本用于从参考资料重新生成初始编辑资源，依赖 Pillow、openpyxl 和 opencc-python-reimplemented。它们会重建同名地图、蓝图、界面和语言表，日常构建无需运行。新增标题图片字用 `swift Tools/Import/TitleInk.swift` 从随附的马善政字体子集生成，许可见 `Assets/Fonts/MaShanZheng-OFL.txt`。
 
-重新生成各区域数据时依次运行 `tower.py`、`graphs.py`、`interface.py`，再用 Ludork 导出项目。`tower.py` 读取 [SilverStats.json](Tools/Import/SilverStats.json)，用补充工程 `project/enemys.js` 中特殊战斗 80～83 的数值覆盖 SWF 对应记录。重建 HUD、道具袋、计时条等静态底图时，先从项目根目录执行 `python3 Tools/Import/achievement.py /path/to/ffdec.jar`。
+重新生成各区域数据时依次运行 `tower.py`、`graphs.py`、`interface.py`，再用 Ludork 导出项目。`tower.py` 读取 [SilverStats.json](Tools/Import/SilverStats.json)，用补充工程 `project/enemys.js` 中特殊战斗 80～83 的数值覆盖 SWF 对应记录。H5 魔塔版未收录独立挑战的四种专属敌人，m86～m89 仅覆盖体力，均设为 5。重建 HUD、道具袋、计时条等静态底图时，先从项目根目录执行 `python3 Tools/Import/achievement.py /path/to/ffdec.jar`。
 
 ## 音效资源
 
@@ -131,5 +139,7 @@ tools="$LUDORK/.tools/Toolchain"
 战斗、成就、熔岩和冰块采用 60 FPS，标题、序章和结局采用 30 FPS。原作每秒 26 个时间单位只用于还原动作节奏。导入器按绝对时间换算画面、音效和事件标签，避免逐帧四舍五入累积误差。下落、收缩、波形扩张、彩球滚动和投射物根据实际经过时间更新。
 
 用 Ludork 打开 [Battle_g17](Data/Animations/Battle_g17.json) 可查看多层受击动画。[KingReturn](Data/Animations/KingReturn.json)、[KingMiss](Data/Animations/KingMiss.json) 和 [SwordShoot](Data/Animations/SwordShoot.json) 的 `impact` 标签控制伤害时点。[UnlockBack](Data/Animations/UnlockBack.json) 的 `show` 和 `hide` 控制成就名称与徽章的可见时间。UI 通过 `GlobalCore.Animation` 和画布的 `addAnim` 播放。
+
+[SilverElite.lua](Scripts/Source/XX2/SilverElite.lua) 控制四种专属战斗的输入、移动和碰撞。法师施法、弹道和抵消分别使用原作元件的时间轴。牧师跑道用独立的滚动背景和遮罩，角色、火墙和护盾的绘制顺序固定。爆弹按剩余次数更新数字，战士的第三个槽位亮起后按 `release` 标签发射宝石。
 
 在工程根目录运行 `python3 Tools/Import/animations.py /path/to/ffdec.jar` 重建动画，再通过 Ludork 导出。导入时需要 Java、FFDec 和 ffprobe。位图从解包的 `images` 直接复用，子元件按深度、位移、缩放和旋转生成轨道。对时间轴无法表达的矢量形状、渐变形变和颜色变换，FFDec 单独导出元件的相应状态。相邻画面段的结束点提前万分之一帧，避开渲染器同时采样前后两段的边界。

@@ -185,9 +185,10 @@ function Scene:openAttrShop(actor, shopName, shopDescription, abilities, priceRe
 ---@param findNearest           boolean
 ---@param record                boolean
 ---@param targetStairDirection? Enums.StairDirection
+---@param prepared?             Source.SceneComponents.SceneMapBuilder.PreparedEntry
 ---@return boolean
 function Scene:requestTeleporterTransfer(
-    targetMap, targetPosition, moveEnabled, findNearest, record, targetStairDirection
+    targetMap, targetPosition, moveEnabled, findNearest, record, targetStairDirection, prepared
 ) end
 
 ---@brief Teleport the player to the centre-symmetric tile on the current map when passable.

@@ -62,17 +62,9 @@ def source_cues():
     # strike, achievement and special-battle cues live on their animations.
     for name, sprite, frame in [
         ('wave', 3195, 3), ('pulse', 3195, 20),
-        ('shatter', 857, 4), ('bomb', 1111, 1), ('explode', 1111, 16), ('blast', 1129, 4),
-        ('shieldOn', 1269, 1), ('shieldOff', 1269, 8), ('runner', 3295, 9),
-        ('strike', 2803, 3), ('burn', 2980, 3), ('gemHit', 2810, 3),
-        ('slot', 3397, 2), ('shoot', 1432, 1), ('breakGem', 1511, 4),
-        ('spell1', 3363, 15), ('spell2', 3363, 28), ('spell3', 3363, 3),
+        ('shatter', 857, 4),
     ]:
         cues[name] = timeline(sprite)[frame]
-    for color, own, enemy, frame in [(1, 1360, 1301, 7), (2, 1343, 1416, 4), (3, 1322, 1388, 4)]:
-        cues[f'cast{color}'] = timeline(enemy)[1]
-        cues[f'impact{color}'] = timeline(enemy)[7]
-        cues[f'counter{color}'] = timeline(own)[frame]
     for name, effect in zip(('down', 'left', 'right', 'up'), timeline(4140).values(), strict=True):
         cues[name] = effect
     cues['princess'] = timeline(4128)[6]

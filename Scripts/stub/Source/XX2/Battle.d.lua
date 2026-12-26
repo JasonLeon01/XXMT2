@@ -91,6 +91,13 @@ function Battle:strike() end
 ---@param damage   integer
 function Battle:animate(name, left, critical, damage) end
 
+---@param clip string
+---@param x number
+---@param y number
+---@param left boolean
+---@param damage integer
+function Battle:playStrike(clip, x, y, left, damage) end
+
 ---@param dt number
 function Battle:tick(dt) end
 

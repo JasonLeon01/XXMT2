@@ -319,6 +319,7 @@ function Windows:init(scene)
                 item = self._windowItem,
                 equip = self._windowEquip,
                 showTower = function (mode, back) self._scene.tower:open(mode, back) end,
+                checkSaveAccess = function () return self:checkSaveAccess() end,
                 saveLoad = self._windowSaveLoad,
                 config = self._configWindow,
             },
@@ -419,7 +420,7 @@ function Windows:openEquipUI()
 end
 
 function Windows:quickSave()
-    if not self:canOpenMenu() then
+    if not self:canOpenMenu() or not self:checkSaveAccess() then
         return false
     end
     self._quickSave = { loadAfterCommit = false }
@@ -427,6 +428,7 @@ function Windows:quickSave()
 end
 
 function Windows:quickLoad()
+    if not self:checkSaveAccess() then return false end
     if self._quickSave ~= nil then
         self._quickSave.loadAfterCommit = true
         return true

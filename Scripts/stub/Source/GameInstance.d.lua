@@ -17,8 +17,20 @@
 ---@field shops              Source.GameInstance.ShopRecord[]                          Ordered visited shops.
 ---@field triggeredTutorials string[]                                                  Ordered tutorial keys.
 
+---@class Source.XX2.SilverRun
+---@field standalone boolean
+---@field floor integer
+---@field rank integer
+---@field entryHP? integer
+---@field startHP? integer
+---@field monsters? integer
+---@field potionCredit? integer
+
 --- Runtime variables for the current run. Map tags also index one-time events.
 ---@class Source.XX2.Progress: table<string, Source.GameInstance.RecordValue>
+---@field silver? Source.XX2.SilverRun
+---@field helpBook? boolean
+---@field rainbowCoin? boolean
 ---@field princessDef        integer
 ---@field rescues            integer
 ---@field MagicPrice         integer
@@ -115,6 +127,8 @@ function GameInstance:asDict(includeScreenshot) end
 ---@brief Get an independent, ordered list of maps with recorded telepoints.
 ---@return string[]
 function GameInstance:getVisitedMapPaths() end
+
+function GameInstance:discardSilverFloor() end
 
 ---@brief Record a telepoint for persistence.
 ---

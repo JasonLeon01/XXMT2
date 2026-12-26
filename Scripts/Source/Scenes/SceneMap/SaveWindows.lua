@@ -4,6 +4,7 @@ local LazyWindow = require("Internal.UIBase.LazyWindow")
 local GameSystem = require("Source.System")
 local SaveLoadMode = require("Enums.SaveLoadMode")
 local WindowTransitionProfile = require("Enums.WindowTransitionProfile")
+local Catalog = require("Source.XX2.Catalog")
 
 local Graphics = GlobalCore.Graphics
 
@@ -73,8 +74,19 @@ function Windows:canOpenMenu()
     return self._pendingSaveLoadOpen == nil and (save == nil or not save:getVisible())
 end
 
+-- The original f37 marker seals both saving and loading. The recurring
+-- rest room X22 deliberately uses f6, so it remains a checkpoint.
+function Windows:checkSaveAccess()
+    local here = self._scene:getGameInstance():getCurrentMapPath()
+    if here and Catalog.noSave[here] then
+        GameSystem.PlaySE(GameSystem.GetBuzzerSE())
+        return false
+    end
+    return true
+end
+
 function Windows:openSaveLoadUI(mode)
-    if not self:canOpenMenu() then
+    if not self:canOpenMenu() or not self:checkSaveAccess() then
         return false
     end
     self._pendingSaveLoadOpen = mode

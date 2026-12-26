@@ -268,6 +268,28 @@ end
 function Tower.FaceBook(welcome, rescue)
     return scene().tower:openBook(welcome, rescue)
 end
+function Tower.SilverGuide(rest)
+    return scene().tower:openSilverGuide(rest)
+end
+function Tower.EnterCave()
+    require("Source.XX2.SilverChallenge").EnterCave(scene())
+end
+function Tower.EnterSilverFloor()
+    require("Source.XX2.SilverChallenge").Step(scene())
+end
+function Tower.DescendSilver()
+    require("Source.XX2.SilverChallenge").Descend(scene())
+end
+function Tower.RestoreCaveHP()
+    local v = state()
+    local run = assert(v.silver)
+    scene().player:setAttr("HP", assert(run.entryHP))
+    v.silver = nil
+end
+function Tower.SilverResult()
+    local Locale = require("Source.Locale.Core")
+    return scene().tower:notice(string.format(Locale.GetContent("XX_SILVER_RESULT"), state().bonus or 0))
+end
 function Tower.Rescue()
     if state().rescues>=3 then return end
     state().rescues = state().rescues + 1

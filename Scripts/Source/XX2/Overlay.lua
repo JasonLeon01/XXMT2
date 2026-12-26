@@ -25,6 +25,7 @@ local pages = {
     "Help",
     "Choice",
     "FaceBook",
+    "SilverGuide",
     "Bag",
     "Transfer",
     "Combat",
@@ -69,6 +70,13 @@ function Controller:bind()
     self.c = self.ui.controls
     require("Source.XX2.Silver").Bind(self)
     FaceBook.Bind(self)
+    for i = 1, 5 do
+        Actions.BindButton(self, "GuideHit" .. i, function (owner)
+            owner:input("GuideRow" .. i)
+        end, function (owner)
+            if owner.mode == "SilverGuide" then owner:selectGuide(i) end
+        end)
+    end
     self.c.Unlock:setVisible(false)
     local function bind(name, command)
         Actions.BindButton(self, name, function (owner) owner:input(command) end)
@@ -138,7 +146,7 @@ function Controller:finish(result)
     self.model.player:setMoveEnabled(self.restore ~= false)
     self.model:blockMapInput(3)
     if back then back(result~=false) end
-    if op then op:complete(result~=false) end
+    if op then op:complete(result == nil or result) end
 end
 function Controller:message(name, text, face)
     local prefix = (face == "hero" or face == "h9") and "Self" or "Npc"
@@ -188,6 +196,24 @@ end
 function Controller:openBook(greeting, rescue)
     return FaceBook.Open(self, greeting, rescue)
 end
+local guideRows = { 145, 168, 190, 212, 237 }
+function Controller:selectGuide(index)
+    self.index = index
+    self.c.GuideCursor:setPosition(sf.Vector2f.new(38, assert(guideRows[index])))
+end
+function Controller:openSilverGuide(rest)
+    self:begin("SilverGuide")
+    self.op = Engine.AsyncOperation.new()
+    self.portraitTime, self.portraitInterval = 0, 4 / 26
+    self.c.GuideFace:setTextureRect(sf.IntRect.new(0, 0, 32, 32))
+    self.c.CaveLabels:setVisible(not rest)
+    self.c.AdviceLabels:setVisible(rest)
+    local text = loc(rest and "wsilvertalk2" or "wsilvertalk")
+    self:setText("GuideWelcome", Engine.TextLayout.wrapPlainText(text, 140, self.c.GuideWelcome))
+    self.view:reflow()
+    self:selectGuide(1)
+    return self.op
+end
 function Controller:ask(text, action)
     self:begin("Choice", action)
     self.op = Engine.AsyncOperation.new()
@@ -210,15 +236,23 @@ function Controller:choiceLabels()
     self.view:reflow()
     self.c.ChoiceArrow:setPosition(sf.Vector2f.new(self.yes and 43 or 186, 62))
 end
-local function awardKey(i)
+local function awardKey(i, standalone)
     if i<=6 then return "g"..(i-1) end
-    return "n" .. (i - 7)
+    return (standalone and "b" or "n") .. (i - 7)
+end
+local function awardIcon(key)
+    local offsets = { g = 1, n = 7, b = 46 }
+    return assert(tonumber(key:sub(2))) + offsets[key:sub(1, 1)]
+end
+local function standaloneRun(v)
+    return v.silver and v.silver.standalone
 end
 local function achievement(key, desc)
     return loc(key:sub(1, 1) .. "achievement" .. (desc and "_desc_" or "_") .. key:sub(2))
 end
 function Controller:award(key)
     local v = self.model.inst:getVariables()
+    if standaloneRun(v) and key:sub(1, 1) == "n" then return end
     if v.achievements[key] then return end
     v.achievements[key] = true
     v.pendingAwards = v.pendingAwards or {}
@@ -247,7 +281,7 @@ function Controller:updateUnlock()
         -- Flash uses pending_achievement.pop(). Preserve the in-flight entry in saves.
         local slot = #queue
         local key = assert(queue[slot])
-        local icon = assert(tonumber(key:sub(2))) + (key:sub(1, 1) == "g" and 1 or 7)
+        local icon = awardIcon(key)
         local back, rate = Actions.Play(self.c.UnlockBack, "UnlockBack", 368.5, 229)
         -- Keep light transparent independently of the caption and medal.
         back:setColor(sf.Color.new(255, 255, 255, 166))
@@ -279,20 +313,23 @@ function Controller:updateUnlock()
     end
 end
 function Controller:renderMedal()
-    local earned = self.model.inst:getVariables().achievements
+    local v = self.model.inst:getVariables()
+    local earned = v.achievements
+    local standalone = standaloneRun(v)
+    local total = standalone and 11 or 45
     local i = self.index
-    local key = awardKey(i)
+    local key = awardKey(i, standalone)
     local count = 0
-    for j = 1, 45 do
-        if earned[awardKey(j)] then count=count+1 end
+    for j = 1, total do
+        if earned[awardKey(j, standalone)] then count=count+1 end
     end
-    self:setText("Count", count .. " / 45")
+    self:setText("Count", count .. " / " .. total)
     self:setText("Number", "#" .. i)
     self:setText("AwardTitle", earned[key] and "「" .. achievement(key, false) .. "」" or loc("UNKNOWN"))
     local lines = wrap(achievement(key, true), 34)
     self:setText("AwardDesc", lines[1] or "")
     self:setText("AwardDesc2", lines[2] or "")
-    self:setProperty("MedalIcon", "texture", "/Game/Assets/System/XX2/Achievement" .. i .. ".png")
+    self:setProperty("MedalIcon", "texture", "/Game/Assets/System/XX2/Achievement" .. awardIcon(key) .. ".png")
     self.c.MedalIcon:setColour(sf.Color.new(255, 255, 255, earned[key] and 255 or 26))
 end
 -- Use the same facing and topmost collision query as movement. The
@@ -666,7 +703,21 @@ function Controller:input(command)
         assert(self.fight):input(ok, cancel, command)
         return true
     end
-    if m == "Self" or m == "Npc" then
+    if m == "SilverGuide" then
+        local clicked = command and tonumber(command:match("^GuideRow(%d+)$"))
+        if clicked then self:selectGuide(math.floor(clicked)) end
+        if ok or cancel or clicked then
+            local leave = cancel or self.index == 5
+            if leave then Actions.Sound("cancel") end
+            self:finish(leave and 0 or self.index)
+        else
+            local step = Actions.Step()
+            if step ~= 0 then
+                self:selectGuide((self.index - 1 + step) % #guideRows + 1)
+                Actions.Sound("option")
+            end
+        end
+    elseif m == "Self" or m == "Npc" then
         if ok then
             if self.line + 4 <= #self.lines then
                 self.line = self.line + 4
@@ -696,7 +747,8 @@ function Controller:input(command)
         local diff = command == "Previous" and -1 or command == "Next" and 1 or Actions.Step()
         if diff ~= 0 then
             local previous = self.index
-            self.index = math.max(1, math.min(45, self.index + diff))
+            local total = standaloneRun(self.model.player.xx) and 11 or 45
+            self.index = math.max(1, math.min(total, self.index + diff))
             self:renderMedal()
             if self.index ~= previous then Actions.Sound("option") end
         elseif cancel or ok or pressed(K.P) then
@@ -746,13 +798,14 @@ function Controller:input(command)
 end
 function Controller:update(dt)
     if self.delay then self.delay=self.delay-dt end
-    if self.mode == "Npc" and self.portraitInterval > 0 or self.mode == "FaceBook" then
+    if self.mode == "Npc" and self.portraitInterval > 0 or self.mode == "FaceBook" or self.mode == "SilverGuide" then
         -- The two poses are at opposite ends of each four-cell NPC strip.
         local interval = self.portraitInterval
         local prev = self.portraitTime
         self.portraitTime = (prev + dt) % (2 * interval)
         if (prev < interval) ~= (self.portraitTime < interval) then
-            local portrait = self.mode == "Npc" and self.c.NpcFace or self.c.BookFace
+            local portrait = self.mode == "Npc" and self.c.NpcFace
+                or self.mode == "SilverGuide" and self.c.GuideFace or self.c.BookFace
             portrait:setTextureRect(sf.IntRect.new(self.portraitTime < interval and 0 or 96, 0, 32, 32))
         end
     end
@@ -761,12 +814,14 @@ function Controller:update(dt)
         self.check = 0
         local p = self.model.player
         local a = p.attributes
+        local v = p.xx
+        if v.silverCoin + v.goldCoin + v.silverBar + v.goldBar > 90 then self:award("g1") end
         if a.HP>5000 then self:award("g3") end
         if a.EXP>280 then self:award("n37") end
         if a.GOLD>1000 then self:award("n38") end
         if a.ATK>100 and a.DEF>100 then self:award("n25") end
         if p:getItemCount("KEY_R")>9 then self:award("n10") end
-        if p.xx.kills>1200 then self:award("n36") end
+        if v.kills>1200 then self:award("n36") end
     end
     self:updateUnlock()
     if self.fight then self.fight:tick(dt) end

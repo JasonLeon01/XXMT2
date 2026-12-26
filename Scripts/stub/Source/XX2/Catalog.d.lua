@@ -26,6 +26,7 @@
 
 ---@class Source.XX2.Catalog
 ---@field sfx         table<string, string | nil>
+---@field noSave      table<string, boolean | nil>
 ---@field units       table<string, Source.XX2.MonsterRules | nil>
 ---@field shops       table<string, string | nil>
 ---@field travelNames table<string, string | nil>

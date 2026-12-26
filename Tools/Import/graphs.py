@@ -1,6 +1,8 @@
 """Editable nodes for damage estimation, the counterattack and battle resources."""
 from tower import Graph,meta,node,link,write,P
 signatures={
+'SilverGuide':('rest:bool','guide'),'EnterCave':('',),'EnterSilverFloor':('',),
+'DescendSilver':('',),'RestoreCaveHP':('',),'SilverResult':('','wait'),
 'FlightSupplies':('','fork'),'SpiritFlame':('',),'Ending':('',),
 'IceReward':('',),'ClearPoisonDragon':('',),'Spread':('code:string',),'Relic':('id:int',),'Attune':('kind:int',),'HolyWater':('',),'Orb':('kind:int',),
 'SlimePresent':('','fork'),'RevealSlimeExit':('',),'Forge':('',),

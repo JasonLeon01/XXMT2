@@ -1,4 +1,3 @@
-local Locale = require("Source.Locale.Core")
 local Ui = require("Internal.UIBase.Ui")
 local View = require("Internal.UI.Title")
 local Actions = require("Source.XX2.Actions")
@@ -31,7 +30,6 @@ function Controller:select(index)
     self:refresh()
 end
 function Controller:refresh()
-    self:setText("Unavailable", self.index == 4 and Locale.GetContent("XX_SOON") or "")
     local c = self.ui.controls
     c.Focus1:setVisible(self.index == 1)
     c.Focus4:setVisible(self.index == 4)
@@ -74,7 +72,10 @@ function Controller:confirm()
         self.model:toggleConfig()
         self:refresh()
     else
-        Actions.Sound("error")
+        self.active = false
+        self:refresh()
+        Actions.Sound("start")
+        self.model:startGame(true)
     end
 end
 

@@ -19,7 +19,7 @@ def duration(sound):
     return sum(f['nb_samples'] for f in info['frames']) / int(info['streams'][0]['sample_rate'])
 
 
-def clip(name, source, first, last, *, offset=(0,0), audio_cues=False, sound_track=None, tags=None, hold=0, repeats=1, depths=None):
+def clip(name, source, first, last, *, offset=(0,0), audio_cues=False, sound_track=None, tags=None, hold=0, repeats=1, depths=None, sustain=0, symbols=None):
     """Build one timeline per source depth, merging static holds."""
     # Quantize absolute source timestamps once. Rounding each individual
     # hold would shift the later cues and speed up long sequences.
@@ -35,11 +35,15 @@ def clip(name, source, first, last, *, offset=(0,0), audio_cues=False, sound_tra
         x,y,r,sx,sy=pose
         return dict(time=time,position=[round(x,4),round(y,4)],rotation=round(r,4),scale=[round(sx,6),round(sy,6)])
     idx=source if isinstance(source,int) else syms[source]
-    total=(last-first+1)*repeats
+    # A stopped Flash parent can contain running child clips. Keep their
+    # original depth tracks moving without replaying the parent's intro.
+    assert not sustain or repeats==1
+    total=(last-first+1)*repeats+sustain
     for i in range(total):
-        source_frame=first-1+i%(last-first+1)
+        child_age=max(0,i-(last-first)) if sustain else 0
+        source_frame=first-1+(i-child_age)%(last-first+1)
         selected=depths(source_frame+1) if callable(depths) else depths
-        for depth,asset,pose in layers.visit(idx,source_frame,selected):
+        for depth,asset,pose in layers.visit(idx,source_frame,selected,child_age=child_age,symbols=symbols):
             x,y,angle,sx,sy,flip=pose
             path='/Game/'+(OUTPUT/asset).as_posix()
             track=tracks.setdefault(depth,[])
@@ -139,6 +143,60 @@ def special():
     clip('UnlockFront',2976,1,39,depths={7,8},offset=(0,-22))
 
 
+def silver_trials():
+    # The four opponents exclusive to the title challenge. Keep the moving
+    # objects independent of the window, with the source registration points.
+    for code,last in [('g45',15),('g46',9),('g47',9)]:
+        clip('Battle_'+code,code,1,last,audio_cues=True)
+    for name,symbol in [('Bomb',3253),('Road',3298),('Mage',3346),('Gem',3411)]:
+        clip(name+'Flash',symbol,2,11)
+    for i,colour in enumerate(('red','green','blue'),1):
+        bomb=colour+'_bomb'
+        blast=colour+'_blast'
+        clip(f'BombSpawn{i}',bomb,1,11,depths={1},audio_cues=True,offset=(-16,-16))
+        clip(f'BombReady{i}',(1149,1133,1087)[i-1],1,20)
+        clip(f'BombPulse{i}',3269+(i-1)*3,2,11)
+        clip(f'BombShot{i}',blast,1,3,repeats=2)
+        clip(f'BombContact{i}',blast,4,7,audio_cues=True)
+    clip('BombBurst','bomb_me',1,4,offset=(-16,-16),audio_cues=True)
+    clip('BombSpark',1101,1,4,repeats=5)
+    clip('RoadRun',3295,1,7,repeats=4)
+    clip('RoadLeft',3295,9,10,audio_cues=True)
+    clip('RoadRight',3295,12,13,audio_cues=True)
+    clip('RoadShield',1269,1,7,depths=lambda frame: {1} if frame<7 else {7},sustain=25,audio_cues=True)
+    clip('RoadShieldEnd',1269,8,16,audio_cues=True)
+    clip('RoadFire','special6beam',1,1,sustain=59)
+    clip('MageDelay',3346,13,22)
+    clip('MageStand',3368,1,8,repeats=4)
+    clip('MageHero',3363,1,1,hold=60)
+    for i,colour,first,last,delay in [(1,'fire',12,21,2),(2,'magic',23,37,3),(3,'ice',2,10,2)]:
+        clip(f'MageCast{i}',3363,first,last,audio_cues=True,tags={'shoot':delay})
+        for who,prefix in [('mon','Mage'),('my','Hero')]:
+            symbol='special7'+who+colour+'ball'
+            end=sum(kind==1 for kind,_ in sprites[syms[symbol]])
+            dis=next(n for n,k,d in frames(sprites[syms[symbol]]) if k==43 and d.startswith(b'dis'))
+            # Travel begins after four launch frames for an enemy orb and
+            # the hero's fireball, after one for the ice and arcane shots.
+            clip(f'{prefix}Shot{i}',symbol,1,dis-2,sustain=80 if who=='mon' else 32,
+                 tags={'travel':dis-3},audio_cues=True)
+            clip(f'{prefix}Contact{i}',symbol,dis,end-1,audio_cues=True)
+    for colour,start in [(1,3),(3,10)]:
+        clip(f'MageRaise{colour}',3342,start,start+1)
+        clip(f'MageWall{colour}',3342,start+2,start+2,sustain=23)
+        clip(f'MageDrop{colour}',3342,start+3,start+5)
+    for i,body in enumerate((1436,1440,1444,1448,1452,1456,1460),1):
+        # Sprite 1511 sets the body and glow by separate gotoAndStop calls.
+        clip(f'GemStone{i}',1511,1,1,sustain=24,symbols={1461:body,1497:1461+5*i})
+        clip(f'GemThrown{i}',body,1,12)
+    for i in range(3):
+        clip(f'GemSlot{i+1}',(3385,3388,3390)[i],1,25)
+        clip(f'GemLight{i+1}',3397,2+8*i,8+8*i,audio_cues=True,tags={'release':7})
+    clip('GemReady',3405,2,8)
+    clip('GemFail',3405,10,15,audio_cues=True)
+    clip('GemShoot','s8_shoot',1,7,audio_cues=True)
+    clip('GemBreak','s8_gem',4,9,audio_cues=True)
+
+
 def finale():
     # Frame 283 stops the discharge loop; the title music returns at frame 305.
     # Depth 8 is a real Skip button in the UI. Scrolling the credits as a UI
@@ -171,4 +229,5 @@ if __name__=='__main__':
         attacks()
         special()
         finale()
+        silver_trials()
         layers.export(jar,temp)

@@ -13,7 +13,7 @@ function TowerFlight.CanDepart(instance)
         return instance:getVariable("kingDead") == true
     end
     if here=="R1.json" then return instance:getVariable("demonDead")==true end
-    if here and (here:match("^X%d+") or here:match("^Vault%d+/")) then return false end
+    if here and (here == "Z.json" or here:match("^X%d+") or here:match("^Vault%d+/")) then return false end
     if not here or here:match("^O%d+%.json$") or here == "P15.json" then
         return false
     end

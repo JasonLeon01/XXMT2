@@ -407,10 +407,10 @@ function Scene:requestMapTransfer(teleporter, mapPath, position, record)
 end
 
 function Scene:requestTeleporterTransfer(
-    targetMap, targetPosition, moveEnabled, findNearest, record, targetStairDirection
+    targetMap, targetPosition, moveEnabled, findNearest, record, targetStairDirection, prepared
 )
     return self._maps:requestTeleporterTransfer(
-        targetMap, targetPosition, moveEnabled, findNearest, record, targetStairDirection
+        targetMap, targetPosition, moveEnabled, findNearest, record, targetStairDirection, prepared
     )
 end
 

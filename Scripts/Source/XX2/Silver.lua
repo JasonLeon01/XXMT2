@@ -3,6 +3,7 @@
 local Engine = require("Engine")
 local Actions = require("Source.XX2.Actions")
 local Kings = require("Source.XX2.SlimeKings")
+local Elite = require("Source.XX2.SilverElite")
 local Input = Engine.Input
 local K = sf.Keyboard.Key
 local Silver = {}
@@ -12,15 +13,10 @@ Trial.__index = Trial
 local keys = { "BoxKey", "WaveKey", "BallKey", "SwordKey", "BombKey", "RoadKey", "MagicKey", "GemKey" }
 ---@type integer[]
 local scores = { 500, 750, 1000, 250, 4000, 5000, 2000, 3000 }
----@type string[]
-local recipe = { "210", "102", "003", "030", "111", "021", "300" }
 -- Width, height, X registration, added blade length, Y registration.
 ---@type [integer, integer, integer, integer, integer][]
 local parts = { { 9, 10, 4, 10, 10 }, { 9, 10, 4, 10, 10 }, { 9, 10, 4, 10, 10 }, { 9, 5, 4, 5, 5 } }
 local ice = { 21, 37, 10, 37, 37 }
--- Native bounds of the seven transparent gem symbols (recipe order).
----@type [integer, integer][]
-local gemSize = { { 18, 18 }, { 15, 16 }, { 15, 15 }, { 17, 17 }, { 19, 18 }, { 15, 15 }, { 19, 19 } }
 local function move(c, x, y)
     c:setPosition(sf.Vector2f.new(x, y))
 end
@@ -42,15 +38,11 @@ function Trial:art(name, file, x, y, w, h)
     c:setVisible(true)
     return c
 end
-function Trial:rune(name, color, x, y, size)
-    local c = self:art(name, "Relics", (color - 1) * 40, 0, 34, 34)
-    scale(c, size / 34)
-    move(c, x - size / 2, y - size / 2)
-end
 function Trial:rand(n)
     return math.floor(self.b:roll() * n / 100)
 end
 function Trial:hurt(value)
+    if self.b.hp <= 0 or self.b.life <= 0 then return end
     value = math.floor(value)
     local b = self.b
     self.bonus = self.bonus - value
@@ -66,37 +58,37 @@ function Trial:hurt(value)
         end
         self.flash = 0
         b:animate(self.kind == 4 and "g27" or self.kind == 3 and "g16" or "g17", false, false, value)
-    else
+    elseif self.kind == 4 then
         self.flash = 12
         self.view:setText("HitRight", "-" .. value)
-        if self.kind == 5 then
-            Actions.Sound("explode")
-        elseif self.kind == 6 or self.kind == 7 then
-            Actions.Sound("burn")
-        elseif self.kind == 8 then
-            Actions.Sound("gemHit")
-        end
+    else
+        Elite.hurt(self, value)
     end
 end
 function Trial:hit()
     local b = self.b
+    if b.hp <= 0 or b.life <= 0 then return end
     local damage = b.v.swordCharm and b.hp or 1
     b.hp = math.max(0, b.hp - damage)
     b:refresh()
     if self.kind <= 4 then
         b:animate(self.kind == 4 and "g18" or self.kind == 2 and "g17" or "g15", true, false, damage)
-    elseif self.kind == 5 then
-        Actions.Sound("explode")
-    elseif self.kind == 8 then
-        Actions.Sound("gemHit")
     else
-        Actions.Sound("strike")
+        Elite.hit(self, damage)
     end
 end
 function Trial:finish()
     local canvas = self.view:requireControl("Trial" .. self.kind)
     ---@cast canvas Engine.Canvas
     canvas:clearAnims()
+    self.c.TrialEffects:clearAnims()
+    self.c.BombField:clearAnims()
+    self.c.RoadTrack:clearAnims()
+    self.c.RoadRunner:clearAnims()
+    self.c.MageWard:clearAnims()
+    self.c.MageActors:clearAnims()
+    self.c.GemField:clearAnims()
+    self.c.GemSlots:clearAnims()
     self.c.Aim:clearAnims()
     self.c.WaveArea:clearAnims()
     self.c.BallPool:clearAnims()
@@ -154,10 +146,7 @@ function Silver.Bind(view)
 end
 function Trial:steer(lane)
     if self.stun>0 or self.shooting>0 or self.impact>0 or lane==self.lane then return end
-    if self.kind == 6 then
-        if self.shield > 0 then Actions.Sound("shieldOff") end
-        Actions.Sound("runner")
-    end
+    if self.kind == 6 then Elite.steer(self, lane) end
     self.lane = lane
     self.shield = 0
     self:draw()
@@ -240,68 +229,17 @@ function Trial:press(value)
         if box.size then resolveBox(self,box) end
     elseif kind == 2 or kind == 3 then
         Kings.press(self, value)
-    elseif kind == 4 or kind == 6 then
-        if value ~= 2 then
-            self:steer(math.max(1, math.min(self.lane + value - 2, kind == 4 and 5 or 3)))
-        elseif kind == 4 then
-            if self.aim == self.lane and self.shooting == 0 then
-                local beam = Actions.Play(self.c.Trial4, "SwordShoot", laneX(self.lane) + .5, GRIP_Y - 109.5)
-                self.shooting = math.floor(Actions.Tag(beam, "impact") * 26 + .5)
-                self.c.Aim:clearAnims()
-                self.guide = nil
-            end
-        elseif self.shield == 0 then
-            Actions.Sound("shieldOn")
-            self.shield = 8
+    elseif (kind == 4 or kind == 6) and value ~= 2 then
+        self:steer(math.max(1, math.min(self.lane + value - 2, kind == 4 and 5 or 3)))
+    elseif kind == 4 then
+        if self.aim == self.lane and self.shooting == 0 then
+            local beam = Actions.Play(self.c.Trial4, "SwordShoot", laneX(self.lane) + .5, GRIP_Y - 109.5)
+            self.shooting = math.floor(Actions.Tag(beam, "impact") * 26 + .5)
+            self.c.Aim:clearAnims()
+            self.guide = nil
         end
-    elseif kind == 5 then
-        for i, bomb in ipairs(self.objects) do
-            if bomb.color == value then
-                Actions.Sound("blast")
-                bomb.count = bomb.count - 1
-                if bomb.count <= 0 then
-                    table.remove(self.objects, i)
-                    self:hit()
-                end
-                self:draw()
-                return
-            end
-        end
-        self:hurt(self.damage)
-    elseif kind == 7 then
-        if self.cooldown <= 0 then
-            Actions.Sound("spell" .. value)
-            table.insert(self.objects, { color = value, x = 450, speed = -338 })
-            self.cooldown = 7
-        end
-    elseif kind == 8 then
-        Actions.Sound("slot")
-        table.insert(self.combo, value)
-        if #self.combo == 3 then
-            ---@type integer[]
-            local count = { 0, 0, 0 }
-            for _, n in ipairs(self.combo) do
-                count[n] = assert(count[n]) + 1
-            end
-            local code = table.concat(count)
-            local match = false
-            for _, gem in ipairs(self.objects) do
-                if recipe[gem.color] == code then
-                    match = true
-                    break
-                end
-            end
-            -- A valid combination fires even if there is no matching target.
-            local valid = table.contains(recipe, code)
-            Actions.Sound(valid and "shoot" or "explode")
-            if valid then Actions.Sound("breakGem") end
-            if match then
-                self:hit()
-            else
-                self:hurt(self.damage)
-            end
-            self.combo = {}
-        end
+    else
+        Elite.press(self, value)
     end
     self:draw()
 end
@@ -366,95 +304,6 @@ function Trial:sword()
         end
     end
 end
-function Trial:road()
-    if self.shield == 1 then Actions.Sound("shieldOff") end
-    self.shield = math.max(0, self.shield - 1)
-    if self.wait <= 0 then
-        self.wait = 10 + self:rand(30)
-        if self:rand(100) < 60 + self:rand(20) then
-            if self:rand(100) < 30 then
-                table.insert(self.objects, { lane = 0, y = -40, color = 0 })
-            else
-                local tracks = { 1, 2, 3 }
-                local rocks, potions = 0, 0
-                for _ = 1, 1 + self:rand(3) do
-                    local lane = table.remove(tracks, 1 + self:rand(#tracks))
-                    if self:rand(100) < 20 and potions < 2 then
-                        table.insert(self.objects, {
-                            lane = lane,
-                            y = -35,
-                            color = self:rand(100) < 10 and 3 or self:rand(100) < 40 and 2 or 1,
-                        })
-                        potions = potions + 1
-                    elseif rocks < 2 then
-                        table.insert(self.objects, { lane = lane, y = -35, color = 0 })
-                        rocks = rocks + 1
-                    end
-                end
-            end
-        end
-    end
-    for i = #self.objects, 1, -1 do
-        local o = self.objects[i]
-        if o.y >= 202 and o.y <= 234 and (o.lane == 0 or o.lane == self.lane) then
-            if o.lane == 0 then
-                if self.shield==0 then self:hurt(self.damage) end
-            elseif o.color == 0 then
-                self:hit()
-            else
-                local base = ({ 10, 25, 50 })[o.color]
-                self.b.life = self.b.life + base + self:rand(base)
-                self.b:refresh()
-            end
-            table.remove(self.objects, i)
-        elseif o.y > 245 then
-            table.remove(self.objects, i)
-        end
-    end
-end
-function Trial:magic()
-    self.cooldown = self.cooldown - 1
-    if self.wait <= 0 then
-        local color = self:rand(3) + 1
-        Actions.Sound("cast" .. color)
-        table.insert(self.objects, { color = color, x = 78, speed = 26 * (5 + self:rand(5)) })
-        self.wait = 25 + self:rand(20)
-    end
-    for _, ball in ipairs(self.objects) do
-        if ball.speed < 0 then
-            for _, other in ipairs(self.objects) do
-                if other.speed > 0 and not other.dead and other.x >= ball.x then
-                    Actions.Sound("counter" .. ball.color)
-                    if other.color == ball.color then
-                        Actions.Sound("impact" .. other.color)
-                        other.dead = true
-                        self.wait = self.wait + 50
-                    end
-                    ball.dead = true
-                    break
-                end
-            end
-            if not ball.dead and ball.x <= 78 then
-                Actions.Sound("counter" .. ball.color)
-                if ball.color ~= 2 and ball.color ~= self.ward then
-                    self:hit()
-                else
-                    self:hurt(self.damage)
-                end
-                ball.dead = true
-            end
-        end
-    end
-    for i = #self.objects, 1, -1 do
-        local obj = self.objects[i]
-        if obj.x > 450 and not obj.dead then
-            Actions.Sound("impact" .. obj.color)
-            self:hurt(self.damage)
-            obj.dead = true
-        end
-        if obj.dead then table.remove(self.objects,i) end
-    end
-end
 local function timeline(self)
     self.frame = self.frame + 1
     if self.kind~=4 then self.wait=self.wait-1 end
@@ -468,49 +317,8 @@ local function timeline(self)
         Kings.step(self)
     elseif self.kind == 4 then
         self:sword()
-    elseif self.kind == 5 then
-        if self.wait <= 0 then
-            self.wait = 11
-            if #self.objects < 8 and self:rand(100) < 50 then
-                local x, y = 45 + self:rand(200), 30 + self:rand(94)
-                for _, obj in ipairs(self.objects) do
-                    if math.abs(obj.x-x)<30 and math.abs(obj.y-y)<30 then return end
-                end
-                Actions.Sound("bomb")
-                table.insert(self.objects, {
-                    x = x,
-                    y = y,
-                    color = 1 + self:rand(3),
-                    count = 1 + self:rand(2),
-                    life = 130 + self:rand(20),
-                })
-            end
-        end
-        for i = #self.objects, 1, -1 do
-            local obj = self.objects[i]
-            obj.life = obj.life - 1
-            if obj.life <= 0 then
-                self:hurt(self.damage)
-                table.remove(self.objects, i)
-            end
-        end
-    elseif self.kind == 6 then
-        self:road()
-    elseif self.kind == 7 then
-        self:magic()
     else
-        if self.wait <= 0 then
-            table.insert(self.objects, { x = 24 + self:rand(190), y = 10, color = self:rand(7) + 1 })
-            self.wait = 25
-        end
-        for i = #self.objects, 1, -1 do
-            local gem = self.objects[i]
-            if gem.y >= 200 then
-                Actions.Sound("breakGem")
-                self:hurt(self.damage)
-                table.remove(self.objects, i)
-            end
-        end
+        Elite.step(self)
     end
 end
 -- Position and scale are continuous. Split long updates at the original
@@ -530,15 +338,8 @@ local function advance(t, dt)
         for _, piece in ipairs(t.objects) do
             piece.y = piece.y + 52 * dt
         end
-    elseif kind == 6 or kind == 8 then
-        local speed = kind == 6 and 130 or 52
-        for _, item in ipairs(t.objects) do
-            item.y = item.y + speed * dt
-        end
-    elseif kind == 7 then
-        for _, shot in ipairs(t.objects) do
-            shot.x = shot.x + shot.speed * dt
-        end
+    else
+        Elite.advance(t, dt)
     end
 end
 local function update(t, dt)
@@ -624,7 +425,6 @@ local function drawBoxes(t)
 end
 
 function Trial:draw()
-    local c = self.c
     local kind = self.kind
     if kind == 1 then
         drawBoxes(self)
@@ -632,53 +432,8 @@ function Trial:draw()
         Kings.draw(self)
     elseif kind == 4 then
         drawSword(self)
-    elseif kind == 5 then
-        for i, obj in ipairs(self.objects) do
-            local bomb = self:art("Bomb" .. i, ({ "RuneRed", "RuneGreen", "RuneBlue" })[obj.color], 0, 0, 58, 57)
-            move(bomb, obj.x - 27, obj.y - 30)
-            self.view:setText("Fuse" .. i, tostring(obj.count))
-            local fuse = self.view:requireControl("Fuse" .. i)
-            fuse:setVisible(true)
-            move(fuse, obj.x - 4, obj.y - 5)
-        end
-        hideTail(c, "Bomb", #self.objects, 8)
-        hideTail(c, "Fuse", #self.objects, 8)
-    elseif kind == 6 then
-        local x = 124 + (self.lane - 2) * 50
-        move(c.RoadHero, x - 16, 211)
-        c.Bubble:setVisible(self.shield > 0)
-        move(c.Bubble, x - 51, 176)
-        for i, obj in ipairs(self.objects) do
-            local beam = obj.lane == 0
-            local file = beam and "Beam" or obj.color == 0 and "Rock" or "Bottle" .. obj.color
-            local w, h = beam and 130 or obj.color == 0 and 34 or 19, beam and 45 or obj.color == 0 and 38 or 27
-            local image = self:art("RoadObj" .. i, file, 0, 0, w, h)
-            move(image, 124 + (beam and 0 or obj.lane - 2) * 50 - w / 2, obj.y - h / 2)
-            image:setVisible(obj.y > h / 2)
-        end
-        hideTail(c, "RoadObj", #self.objects, 18)
-    elseif kind == 7 then
-        for _, i in ipairs({ 1, 3 }) do
-            c["Ward" .. i]:setVisible(i == self.ward)
-            scale(c["Ward" .. i], .45)
-            move(c["Ward" .. i], 35, 28)
-        end
-        for i, b in ipairs(self.objects) do
-            self:rune("Shot" .. i, b.color, b.x, 59, 22)
-        end
-        hideTail(c, "Shot", #self.objects, 20)
     else
-        for i, g in ipairs(self.objects) do
-            ---@type [integer, integer]
-            local size = assert(gemSize[g.color])
-            local image = self:art("Gem" .. i, "TrialGem" .. g.color, 0, 0, size[1], size[2])
-            move(image, g.x - size[1] / 2, g.y - size[2] / 2)
-        end
-        hideTail(c, "Gem", #self.objects, 16)
-        for i, n in ipairs(self.combo) do
-            self:art("Socket" .. i, "TrialSlot" .. n, 0, 0, 13, 18)
-        end
-        hideTail(c, "Socket", #self.combo, 3)
+        Elite.draw(self)
     end
 end
 function Silver.Begin(b)
@@ -707,18 +462,16 @@ function Silver.Begin(b)
         assembled = 0,
         nextPart = 1,
         shield = 0,
-        cooldown = 0,
     }, Trial)
     if kind == 1 then
         game.objects = { { x = 59 }, { x = 129 }, { x = 199 } }
     elseif kind == 2 or kind == 3 then
         Kings.begin(game)
-    elseif kind == 7 then
-        game.ward = game:rand(2) == 0 and 1 or 3
-        game.wait = 1
+    elseif kind > 4 then
+        Elite.begin(game)
     end
     b.c["Trial" .. kind]:setVisible(true)
-    b.c.TrialEffects:setVisible(kind <= 4)
+    b.c.TrialEffects:setVisible(true)
     b.view:setText("DamageShadow", "")
     b.view:setText("TrialDamage", "")
     if kind == 4 then

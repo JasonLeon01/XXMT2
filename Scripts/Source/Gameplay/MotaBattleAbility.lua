@@ -86,7 +86,8 @@ function MotaBattleAbility:calculate(abilitySystem, eventData)
     local lethal = s.loss >= player.attributes.HP or (partyLoss > 0 and partyLoss >= player.xx.princessHP)
     local code = s.strike == 0 and BattleCode.CANNOT_DAMAGE
         or (lethal and BattleCode.LETHAL_COUNTER_DAMAGE or BattleCode.WIN)
-    local critical = s.critical == 0 and Result.Success(CriticalCode.NOT_NEEDED)
+    -- Slime trials use timing and combinations. More ATK cannot shorten them.
+    local critical = (rules.slime or s.critical == 0) and Result.Success(CriticalCode.NOT_NEEDED)
         or Result.Success(CriticalCode.VALUE, { value = s.critical })
     return assert(Result.Success(code, {
             damage = s.strike > 0 and s.loss or nil,

@@ -38,6 +38,8 @@ def meta(fn,params,ret='none'):
     p=[x.split(':') for x in params.split()]
     r='{}, ExecSplit={"default",default="nil"}'
     if ret=='fork':r='{"result",result="int"},ExecSplit={"Yes","No",Yes={0},No={1}}'
+    elif ret=='guide':
+        r='{"result",result={"Engine","AsyncOperation"}},Latent=true,LatentStates={"First","Second","Third","Fourth","Cancel",First={1},Second={2},Third={3},Fourth={4},Cancel={0}}'
     elif ret=='wait':r='{"result",result={"Engine","AsyncOperation"}},Latent=true,LatentStates={"Continue","Cancel",Continue={true},Cancel={false}}'
     elif ret!='none':r='{"result",result="'+ret+'"},Pure=true'
     return fn+'={type="function",parameters={'+''.join(luastr(k)+',' for k,v in p)+''.join(k+'='+luastr(v)+',' for k,v in p)+'},["return"]='+r+'},\n'
@@ -79,7 +81,7 @@ def bp(name,c,cmds,parent='Source.MapActors.ConditionalActor.ConditionalActor',e
     if c in ('f4','f5','f8','i14'):event='onOverlap'
     tex=f'/Game/Assets/Characters/XX2/{c}.png'
     attrs=dict(texturePath=tex,defaultRect=[[0,0,32,32]],collisionEnabled=event!='onOverlap',animatable=False,**extras)
-    if c.startswith(('m','h')) or c in DRAGON or c in ('f4','f7','i47'):
+    if c.startswith(('m','h')) or c in DRAGON or c in ('f4','f7','i47','i48'):
         attrs.update(animatable=True)
     write('Data/Blueprints/XX2/'+name+'.json',dict(type='blueprint',parent=parent,attrs=attrs,graph=g.graph(event)))
 words={}
@@ -117,8 +119,8 @@ assert list(magic)==[f'R{i}' for i in range(25,0,-1)]
 maps.update(magic)
 import rooms
 side={f'S{n}' for n in range(1,11)}
-# X21-X24 are the staging and prize rooms for the excluded silver challenge.
 hidden={f'X{n}' for n in range(1,21)}
+challenge={f'X{n}' for n in range(21,25)}
 outside={f'O{n}' for n in range(1,4)}
 palace={f'P{n}' for n in range(1,16)}
 late=outside|palace
@@ -126,8 +128,8 @@ passages={'f7','f10','f11','f12','f13','f18','f19','f20','f21','f30'}
 late_tiles=[f'w{i}' for i in range(47,53)]+[f'f{i}' for i in range(15,37)]
 for line in (root/'scripts/frame_90/DoAction.as').read_text().splitlines():
     key=line.split(' ')[0].upper()
-    if key in side|hidden|late:maps[key]=line.split('"')[1].strip('$').split('$')
-assert side|hidden|late<=maps.keys()
+    if key in side|hidden|late|challenge:maps[key]=line.split('"')[1].strip('$').split('$')
+assert side|hidden|late|challenge<=maps.keys()
 DRAGON.update(f'w{i}' for i in range(14,22))
 OCTOPUS={f'w{i}' for i in range(22,30)}
 DRAGON.update(OCTOPUS)
@@ -206,20 +208,20 @@ def portal_graph(params):
     step.update(nodeFunction='goToMap',params=params)
     return graph
 
-def portal(name,target,x,y,code="f7"):
+def portal(name,target,x,y,code="f7",record=True):
     target,x,y=destination(target,x,y)
     # A fall is not a stair. Suppress both departure and landing records.
-    graph=portal_graph(['self',target+'.json',[x,y],code!='f14'])
+    graph=portal_graph(['self',target+'.json',[x,y],record and code!='f14'])
     write('Data/Blueprints/XX2/Events/BP_'+name+'.json',dict(type='blueprint',
         parent='Source.MapActors.Teleporter.Teleporter',graph=graph,attrs=dict(
         texturePath=f'/Game/Assets/Characters/XX2/{code}.png',defaultRect=[[0,0,32,32]],
         stairSE=sounds.transfer_sound(script(code)),collisionEnabled=False,animatable=code=='f7')))
 
-def face_book(key):
+def face_book(key,rescue=None):
     # h11 keys refer to the source floor even when a room is part of a world.
     floor=key[0].lower()+'_'+key[1:]
     source=script('h11').split('mapkey == "'+floor+'"')[1].split('else if(mapkey')[0]
-    rescue=key in ('R25','O3')
+    if rescue is None:rescue=key in ('R25','O3')
     window=script('wfbsaveme' if rescue else 'wfbshare')
     for i in range(1,5 if rescue else 3):
         label=re.search(r'^option'+str(i)+r' = "([^"]+)"',window,re.M)[1]
@@ -236,7 +238,8 @@ def face_book(key):
         greeting=re.sub(r'想[^？]*分享[^？]*吗？$', '\n想前往盐铁桶子的空间吗？',greeting).lstrip()
         welcome=loc('XX_BOOK_'+key,greeting)
         source=source.replace('将你目前游戏状况分享至Facebook','带你前往盐铁桶子的空间').replace('每一个分享的讯息','每一个要说的话')
-    award=[node('Prize','n24')]+([node('Rescue'),node('GlobalFunctions.Audio.PlaySound',sounds.paths['regen'],False)] if rescue else [])
+    award=[] if key=='X22' else [node('Prize','n24')]
+    if rescue:award += [node('Rescue'),node('GlobalFunctions.Audio.PlaySound',sounds.paths['regen'],False)]
     confirm=[node('FaceBook',welcome,rescue),
              node('Engine.OpenWebView','https://space.bilibili.com/8183775'),
              node('GlobalFunctions.Utils.IF',False),dict(yes=award,no=[
@@ -276,6 +279,34 @@ def extra_npc(c,key,x,y):
 def button_enter(symbol):
     return (root/f'scripts/DefineButton2_{symbol}/BUTTONCONDACTION on(keyPress Enter).as').read_text()
 
+def silver_guide(key):
+    # Each option is a separate Blueprint continuation. Preserve the original
+    # message order, including the final line before the drop into the cave.
+    rest=key=='X22'
+    symbol='wsilvertalk2' if rest else 'wsilvertalk'
+    greeting=re.search(r'welcome = "([^"]+)"',script(symbol))[1]
+    loc('XX_'+symbol,greeting)
+    graph=Graph()
+    if not rest:
+        part=script('h12').split('mapkey == "p_8_11_2"')[1].split('else if(mapkey')[0]
+        done,first=part.split('triggerEvent("manevent",16)')
+        finished=graph.add(node('Flag','rainbowCoin'),0,0)
+        graph.chain(lines(done,'caveWon','h12'),finished,1,0)
+        met=graph.add(node('Flag','caveMet'),1,1)
+        graph.links.append(link(finished,met,1))
+        graph.chain([node('SetFlag','caveMet')]+lines(first,'p_8_11_2','h12','白银史莱姆'),met,2,6,1)
+    x,y=(0,0) if rest else (2,1)
+    select=graph.add(node('SilverGuide',rest),x,y)
+    if not rest:graph.links.append(link(met,select))
+    for index in range(4):
+        button=(3979 if rest else 3968)+index
+        speech=lines(button_enter(button),f'cave{button}','h12')
+        if not rest and index==3:
+            speech=[node('Flag','trinity'),dict(yes=speech+[node('EnterCave')],
+                no=[node('MessageBox','{XX_TRINITY}')])]
+        graph.chain(speech,select,x+1,y+index,index)
+    return graph
+
 def late_event(code,key,x,y):
     k=f'{key[0].lower()}_{key[1:]}_{x}_{y}'
     if code=='f5':
@@ -283,14 +314,6 @@ def late_event(code,key,x,y):
         portrait={'p_1_10_3':'i47','p_15_6_5':'m85'}.get(k,'hero')
         return lines(part,k,portrait)+[node('Remove')]
     if code=='h13':return lines(script(code),k,code)
-    if code=='h12':
-        # Keep the guide's first encounter and her three explanations. No Z transfer.
-        part=script(code).split('mapkey == "p_8_11_2"')[1].split('else if(mapkey')[0]
-        first=part.split('triggerEvent("manevent",16)')[1].split('else')[0]
-        intro=lines(first,k,code,'白银史莱姆')
-        info=[n for i in (3968,3969,3970) for n in lines(button_enter(i),f'cave{i}',code)]
-        closed=node('MessageBox',loc('XX_CAVE_CLOSED','白银之穴暂未开放。'))
-        return [node('Flag','caveMet'),dict(no=[node('SetFlag','caveMet')]+intro,yes=info+[closed])]
     kind={'o_3_3_2':'lastgold','o_3_4_2':'lastkeys','o_3_5_2':'lastxp','p_5_9_8':'sellkeys'}[k]
     return [node('Shop',kind)]
 
@@ -506,7 +529,8 @@ def cover_contents(m,key,ground):
 
 def animated_walls(m,ground):
     # Convert after composing rooms, so shared seams and perimeter use the same art.
-    keys={ground.index('w3'):'XX2Stars',ground.index('w36'):'XX2Water',ground.index('w2'):'lava'}
+    keys={ground.index('w3'):'XX2Stars',ground.index('w36'):'XX2Water',ground.index('w2'):'lava',
+          ground.index('w45'):'XX2Silver',ground.index('w46'):'XX2Gold'}
     for layer in m['layers'].values():
         for row,auto in zip(layer['tiles'],layer['autoTiles']):
             for x,tile in enumerate(row):
@@ -534,13 +558,13 @@ def generate():
     generate_doors()
     for c in codes:
         # Pure terrain is already in the tileset. Only passages need an actor.
-        if c.startswith('d') or c in late_tiles and c not in passages:continue
+        if c.startswith('d') or c in ('f37','w45','w46') or c in late_tiles and c not in passages:continue
         dst='Assets/Characters/XX2/'+c+'.png'
         if c in DRAGON or c in ['f4','f7']:
             frameset=syms[c] if c in DRAGON else syms[c]-1
             paths=sorted(spr(c if c in DRAGON else frameset).parent.glob('*.png'),key=lambda p:int(p.stem))
             atlas([paths[i*len(paths)//4] for i in range(4)],4,dst)
-        elif c=='i47':
+        elif c in ('i47','i48'):
             atlas([spr(syms[c]-1,i) for i in (1,3,5,7)],4,dst)
         elif c.startswith(('h','m')):
             nested=syms[c]-1
@@ -553,10 +577,11 @@ def generate():
     # Append new indices so old saves retain the original tile numbers.
     ground+=['s3','s5','s6','w36','f9','f10','f11','f12','f13','f8']
     ground+=late_tiles
+    ground+=['w45','w46']
     assert {c for c in ground if c.startswith('w')} | DRAGON == {c for c in codes if c.startswith('w')}
     # The MOTA template already owns lava. Each water/star frame uses a
     # 3x4 panel with one seamless pattern across all adjacency cases.
-    for key,symbol in [('XX2Stars',syms['w3']-1),('XX2Water','w36')]:
+    for key,symbol in [('XX2Stars',syms['w3']-1),('XX2Water','w36'),('XX2Silver','w45'),('XX2Gold','w46')]:
         path='Assets/Autotiles/'+key+'.png'
         atlas([spr(symbol,f) for row in range(4) for f in (1,5) for col in range(3)],6,path)
         write('Data/AutoTiles/'+key+'.json',dict(type='autoTile',name=key,fileName='/Game/'+path,
@@ -564,14 +589,16 @@ def generate():
     atlas([spr(c) for c in ground],len(ground),'Assets/Tilesets/XX2.png')
     write('Data/Tilesets/XX2.json',dict(type='tileset',name='XX2',dir4=[[True]*4 for c in ground],passable=[c.startswith('f') for c in ground],fileName='/Game/Assets/Tilesets/XX2.png',materials={},surfaceProperties={},materialParameters={}))
     items=read('Data/General/Item.json')
-    # The supplied Flash build sets all challenge HP to one. These four
-    # records are from the user's HTML5 project/enemys.js (special 80–83).
+    # The supplied Flash build sets all challenge HP to one. H5Mota has
+    # special 80–83 only. The four exclusive enemies override HP alone.
     silver=read('Tools/Import/SilverStats.json')
     monsters=read('Data/General/Enemy.json')
     for field,default in [('chargeLimit',40),('strikeEffect','g2'),('stickyHit',False),('criticalPercent',200)]:
         monsters['params'][field]=dict(type={int:'int',str:'string',bool:'bool'}[type(default)],defaultValue=default,comment='XXMT2 '+field)
         for row in monsters['members'].values():row.setdefault(field,default)
     db={'units':{},'stairs':{},'eyes':{},'shops':{},'sfx':sounds.paths}
+    db['noSave']={key+'.json':True for key,cells in maps.items() if 'f37' in cells}
+    db['noSave']['Z.json']=True
     # Preserve the short source HUD names. The feather needs unique entries.
     db['travelNames']={k:loc('XX_FLY_'+k.split('/')[0],v) for k,v in {
         'O1':'城外出口','O2':'城外林道','O3':'城外商铺',
@@ -585,8 +612,10 @@ def generate():
             if c in silver:
                 stats=silver[c]
                 assert stats['name']==name and spec=='特殊战斗'
-                info.update(hp=stats['hp'],atk=stats['atk'],defense=stats['def'],
-                            gold=stats['money'],xp=stats['experience'])
+                info['hp']=stats['hp']
+                if 'special' in stats:
+                    info.update(atk=stats['atk'],defense=stats['def'],
+                                gold=stats['money'],xp=stats['experience'])
             combat=script(c)
             params=dict(re.findall(r'^(eff\w+) = (\d+);',combat,re.M))
             chance=re.search(r'srand\(100\) < (\d+)',combat)
@@ -618,6 +647,7 @@ def generate():
             effects.update(i17=[('Add','princessDef',5)],i23=[('SetFlag','wings')],
                           i43=[('Add','silverCoin',1)],i44=[('Add','goldCoin',1)])
             effects['i47']=[('SpiritFlame',)]
+            effects['i48']=[('SetFlag','rainbowCoin'),('Prize','g0')]
             if c in ('i28','i29'):
                 bag,direct=re.findall(r'showMsgBox\("([^"]+)"',script(c))
                 item,heal,status,name=(('Herb',80,'poison','草药精华') if c=='i28' else
@@ -727,12 +757,22 @@ def generate():
                 yield from shops(cmd['no'])
             elif cmd[0]=='Shop':yield cmd[1][0]
     children={}
+    # The rubble marker shares f6's art. Its travel restrictions follow the
+    # destination map, including X22's deliberate use of the regular f6.
+    assert spr('f37').read_bytes()==spr('f6').read_bytes()
+    bp('Events/BP_SilverFall','f14',[node('DescendSilver')],event='onOverlap')
+    bp('Events/BP_SilverStep','f10',[node('EnterSilverFloor')],event='onOverlap')
+    bp('Events/BP_SilverClear','f7',[node('GlobalFunctions.Audio.PlaySound',sounds.paths['tele'],False),
+       node('SilverResult'),node('GlobalFunctions.Utils.BackToTitle')],event='onOverlap')
+    bp('Events/BP_CaveRestore','f5',[node('RestoreCaveHP'),node('Remove')])
     for key,cells in maps.items():
         f=int(key[1:])
         assert len(cells)==121
         is_magic=key.startswith('R')
-        name='城外' if key in outside else '皇宫' if key in palace else '密室 '+str(f) if key in hidden else ('侧塔 ' if key in side else '魔塔 ' if is_magic else '主塔 ')+str(f)+' 层'
+        name='密室' if key in challenge else '城外' if key in outside else '皇宫' if key in palace else '密室 '+str(f) if key in hidden else ('侧塔 ' if key in side else '魔塔 ' if is_magic else '主塔 ')+str(f)+' 层'
         m=read('Tools/Import/MapBase.json');m.update(width=11,height=11,actors={'floor':[],'default':[]},layers={},mapName=loc('XX_'+key,name),layerOrder=['floor','default'],ambientLight=[255]*4,BPClassVarChanged={},bgm='/Game/Assets/Musics/'+('3683' if key in hidden else '3682' if key in side or is_magic and f<=23 else '3680' if key=='M1' else '3681')+'.mp3')
+        if key in challenge:
+            m['bgm']='/Game/Assets/Musics/3683.mp3'
         if key in late:
             m['bgm']='/Game/Assets/Musics/3684.mp3' if key in palace else ''
         def empty():return [[None]*11 for _ in range(11)]
@@ -740,6 +780,7 @@ def generate():
         db['stairs'][key]=[]
         for pos,c in enumerate(cells):
             x,y=pos%11,pos//11
+            if c=='f37':c='f6'
             dest=exits.get((key,x,y))
             seam=(dest and c in ('f10','f11','f12','f13') and key in owner
                   and owner.get(dest[0])==owner[key] and rooms.joined((key,x,y),dest,exits))
@@ -755,6 +796,23 @@ def generate():
                 bp(bpname,c,[])
             elif c=='f4':
                 bpname='Events/BP_Lava'
+            elif c=='h12' and key in ('P8','X22'):
+                bpname='Events/BP_'+tag
+                bp(bpname,c,silver_guide(key))
+            elif c=='h12' and key in challenge:
+                bpname='Events/BP_'+tag
+                k=f'x_{f}_{x+1}_{y+1}'
+                part=script(c).split('mapkey == "'+k+'"')[1].split('else if(mapkey')[0]
+                bp(bpname,c,lines(part,k,c))
+            elif c=='h11' and key=='X22':
+                bpname='Events/BP_'+tag
+                bp(bpname,c,[node('Flag','helpBook'),dict(yes=face_book(key,True),no=face_book(key,False))])
+            elif c=='f10' and key in challenge:bpname='Events/BP_SilverStep'
+            elif c=='f5' and key=='X23':bpname='Events/BP_CaveRestore'
+            elif c=='f7' and key=='X24':bpname='Events/BP_SilverClear'
+            elif c=='f7' and key=='X23':
+                bpname='Events/BP_CaveReturn'
+                portal('CaveReturn',*dest,record=False)
             elif key=='P8' and c=='f14':
                 # This isolated hole behind the guide has no ordinary landing.
                 bpname='Events/BP_CaveMouth'
@@ -825,12 +883,19 @@ def generate():
     # the room maps, changing collision or adding any extra wall cells.
     atlas([spr('w36')]*121,11,'Assets/System/XX2/Water.png')
     rooms.compose(worlds,owner,exits,children,ground,write,loc,borders,animated_walls)
-    old_maps=[k for k in maps if k not in owner and k not in late]
+    # A fresh instance of this 11×11 template gets its own path, autotiles
+    # and native Blueprint Actors on every descent, without writing map files.
+    maze=read('Data/Maps/X21.json')
+    maze.update(mapName=loc('XX_Z','白银'),actors={'floor':[],'default':[]})
+    maze['layers']['floor'].update(tiles=[[ground.index('f3')]*11 for _ in range(11)],autoTiles=empty())
+    write('Data/Maps/Z.json',maze)
+    old_maps=[k for k in maps if k not in owner and k not in late|challenge]
     old_maps.extend(w for w in worlds if w.startswith('Vault'))
     after_towers=[k for k in maps if k in outside]+[w for w in worlds if w.startswith('Palace')]+['P15']
-    write('Data/Maps/_info.json',dict(order=old_maps+after_towers))
-    P('Scripts/Source/Configs/RegionDict.lua').write_text('return { Mota = '+lua([k for k in maps if k.startswith('M')])+', Magic = '+lua(list(reversed(magic)))+', Side = '+lua([k for k in maps if k in side])+', Secret = '+lua([k for k in maps if k in hidden-owner.keys()]+[w+'/_world' for w in worlds if w.startswith('Vault')])+', Palace = '+lua([k+'/_world' if k in worlds else k for k in after_towers])+' }\n')
-    for k,i,v in re.findall(r'\b([gn]achievement(?:_desc)?)\[(\d+)\] = "([^"]*)";',source):loc('XX_'+k+'_'+i,v)
+    silver_maps=sorted(challenge)+['Z']
+    write('Data/Maps/_info.json',dict(order=old_maps+after_towers+silver_maps))
+    P('Scripts/Source/Configs/RegionDict.lua').write_text('return { Mota = '+lua([k for k in maps if k.startswith('M')])+', Magic = '+lua(list(reversed(magic)))+', Side = '+lua([k for k in maps if k in side])+', Secret = '+lua([k for k in maps if k in hidden-owner.keys()]+[w+'/_world' for w in worlds if w.startswith('Vault')])+', Palace = '+lua([k+'/_world' if k in worlds else k for k in after_towers])+', Silver = '+lua(silver_maps)+' }\n')
+    for k,i,v in re.findall(r'\b([gnb]achievement(?:_desc)?)\[(\d+)\] = "([^"]*)";',source):loc('XX_'+k+'_'+i,v)
     P('Scripts/Source/XX2/Catalog.lua').write_text('-- Source tables from mting.swf. Rebuild via Tools/Import/tower.py.\nreturn '+lua(db).replace('},[','},\n[')+'\n')
 def workbook():
     wb=load_workbook('Tools/Import/Base.xlsx')
@@ -839,7 +904,7 @@ def workbook():
             if row[0].value=='QUICK_SAVE':row[2].value='数据 {slot} 保存成功！'
             row[1].value=row[2].value
         sh.cell(1,2).value='zh_CN';sh.cell(1,3).value='zh_ZHIE'
-    words.update(zh_ZHIE='臸娥语',Magic='魔塔',Side='侧塔',Secret='密室',Palace='皇宫')
+    words.update(zh_ZHIE='臸娥语',Magic='魔塔',Side='侧塔',Secret='密室',Palace='皇宫',Silver='白银')
     sh=wb.create_sheet('XX2');sh.append(['ID','zh_CN','zh_ZHIE'])
     for k,v in sorted(words.items()):
         alt=v

@@ -24,7 +24,8 @@ function Scene:onQuit() end
 ---@brief Ensure title BGM is stopped when scene is destroyed.
 function Scene:onDestroy() end
 
-function Scene:startGame() end
+---@param silver? boolean
+function Scene:startGame(silver) end
 
 function Scene:exitGame() end
 

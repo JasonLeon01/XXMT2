@@ -92,9 +92,10 @@ function MapSession:_startTeleporterTransfer(
 ---@param findNearest           boolean
 ---@param record                boolean
 ---@param targetStairDirection? Enums.StairDirection
+---@param prepared?             Source.SceneComponents.SceneMapBuilder.PreparedEntry
 ---@return boolean
 function MapSession:requestTeleporterTransfer(
-    targetMap, targetPosition, moveEnabled, findNearest, record, targetStairDirection
+    targetMap, targetPosition, moveEnabled, findNearest, record, targetStairDirection, prepared
 ) end
 
 ---@private

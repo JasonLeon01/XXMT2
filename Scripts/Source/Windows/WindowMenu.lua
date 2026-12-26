@@ -37,6 +37,7 @@ function Controller:init(player, windows, onExit)
     self._windowEquip = windows.equip
     self._showTower = windows.showTower
     self._windowSaveLoad = windows.saveLoad
+    self._checkSaveAccess = windows.checkSaveAccess
     self._configWindow = windows.config
     self._onExit = onExit
     self._commands = self:createCollection(self.ui.controls["MenuList"], CommandRowController)
@@ -145,7 +146,7 @@ function Controller:openTower(mode)
 end
 
 function Controller:openSaveLoad()
-    if not switchSubMenu(self, Controller._SUB_MENU.SAVE) then
+    if not self._checkSaveAccess() or not switchSubMenu(self, Controller._SUB_MENU.SAVE) then
         return
     end
     self._windowSaveLoad:get():open(WindowTransitionProfile.MENU, nil, UiLayout.GetMenuDockPosition(self.host))

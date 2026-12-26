@@ -188,7 +188,7 @@ function MapSession:_startTeleporterTransfer(
 end
 
 function MapSession:requestTeleporterTransfer(
-    targetMap, targetPosition, moveEnabled, findNearest, record, targetStairDirection
+    targetMap, targetPosition, moveEnabled, findNearest, record, targetStairDirection, prepared
 )
     if not self:canQueueTransfer() then
         return false
@@ -197,6 +197,7 @@ function MapSession:requestTeleporterTransfer(
     ---@type Source.Mota.MapSession.PendingTeleporterTransfer
     local pending = {
         player = self._scene:getPlayer(),
+        prepared = prepared,
         targetMap = targetMap,
         targetPosition = savedPosition,
         moveEnabled = moveEnabled,
@@ -205,7 +206,7 @@ function MapSession:requestTeleporterTransfer(
         targetStairDirection = targetStairDirection,
     }
     self._pendingTeleporterTransfer = pending
-    if PLATFORM == "web" and targetMap ~= self._mapFile
+    if not prepared and PLATFORM == "web" and targetMap ~= self._mapFile
         and os.path.basename(targetMap) ~= MapConstants.WORLD_MANIFEST_FILE then
         ---@async
         local function prepareTransfer()
@@ -223,6 +224,8 @@ function MapSession:_processTeleporterTransfer(transferData)
     local targetMap = transferData.targetMap
     local targetPos = transferData.targetPosition
     local moveEnabled = bool(transferData.moveEnabled)
+    -- A prepared entry may contain a fresh layout for this same map path.
+    if transferData.prepared and self._mapFile == targetMap then Base.invalidateLoadedMap(self) end
     if self._mapFile ~= targetMap then
         self._preparedEntry = transferData.prepared
     end

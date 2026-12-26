@@ -30,7 +30,6 @@ function View:init(instance)
         Select3 = assert(self.instance:requireControl("Select3")),
         Select4 = assert(self.instance:requireControl("Select4")),
         Story = assert(self.instance:requireControl("Story")),
-        Unavailable = assert(self.instance:requireControl("Unavailable")),
     }
     ---@cast controls Internal.UIBase.GeneratedControls.Title
     self.controls = controls

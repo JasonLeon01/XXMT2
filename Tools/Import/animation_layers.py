@@ -134,7 +134,7 @@ class Layers:
              for axis in ('X','Y')]
         yield path,(1,0,0,1,x,y)
 
-    def visit(self,idx,index,depths=None,transform=IDENTITY,cx=PLAIN,track=()):
+    def visit(self,idx,index,depths=None,transform=IDENTITY,cx=PLAIN,track=(),*,child_age=0,symbols=None):
         display=self.frames[idx]
         if not display:return
         for depth,(child,start,local,mod,ratio) in sorted(display[index%len(display)].items()):
@@ -143,8 +143,9 @@ class Layers:
             tr=compose(transform,local)
             rgba=tint(cx,mod)
             if rgba[3]==0 and rgba[7]==0:continue
+            if symbols:child=symbols.get(child,child)
             if child in self.frames:
-                yield from self.visit(child,index-start,transform=tr,cx=rgba,track=key)
+                yield from self.visit(child,index-start+child_age,transform=tr,cx=rgba,track=key)
             else:
                 for part,(asset,m) in enumerate(self.leaf(child,ratio,rgba)):
                     a,b,c,d,x,y=compose(tr,m)

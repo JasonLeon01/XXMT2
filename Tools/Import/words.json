@@ -1,7 +1,7 @@
 {
   "XX_LOAD": "读档",
   "XX_CONFIG": "设置",
-  "XX_SOON": "白银之间暂未开放",
+  "XX_SILVER_RESULT": "白银之间 30 层挑战完成！战斗奖励 %d 分",
   "XX_STATUS_NORMAL": "正常",
   "XX_STATUS_WEAK": "衰弱",
   "XX_STATUS_POISON": "中毒",

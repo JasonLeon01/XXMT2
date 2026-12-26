@@ -67,7 +67,11 @@ function Controller:refresh()
     self:setText("Blue", tostring(player:getItemCount("KEY_B")))
     self:setText("Red", tostring(player:getItemCount("KEY_R")))
     local current = self._inst:getCurrentMapPath()
-    if current then self:setText("Floor",MapDisplayName.GetCached(current,current)) end
+    if current then
+        local floor = MapDisplayName.GetCached(current, current)
+        if current == "Z.json" and v.silver then floor = floor .. " " .. v.silver.floor .. "F" end
+        self:setText("Floor", floor)
+    end
     for i = 1, 5 do
         self.ui.controls["Ki" .. i]:setVisible(v.ki >= i)
     end

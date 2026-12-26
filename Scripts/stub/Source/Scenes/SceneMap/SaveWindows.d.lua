@@ -16,6 +16,9 @@ function Windows.CaptureScreenSnapshot() end
 ---@return boolean
 function Windows:canOpenMenu() end
 
+---@return boolean
+function Windows:checkSaveAccess() end
+
 --- Capture the rendered map before committing pending menu, save-window or quick-save requests.
 function Windows:afterRender() end
 

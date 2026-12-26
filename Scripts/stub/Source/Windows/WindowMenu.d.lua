@@ -2,6 +2,7 @@
 
 ---@class Source.Windows.WindowMenuWindows
 ---@field showTower fun(mode: string, onClose: fun())
+---@field checkSaveAccess fun(): boolean
 ---@field item      Internal.UIBase.LazyWindow<Source.Windows.WindowItem>
 ---@field equip     Internal.UIBase.LazyWindow<Source.Windows.WindowEquip>
 ---@field saveLoad  Internal.UIBase.LazyWindow<Source.Windows.WindowSaveLoad>
@@ -17,6 +18,7 @@
 ---@field ui                  Internal.UI.WindowMenu
 ---@field _moveRestoreGuard   fun(): boolean
 ---@field _showTower          fun(mode: string, onClose: fun())
+---@field _checkSaveAccess    fun(): boolean
 ---@field _onExit             fun()
 ---@field _windowItem         Internal.UIBase.LazyWindow<Source.Windows.WindowItem>
 ---@field _windowEquip        Internal.UIBase.LazyWindow<Source.Windows.WindowEquip>

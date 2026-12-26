@@ -56,7 +56,7 @@ function Controller:display(mode) end
 ---@param back? fun(result: boolean) ) | (fun())
 function Controller:begin(mode, back) end
 
----@param result? boolean
+---@param result? boolean | integer
 function Controller:finish(result) end
 
 ---@param name string
@@ -87,6 +87,13 @@ function Controller:ask(text, action) end
 ---@param rescue   boolean
 ---@return Engine.AsyncOperation
 function Controller:openBook(greeting, rescue) end
+
+---@param index integer
+function Controller:selectGuide(index) end
+
+---@param rest boolean
+---@return Engine.AsyncOperation
+function Controller:openSilverGuide(rest) end
 
 function Controller:choiceLabels() end
 

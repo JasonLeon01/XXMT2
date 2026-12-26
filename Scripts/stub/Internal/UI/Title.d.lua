@@ -22,7 +22,6 @@
 ---@field Select3     Engine.Button
 ---@field Select4     Engine.Button
 ---@field Story       Engine.Image
----@field Unavailable Engine.PlainText
 
 ---@class Internal.UIBase.GeneratedAssets.Title
 

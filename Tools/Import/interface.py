@@ -47,7 +47,7 @@ asset('Transfer',spr('wregenerate'))
 asset('Party',spr(4154))
 asset('SelectSkill',spr(3678))
 asset('Equipped',spr(3933))
-for n in range(1,46):asset('Achievement'+str(n),spr(3658,n))
+for n in range(1,51):asset('Achievement'+str(n),spr(3658,n))
 for n in range(1,6):asset('Lamp'+str(n),root/'frames'/f'{132+n}.png')
 # Original three-panel title leaves the first and last labels in their own layers.
 t=[pic('Backdrop','TitleBase',0,0,570,460),pic('Logo','TitleSkin',0,0,570,320,[0,0,570,320]),pic('Footer','TitleSkin',0,410,570,50,[0,410,570,50])]
@@ -60,7 +60,7 @@ for i,x in enumerate([11,151,291,431],1):
         t.extend([pic('Option'+str(i),'Normal'+str(i),x,363,128,32),pic('Focus'+str(i),'Hover'+str(i),x,363,128,32)])
     else:t.extend([stone('Option'+str(i),x,363,128,32),pic('Label'+str(i),'LoadInk' if i==2 else 'SettingsInk',x,363,128,32)])
     t.append(hit('Select'+str(i),x,363,128,32))
-t += [text('Unavailable',285,319,17,gold,0.5),pic('Story','Prologue',0,0,570,460),panel('Opening',0,0,570,460,[pic('OpeningBase','Initial',0,0,570,460)]),hit('Continue',0,0,570,460)]
+t += [pic('Story','Prologue',0,0,570,460),panel('Opening',0,0,570,460,[pic('OpeningBase','Initial',0,0,570,460)]),hit('Continue',0,0,570,460)]
 view('Title',t)
 # In the ending movie depth 8 is a button, independent of the artwork.
 asset('EndingSkip',root/'buttons/DefineButton2_4170/1_up.png')
@@ -160,6 +160,16 @@ for prefix,ys in [('Share',[159,212]),('Rescue',[155,177,198,228])]:
                  hit(prefix+'Hit'+str(i),4,y+7-height//2,219,height)]
 book.append(pic('BookCursor','BookCursor',16,159,13,14))
 layers.append(panel('FaceBook',256,48,227,259,book))
+# Original h12 artwork at (256,64). Touch and mouse use the entire row.
+rim=[204,0,153,255]
+guide=[rect('GuideRim',0,0,227,259,rim),stone('GuideStone',3,3,221,253),
+       rect('GuideDivider',3,128,221,3,rim),rect('GuideBorder',32,32,35,35,rim),
+       stone('GuidePortraitBG',35,35,29,29),actor('GuideFace','h12',33,33),
+       pic('CaveLabels','CaveLabels',68,6,128,243),pic('AdviceLabels','AdviceLabels',82,6,117,241),
+       text('GuideWelcome',76,33,12),pic('GuideCursor','BookCursor',38,145,13,14)]
+for i,(y,end) in enumerate([(131,163),(163,186),(186,208),(208,231),(231,256)],1):
+    guide.append(hit('GuideHit'+str(i),3,y,221,end-y))
+layers.append(panel('SilverGuide',256,64,227,259,guide))
 layers.append(skin('Choice',217,159,302,102,[text('ChoiceText',151,16,16,white,.5),text('Yes',79,58,17,gold,.5),text('No',222,58,17,white,.5),
     pic('ChoiceArrow','BookCursor',43,62,13,14),
     hit('ConfirmYes',0,48,151,54),hit('ConfirmNo',151,48,151,54)]))
@@ -186,18 +196,14 @@ combat['slot']['offsets']['bottom']=229
 layers.append(combat)
 # Source positions are relative to the battle symbol. Child controls supply the
 # animated parts while the backdrop stays at the original pixel scale.
-# TrialArt3 and TrialArt6 come from achievement.py without the live objects.
-for number,frame in [(1,2),(2,3),(4,1),(5,1),(7,2),(8,2)]:
+# TrialArt3, TrialArt6 and TrialArt7 come from achievement.py without live objects.
+for number,frame in [(1,2),(2,3),(4,1),(5,1),(8,2)]:
     asset('TrialArt'+str(number),spr('gspecial'+str(number),frame))
 asset('TrialBrick',root/'images/88.png')
 asset('QueueDot',spr('special3smallball'))
-for prefix,symbols in [('TrialGem',[1436,1440,1444,1448,1452,1456,1460]),('TrialSlot',[3385,3388,3390])]:
-    for i,symbol in enumerate(symbols,1):
-        asset(prefix+str(i),spr(symbol,5))
-for name,symbol,index in [('RoadHero',3295,1),('Bubble',1269,2),
-    ('Rock',1218,1),('Beam',1237,1),('RuneRed',1151,8),('RuneGreen',1135,8),('RuneBlue',1111,8),
-    ('Ward1',3342,5),('Ward3',3342,12)]:
-    asset(name,next(root.glob(f'sprites/DefineSprite_{symbol}*/{index}.png')))
+asset('RoadSurface',spr(3285))
+asset('Rock',spr('special6stone'))
+asset('TrialTime',spr(1095))
 for n in range(1,4):asset('Bottle'+str(n),spr('special6potion'+str(n)))
 # Static states only. Animated clips and timed sounds live in Data/Animations.
 for n,bitmap in enumerate((870,853,858,862,866)):asset('Part'+str(n),root/f'images/{bitmap}.png')
@@ -251,18 +257,23 @@ kids+=[empty('Drop'+str(i)) for i in range(1,6)]
 kids+=[token('GripKey'+str(i),i,x-17,222) for i,x in enumerate([23,83,142],1)]
 kids+=[hit('Lane'+str(i+1),x,3,w,210) for i,(x,w) in enumerate([(3,27),(30,20),(50,20),(70,20),(90,70)])]
 trials.append(window(4,273,178,163,259,[31,80,163,259],kids+keys('SwordKey',[23,83,142],214,42,44)))
-kids=[]
-for i in range(1,9):kids.extend([empty('Bomb'+str(i)),text('Fuse'+str(i),0,0,13,gold,.5)])
+kids=[panel('BombField',0,0,291,227,[])]
+for i in range(1,9):kids.extend([pic('BombTime'+str(i),'TrialTime',0,0,3,32),
+                               text('Fuse'+str(i),0,0,15,[255,102,102,255])])
 trials.append(window(5,222,120,291,227,[83,4,291,227],kids+keys('BombKey',[57,145,231],145,86,78)))
-kids=[pic('RoadHero','RoadHero',65,211,32,32),pic('Bubble','Bubble',0,0,102,103)]
-kids+=[empty('RoadObj'+str(i)) for i in range(1,19)]
+# 3300 uses two 137×235 masks at the same offset, one for the moving
+# floor, one for the obstacles. Keep the runner behind the shield.
+kids=[panel('RoadFloor',55,12,137,235,[pic('RoadScroll','RoadSurface',-12,-269,160,512)]),
+      panel('RoadRunner',0,0,248,296,[]),
+      panel('RoadTrack',55,12,137,235,[empty('RoadObj'+str(i)) for i in range(1,19)]),
+      pic('RoadRim','RoadFrame',43,0,163,259),
+      pic('ShieldTime','TrialTime',0,0,3,32),text('RoadHeal',0,0,13,green,.5)]
 kids+=[hit('RoadLane'+str(i+1),49+50*i,6,50,241) for i in range(3)]
 kids+= [hit('RoadKey1',0,202,43,54),hit('RoadKey2',94,259,60,37),hit('RoadKey3',205,202,43,54)]
-trials.append(window(6,244,90,248,296,[0,256,248,296],kids))
-kids=[pic('Ward'+str(i),'Ward'+str(i),0,0,163,137) for i in (1,3)]+[empty('Shot'+str(i)) for i in range(1,21)]
-trials.append(window(7,11,166,547,131,[13,8,547,131],kids+keys('MagicKey',[405,462,518],80,55,50)))
-kids=[empty('Gem'+str(i)) for i in range(1,17)]
-kids += [pic('Socket'+str(i),'TrialSlot1',x,223,13,18) for i,x in enumerate((17,48,78),1)]
+trials.append(window(6,244,90,248,296,[0,0,248,296],kids))
+trials.append(window(7,11,166,547,131,[0,0,547,131],
+    [panel('MageWard',0,0,547,131,[]),panel('MageActors',0,0,547,131,[])]+keys('MagicKey',[405,462,518],80,55,50)))
+kids=[panel('GemField',8,3,230,202,[]),panel('GemSlots',0,0,387,259,[])]
 trials.append(window(8,175,106,387,259,[3,9,387,259],kids+keys('GemKey',[118,175,232],207,52,50)))
 layers.extend(trials)
 layers.append(panel('Death',0,0,570,460,[rect('Shade',0,0,570,460,[0,0,0,175]),pic('Over','Dead',210,170,327,149)]))

@@ -537,17 +537,20 @@ function Battle:strike()
     self:refresh()
 end
 function Battle:animate(name, left, critical, damage)
-    local canvas = self.trial and self.c.TrialStrikes or self.c.Strikes
-    if self.fx then
-        self.view:setText(self.fx.left and "HitLeft" or "HitRight", "")
-        canvas:clearAnims()
-    end
     local party = not left and self.rules.archer and self.v.princess
     local x, y = left and MONSTER_X or party and 246 or HERO_X, party and 151 or PORTRAIT_Y
     if self.trial then
         x, y = x + 175, y + 100
     end
     local clip = "Battle_" .. name .. (critical and name ~= "gcanthit" and "Critical" or "")
+    self:playStrike(clip, x, y, left, damage)
+end
+function Battle:playStrike(clip, x, y, left, damage)
+    local canvas = self.trial and self.c.TrialStrikes or self.c.Strikes
+    if self.fx then
+        self.view:setText(self.fx.left and "HitLeft" or "HitRight", "")
+        canvas:clearAnims()
+    end
     local anim = Actions.Play(canvas, clip, x, y)
     local duration = anim:getVisualDuration()
     self.fx = { animation = anim, canvas = canvas, name = clip, duration = duration, time = 0, left = left }
@@ -630,7 +633,14 @@ function Battle:tick(dt)
         if self.fx or self.life>0 and self.hp>0 then return end
         self.trial:finish()
         self.cooldown = 0
-        if self.hp<=0 and self.trial.bonus>0 and self.trial.kind<=4 then self:queueAward("g5") end
+        if self.hp <= 0 and self.trial.bonus > 0 then
+            local kind = self.trial.kind
+            if kind <= 4 then
+                self:queueAward("g5")
+            elseif self.v.silver and self.v.silver.standalone then
+                self:queueAward(assert(({ "b3", "b4", "b1", "b2" })[kind - 4]))
+            end
+        end
     end
     if self.cooldown > 0 then return end
     if self.life <= 0 or (self.v.princess and self.partyHP <= 0) then

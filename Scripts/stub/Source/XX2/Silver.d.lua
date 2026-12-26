@@ -28,7 +28,6 @@
 ---@field assembled number
 ---@field nextPart  integer
 ---@field shield    number
----@field cooldown  number
 ---@field wave?     integer
 ---@field power     number
 ---@field waveStart integer
@@ -54,10 +53,7 @@ function Trial:hit() end
 function Trial:hurt(value) end
 ---@return integer
 function Trial:rand(n) end
-function Trial:rune(name, color, x, y, size) end
 function Trial:sword() end
-function Trial:road() end
-function Trial:magic() end
 ---@return Engine.Image
 function Trial:art(name, file, x, y, w, h) end
 

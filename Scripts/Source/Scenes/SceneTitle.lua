@@ -98,9 +98,12 @@ function Scene:onDestroy()
     self._ui:dispose()
 end
 
----@diagnostic disable-next-line: unused
-function Scene:startGame()
-    self:_startMapEntry(nil)
+function Scene:startGame(silver)
+    local inst = GameInstance.new()
+    if silver then
+        require("Source.XX2.SilverChallenge").Start(inst)
+    end
+    self:_startMapEntry(inst)
 end
 
 function Scene:openLoad()
