@@ -58,8 +58,14 @@ def source_cues():
     cues['message'] = timeline(158)[1]
     cues['victory'] = timeline(3645)[13]
     cues['defeat'] = timeline(3849)[3]
-    # Script-driven effects without their own Ludork timeline. The other
-    # strike, achievement and special-battle cues live on their animations.
+    # UI tracks use their completion callbacks for the original sound cues.
+    cues['awardFlash'],cues['awardBadge']=timeline(2976).values()
+    finale={n:data for n,kind,data in frames(sprites[4183]) if kind==15}
+    cues['fracture']=clip(finale[98])
+    loop=finale[168]
+    assert loop[2]==6
+    cues['discharge']=clip(loop[:2]+bytes([2])+loop[3:7])
+    # Strike and special-battle cues live on their animations.
     for name, sprite, frame in [
         ('wave', 3195, 3), ('pulse', 3195, 20),
         ('shatter', 857, 4),

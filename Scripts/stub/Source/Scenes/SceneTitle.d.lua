@@ -12,9 +12,6 @@ function Scene:onEnter() end
 
 function Scene:onInput() end
 
----@param dt number
-function Scene:onTick(dt) end
-
 ---@brief Create the title illustration, four options and the load/settings windows.
 function Scene:onCreate() end
 

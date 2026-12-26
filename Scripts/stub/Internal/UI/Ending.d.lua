@@ -2,16 +2,22 @@
 ---@meta Internal.UI.Ending
 
 ---@class Internal.UIBase.GeneratedControls.Ending
----@field Aftermath  Engine.Canvas
 ---@field Background Engine.SolidRect
+---@field Blackout   Engine.SolidRect
+---@field Bolt       Engine.Image
+---@field Cracks     Engine.Image
 ---@field Credits    Engine.Image
 ---@field Fade       Engine.SolidRect
 ---@field Finale     Engine.Canvas
+---@field Palace     Engine.Image
+---@field Pulse      Engine.SolidRect
 ---@field Root       Engine.Canvas
 ---@field Shade      Engine.SolidRect
 ---@field Skip       Engine.Button
 ---@field SkipLabel  Engine.Image
 ---@field Tableau    Engine.Image
+---@field Veil       Engine.SolidRect
+---@field Whiteout   Engine.SolidRect
 
 ---@class Internal.UIBase.GeneratedAssets.Ending
 

@@ -387,10 +387,16 @@
 ---@field TrophyFrame     Engine.Image
 ---@field TrophyStone     Engine.Image
 ---@field Unlock          Engine.Canvas
----@field UnlockBack      Engine.Canvas
 ---@field UnlockBadge     Engine.Image
----@field UnlockFront     Engine.Canvas
+---@field UnlockCaption   Engine.Image
+---@field UnlockContent   Engine.Canvas
+---@field UnlockFlare     Engine.Image
+---@field UnlockFlash     Engine.Image
+---@field UnlockGlow      Engine.Image
+---@field UnlockHalo      Engine.Image
 ---@field UnlockName      Engine.PlainText
+---@field UnlockRing      Engine.Image
+---@field UnlockSpark     Engine.Image
 ---@field VaultContinue   Engine.Image
 ---@field VaultMessage    Engine.PlainText
 ---@field VaultNotice     Engine.Canvas
@@ -402,12 +408,23 @@
 ---@field WaveKey3        Engine.Button
 ---@field Win             Engine.Canvas
 ---@field WinBg           Engine.Image
+---@field WinBottom       Engine.SolidRect
 ---@field WinCorner       Engine.Image
+---@field WinLeft         Engine.SolidRect
+---@field WinRewards      Engine.Canvas
+---@field WinRight        Engine.SolidRect
 ---@field WinStone        Engine.Image
 ---@field WinTail         Engine.Image
 ---@field Yes             Engine.PlainText
 
 ---@class Internal.UIBase.GeneratedAssets.TowerOverlay
+---@field TrialFlash1 Internal.UI.Parts.TowerOverlay.TrialFlash
+---@field TrialFlash3 Internal.UI.Parts.TowerOverlay.TrialFlash
+---@field TrialFlash4 Internal.UI.Parts.TowerOverlay.TrialFlash
+---@field TrialFlash5 Internal.UI.Parts.TowerOverlay.TrialFlash
+---@field TrialFlash6 Internal.UI.Parts.TowerOverlay.TrialFlash
+---@field TrialFlash7 Internal.UI.Parts.TowerOverlay.TrialFlash
+---@field TrialFlash8 Internal.UI.Parts.TowerOverlay.TrialFlash
 
 ---@class Internal.UI.TowerOverlay: Internal.UIBase.UiView
 ---@field root     Engine.Canvas

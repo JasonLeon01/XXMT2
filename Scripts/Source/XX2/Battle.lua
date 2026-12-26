@@ -11,7 +11,6 @@ local Seeds = require("Source.XX2.Seeds")
 
 ---@class Source.XX2.Battle
 local Battle = {}
-local REWARD_HOLD_SECONDS = 0.3
 local FLASH_FPS = 26
 local MONSTER_X, HERO_X, PORTRAIT_Y = 49, 338, 49
 
@@ -80,6 +79,7 @@ function Battle:init(view, actor)
     self.c.StatusEffects:clearAnims()
     self.c.TrialStrikes:clearAnims()
     self.c.Win:setVisible(false)
+    self.c.Retreat:setVisible(true)
     self.c.Solo:setVisible(not self.v.princess)
     view:setText("BattlePartyDEF", self.v.princess and tostring(self.v.princessDef) or "")
     view:setText("MonsterTitle", Locale.ApplyStringLocaleFormat(actor.attributes.name))
@@ -597,11 +597,6 @@ function Battle:tick(dt)
         if self.cooldown<=0 then self:returnTitle() end
         return
     end
-    if self.state == "win" then
-        self.cooldown = self.cooldown - dt
-        if self.cooldown <= 0 then self:finish(true) end
-        return
-    end
     if self.state~="playing" then return end
     self.cooldown = self.cooldown - dt
     local fx = self.fx
@@ -655,11 +650,17 @@ function Battle:tick(dt)
     elseif self.hp <= 0 then
         restoreSpeed(self)
         self.state = "win"
-        self.cooldown = REWARD_HOLD_SECONDS
+        self.c.Retreat:setVisible(false)
         self.c.Win:setVisible(true)
         self.view:setText("GainGold", tostring(self.actor.attributes.GOLD))
         self.view:setText("GainXP", tostring(self.actor.attributes.EXP))
         Actions.Sound("victory")
+        self.view:playAnimation("Victory", "WinLeft")
+        self.view:playAnimation("Victory", "WinRight")
+        self.view:playAnimation("Victory", "WinBottom")
+        self.view:playAnimation("Victory", "WinRewards", function ()
+            if self.view.fight == self then self:finish(true) end
+        end)
     elseif self.rules.slime and self.combo > 0 then
         -- battlewin frames 7–10 run the normal hero strike first. The
         -- monster's action opens its trial after that animation finishes.

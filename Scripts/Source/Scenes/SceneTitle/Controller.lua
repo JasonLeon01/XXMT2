@@ -6,14 +6,19 @@ local EventKey = require("Enums.EventKey")
 local Controller = {
     refreshEvents = { EventKey.LocaleChanged },
 }
+local sequences = {
+    Opening = { "OpeningWall", "Sky", "Dusk", "Horizon", "Ink" },
+    Prologue = { "StoryForest", "StoryShadow", "StoryWall", "StoryShade" },
+}
+
 function Controller:bind()
     self.active = true
     self.index = 1
     self.story = false
-    self.first = Actions.Play(self.ui.controls.Opening, "Opening", 285, 230)
+    self:playIntro("Opening")
     for i = 1, 4 do
         local function selectOption(owner)
-            if owner.active and not owner.story and not owner.first then owner:select(i) end
+            if owner.active and not owner.story and not owner.sequence then owner:select(i) end
         end
         Actions.BindButton(self, "Select" .. i, function (owner)
             selectOption(owner)
@@ -35,26 +40,37 @@ function Controller:refresh()
     c.Focus4:setVisible(self.index == 4)
     c.Label2:setColour(self.index == 2 and sf.Color.new(44, 255, 147, 255) or sf.Color.White)
     c.Label3:setColour(self.index == 3 and sf.Color.new(44, 255, 147, 255) or sf.Color.White)
-    local story = self.story or self.first ~= nil
-    c.Opening:setVisible(self.first ~= nil)
-    c.Story:setVisible(self.story and not self.first)
+    local story = self.story or self.sequence ~= nil
+    c.Opening:setVisible(self.sequence == "Opening")
+    c.Prologue:setVisible(self.sequence == "Prologue")
+    c.Story:setVisible(self.story)
+    c.StoryEnter:setVisible(self.story and not self.sequence)
     c.Continue:setVisible(self.active and story)
     for i = 1, 4 do
         c["Select" .. i]:setVisible(self.active and not story)
     end
     self.view:reflow()
 end
-function Controller:advance()
-    if self.first and self.first:isFinished() then self:skip() end
+function Controller:playIntro(name)
+    self.sequence = name
+    local targets = sequences[name]
+    -- The last target spans the entire transition and hands input back.
+    for i = 1, #targets - 1 do
+        self:playAnimation(name, targets[i])
+    end
+    self:playAnimation(name, targets[#targets], self:bindCallback(Controller.skip))
 end
 function Controller:skip()
-    self.ui.controls.Opening:clearAnims()
-    self.first = nil
+    if not self.sequence then return end
+    for _, target in ipairs(sequences[self.sequence]) do
+        self:stopAnimation(self.sequence, target)
+    end
+    self.sequence = nil
     self:refresh()
 end
 function Controller:confirm()
     if not self.active then return end
-    if self.first then
+    if self.sequence then
         self:skip()
     elseif self.story then
         self.active = false
@@ -63,7 +79,7 @@ function Controller:confirm()
     elseif self.index == 1 then
         Actions.Sound("start")
         self.story = true
-        self.first = Actions.Play(self.ui.controls.Opening, "Prologue", 285, 230)
+        self:playIntro("Prologue")
         self:refresh()
     elseif self.index == 2 then
         self.model:openLoad()
@@ -83,7 +99,7 @@ function Controller:handleInput()
     if not self.active then return end
     if Actions.Confirm() then
         self:confirm()
-    elseif self.first then
+    elseif self.sequence then
         if Actions.Back() then self:skip() end
     elseif self.story then
         if Actions.Back() then

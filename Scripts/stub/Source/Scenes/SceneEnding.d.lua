@@ -7,8 +7,6 @@
 local Scene = {}
 
 function Scene:onCreate() end
----@param dt number
-function Scene:onTick(dt) end
 function Scene:onInput() end
 function Scene:finish() end
 function Scene:onQuit() end

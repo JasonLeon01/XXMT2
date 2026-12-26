@@ -6,7 +6,7 @@
 ---@field refreshEvents string[]
 ---@field active        boolean
 ---@field index         integer
----@field first         GlobalCore.Animation | nil
+---@field sequence      "Opening" | "Prologue" | nil
 ---@field story         boolean
 ---@field new           fun(model: Source.Scenes.SceneTitle): Source.Scenes.SceneTitle.Controller
 local SceneTitleController = {}
@@ -16,7 +16,9 @@ function SceneTitleController:bind() end
 function SceneTitleController:refresh() end
 
 function SceneTitleController:skip() end
-function SceneTitleController:advance() end
+
+---@param name "Opening" | "Prologue"
+function SceneTitleController:playIntro(name) end
 
 ---@param index integer
 function SceneTitleController:select(index) end

@@ -42,6 +42,14 @@ end
 function Trial:rand(n)
     return math.floor(self.b:roll() * n / 100)
 end
+function Trial:flashPanel(name)
+    local target = "TrialFlash" .. self.kind
+    local flash = self.view:requireAsset(target)
+    flash.root:setVisible(true)
+    self.view:playAnimation(name, target, function ()
+        flash.root:setVisible(false)
+    end)
+end
 function Trial:hurt(value)
     if self.b.hp <= 0 or self.b.life <= 0 then return end
     value = math.floor(value)
@@ -50,13 +58,7 @@ function Trial:hurt(value)
     b.life = math.max(0, b.life - value)
     b:refresh()
     if self.kind <= 3 or self.kind == 4 and value == self.damage then
-        if self.kind == 1 then
-            Actions.Play(self.c.Trial1, "BoxFlash", 130, 66)
-        elseif self.kind == 3 then
-            Actions.Play(self.c.Trial3, "KingFlash", 113.5, 65)
-        elseif self.kind == 4 then
-            Actions.Play(self.c.Trial4, "SwordFlash", 82, 130.5)
-        end
+        if self.kind ~= 2 then self:flashPanel("Hurt") end
         self.flash = 0
         b:animate(self.kind == 4 and "g27" or self.kind == 3 and "g16" or "g17", false, false, value)
     elseif self.kind == 4 then
@@ -79,6 +81,9 @@ function Trial:hit()
     end
 end
 function Trial:finish()
+    if self.kind ~= 2 then
+        self.view:requireAsset("TrialFlash" .. self.kind).root:setVisible(false)
+    end
     local canvas = self.view:requireControl("Trial" .. self.kind)
     ---@cast canvas Engine.Canvas
     canvas:clearAnims()

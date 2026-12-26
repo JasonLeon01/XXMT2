@@ -1,13 +1,15 @@
 """Generate editable Ludork UI hierarchies with original, unscaled symbol layers."""
 from tower import *
 from swf import main
+import ui_tracks
 import xml.etree.ElementTree as ET
 D=P('Assets/System/XX2')
 def asset(name,file):
     shutil.copyfile(file,D/(name+'.png'))
 def rect(name,x,y,w,h,rgba):return ui(name,'SolidRect',x,y,w,h,size=[w,h],fillColor=rgba)
 def ui(name,kind,x,y,w,h,children=None,**props):
-    return dict(name=name,controlId='Engine.'+kind,properties=props,editor={},children=children or [],
+    control=kind if kind.startswith('Project:') else 'Engine.'+kind
+    return dict(name=name,controlId=control,properties=props,editor={},children=children or [],
         slot=dict(anchors=dict(min=[0,0],max=[0,0]),offsets=dict(left=x,top=y,right=w,bottom=h),alignment=[0,0],autoSize=kind=='PlainText',zOrder=0))
 def pic(name,tex,x,y,w,h,src=None,tile=False):
     p=dict(texture=tex if tex.startswith('/') else '/Game/Assets/System/XX2/'+tex+'.png')
@@ -24,9 +26,12 @@ def text(name,x,y,size=15,colour=white,align=0):
     t['slot']['alignment'][0]=align
     return t
 def panel(name,x,y,w,h,kids):return ui(name,'Canvas',x,y,w,h,kids,size=[w,h])
-def view(name,children):
+def view(name,children,animations=None):
     r=panel('Root',0,0,570,460,children);del r['slot']
-    write('Data/UI/'+name+'.json',dict(type='uiAsset',designSize=dict(width=570,height=460),palette=dict(exposed=True,displayName=name,category='Windows'),root=r))
+    data=dict(type='uiAsset',designSize=dict(width=570,height=460),
+              palette=dict(exposed=True,displayName=name,category='Windows'),root=r)
+    if animations:data['animations']=animations
+    write('Data/UI/'+name+'.json',data)
 def stone(name,x,y,w,h):return pic(name,'Stone',x,y,w,h,tile=True)
 def skin(name,x,y,w,h,children,skin=None):
     prefix=[stone(name+'Stone',1,1,w-2,h-2)]
@@ -39,7 +44,7 @@ def hit(name,x,y,w,h):
     button=ui(name,'Button',x,y,w,h,texture='/Game/Assets/System/XX2/Hit.png')
     button['slot']['zOrder']=10
     return button
-for key,id in [('Initial',7),('TitleSkin',60),('TitleBase',36),('Prologue',120)]:asset(key,root/f'frames/{id}.png')
+for key,id in [('Initial',7),('TitleSkin',60),('TitleBase',36)]:asset(key,root/f'frames/{id}.png')
 for key,id,n in [('Talk','talkbox',1),('Msg','msgbox',1),('Sword','wsword',1),('Shield','wshield',1),('Award','wachievement',1),('Victory','battlewin',18),('Dead','wgameover',60),('Panel',4145,1),('Command','wcommandlist',1),('Door','wop_door',1)]:
     asset(key,spr(id,n))
 asset('Stone',root/'images/79.png')
@@ -61,30 +66,44 @@ for i,x in enumerate([11,151,291,431],1):
         t.extend([pic('Option'+str(i),'Normal'+str(i),x,363,128,32),pic('Focus'+str(i),'Hover'+str(i),x,363,128,32)])
     else:t.extend([stone('Option'+str(i),x,363,128,32),pic('Label'+str(i),'LoadInk' if i==2 else 'SettingsInk',x,363,128,32)])
     t.append(hit('Select'+str(i),x,363,128,32))
-t += [pic('Story','Prologue',0,0,570,460),panel('Opening',0,0,570,460,[pic('OpeningBase','Initial',0,0,570,460)]),hit('Continue',0,0,570,460)]
-view('Title',t)
+black=[0,0,0,255]
+t += [panel('Story',0,0,570,460,[
+          pic('StoryFrame','Title/StoryFrame',0,0,576,480),
+          pic('StoryText','Title/StoryText',57,69,460,308),
+          pic('StoryEnter','Title/Enter',465,369,73,27)]),
+      panel('Opening',0,0,570,460,[
+          rect('Night',0,0,570,460,black),
+          pic('OpeningWall','Title/Brick',0,142,570,320,tile=True),
+          pic('Forest','Title/Forest',-18,0,588,296),
+          pic('Dusk','Title/Dusk',-15,-21,599,330),
+          rect('Sky',0,0,570,309,black),
+          pic('Horizon','Title/Shadow',-15,196,599,160),
+          pic('Ink','Title/Ink',24,200,190,100)]),
+      panel('Prologue',0,0,570,460,[
+          rect('StoryShade',33,32,512,374,black),
+          pic('StoryWall','Title/Brick',0,0,570,460,tile=True),
+          pic('StoryForest','Title/Forest',-18,0,588,296),
+          pic('StoryShadow','Title/Shadow',-15,196,599,160)]),
+      hit('Continue',0,0,570,460)]
+view('Title',t,ui_tracks.title())
 # In the ending movie depth 8 is a button, independent of the artwork.
 asset('EndingSkip',root/'buttons/DefineButton2_4170/1_up.png')
-def ending_picture(name,shape,x,y,w,h):
-    return pic(name,f'/Game/Assets/Animations/XX2/Shapes/{shape}_1.png',x,y,w,h)
 view('Ending',[
-    rect('Background',0,0,570,460,[0,0,0,255]),
-    panel('Finale',0,0,570,460,[]),
-    panel('Aftermath',0,0,570,460,[
-        ending_picture('Tableau',4180,10,125,300,288),
-        rect('Shade',0,0,570,460,[0,0,0,102]),
-        ending_picture('Credits',4181,172,466,380,420),
-        rect('Fade',0,0,570,460,[0,0,0,255])]),
+    rect('Background',0,0,570,460,black),
+    panel('Finale',0,0,570,460,[
+        pic('Palace','Ending/Palace',0,0,570,460),
+        pic('Cracks','Ending/Cracks',186,132,290,218),
+        rect('Veil',0,0,570,460,black),
+        pic('Bolt','Ending/Bolt',242,-169,146,359),
+        rect('Pulse',0,0,570,460,white),
+        rect('Whiteout',0,0,570,460,white)]),
+    pic('Tableau','Ending/Tableau',10,125,300,288),
+    rect('Blackout',0,0,570,460,black),
+    rect('Shade',0,0,570,460,black),
+    pic('Credits','Ending/Credits',172,466,380,420),
+    rect('Fade',0,0,570,460,black),
     pic('SkipLabel','EndingSkip',520,428,48,23),
-    hit('Skip',500,411,70,49)])
-ending=read('Data/UI/Ending.json')
-def ending_track(name,target,seconds,track,initial,final):
-    return dict(name=name,target=target,duration=seconds,pivot=[.5,.5],tracks={
-        track:[dict(time=0.0,value=initial),dict(time=seconds,value=final)]})
-ending['animations']=[
-    ending_track('Roll','Credits',1200/26,'translation',[0,0],[0,-892]),
-    ending_track('Close','Fade',20/26,'colour',[255,255,255,0],[255]*4)]
-write('Data/UI/Ending.json',ending)
+    hit('Skip',500,411,70,49)],ui_tracks.ending())
 # Flash depth 258 covers only the map. Fade to full opacity before loading
 # a destination, then play the original reveal on the newly prepared map.
 asset('MapCover',spr(3689))
@@ -203,13 +222,18 @@ battle=[stone('Solo',180,127,88,64),text('BattlePartyHP',183,147,13,white,1),tex
 for i in range(5):battle.append(pic('Fire'+str(i+1),'Lamp1',317+i*12,131,12,14,[85,199,12,14]))
 for field,x in [('M',164),('P',211)]:
     for i in range(4):battle.append(text(field+str(i),x,40+i*25,15,white,1 if field=='M' else 0))
-# The automatic reward strip has no manual Enter prompt or retreat action.
+# battlewin extends just the two sides and bottom border before showing the
+# reward text. The existing strip still omits the manual Enter prompt.
+border=[204,0,153,255]
 battle.append(panel('Win',0,0,387,229,[
-    stone('WinStone',2,192,383,35),
-    pic('WinBg','Victory',0,192,387,37,[0,192,387,37]),
-    stone('WinTail',315,195,69,30),
     stone('WinCorner',3,161,96,31),
-    text('GainGold',124,199,16),text('GainXP',258,199,16),
+    rect('WinLeft',0,193,3,32,border),rect('WinRight',384,193,3,32,border),
+    rect('WinBottom',0,224,387,3,border),
+    panel('WinRewards',0,192,387,37,[
+        stone('WinStone',2,0,383,35),
+        pic('WinBg','Victory',0,0,387,37,[0,192,387,37]),
+        stone('WinTail',315,3,69,30),
+        text('GainGold',124,7,16),text('GainXP',258,7,16)]),
 ]))
 # Keep the 195px fight art and allow room for the lower reward strip.
 combat=skin('Combat',175,100,387,195,battle,'Fight')
@@ -299,9 +323,33 @@ kids=[panel('GemField',8,3,230,202,[]),panel('GemSlots',0,0,387,259,[])]
 trials.append(window(8,175,106,387,259,[3,9,387,259],kids+keys('GemKey',[118,175,232],207,52,50)))
 layers.extend(trials)
 layers.append(panel('Death',0,0,570,460,[rect('Shade',0,0,570,460,[0,0,0,175]),pic('Over','Dead',210,170,327,149)]))
+# The Canvas owns the presentation clock. Stretch its static fill to the
+# inside of each trial's frame, including the narrower road viewport.
+fill=rect('Tint',0,0,256,128,white)
+fill['slot']['anchors']['max']=[1,1]
+fill['slot']['offsets'].update(right=0,bottom=0)
+flash=panel('Flash',0,0,256,128,[fill])
+del flash['slot']
+flash['properties']['visible']=False
+write('Data/UI/Parts/TowerOverlay/TrialFlash.json',dict(
+    type='uiAsset',designSize=dict(width=256,height=128),root=flash,
+    palette=dict(exposed=True,displayName='Trial Flash',category='Parts / TowerOverlay'),
+    animations=ui_tracks.trial_flash()))
+flashes=[]
+for trial in trials:
+    number=int(trial['name'][5:])
+    if number==2:continue
+    bounds=trial['slot']['offsets']
+    x,y,w,h=bounds['left'],bounds['top'],bounds['right'],bounds['bottom']
+    if number==6:
+        road=next(k for k in trial['children'] if k['name']=='RoadTrack')['slot']['offsets']
+        x,y,w,h=x+road['left'],y+road['top'],road['right'],road['bottom']
+    else:
+        x,y,w,h=x+(1 if number==3 else 2),y+2,w-(2 if number==3 else 3),h-3
+    flashes.append(ui('TrialFlash'+str(number),'Project:Parts/TowerOverlay/TrialFlash',x,y,w,h))
 # Native canvas animations draw after their children. Keep damage above them.
 battle[7:7]=[panel(name,0,0,387,195,[]) for name in ('Strikes','StatusEffects')]
-layers.append(panel('TrialEffects',0,0,570,460,[panel('TrialStrikes',0,0,570,460,[]),
+layers.append(panel('TrialEffects',0,0,570,460,flashes+[panel('TrialStrikes',0,0,570,460,[]),
     text('DamageShadow',0,0,19,[26,8,14,255]),text('TrialDamage',0,0,19,white)]))
 # Flash registration points for sword, shield, critical and breath.
 for i,(name,code,cx,cy,x,y,w,h) in enumerate([
@@ -319,9 +367,17 @@ combat['children'][2:]=battle+[hit('Retreat',0,153,100,42)]
 layers.append(hit('Continue',0,0,570,460))
 # gachievement is independent of the modal panels. Its origin is (368,208).
 layers.insert(0,panel('Unlock',0,0,570,460,[
-    panel('UnlockBack',0,0,570,460,[]),text('UnlockName',368,260,14,[255,102,0,255],.5),
-    pic('UnlockBadge','Achievement1',343,183,50,50),panel('UnlockFront',0,0,570,460,[])]))
-view('TowerOverlay',layers)
+    pic('UnlockFlash','Award/Flash',298,159,140,140),
+    pic('UnlockFlare','Award/Flare',298,159,140,140),
+    pic('UnlockGlow','Award/Glow',287,235,163,47),
+    pic('UnlockHalo','Award/Halo',330,170,77,77),
+    panel('UnlockContent',0,0,570,460,[
+        pic('UnlockCaption','Award/Caption',341,243,55,14),
+        text('UnlockName',368,260,14,[255,102,0,255],.5),
+        pic('UnlockBadge','Achievement1',343,183,50,50)]),
+    pic('UnlockRing','Award/Ring',298,159,140,140),
+    pic('UnlockSpark','Award/Spark',354,208,29,44)]))
+view('TowerOverlay',layers,ui_tracks.victory()+ui_tracks.award())
 data=(root/'scripts/frame_7/DoAction.as').read_text()
 seeds=re.findall(r'seed\[\d+\] = new Array\(([\d, ]+)\)',data)
 assert seeds

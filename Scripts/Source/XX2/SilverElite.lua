@@ -37,17 +37,14 @@ local function runnerX(t)
 end
 
 function Elite.hurt(t, damage)
+    t:flashPanel("Hurt")
     if t.kind == 5 then
-        Actions.Play(t.c.Trial5, "BombFlash", 1.5, 1.5)
         t.b:playStrike("BombBurst", 222 + t.blastX, 120 + t.blastY, false, damage)
     elseif t.kind == 6 then
-        Actions.Play(t.c.RoadTrack, "RoadFlash", -10, -10)
         t.b:playStrike("FieldFire", 244 + runnerX(t), 90 + 226, false, damage)
     elseif t.kind == 7 then
-        Actions.Play(t.c.Trial7, "MageFlash", 1.5, 1.5)
         t.b:playStrike("FieldFire", 11 + 464, 166 + 59, false, damage)
     else
-        Actions.Play(t.c.Trial8, "GemFlash", 1.5, 1.5)
         t.b:animate("g47", false, false, damage)
     end
 end
@@ -354,7 +351,7 @@ local function stepMagic(t)
                     if first.color == 2 then
                         -- wait counts the next roll as well as its cooldown.
                         t.wait = math.max(t.wait, 1) + 20 + math.floor(30 * t.b.hp / t.b.unit.hp + .5)
-                        Actions.Play(t.c.Trial7, "MageDelay", 1.5, 1.5)
+                        t:flashPanel("Delay")
                     end
                 end
             elseif ball.x <= 78 then

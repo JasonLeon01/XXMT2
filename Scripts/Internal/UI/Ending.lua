@@ -10,16 +10,22 @@ View.designSize = sf.Vector2f.new(570, 460)
 function View:init(instance)
     UiView.init(self, instance)
     local controls = {
-        Aftermath = assert(self.instance:requireControl("Aftermath")),
         Background = assert(self.instance:requireControl("Background")),
+        Blackout = assert(self.instance:requireControl("Blackout")),
+        Bolt = assert(self.instance:requireControl("Bolt")),
+        Cracks = assert(self.instance:requireControl("Cracks")),
         Credits = assert(self.instance:requireControl("Credits")),
         Fade = assert(self.instance:requireControl("Fade")),
         Finale = assert(self.instance:requireControl("Finale")),
+        Palace = assert(self.instance:requireControl("Palace")),
+        Pulse = assert(self.instance:requireControl("Pulse")),
         Root = assert(self.instance:requireControl("Root")),
         Shade = assert(self.instance:requireControl("Shade")),
         Skip = assert(self.instance:requireControl("Skip")),
         SkipLabel = assert(self.instance:requireControl("SkipLabel")),
         Tableau = assert(self.instance:requireControl("Tableau")),
+        Veil = assert(self.instance:requireControl("Veil")),
+        Whiteout = assert(self.instance:requireControl("Whiteout")),
     }
     ---@cast controls Internal.UIBase.GeneratedControls.Ending
     self.controls = controls

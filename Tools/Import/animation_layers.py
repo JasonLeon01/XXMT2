@@ -155,11 +155,11 @@ class Layers:
                     angle=math.degrees(math.atan2(-b if flip else b,-a if flip else a))
                     yield key+(part,),asset,(x,y,angle,sx,sy,flip)
 
-    def export(self,jar,temp):
+    def export(self,jar,temp,destination=DEST):
         # Each temporary sprite contains exactly one shape, at identity
         # transform. Its frames are variants of that shape, never scene frames.
         for bitmap in self.originals:
-            dest=DEST/f'Images/{bitmap}.png'
+            dest=destination/f'Images/{bitmap}.png'
             dest.parent.mkdir(parents=True,exist_ok=True)
             shutil.copyfile(ROOT/f'images/{bitmap}.png',dest)
         stream=bytearray(body[:(5+4*(body[0]>>3)+7)//8+4])
@@ -180,9 +180,9 @@ class Layers:
         swf.write_bytes(b'FWS'+data[3:4]+struct.pack('<I',len(stream)+8)+stream)
         subprocess.run(['java','-Djava.awt.headless=true','-jar',str(jar),'-selectid',
             f'{first}-{first+len(self.variants)-1}','-export','sprite',str(temp/'out'),str(swf)],check=True)
-        (DEST/'Shapes').mkdir(parents=True,exist_ok=True)
+        (destination/'Shapes').mkdir(parents=True,exist_ok=True)
         for tmp,variants in enumerate(self.variants.values(),first):
             for n,path in enumerate(variants.values(),1):
-                shutil.copyfile(temp/f'out/DefineSprite_{tmp}/{n}.png',DEST/path)
+                shutil.copyfile(temp/f'out/DefineSprite_{tmp}/{n}.png',destination/path)
         print(len(self.originals),'original bitmaps,',len(self.variants),'vector/tinted symbols,',
               sum(map(len,self.variants.values())),'variants')

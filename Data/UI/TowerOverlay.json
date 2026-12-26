@@ -32,86 +32,10 @@
         "editor": {},
         "children": [
           {
-            "name": "UnlockBack",
-            "controlId": "Engine.Canvas",
-            "properties": {
-              "size": [
-                570,
-                460
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 0,
-                "right": 570,
-                "bottom": 460
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "UnlockName",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "text": "",
-              "characterSize": 14,
-              "colour": [
-                255,
-                102,
-                0,
-                255
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 368,
-                "top": 260,
-                "right": 0,
-                "bottom": 0
-              },
-              "alignment": [
-                0.5,
-                0
-              ],
-              "autoSize": true,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "UnlockBadge",
+            "name": "UnlockFlash",
             "controlId": "Engine.Image",
             "properties": {
-              "texture": "/Game/Assets/System/XX2/Achievement1.png"
+              "texture": "/Game/Assets/System/XX2/Award/Flash.png"
             },
             "editor": {},
             "children": [],
@@ -127,10 +51,10 @@
                 ]
               },
               "offsets": {
-                "left": 343,
-                "top": 183,
-                "right": 50,
-                "bottom": 50
+                "left": 298,
+                "top": 159,
+                "right": 140,
+                "bottom": 140
               },
               "alignment": [
                 0,
@@ -141,7 +65,106 @@
             }
           },
           {
-            "name": "UnlockFront",
+            "name": "UnlockFlare",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/XX2/Award/Flare.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 298,
+                "top": 159,
+                "right": 140,
+                "bottom": 140
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "UnlockGlow",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/XX2/Award/Glow.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 287,
+                "top": 235,
+                "right": 163,
+                "bottom": 47
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "UnlockHalo",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/XX2/Award/Halo.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 330,
+                "top": 170,
+                "right": 77,
+                "bottom": 77
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "UnlockContent",
             "controlId": "Engine.Canvas",
             "properties": {
               "size": [
@@ -150,7 +173,114 @@
               ]
             },
             "editor": {},
-            "children": [],
+            "children": [
+              {
+                "name": "UnlockCaption",
+                "controlId": "Engine.Image",
+                "properties": {
+                  "texture": "/Game/Assets/System/XX2/Award/Caption.png"
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 341,
+                    "top": 243,
+                    "right": 55,
+                    "bottom": 14
+                  },
+                  "alignment": [
+                    0,
+                    0
+                  ],
+                  "autoSize": false,
+                  "zOrder": 0
+                }
+              },
+              {
+                "name": "UnlockName",
+                "controlId": "Engine.PlainText",
+                "properties": {
+                  "text": "",
+                  "characterSize": 14,
+                  "colour": [
+                    255,
+                    102,
+                    0,
+                    255
+                  ]
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 368,
+                    "top": 260,
+                    "right": 0,
+                    "bottom": 0
+                  },
+                  "alignment": [
+                    0.5,
+                    0
+                  ],
+                  "autoSize": true,
+                  "zOrder": 0
+                }
+              },
+              {
+                "name": "UnlockBadge",
+                "controlId": "Engine.Image",
+                "properties": {
+                  "texture": "/Game/Assets/System/XX2/Achievement1.png"
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 343,
+                    "top": 183,
+                    "right": 50,
+                    "bottom": 50
+                  },
+                  "alignment": [
+                    0,
+                    0
+                  ],
+                  "autoSize": false,
+                  "zOrder": 0
+                }
+              }
+            ],
             "slot": {
               "anchors": {
                 "min": [
@@ -167,6 +297,72 @@
                 "top": 0,
                 "right": 570,
                 "bottom": 460
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "UnlockRing",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/XX2/Award/Ring.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 298,
+                "top": 159,
+                "right": 140,
+                "bottom": 140
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "UnlockSpark",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/XX2/Award/Spark.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 354,
+                "top": 208,
+                "right": 29,
+                "bottom": 44
               },
               "alignment": [
                 0,
@@ -8509,113 +8705,6 @@
             "editor": {},
             "children": [
               {
-                "name": "WinStone",
-                "controlId": "Engine.Image",
-                "properties": {
-                  "texture": "/Game/Assets/System/XX2/Stone.png",
-                  "drawAs": "Tile"
-                },
-                "editor": {},
-                "children": [],
-                "slot": {
-                  "anchors": {
-                    "min": [
-                      0,
-                      0
-                    ],
-                    "max": [
-                      0,
-                      0
-                    ]
-                  },
-                  "offsets": {
-                    "left": 2,
-                    "top": 192,
-                    "right": 383,
-                    "bottom": 35
-                  },
-                  "alignment": [
-                    0,
-                    0
-                  ],
-                  "autoSize": false,
-                  "zOrder": 0
-                }
-              },
-              {
-                "name": "WinBg",
-                "controlId": "Engine.Image",
-                "properties": {
-                  "texture": "/Game/Assets/System/XX2/Victory.png",
-                  "textureRect": [
-                    0,
-                    192,
-                    387,
-                    37
-                  ]
-                },
-                "editor": {},
-                "children": [],
-                "slot": {
-                  "anchors": {
-                    "min": [
-                      0,
-                      0
-                    ],
-                    "max": [
-                      0,
-                      0
-                    ]
-                  },
-                  "offsets": {
-                    "left": 0,
-                    "top": 192,
-                    "right": 387,
-                    "bottom": 37
-                  },
-                  "alignment": [
-                    0,
-                    0
-                  ],
-                  "autoSize": false,
-                  "zOrder": 0
-                }
-              },
-              {
-                "name": "WinTail",
-                "controlId": "Engine.Image",
-                "properties": {
-                  "texture": "/Game/Assets/System/XX2/Stone.png",
-                  "drawAs": "Tile"
-                },
-                "editor": {},
-                "children": [],
-                "slot": {
-                  "anchors": {
-                    "min": [
-                      0,
-                      0
-                    ],
-                    "max": [
-                      0,
-                      0
-                    ]
-                  },
-                  "offsets": {
-                    "left": 315,
-                    "top": 195,
-                    "right": 69,
-                    "bottom": 30
-                  },
-                  "alignment": [
-                    0,
-                    0
-                  ],
-                  "autoSize": false,
-                  "zOrder": 0
-                }
-              },
-              {
                 "name": "WinCorner",
                 "controlId": "Engine.Image",
                 "properties": {
@@ -8650,15 +8739,17 @@
                 }
               },
               {
-                "name": "GainGold",
-                "controlId": "Engine.PlainText",
+                "name": "WinLeft",
+                "controlId": "Engine.SolidRect",
                 "properties": {
-                  "text": "",
-                  "characterSize": 16,
-                  "colour": [
-                    255,
-                    255,
-                    255,
+                  "size": [
+                    3,
+                    32
+                  ],
+                  "fillColor": [
+                    204,
+                    0,
+                    153,
                     255
                   ]
                 },
@@ -8676,29 +8767,31 @@
                     ]
                   },
                   "offsets": {
-                    "left": 124,
-                    "top": 199,
-                    "right": 0,
-                    "bottom": 0
+                    "left": 0,
+                    "top": 193,
+                    "right": 3,
+                    "bottom": 32
                   },
                   "alignment": [
                     0,
                     0
                   ],
-                  "autoSize": true,
+                  "autoSize": false,
                   "zOrder": 0
                 }
               },
               {
-                "name": "GainXP",
-                "controlId": "Engine.PlainText",
+                "name": "WinRight",
+                "controlId": "Engine.SolidRect",
                 "properties": {
-                  "text": "",
-                  "characterSize": 16,
-                  "colour": [
-                    255,
-                    255,
-                    255,
+                  "size": [
+                    3,
+                    32
+                  ],
+                  "fillColor": [
+                    204,
+                    0,
+                    153,
                     255
                   ]
                 },
@@ -8716,16 +8809,282 @@
                     ]
                   },
                   "offsets": {
-                    "left": 258,
-                    "top": 199,
-                    "right": 0,
-                    "bottom": 0
+                    "left": 384,
+                    "top": 193,
+                    "right": 3,
+                    "bottom": 32
                   },
                   "alignment": [
                     0,
                     0
                   ],
-                  "autoSize": true,
+                  "autoSize": false,
+                  "zOrder": 0
+                }
+              },
+              {
+                "name": "WinBottom",
+                "controlId": "Engine.SolidRect",
+                "properties": {
+                  "size": [
+                    387,
+                    3
+                  ],
+                  "fillColor": [
+                    204,
+                    0,
+                    153,
+                    255
+                  ]
+                },
+                "editor": {},
+                "children": [],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 0,
+                    "top": 224,
+                    "right": 387,
+                    "bottom": 3
+                  },
+                  "alignment": [
+                    0,
+                    0
+                  ],
+                  "autoSize": false,
+                  "zOrder": 0
+                }
+              },
+              {
+                "name": "WinRewards",
+                "controlId": "Engine.Canvas",
+                "properties": {
+                  "size": [
+                    387,
+                    37
+                  ]
+                },
+                "editor": {},
+                "children": [
+                  {
+                    "name": "WinStone",
+                    "controlId": "Engine.Image",
+                    "properties": {
+                      "texture": "/Game/Assets/System/XX2/Stone.png",
+                      "drawAs": "Tile"
+                    },
+                    "editor": {},
+                    "children": [],
+                    "slot": {
+                      "anchors": {
+                        "min": [
+                          0,
+                          0
+                        ],
+                        "max": [
+                          0,
+                          0
+                        ]
+                      },
+                      "offsets": {
+                        "left": 2,
+                        "top": 0,
+                        "right": 383,
+                        "bottom": 35
+                      },
+                      "alignment": [
+                        0,
+                        0
+                      ],
+                      "autoSize": false,
+                      "zOrder": 0
+                    }
+                  },
+                  {
+                    "name": "WinBg",
+                    "controlId": "Engine.Image",
+                    "properties": {
+                      "texture": "/Game/Assets/System/XX2/Victory.png",
+                      "textureRect": [
+                        0,
+                        192,
+                        387,
+                        37
+                      ]
+                    },
+                    "editor": {},
+                    "children": [],
+                    "slot": {
+                      "anchors": {
+                        "min": [
+                          0,
+                          0
+                        ],
+                        "max": [
+                          0,
+                          0
+                        ]
+                      },
+                      "offsets": {
+                        "left": 0,
+                        "top": 0,
+                        "right": 387,
+                        "bottom": 37
+                      },
+                      "alignment": [
+                        0,
+                        0
+                      ],
+                      "autoSize": false,
+                      "zOrder": 0
+                    }
+                  },
+                  {
+                    "name": "WinTail",
+                    "controlId": "Engine.Image",
+                    "properties": {
+                      "texture": "/Game/Assets/System/XX2/Stone.png",
+                      "drawAs": "Tile"
+                    },
+                    "editor": {},
+                    "children": [],
+                    "slot": {
+                      "anchors": {
+                        "min": [
+                          0,
+                          0
+                        ],
+                        "max": [
+                          0,
+                          0
+                        ]
+                      },
+                      "offsets": {
+                        "left": 315,
+                        "top": 3,
+                        "right": 69,
+                        "bottom": 30
+                      },
+                      "alignment": [
+                        0,
+                        0
+                      ],
+                      "autoSize": false,
+                      "zOrder": 0
+                    }
+                  },
+                  {
+                    "name": "GainGold",
+                    "controlId": "Engine.PlainText",
+                    "properties": {
+                      "text": "",
+                      "characterSize": 16,
+                      "colour": [
+                        255,
+                        255,
+                        255,
+                        255
+                      ]
+                    },
+                    "editor": {},
+                    "children": [],
+                    "slot": {
+                      "anchors": {
+                        "min": [
+                          0,
+                          0
+                        ],
+                        "max": [
+                          0,
+                          0
+                        ]
+                      },
+                      "offsets": {
+                        "left": 124,
+                        "top": 7,
+                        "right": 0,
+                        "bottom": 0
+                      },
+                      "alignment": [
+                        0,
+                        0
+                      ],
+                      "autoSize": true,
+                      "zOrder": 0
+                    }
+                  },
+                  {
+                    "name": "GainXP",
+                    "controlId": "Engine.PlainText",
+                    "properties": {
+                      "text": "",
+                      "characterSize": 16,
+                      "colour": [
+                        255,
+                        255,
+                        255,
+                        255
+                      ]
+                    },
+                    "editor": {},
+                    "children": [],
+                    "slot": {
+                      "anchors": {
+                        "min": [
+                          0,
+                          0
+                        ],
+                        "max": [
+                          0,
+                          0
+                        ]
+                      },
+                      "offsets": {
+                        "left": 258,
+                        "top": 7,
+                        "right": 0,
+                        "bottom": 0
+                      },
+                      "alignment": [
+                        0,
+                        0
+                      ],
+                      "autoSize": true,
+                      "zOrder": 0
+                    }
+                  }
+                ],
+                "slot": {
+                  "anchors": {
+                    "min": [
+                      0,
+                      0
+                    ],
+                    "max": [
+                      0,
+                      0
+                    ]
+                  },
+                  "offsets": {
+                    "left": 0,
+                    "top": 192,
+                    "right": 387,
+                    "bottom": 37
+                  },
+                  "alignment": [
+                    0,
+                    0
+                  ],
+                  "autoSize": false,
                   "zOrder": 0
                 }
               }
@@ -14524,6 +14883,223 @@
         "editor": {},
         "children": [
           {
+            "name": "TrialFlash1",
+            "controlId": "Project:Parts/TowerOverlay/TrialFlash",
+            "properties": {},
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 256,
+                "top": 210,
+                "right": 256,
+                "bottom": 128
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "TrialFlash3",
+            "controlId": "Project:Parts/TowerOverlay/TrialFlash",
+            "properties": {},
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 256,
+                "top": 179,
+                "right": 225,
+                "bottom": 128
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "TrialFlash4",
+            "controlId": "Project:Parts/TowerOverlay/TrialFlash",
+            "properties": {},
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 275,
+                "top": 180,
+                "right": 160,
+                "bottom": 256
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "TrialFlash5",
+            "controlId": "Project:Parts/TowerOverlay/TrialFlash",
+            "properties": {},
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 224,
+                "top": 122,
+                "right": 288,
+                "bottom": 224
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "TrialFlash6",
+            "controlId": "Project:Parts/TowerOverlay/TrialFlash",
+            "properties": {},
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 299,
+                "top": 102,
+                "right": 137,
+                "bottom": 235
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "TrialFlash7",
+            "controlId": "Project:Parts/TowerOverlay/TrialFlash",
+            "properties": {},
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 13,
+                "top": 168,
+                "right": 544,
+                "bottom": 128
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "TrialFlash8",
+            "controlId": "Project:Parts/TowerOverlay/TrialFlash",
+            "properties": {},
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 177,
+                "top": 108,
+                "right": 384,
+                "bottom": 256
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
             "name": "TrialStrikes",
             "controlId": "Engine.Canvas",
             "properties": {
@@ -14699,5 +15275,821 @@
         }
       }
     ]
-  }
+  },
+  "animations": [
+    {
+      "name": "Victory",
+      "target": "WinLeft",
+      "duration": 0.15384615384615385,
+      "pivot": [
+        0.5,
+        0
+      ],
+      "tracks": {
+        "scale": [
+          {
+            "time": 0.0,
+            "value": [
+              1,
+              0.15625
+            ]
+          },
+          {
+            "time": 0.15384615384615385,
+            "value": [
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Victory",
+      "target": "WinRight",
+      "duration": 0.15384615384615385,
+      "pivot": [
+        0.5,
+        0
+      ],
+      "tracks": {
+        "scale": [
+          {
+            "time": 0.0,
+            "value": [
+              1,
+              0.15625
+            ]
+          },
+          {
+            "time": 0.15384615384615385,
+            "value": [
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Victory",
+      "target": "WinBottom",
+      "duration": 0.15384615384615385,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "translation": [
+          {
+            "time": 0.0,
+            "value": [
+              0,
+              -27
+            ]
+          },
+          {
+            "time": 0.15384615384615385,
+            "value": [
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Victory",
+      "target": "WinRewards",
+      "duration": 0.49230769230769234,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "colour": [
+          {
+            "time": 0.1903846153846154,
+            "value": [
+              255,
+              255,
+              255,
+              0
+            ]
+          },
+          {
+            "time": 0.19230769230769232,
+            "value": [
+              255,
+              255,
+              255,
+              255
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Award",
+      "target": "Unlock",
+      "duration": 0.11538461538461539,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "colour": [
+          {
+            "time": 0.11346153846153847,
+            "value": [
+              255,
+              255,
+              255,
+              0
+            ]
+          },
+          {
+            "time": 0.11538461538461539,
+            "value": [
+              255,
+              255,
+              255,
+              255
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Award",
+      "target": "UnlockFlash",
+      "duration": 0.7307692307692307,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "scale": [
+          {
+            "time": 0.11538461538461539,
+            "value": [
+              0.09,
+              0.09
+            ]
+          },
+          {
+            "time": 0.38461538461538464,
+            "value": [
+              1,
+              1
+            ]
+          }
+        ],
+        "colour": [
+          {
+            "time": 0.38461538461538464,
+            "value": [
+              255,
+              255,
+              255,
+              166
+            ]
+          },
+          {
+            "time": 0.6923076923076923,
+            "value": [
+              255,
+              255,
+              255,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Award",
+      "target": "UnlockSpark",
+      "duration": 1.2692307692307692,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "scale": [
+          {
+            "time": 0.11538461538461539,
+            "value": [
+              1.0,
+              1.0
+            ]
+          },
+          {
+            "time": 0.23076923076923078,
+            "value": [
+              1.073,
+              1.073
+            ]
+          },
+          {
+            "time": 0.34615384615384615,
+            "value": [
+              1.293,
+              1.293
+            ]
+          },
+          {
+            "time": 0.46153846153846156,
+            "value": [
+              1.66,
+              1.66
+            ]
+          },
+          {
+            "time": 0.5769230769230769,
+            "value": [
+              2.174,
+              2.174
+            ]
+          },
+          {
+            "time": 0.6923076923076923,
+            "value": [
+              2.834,
+              2.834
+            ]
+          },
+          {
+            "time": 0.8076923076923077,
+            "value": [
+              3.641,
+              3.641
+            ]
+          },
+          {
+            "time": 0.9230769230769231,
+            "value": [
+              4.595,
+              4.595
+            ]
+          },
+          {
+            "time": 1.0384615384615385,
+            "value": [
+              5.696,
+              5.696
+            ]
+          },
+          {
+            "time": 1.1538461538461537,
+            "value": [
+              6.943,
+              6.943
+            ]
+          },
+          {
+            "time": 1.2307692307692308,
+            "value": [
+              7.856,
+              7.856
+            ]
+          }
+        ],
+        "rotation": [
+          {
+            "time": 0.11538461538461539,
+            "value": -0.0
+          },
+          {
+            "time": 0.23076923076923078,
+            "value": -0.64
+          },
+          {
+            "time": 0.34615384615384615,
+            "value": -2.58
+          },
+          {
+            "time": 0.46153846153846156,
+            "value": -5.8
+          },
+          {
+            "time": 0.5769230769230769,
+            "value": -10.31
+          },
+          {
+            "time": 0.6923076923076923,
+            "value": -16.11
+          },
+          {
+            "time": 0.8076923076923077,
+            "value": -23.19
+          },
+          {
+            "time": 0.9230769230769231,
+            "value": -31.57
+          },
+          {
+            "time": 1.0384615384615385,
+            "value": -41.23
+          },
+          {
+            "time": 1.1538461538461537,
+            "value": -52.18
+          },
+          {
+            "time": 1.2307692307692308,
+            "value": -60.2
+          }
+        ],
+        "colour": [
+          {
+            "time": 0.11538461538461539,
+            "value": [
+              255,
+              255,
+              255,
+              128
+            ]
+          },
+          {
+            "time": 0.23076923076923078,
+            "value": [
+              255,
+              255,
+              255,
+              127
+            ]
+          },
+          {
+            "time": 0.34615384615384615,
+            "value": [
+              255,
+              255,
+              255,
+              123
+            ]
+          },
+          {
+            "time": 0.46153846153846156,
+            "value": [
+              255,
+              255,
+              255,
+              117
+            ]
+          },
+          {
+            "time": 0.5769230769230769,
+            "value": [
+              255,
+              255,
+              255,
+              108
+            ]
+          },
+          {
+            "time": 0.6923076923076923,
+            "value": [
+              255,
+              255,
+              255,
+              97
+            ]
+          },
+          {
+            "time": 0.8076923076923077,
+            "value": [
+              255,
+              255,
+              255,
+              84
+            ]
+          },
+          {
+            "time": 0.9230769230769231,
+            "value": [
+              255,
+              255,
+              255,
+              68
+            ]
+          },
+          {
+            "time": 1.0384615384615385,
+            "value": [
+              255,
+              255,
+              255,
+              49
+            ]
+          },
+          {
+            "time": 1.1538461538461537,
+            "value": [
+              255,
+              255,
+              255,
+              28
+            ]
+          },
+          {
+            "time": 1.2307692307692308,
+            "value": [
+              255,
+              255,
+              255,
+              13
+            ]
+          },
+          {
+            "time": 1.2692307692307692,
+            "value": [
+              255,
+              255,
+              255,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Award",
+      "target": "UnlockFlare",
+      "duration": 1.0769230769230769,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "colour": [
+          {
+            "time": 0.38461538461538464,
+            "value": [
+              255,
+              255,
+              255,
+              0
+            ]
+          },
+          {
+            "time": 0.6538461538461539,
+            "value": [
+              255,
+              255,
+              255,
+              166
+            ]
+          },
+          {
+            "time": 0.6923076923076923,
+            "value": [
+              255,
+              255,
+              255,
+              128
+            ]
+          },
+          {
+            "time": 1.0769230769230769,
+            "value": [
+              255,
+              255,
+              255,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Award",
+      "target": "UnlockRing",
+      "duration": 1.4615384615384615,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "scale": [
+          {
+            "time": 0.6923076923076923,
+            "value": [
+              0.94,
+              0.94
+            ]
+          },
+          {
+            "time": 1.0769230769230769,
+            "value": [
+              1,
+              1
+            ]
+          }
+        ],
+        "colour": [
+          {
+            "time": 0.6923076923076923,
+            "value": [
+              255,
+              255,
+              255,
+              0
+            ]
+          },
+          {
+            "time": 1.0769230769230769,
+            "value": [
+              255,
+              255,
+              255,
+              128
+            ]
+          },
+          {
+            "time": 1.4615384615384615,
+            "value": [
+              255,
+              255,
+              255,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Award",
+      "target": "UnlockGlow",
+      "duration": 3.9615384615384617,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "scale": [
+          {
+            "time": 0.6923076923076923,
+            "value": [
+              0.7,
+              0.7
+            ]
+          },
+          {
+            "time": 1.3461538461538463,
+            "value": [
+              1,
+              0.9
+            ]
+          },
+          {
+            "time": 2.423076923076923,
+            "value": [
+              1,
+              1
+            ]
+          },
+          {
+            "time": 3.5384615384615383,
+            "value": [
+              1,
+              1
+            ]
+          },
+          {
+            "time": 3.6923076923076925,
+            "value": [
+              1.26,
+              0.38
+            ]
+          },
+          {
+            "time": 3.8846153846153846,
+            "value": [
+              1.39,
+              0.06
+            ]
+          }
+        ],
+        "colour": [
+          {
+            "time": 0.6538461538461539,
+            "value": [
+              255,
+              255,
+              255,
+              0
+            ]
+          },
+          {
+            "time": 0.6923076923076923,
+            "value": [
+              255,
+              255,
+              255,
+              133
+            ]
+          },
+          {
+            "time": 2.423076923076923,
+            "value": [
+              255,
+              255,
+              255,
+              166
+            ]
+          },
+          {
+            "time": 3.5384615384615383,
+            "value": [
+              255,
+              255,
+              255,
+              166
+            ]
+          },
+          {
+            "time": 3.8846153846153846,
+            "value": [
+              255,
+              255,
+              255,
+              83
+            ]
+          },
+          {
+            "time": 3.923076923076923,
+            "value": [
+              255,
+              255,
+              255,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Award",
+      "target": "UnlockHalo",
+      "duration": 3.923076923076923,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "scale": [
+          {
+            "time": 0.6923076923076923,
+            "value": [
+              1,
+              1
+            ]
+          },
+          {
+            "time": 1.2307692307692308,
+            "value": [
+              0.77,
+              0.77
+            ]
+          },
+          {
+            "time": 2.423076923076923,
+            "value": [
+              1,
+              1
+            ]
+          },
+          {
+            "time": 3.5384615384615383,
+            "value": [
+              1,
+              1
+            ]
+          },
+          {
+            "time": 3.8846153846153846,
+            "value": [
+              1.96,
+              0.14
+            ]
+          }
+        ],
+        "colour": [
+          {
+            "time": 0.6538461538461539,
+            "value": [
+              255,
+              255,
+              255,
+              0
+            ]
+          },
+          {
+            "time": 0.6923076923076923,
+            "value": [
+              255,
+              255,
+              255,
+              166
+            ]
+          },
+          {
+            "time": 1.2307692307692308,
+            "value": [
+              255,
+              255,
+              255,
+              133
+            ]
+          },
+          {
+            "time": 2.423076923076923,
+            "value": [
+              255,
+              255,
+              255,
+              166
+            ]
+          },
+          {
+            "time": 3.5384615384615383,
+            "value": [
+              255,
+              255,
+              255,
+              166
+            ]
+          },
+          {
+            "time": 3.8846153846153846,
+            "value": [
+              255,
+              255,
+              255,
+              83
+            ]
+          },
+          {
+            "time": 3.923076923076923,
+            "value": [
+              255,
+              255,
+              255,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Award",
+      "target": "UnlockContent",
+      "duration": 3.5384615384615383,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "colour": [
+          {
+            "time": 0.6903846153846154,
+            "value": [
+              255,
+              255,
+              255,
+              0
+            ]
+          },
+          {
+            "time": 0.6923076923076923,
+            "value": [
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "time": 3.536538461538462,
+            "value": [
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "time": 3.5384615384615383,
+            "value": [
+              255,
+              255,
+              255,
+              0
+            ]
+          }
+        ]
+      }
+    }
+  ]
 }

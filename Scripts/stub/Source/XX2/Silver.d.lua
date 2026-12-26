@@ -47,6 +47,8 @@ function Trial:input(ok) end
 function Trial:press(value) end
 function Trial:steer(lane) end
 function Trial:draw() end
+---@param name "Hurt" | "Delay"
+function Trial:flashPanel(name) end
 function Trial:tick(dt) end
 function Trial:step() end
 function Trial:hit() end

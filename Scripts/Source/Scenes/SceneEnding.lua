@@ -11,11 +11,6 @@ function Scene:onCreate()
     self._ui:mount(assert(self:getUIManager()), Core.Display.getGameSize())
 end
 
-function Scene:onTick(dt)
-    self._ui:advance()
-    return super(Scene, self).onTick(dt)
-end
-
 function Scene:onInput()
     if Actions.Confirm() or Actions.Back() then
         self:finish()

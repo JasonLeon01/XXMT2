@@ -22,7 +22,7 @@ function Actions.Step()
     return 0
 end
 function Actions.Sound(name)
-    System.PlaySE(assert(sounds[name], name))
+    return System.PlaySE(assert(sounds[name], name))
 end
 -- The canvas owns playback, audio cues and retirement of finished clips.
 function Actions.Play(canvas, name, x, y)

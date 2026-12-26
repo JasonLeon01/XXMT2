@@ -4,24 +4,38 @@
 ---@class Internal.UIBase.GeneratedControls.Title
 ---@field Backdrop    Engine.Image
 ---@field Continue    Engine.Button
+---@field Dusk        Engine.Image
 ---@field Focus1      Engine.Image
 ---@field Focus4      Engine.Image
 ---@field Footer      Engine.Image
+---@field Forest      Engine.Image
+---@field Horizon     Engine.Image
+---@field Ink         Engine.Image
 ---@field Label2      Engine.Image
 ---@field Label3      Engine.Image
 ---@field Logo        Engine.Image
+---@field Night       Engine.SolidRect
 ---@field Opening     Engine.Canvas
----@field OpeningBase Engine.Image
+---@field OpeningWall Engine.Image
 ---@field Option1     Engine.Image
 ---@field Option2     Engine.Image
 ---@field Option3     Engine.Image
 ---@field Option4     Engine.Image
+---@field Prologue    Engine.Canvas
 ---@field Root        Engine.Canvas
 ---@field Select1     Engine.Button
 ---@field Select2     Engine.Button
 ---@field Select3     Engine.Button
 ---@field Select4     Engine.Button
----@field Story       Engine.Image
+---@field Sky         Engine.SolidRect
+---@field Story       Engine.Canvas
+---@field StoryEnter  Engine.Image
+---@field StoryForest Engine.Image
+---@field StoryFrame  Engine.Image
+---@field StoryShade  Engine.SolidRect
+---@field StoryShadow Engine.Image
+---@field StoryText   Engine.Image
+---@field StoryWall   Engine.Image
 
 ---@class Internal.UIBase.GeneratedAssets.Title
 

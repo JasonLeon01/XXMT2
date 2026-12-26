@@ -277,56 +277,48 @@ end
 
 function Controller:updateUnlock()
     local inst = self.model.inst
-    if self.unlockOwner ~= inst then
-        self.c.UnlockBack:clearAnims()
-        self.c.UnlockFront:clearAnims()
-        self.unlockOwner = inst
-        self.unlock = nil
+    if self.unlockOwner and self.unlockOwner ~= inst then
+        self:stopAnimation("Award", "Unlock")
+        self:stopAnimation("Award", "UnlockFlash")
+        self:stopAnimation("Award", "UnlockGlow")
+        self.unlockOwner = nil
         self.c.Unlock:setVisible(false)
+    end
+    if self.unlockOwner then
+        self.c.Unlock:setVisible(not self.mode and not self.model._windows:isBlocking())
+        return
     end
     local queue = inst:getVariables().pendingAwards
-    if self.unlock then
-        local covered = self.mode ~= nil or self.model._windows:isBlocking()
-        self.c.Unlock:setVisible(not covered)
-        if covered then return end
-    else
-        if not queue or #queue == 0 or self.mode or self.model._windows:isBlocking() or self.model:isDialogueBlocking()
-            or self.model._maps:isTransferInProgress() then
-            return
+    if not queue or #queue == 0 or self.mode or self.model._windows:isBlocking() or self.model:isDialogueBlocking()
+        or self.model._maps:isTransferInProgress() then
+        return
+    end
+    -- Preserve the in-flight award in saves, including when a menu covers it.
+    local slot = #queue
+    local key = assert(queue[slot])
+    self.unlockOwner = inst
+    self:setProperty("UnlockBadge", "texture", "/Game/Assets/System/XX2/Achievement" .. awardIcon(key) .. ".png")
+    self:setText("UnlockName", "「" .. achievement(key, false) .. "」")
+    self.view:reflow()
+    self.c.Unlock:setVisible(true)
+    self:playAnimation("Award", "UnlockContent")
+    self:playAnimation("Award", "UnlockFlare")
+    self:playAnimation("Award", "UnlockSpark")
+    self:playAnimation("Award", "UnlockRing")
+    self:playAnimation("Award", "UnlockHalo")
+    self:playAnimation("Award", "Unlock", function ()
+        if self.c.Unlock:getVisible() then Actions.Sound("awardFlash") end
+    end)
+    self:playAnimation("Award", "UnlockFlash", function ()
+        if self.c.Unlock:getVisible() then Actions.Sound("awardBadge") end
+    end)
+    self:playAnimation("Award", "UnlockGlow", function ()
+        if self.c.Unlock:getVisible() and self.model:getGameInstance() == inst then
+            table.remove(queue, slot)
         end
-        -- Flash uses pending_achievement.pop(). Preserve the in-flight entry in saves.
-        local slot = #queue
-        local key = assert(queue[slot])
-        local icon = awardIcon(key)
-        local back, rate = Actions.Play(self.c.UnlockBack, "UnlockBack", 368.5, 229)
-        -- Keep light transparent independently of the caption and medal.
-        back:setColor(sf.Color.new(255, 255, 255, 166))
-        Actions.Play(self.c.UnlockBack, "UnlockCaption", 368, 230)
-        local front = Actions.Play(self.c.UnlockFront, "UnlockFront", 368, 230)
-        front:setColor(sf.Color.new(255, 255, 255, 128))
-        self.unlock = {
-            slot = slot,
-            key = key,
-            animation = back,
-            rate = rate,
-            show = math.floor(Actions.Tag(back, "show") * rate + .5),
-            hide = math.floor(Actions.Tag(back, "hide") * rate + .5),
-        }
-        self:setProperty("UnlockBadge", "texture", "/Game/Assets/System/XX2/Achievement" .. icon .. ".png")
-        self:setText("UnlockName", "「" .. achievement(key, false) .. "」")
-        self.view:reflow()
-        self.c.Unlock:setVisible(true)
-    end
-    local anim = self.unlock
-    local frame = anim.animation:getFrameIndex()
-    local visible = frame >= anim.show and frame < anim.hide
-    self.c.UnlockName:setVisible(visible)
-    self.c.UnlockBadge:setVisible(visible)
-    if anim.animation:isFinished() then
         self.c.Unlock:setVisible(false)
-        table.remove(queue, anim.slot)
-        self.unlock = nil
-    end
+        self.unlockOwner = nil
+    end)
 end
 function Controller:renderMedal()
     local v = self.model.inst:getVariables()

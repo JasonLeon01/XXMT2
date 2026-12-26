@@ -76,11 +76,6 @@ function Scene:onCreate()
     end
 end
 
-function Scene:onTick(dt)
-    self._ui:advance()
-    return super(Scene, self).onTick(dt)
-end
-
 function Scene:onInput()
     self._ui:handleInput()
 end

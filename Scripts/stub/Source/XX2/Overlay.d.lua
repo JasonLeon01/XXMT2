@@ -23,7 +23,6 @@
 ---@field fight            Source.XX2.Battle | nil
 ---@field check            number | nil
 ---@field unlockOwner      Source.GameInstance.GameInstance | nil
----@field unlock           { animation: GlobalCore.Animation, rate: integer, show: integer, hide: integer, slot: integer, key: string } | nil
 ---@field skill            integer
 ---@field amount           integer
 ---@field bagItem          integer

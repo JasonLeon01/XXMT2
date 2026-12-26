@@ -3,6 +3,7 @@ from functools import lru_cache
 from pathlib import Path
 import json, re, subprocess, sys, tempfile
 from animation_layers import Layers, PLAIN
+import ui_tracks
 import sounds as effects_audio
 from tower import root, script, frames, sprites, syms, codes, write
 
@@ -19,11 +20,11 @@ def duration(sound):
     return sum(f['nb_samples'] for f in info['frames']) / int(info['streams'][0]['sample_rate'])
 
 
-def clip(name, source, first, last, *, offset=(0,0), audio_cues=False, sound_track=None, tags=None, hold=0, repeats=1, depths=None, sustain=0, symbols=None, tint=PLAIN):
+def clip(name, source, first, last, *, offset=(0,0), audio_cues=False, tags=None, hold=0, repeats=1, depths=None, sustain=0, symbols=None, tint=PLAIN):
     """Build one timeline per source depth, merging static holds."""
     # Quantize absolute source timestamps once. Rounding each individual
     # hold would shift the later cues and speed up long sequences.
-    fps = 30 if name in ("Opening", "Prologue", "Finale") else 60
+    fps = 60
     def stamp(tick):
         return round(tick * fps / SOURCE_RATE) / fps
 
@@ -61,11 +62,12 @@ def clip(name, source, first, last, *, offset=(0,0), audio_cues=False, sound_tra
     # Import the source StartSound on the same frame as its visual effect.
     # Only one owner plays sound when several canvases share a source sprite.
     cues=effects_audio.timeline(idx) if audio_cues else {}
-    events=sound_track or [(stamp(frame-first),sound,None) for frame,sound in sorted(cues.items()) if first<=frame<=last]
-    for start,sound,cut in events:
+    for frame,sound in sorted(cues.items()):
+        if not first<=frame<=last:continue
+        start=stamp(frame-first)
         path=effects_audio.export(sound)
         length=duration(sound)
-        end=min(cut,start+length) if cut is not None else start+length
+        end=start+length
         seg=dict(type='sound',asset=index(path),startFrame=key(start),endFrame=key(end),originalDuration=length)
         track=next((t for t in audio if t[-1]['endFrame']['time']<=start),None)
         if track is None:
@@ -116,14 +118,11 @@ def special():
         clip(f'KingPulse{n}',3165+4*(n-1),2,9,repeats=10)
     clip('KingIntro',3177,1,10,offset=(0,58))
     clip('KingBurst','special3ball',4,11,offset=(-20,-20),audio_cues=True)
-    clip('KingFlash',3208,2,11,offset=(-112,-64))
     clip('KingTimer',3204,1,31,offset=(-98.45,0))
     clip('BoxTrace',3121,1,24)
     clip('BoxTarget',3109,1,10,hold=22)
     clip('BoxWin',3129,41,47,audio_cues=True)
-    clip('BoxFlash',3155,2,11,offset=(-128,-64))
     clip('SwordJoin','sword_effect',1,6,audio_cues=True)
-    clip('SwordFlash',3237,2,11,offset=(-80,-128))
     clip('SwordAim',3235,1,9,offset=(0,95))
     clip('SwordBreak',3229,4,9,offset=(-.5,109.5))
     clip('SwordShoot',3229,10,23,offset=(-.5,109.5),audio_cues=True,tags={'impact':14})
@@ -131,16 +130,9 @@ def special():
         clip('BreakPart'+str(i),'sword_p'+str(i) if i else 'sword_rubbish',4,9)
     clip('FieldFire','gfire',1,13,audio_cues=True)
     clip('FieldIce','gice',1,13,audio_cues=True)
-    clip('Opening',0,7,59,offset=(-285,-230))
-    clip('Prologue',0,63,119,offset=(-285,-230))
     clip('KingMiss',3195,23,40,offset=(-112.5,-4),depths={56,57},audio_cues=True,tags={'impact':12})
     clip('KingReturn',3195,42,58,offset=(-112.5,-4),depths={56,57},audio_cues=True,tags={'impact':12})
     clip('BoxOpen',3129,5,12,depths={3},audio_cues=True)
-    # Depth 3 is the caption through 92, then the departing medal halo.
-    clip('UnlockBack',2976,1,103,depths=lambda f: {1,4} if f<93 else {1,3},offset=(-.5,-21),audio_cues=True,
-         tags={'show':18,'hide':92})
-    clip('UnlockCaption',2976,1,92,depths={3},offset=(0,-22))
-    clip('UnlockFront',2976,1,39,depths={7,8},offset=(0,-22))
 
 
 def silver_trials():
@@ -148,8 +140,6 @@ def silver_trials():
     # objects independent of the window, with the source registration points.
     for code,last in [('g45',15),('g46',9),('g47',9)]:
         clip('Battle_'+code,code,1,last,audio_cues=True)
-    for name,symbol in [('Bomb',3253),('Road',3298),('Mage',3346),('Gem',3411)]:
-        clip(name+'Flash',symbol,2,11)
     for i,colour in enumerate(('red','green','blue'),1):
         bomb=colour+'_bomb'
         blast=colour+'_blast'
@@ -166,7 +156,6 @@ def silver_trials():
     clip('RoadShield',1269,1,7,depths=lambda frame: {1} if frame<7 else {7},sustain=25,audio_cues=True)
     clip('RoadShieldEnd',1269,8,16,audio_cues=True)
     clip('RoadFire','special6beam',1,1,sustain=59)
-    clip('MageDelay',3346,13,22)
     clip('MageStand',3368,1,8,repeats=4)
     clip('MageHero',3363,1,1,hold=60)
     for i,colour,first,last,delay in [(1,'fire',12,21,2),(2,'magic',23,37,3),(3,'ice',2,10,2)]:
@@ -197,27 +186,6 @@ def silver_trials():
     clip('GemBreak','s8_gem',4,9,audio_cues=True)
 
 
-def finale():
-    # Frame 283 stops the discharge loop; the title music returns at frame 305.
-    # Depth 8 is a real Skip button in the UI. Scrolling the credits as a UI
-    # track avoids baking a full-screen texture for every frame of text.
-    info={n:d for n,k,d in frames(sprites[4183]) if k==15}
-    assert set(info)=={98,168,305}
-    events=[(97/26,effects_audio.clip(info[98]),None)]
-    loop=info[168]
-    assert loop[2]==6
-    sample=effects_audio.clip(loop[:2]+bytes([2])+loop[3:7])
-    effects_audio.export(sample)
-    for index in range(int.from_bytes(loop[7:9],'little')):
-        start=167/26+index*duration(sample)
-        if start>=282/26:break
-        events.append((start,sample,282/26))
-    clip('Finale',4183,1,340,depths={1,2,4,6},sound_track=events,tags={'music':304})
-    # Export these unflattened source drawings for the UI tableau.
-    for shape in (4180,4181):
-        asset,=layers.leaf(shape,0,(256,256,256,256,0,0,0,0))
-        assert asset[0]==f'Shapes/{shape}_1.png'
-
 if __name__=='__main__':
     jar=Path(sys.argv[1])
     with tempfile.TemporaryDirectory() as d:
@@ -228,7 +196,7 @@ if __name__=='__main__':
         layers=Layers(xml)
         attacks()
         special()
-        finale()
+        ui_tracks.export_symbols(jar,xml,temp/'ui')
         silver_trials()
         # Reuse the Battle_gpoison morph, without the hit sound. A warm
         # ivory centre fades into a pale gold rim at 80% of its source alpha.

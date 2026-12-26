@@ -8,39 +8,41 @@ local Controller = {}
 
 function Controller:bind()
     local controls = self.ui.controls
-    controls.Aftermath:setVisible(false)
     controls.Fade:setVisible(false)
-    self.intro = Actions.Play(controls.Finale, "Finale", 285, 230)
-    self.musicAt = Actions.Tag(self.intro, "music")
     Actions.BindButton(self, "Skip", function (owner)
         owner.model:finish()
     end)
-end
-
-function Controller:advance()
-    local clip = self.intro
-    if not clip then
-        return
-    end
-    if self.musicAt and clip:getFrameIndex() >= self.musicAt * 30 then
-        self.musicAt = nil
+    self:playAnimation("Finale", "Whiteout")
+    self:playAnimation("Finale", "Pulse")
+    self:playAnimation("Finale", "Tableau")
+    self:playAnimation("Finale", "Blackout")
+    self:playAnimation("Finale", "Veil", function ()
+        Actions.Sound("fracture")
+    end)
+    self:playAnimation("Finale", "Cracks", function ()
+        self.discharge = Actions.Sound("discharge")
+        if self.discharge then self.discharge:setLooping(true) end
+    end)
+    self:playAnimation("Finale", "Bolt", function ()
+        if self.discharge then
+            self.discharge:stop()
+            self.discharge = nil
+        end
+    end)
+    self:playAnimation("Finale", "Palace", function ()
+        controls.Finale:setVisible(false)
         local music = Core.AudioManager.playMusic("BGM", "/Game/Assets/Musics/3680.mp3")
         if music then
             music:setLooping(true)
         end
-    end
-    if not clip:isFinished() then
-        return
-    end
-    self.intro = nil
-    local controls = self.ui.controls
-    controls.Finale:setVisible(false)
-    controls.Aftermath:setVisible(true)
-    self:playAnimation("Roll", "Credits", function ()
-        controls.Credits:setVisible(false)
-        controls.Fade:setVisible(true)
-        self:playAnimation("Close", "Fade", function ()
-            self.model:finish()
+    end)
+    self:playAnimation("Finale", "Shade", function ()
+        self:playAnimation("Roll", "Credits", function ()
+            controls.Credits:setVisible(false)
+            controls.Fade:setVisible(true)
+            self:playAnimation("Close", "Fade", function ()
+                self.model:finish()
+            end)
         end)
     end)
 end

@@ -12,6 +12,7 @@ function Actions.Back() end
 function Actions.Step() end
 
 ---@param name string
+---@return sf.Sound | nil
 function Actions.Sound(name) end
 
 ---@param canvas Engine.Canvas
