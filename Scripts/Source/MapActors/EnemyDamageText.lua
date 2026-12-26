@@ -84,7 +84,21 @@ function EnemyDamageText:init(_texture, _rect, tag)
     self:setVisible(false, false)
 end
 
+function EnemyDamageText:onCreate()
+    self:_refreshOverlay()
+end
+
+function EnemyDamageText:onWorldWake(_elapsedSeconds)
+    self:_refreshOverlay()
+end
+
 function EnemyDamageText:onTick(_deltaTime)
+    self:_refreshOverlay()
+end
+
+-- A destination may render while simulation is paused for a transfer.
+-- Prime the readout on activation and reuse its normal change checks.
+function EnemyDamageText:_refreshOverlay()
     self:_syncTextDisplayScale()
     local player = getPlayer()
     if player == nil then
