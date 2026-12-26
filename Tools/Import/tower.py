@@ -254,21 +254,22 @@ def portal(name,target,x,y,code="f7",record=True,source=None):
         stairSE=sounds.transfer_sound(script(code)),collisionEnabled=False,animatable=code=='f7')))
 
 def vault_marker():
-    # Several worlds can share one region. Record the loaded map path
-    # together with the marker's world cell and localisable tag.
+    # Each region containing markers is named after its world directory.
+    # All markers read their own world cell and localisable map tag.
     shutil.copyfile(spr('f29'),'Assets/Characters/XX2/f29.png')
     graph=Graph()
     graph.chain([node('GlobalFunctions.Mota.RecordTelepoint','',0,0,''),
                  node('GlobalFunctions.Utils.AddAnimOn','VaultUnlock','',0.0,[1,1]),
                  node('ShowVaultHint'),node('GlobalFunctions.Scene.SelfRecordAndDestroy')])
-    path=graph.add(node('CurrentMapPath'),-1,-2)
+    region=graph.add(node('GlobalFunctions.Mota.GetCurrentRegion'),-2,-2)
+    path=graph.add(node('GlobalFunctions.String.StringConcat','','/_world.json'),-1,-2)
     cell=len(graph.nodes)
     graph.nodes.append(dict(nodeFunction='getMapCell',params=['self'],pos=[-960,-320]))
     x=graph.add(node('GlobalFunctions.Utils.GetAttr',None,'x'),-1,-1.25)
     y=graph.add(node('GlobalFunctions.Utils.GetAttr',None,'y'),-1,-.65)
     tag=len(graph.nodes)
     graph.nodes.append(dict(nodeFunction='getMapTag',params=['self'],pos=[-480,320]))
-    for src,dst,pin in [(cell,x,0),(cell,y,0),(path,0,0),
+    for src,dst,pin in [(region,path,0),(cell,x,0),(cell,y,0),(path,0,0),
                         (x,0,1),(y,0,2),(tag,0,3),(tag,1,1)]:
         graph.links.append(link(src,dst,0,pin,'Params'))
     bp('Events/BP_VaultPoint','f29',graph,event='onOverlap')
@@ -955,13 +956,16 @@ def generate():
     write('Data/Maps/Z.json',maze)
     old_maps=[k for k in maps if k not in owner and k not in late|challenge]
     old_maps.extend(w for w in worlds if w.startswith('Vault'))
-    after_towers=[k for k in maps if k in outside]+[w for w in worlds if w.startswith('Palace')]+['P15']
+    outskirts=[k for k in maps if k in outside]
+    after_towers=outskirts+[w for w in worlds if w.startswith('Palace')]+['P15']
     silver_maps=sorted(challenge)+['Z']
     write('Data/Maps/_info.json',dict(order=old_maps+after_towers+silver_maps))
     regions={'Mota':[k for k in maps if k.startswith('M')], 'Magic':list(reversed(magic)),
              'Side':[k for k in maps if k in side], 'Secret':[k for k in maps if k in hidden-owner.keys()]}
-    regions.update({w:[w+'/_world'] for w in worlds if w.startswith('Vault')})
-    regions['Palace']=[k+'/_world' if k in worlds else k for k in after_towers]
+    regions.update({w:[w+'/_world'] for w in worlds})
+    # The outskirts and throne room belong to the main palace's travel area.
+    main_palace=owner['P1']
+    regions[main_palace]=outskirts+regions[main_palace]+['P15']
     regions['Silver']=silver_maps
     P('Scripts/Source/Configs/RegionDict.lua').write_text('---@type table<string, string[]>\nreturn {\n'+
         ''.join(f'    {name} = {lua(entries)},\n' for name,entries in regions.items())+'}\n')

@@ -8,6 +8,7 @@ return {
     Vault5 = {"Vault5/_world"},
     Vault8 = {"Vault8/_world"},
     Vault16 = {"Vault16/_world"},
-    Palace = {"O1","O2","O3","Palace1/_world","Palace5/_world","P15"},
+    Palace1 = {"O1","O2","O3","Palace1/_world","P15"},
+    Palace5 = {"Palace5/_world"},
     Silver = {"X21","X22","X23","X24","Z"},
 }

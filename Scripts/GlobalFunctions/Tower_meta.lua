@@ -1,5 +1,4 @@
 local _METADATA = { Tower = {attrs={},
-CurrentMapPath={type="function",parameters={},["return"]={"result",result="string"},Pure=true},
 ShowVaultHint={type="function",parameters={},["return"]={}, ExecSplit={"default",default="nil"}},
 SilverGuide={type="function",parameters={"rest",rest="bool",},["return"]={"result",result={"Engine","AsyncOperation"}},Latent=true,LatentStates={"First","Second","Third","Fourth","Cancel",First={1},Second={2},Third={3},Fourth={4},Cancel={0}}},
 EnterCave={type="function",parameters={},["return"]={}, ExecSplit={"default",default="nil"}},

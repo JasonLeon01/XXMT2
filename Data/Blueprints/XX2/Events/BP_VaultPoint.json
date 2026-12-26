@@ -64,8 +64,19 @@
             ]
           },
           {
-            "nodeFunction": "GlobalFunctions.Tower.CurrentMapPath",
+            "nodeFunction": "GlobalFunctions.Mota.GetCurrentRegion",
             "params": [],
+            "pos": [
+              -960,
+              -640
+            ]
+          },
+          {
+            "nodeFunction": "GlobalFunctions.String.StringConcat",
+            "params": [
+              "",
+              "/_world.json"
+            ],
             "pos": [
               -480,
               -640
@@ -167,49 +178,56 @@
             "linkType": "Exec"
           },
           {
-            "left": 5,
-            "right": 6,
-            "leftOutPin": 0,
-            "rightInPin": 0,
-            "linkType": "Params"
-          },
-          {
-            "left": 5,
-            "right": 7,
-            "leftOutPin": 0,
-            "rightInPin": 0,
-            "linkType": "Params"
-          },
-          {
             "left": 4,
-            "right": 0,
+            "right": 5,
             "leftOutPin": 0,
             "rightInPin": 0,
             "linkType": "Params"
           },
           {
             "left": 6,
+            "right": 7,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Params"
+          },
+          {
+            "left": 6,
+            "right": 8,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Params"
+          },
+          {
+            "left": 5,
             "right": 0,
             "leftOutPin": 0,
-            "rightInPin": 1,
+            "rightInPin": 0,
             "linkType": "Params"
           },
           {
             "left": 7,
             "right": 0,
             "leftOutPin": 0,
-            "rightInPin": 2,
+            "rightInPin": 1,
             "linkType": "Params"
           },
           {
             "left": 8,
             "right": 0,
             "leftOutPin": 0,
+            "rightInPin": 2,
+            "linkType": "Params"
+          },
+          {
+            "left": 9,
+            "right": 0,
+            "leftOutPin": 0,
             "rightInPin": 3,
             "linkType": "Params"
           },
           {
-            "left": 8,
+            "left": 9,
             "right": 1,
             "leftOutPin": 0,
             "rightInPin": 1,
@@ -217,13 +235,6 @@
           },
           {
             "left": "default_0",
-            "right": 9,
-            "leftOutPin": 0,
-            "rightInPin": 0,
-            "linkType": "Params"
-          },
-          {
-            "left": 9,
             "right": 10,
             "leftOutPin": 0,
             "rightInPin": 0,
@@ -238,6 +249,13 @@
           },
           {
             "left": 11,
+            "right": 12,
+            "leftOutPin": 0,
+            "rightInPin": 0,
+            "linkType": "Params"
+          },
+          {
+            "left": 12,
             "right": 0,
             "leftOutPin": 0,
             "rightInPin": 0,
@@ -247,7 +265,7 @@
       }
     },
     "startNodes": {
-      "onOverlap": 11
+      "onOverlap": 12
     }
   },
   "compiledContent": {
@@ -258,6 +276,7 @@
       "local Mota = require(\"GlobalFunctions.Mota\")",
       "local Player = require(\"GlobalFunctions.Player\")",
       "local Scene = require(\"GlobalFunctions.Scene\")",
+      "local String = require(\"GlobalFunctions.String\")",
       "local Tower = require(\"GlobalFunctions.Tower\")",
       "local Utils = require(\"GlobalFunctions.Utils\")",
       "",
@@ -283,16 +302,17 @@
       "        if not Runtime.Step() then",
       "            return",
       "        end",
-      "        local result2 = Tower.CurrentMapPath()",
+      "        local region = Mota.GetCurrentRegion()",
+      "        local value2 = String.StringConcat(Runtime.Input(region, \"string\", \"GlobalFunctions.String\", false), \"/_world.json\")",
       "        local cell = self:getMapCell()",
-      "        local value2 = Utils.GetAttr(cell, \"x\")",
-      "        local value3 = Utils.GetAttr(cell, \"y\")",
-      "        local getMapTag_8 = self:getMapTag()",
-      "        Mota.RecordTelepoint(Runtime.Input(result2, \"string\", \"GlobalFunctions.Mota\", false), Runtime.Input(value2, \"int\", \"GlobalFunctions.Mota\", false), Runtime.Input(value3, \"int\", \"GlobalFunctions.Mota\", false), Runtime.Input(getMapTag_8, \"string\", \"GlobalFunctions.Mota\", false))",
+      "        local value3 = Utils.GetAttr(cell, \"x\")",
+      "        local value4 = Utils.GetAttr(cell, \"y\")",
+      "        local getMapTag_9 = self:getMapTag()",
+      "        Mota.RecordTelepoint(Runtime.Input(value2, \"string\", \"GlobalFunctions.Mota\", false), Runtime.Input(value3, \"int\", \"GlobalFunctions.Mota\", false), Runtime.Input(value4, \"int\", \"GlobalFunctions.Mota\", false), Runtime.Input(getMapTag_9, \"string\", \"GlobalFunctions.Mota\", false))",
       "        if not Runtime.Step() then",
       "            return",
       "        end",
-      "        Utils.AddAnimOn(constants.onOverlap_AddAnimOn_1_0, Runtime.Input(getMapTag_8, \"string\", \"GlobalFunctions.Utils\", false), constants.onOverlap_AddAnimOn_1_2, constants.onOverlap_AddAnimOn_1_3:copy())",
+      "        Utils.AddAnimOn(constants.onOverlap_AddAnimOn_1_0, Runtime.Input(getMapTag_9, \"string\", \"GlobalFunctions.Utils\", false), constants.onOverlap_AddAnimOn_1_2, constants.onOverlap_AddAnimOn_1_3:copy())",
       "        if not Runtime.Step() then",
       "            return",
       "        end",
