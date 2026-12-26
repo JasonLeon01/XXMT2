@@ -128,6 +128,9 @@ function GameInstance:getTelepoints(mapPath) end
 ---@return Source.GameInstance.ShopRecord[]
 function GameInstance:getShops() end
 
+--- Clear all shortcuts and publish one ShopRecordsChanged event if the list changed.
+function GameInstance:clearShops() end
+
 ---@brief Record a shop once by normalised map path and stable map-placement tag.
 ---@param mapPath string
 ---@param mapTag  string Non-empty raw map-placement tag; it is not localised in saves.

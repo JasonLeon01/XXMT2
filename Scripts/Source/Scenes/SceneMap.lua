@@ -225,9 +225,12 @@ end
 
 function Scene:loadMap(mapPath, initialPosition)
     self.companion = nil
+    local from = self._maps:getMapFile()
     local mapFile = MapSceneBase.loadMap(self, mapPath, initialPosition)
     local region = self._maps:updateRegion()
     if region ~= nil then self._region=region end
+    -- Only commit the one-way flight once the destination has loaded.
+    if from == "M1.json" and mapFile == "O1.json" then self.inst:clearShops() end
     local elapsed = self.player.xx.journeySeconds
     if elapsed and elapsed < 28800 and mapFile:match("^Palace%d+/") then
         self.tower:award("n22")

@@ -3,6 +3,8 @@ local MotaEventKey = require("Enums.MotaEventKey")
 local MapGameInstance = require("Source.MapGameInstance")
 local GameInstanceShops = require("Source.Utils.GameInstance.Shops")
 local MapPath = require("Global.Utils.MapPath")
+---@type string[]
+local palaceMaps = require("Source.Configs.RegionDict").Palace
 
 ---@class (partial) Source.GameInstance.GameInstance
 local GameInstance = {
@@ -245,6 +247,14 @@ function GameInstance:restoreFromData(data)
     end
     self._cachedTelepoints = normaliseTelepoints(data.telepoints)
     self._shops = GameInstanceShops.Decode(data.shops)
+    -- Earlier saves carried tower shortcuts across the one-way flight.
+    -- Keep shops already visited in the outskirts and palace, in visit order.
+    if self:getCurrentRegion() == "Palace" or (v.silver and not v.silver.standalone) then
+        for i = #self._shops, 1, -1 do
+            local mapKey = MapPath.WithoutExtension(self._shops[i][1])
+            if not table.contains(palaceMaps, mapKey) then table.remove(self._shops, i) end
+        end
+    end
     self._triggeredTutorials = normaliseTriggeredTutorials(data.triggeredTutorials)
 end
 
@@ -284,6 +294,12 @@ end
 
 function GameInstance:getShops()
     return deepcopy(self._shops)
+end
+
+function GameInstance:clearShops()
+    if #self._shops == 0 then return end
+    self._shops = {}
+    Engine.publish(MotaEventKey.ShopRecordsChanged, { instance = self })
 end
 
 function GameInstance:recordShop(mapPath, mapTag)
