@@ -1,6 +1,6 @@
 -- The four title-only trials share the battle's provisional HP and score.
--- Native animations own the artwork and sounds. Logic uses the 26 Hz source
--- cues, while positions advance by elapsed time between those cues.
+-- Resolve contacts at exact source ticks. Draw the fraction of the next
+-- step separately so render-rate rounding never triggers an early hit.
 local Actions = require("Source.XX2.Actions")
 local Elite = {}
 local rate = 26
@@ -139,7 +139,8 @@ local function stepBombs(t)
                 table.remove(t.objects, i)
                 t:hit()
             end
-        elseif t.frame - bomb.ready >= bomb.life then
+        elseif t.frame - bomb.ready > bomb.life then
+            -- Timer 1096 decrements to zero, then detonates on the following tick.
             bomb.expired = true
             remove(t.c.BombField, bomb.sprite)
             remove(t.c.BombField, bomb.spark)
@@ -201,22 +202,34 @@ local function shield(t)
     t.bubble = Actions.Play(t.c.Trial6, "RoadShield", runnerX(t), 226)
     t.shield = 32
 end
+local function roadSpeed(frame)
+    return 5 + math.max(0, frame - 1) / 300
+end
 local function addRoadRow(t)
     if t:rand(100) < 30 then
         t.objects[#t.objects + 1] = { lane = 0, y = -50, height = 45 }
         return
     end
     local tracks = { 1, 2, 3 }
+    local count = 1 + t:rand(3)
+    local row = {}
     local rocks, potions = 0, 0
-    for _ = 1, 1 + t:rand(3) do
+    for _ = 1, count do
         local lane = table.remove(tracks, 1 + t:rand(#tracks))
         if t:rand(100) < 20 and potions < 2 then
-            local color = t:rand(100) < 10 and 3 or t:rand(100) < 40 and 2 or 1
-            t.objects[#t.objects + 1] = { lane = lane, y = -50, color = color, height = 27 }
+            row[lane] = t:rand(100) < 10 and 3 or t:rand(100) < 40 and 2 or 1
             potions = potions + 1
         elseif rocks < 2 then
-            t.objects[#t.objects + 1] = { lane = lane, y = -50, color = 0, height = 38 }
+            row[lane] = 0
             rocks = rocks + 1
+        end
+    end
+    -- Sprite 3300 chooses lanes from all three, but its placement loop only
+    -- visits the first 'count' slots. A short row can therefore be empty.
+    for lane = 1, count do
+        local color = row[lane]
+        if color ~= nil then
+            t.objects[#t.objects + 1] = { lane = lane, y = -50, color = color, height = color == 0 and 38 or 27 }
         end
     end
 end
@@ -227,8 +240,12 @@ local function stepRoad(t)
         t.wait = 11 + t:rand(30)
         if t:rand(100) < 60 + t:rand(20) then addRoadRow(t) end
     end
+    -- Each obstacle takes its first step on the tick when it is placed.
+    local dy = roadSpeed(t.frame)
+    t.scroll = (t.scroll + dy) % 32
     for i = #t.objects, 1, -1 do
         local obj = t.objects[i]
+        obj.y = obj.y + dy
         if obj.y + obj.height >= 206 and obj.y <= 222 and (obj.lane == 0 or obj.lane == t.lane) then
             if obj.lane == 0 then
                 if t.shield <= 0 and not obj.spent then
@@ -258,7 +275,8 @@ local function stepRoad(t)
 end
 local function drawRoad(t)
     local x = runnerX(t)
-    move(t.c.RoadScroll, -12, -269 + t.scroll)
+    local offset = roadSpeed(t.frame + 1) * t.elapsed
+    move(t.c.RoadScroll, -12, -269 + (t.scroll + offset) % 32)
     t.runner = loop(t.c.RoadRunner, t.runner, "RoadRun", x, 226, t.runRate)
     timer(t.c.ShieldTime, x - 44, 243, math.min(1, (t.shield - t.elapsed) / 25))
     local age = t.frame + t.elapsed - (t.heal or -16)
@@ -267,13 +285,13 @@ local function drawRoad(t)
     local visible = 0
     for _, obj in ipairs(t.objects) do
         if obj.lane == 0 then
-            obj.sprite = loop(t.c.RoadTrack, obj.sprite, "RoadFire", 3, obj.y)
+            obj.sprite = loop(t.c.RoadTrack, obj.sprite, "RoadFire", 3, obj.y + offset)
         else
             visible = visible + 1
             local art = obj.color == 0 and "Rock" or "Bottle" .. obj.color
             local w = obj.color == 0 and 34 or 19
             local image = t:art("RoadObj" .. visible, art, 0, 0, w, obj.height)
-            move(image, 21 + (obj.lane - 1) * 50 - w / 2, obj.y)
+            move(image, 21 + (obj.lane - 1) * 50 - w / 2, obj.y + offset)
         end
     end
     hideTail(t.c, "RoadObj", visible, 18)
@@ -297,7 +315,7 @@ local function fire(t, color, enemy)
     t.objects[#t.objects + 1] = {
         x = x,
         y = y,
-        speed = speed * rate,
+        speed = speed,
         color = color,
         prefix = prefix,
         sprite = sprite,
@@ -320,6 +338,9 @@ local function stepMagic(t)
         t.wait = 11
     end
     for _, ball in ipairs(t.objects) do
+        if t.frame >= ball.launch then ball.x = ball.x + ball.speed end
+    end
+    for _, ball in ipairs(t.objects) do
         if ball.speed < 0 and t.frame >= ball.launch then
             ---@type { x: number, color: integer } | nil
             local first
@@ -331,7 +352,8 @@ local function stepMagic(t)
                 if ball.color == first.color then
                     extinguish(t, first)
                     if first.color == 2 then
-                        t.wait = math.max(t.wait, 0) + 20 + math.floor(30 * t.b.hp / t.b.unit.hp + .5)
+                        -- wait counts the next roll as well as its cooldown.
+                        t.wait = math.max(t.wait, 1) + 20 + math.floor(30 * t.b.hp / t.b.unit.hp + .5)
                         Actions.Play(t.c.Trial7, "MageDelay", 1.5, 1.5)
                     end
                 end
@@ -374,7 +396,8 @@ local function drawMagic(t)
     t.mage:setColor(t.actorTint)
     t.hero:setColor(t.actorTint)
     for _, shot in ipairs(t.objects) do
-        move(shot.sprite, shot.x, shot.y)
+        local offset = t.frame + 1 >= shot.launch and shot.speed * t.elapsed or 0
+        move(shot.sprite, shot.x + offset, shot.y)
     end
 end
 
@@ -415,6 +438,12 @@ local function shoot(t)
     Actions.Play(t.c.Trial8, "GemShoot", x + 8, 202)
 end
 local function stepGems(t)
+    -- s8_gem moves on its second frame. New shots keep their full initial
+    -- speed for the first step, and y == 200 is still inside the field.
+    local moving = #t.objects
+    for _, gem in ipairs(t.objects) do
+        gem.y = gem.y + (gem.speed and -gem.speed or 2)
+    end
     if t.release and t.frame >= t.release then shoot(t) end
     if t.wait <= 0 then
         local ratio = t.b.hp / t.b.unit.hp
@@ -423,7 +452,7 @@ local function stepGems(t)
         end
         t.wait = 6 + math.floor(20 * ratio + .5)
     end
-    for i = #t.objects, 1, -1 do
+    for i = moving, 1, -1 do
         local g = t.objects[i]
         if g.speed then
             g.speed = g.speed - 3
@@ -449,7 +478,8 @@ end
 local function drawGems(t)
     for _, gem in ipairs(t.objects) do
         local prefix = gem.speed and "GemThrown" or "GemStone"
-        gem.sprite = loop(t.c.GemField, gem.sprite, prefix .. gem.color, gem.x, gem.y)
+        local offset = (gem.speed and -gem.speed or 2) * t.elapsed
+        gem.sprite = loop(t.c.GemField, gem.sprite, prefix .. gem.color, gem.x, gem.y + offset)
     end
     for i, n in ipairs(t.combo) do
         t.slots[i] = loop(t.c.GemSlots, t.slots[i], "GemSlot" .. n, 23 + 31 * (i - 1), 232)
@@ -458,7 +488,9 @@ end
 
 function Elite.begin(t)
     t.shots, t.slots = {}, {}
-    t.wait = t.kind == 8 and 26 or 1
+    -- Only the bomb timer is present on frame 1. The other three timers
+    -- enter on frame 2, including the warrior's initial 25-count delay.
+    t.wait = t.kind == 5 and 1 or t.kind == 8 and 27 or 2
     if t.kind == 6 then
         t.scroll = 0
     elseif t.kind == 7 then
@@ -476,25 +508,6 @@ function Elite.press(t, value)
         cast(t, value)
     else
         insert(t, value)
-    end
-end
-function Elite.advance(t, dt)
-    if t.kind == 6 then
-        local dy = (5 + t.frame / 300) * rate * dt
-        -- The original strip repeats every 32 pixels. Wrap at the exact
-        -- period, without uncovering the clipped viewport for a frame.
-        t.scroll = (t.scroll + dy) % 32
-        for _, obj in ipairs(t.objects) do
-            obj.y = obj.y + dy
-        end
-    elseif t.kind == 7 then
-        for _, shot in ipairs(t.objects) do
-            if t.frame >= shot.launch then shot.x = shot.x + shot.speed * dt end
-        end
-    elseif t.kind == 8 then
-        for _, gem in ipairs(t.objects) do
-            gem.y = gem.y + (gem.speed and -gem.speed or 2) * rate * dt
-        end
     end
 end
 local steps = { [5] = stepBombs, [6] = stepRoad, [7] = stepMagic, [8] = stepGems }

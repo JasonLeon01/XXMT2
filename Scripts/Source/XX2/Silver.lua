@@ -339,8 +339,6 @@ local function advance(t, dt)
         for _, piece in ipairs(t.objects) do
             piece.y = piece.y + 52 * dt
         end
-    else
-        Elite.advance(t, dt)
     end
 end
 local function update(t, dt)
@@ -365,6 +363,10 @@ function Trial:step()
     update(self, 1 / LOGIC_RATE)
 end
 function Trial:tick(dt)
+    -- Hold the last pose while the independent hit effect finishes.
+    if self.kind > 4 and (self.b.hp <= 0 or self.b.life <= 0) then
+        return
+    end
     update(self, dt)
     self:draw()
 end
