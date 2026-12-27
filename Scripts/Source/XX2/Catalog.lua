@@ -126,6 +126,6 @@ return {["units"]={["m1"]={},
 ["rebuild"]={["M25"]={["remove"]={"M25_5_2_i4","M25_7_2_i5","M25_4_4_i8","M25_8_4_i8","M25_4_5_i7","M25_8_5_i7","M25_4_6_i24","M25_8_6_i24","M25_6_7_m24","M25_6_10_h9"},
 ["tiles"]={{5,0,0},{4,1,0},{5,1,0},{6,1,0},{4,2,0},{3,3,0},{5,3,0},{7,3,0},{3,4,0},{7,4,0},{3,5,0},{7,5,0},{5,6,0},{5,9,0}},
 ["add"]={{5,0,"Events/BP_Exit","M25_return_6_1_f7"},{5,1,"Doors/BP_d5","M25_return_6_2_d5"},{4,2,"Events/BP_Elder25","M25_return_5_3_h2"}}}},
-["dragon"]={["gold"]={{2,4,"Enemies/BP_m71","M17_3_5_m71"},{1,4,"Events/BP_w43","M17_2_5_w43"},{3,4,"Events/BP_w44","M17_4_5_w44"},{1,3,"Events/BP_w40","M17_2_4_w40"},{2,3,"Events/BP_w41","M17_3_4_w41"},{3,3,"Events/BP_w42","M17_4_4_w42"},{1,2,"Events/BP_w37","M17_2_3_w37"},{2,2,"Events/BP_w38","M17_3_3_w38"},{3,2,"Events/BP_w39","M17_4_3_w39"}},
+["dragon"]={["gold"]={{2,4,"Enemies/BP_m71","M17_3_5_m71"}},
 ["loot"]={{2,4,"Items/BP_i11","M17_3_5_i11"},{3,4,"Items/BP_i11","M17_4_5_i11"},{1,4,"Items/BP_i11","M17_2_5_i11"},{2,3,"Items/BP_i16","M17_3_4_i16"},{3,3,"Items/BP_i11","M17_4_4_i11"},{1,3,"Items/BP_i11","M17_2_4_i11"},{2,2,"Items/BP_i11","M17_3_3_i11"},{3,2,"Items/BP_i11","M17_4_3_i11"},{1,2,"Items/BP_i11","M17_2_3_i11"}}},
 ["spawn"]={["Down"]="Events/BP_Stair_f1",["Up"]="Events/BP_Stair_f2",["Elder17"]="Events/BP_M17_6_1_h7",["Elder25"]="Events/BP_Elder25"}}

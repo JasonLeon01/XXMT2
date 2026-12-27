@@ -977,74 +977,10 @@
         ]
       },
       {
-        "bp": "Data.Blueprints.XX2.Events.BP_w21",
-        "tag": "X5_5_4_w21",
-        "position": [
-          5,
-          4
-        ]
-      },
-      {
-        "bp": "Data.Blueprints.XX2.Events.BP_w20",
-        "tag": "X5_6_4_w20",
-        "position": [
-          6,
-          4
-        ]
-      },
-      {
-        "bp": "Data.Blueprints.XX2.Events.BP_w19",
-        "tag": "X5_7_4_w19",
-        "position": [
-          7,
-          4
-        ]
-      },
-      {
-        "bp": "Data.Blueprints.XX2.Events.BP_w18",
-        "tag": "X5_5_5_w18",
-        "position": [
-          5,
-          5
-        ]
-      },
-      {
-        "bp": "Data.Blueprints.XX2.Events.BP_w17",
-        "tag": "X5_6_5_w17",
-        "position": [
-          6,
-          5
-        ]
-      },
-      {
-        "bp": "Data.Blueprints.XX2.Events.BP_w16",
-        "tag": "X5_7_5_w16",
-        "position": [
-          7,
-          5
-        ]
-      },
-      {
-        "bp": "Data.Blueprints.XX2.Events.BP_w15",
-        "tag": "X5_5_6_w15",
-        "position": [
-          5,
-          6
-        ]
-      },
-      {
         "bp": "Data.Blueprints.XX2.Enemies.BP_m3",
         "tag": "X5_6_6_m3",
         "position": [
           6,
-          6
-        ]
-      },
-      {
-        "bp": "Data.Blueprints.XX2.Events.BP_w14",
-        "tag": "X5_7_6_w14",
-        "position": [
-          7,
           6
         ]
       },

@@ -4,6 +4,7 @@
 ---@field new                     fun(texture?: sf.Texture, rect?: sf.IntRect, tag?: string): Source.MapActors.MotaActor
 ---@field private _stepOrigin     sf.Vector2i | nil
 ---@field private _stepTarget     sf.Vector2i | nil
+---@field private _collisionCell  sf.Vector2i | nil
 ---@field private _inRoute        boolean
 ---@field private _hasRoute       boolean
 ---@field private _route          integer[] | nil                                                                        Alternating x and y coordinates of queued offsets.
@@ -18,6 +19,10 @@ function MotaActor:getMapPosition() end
 --- Return the departure cell until the current step arrives, or the current cell when stationary.
 ---@return sf.Vector2i
 function MotaActor:getStepOriginCell() end
+
+--- Destination of the blocked step currently dispatching a collision.
+---@return sf.Vector2i | nil
+function MotaActor:getCollisionCell() end
 
 --- Queue a tile route to the destination rounded down to a cell. During a step, start the new route at that step's destination.
 ---@param destination sf.Vector2i | sf.Vector2f

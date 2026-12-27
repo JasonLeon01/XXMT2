@@ -20,6 +20,10 @@ function MotaActor:getStepOriginCell()
     return self._stepOrigin ~= nil and self._stepOrigin:copy() or self:getMapCell()
 end
 
+function MotaActor:getCollisionCell()
+    return self._collisionCell
+end
+
 function MotaActor:setRouteTo(destination)
     if not self._moveEnabled or self:isDestroyed() or self:getMap() == nil then
         return self:setRoute({}), false
@@ -46,7 +50,12 @@ function MotaActor:MapMove(offset)
         return false
     end
     if not map:isPassable(self, target) then
+        -- Facing is updated after a blocked move. A multi-cell enemy needs
+        -- the attempted cell while the collision handlers run.
+        local previous = self._collisionCell
+        self._collisionCell = target
         InstanceContacts.DispatchCollision(self, map, target)
+        self._collisionCell = previous
         return false
     end
     local cellSize = Engine.GetCellSize()

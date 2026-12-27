@@ -106,9 +106,17 @@ def bp(name,c,cmds,parent='Source.MapActors.ConditionalActor.ConditionalActor',e
     if c in ('f4','f5','f8','i14'):event='onOverlap'
     tex=f'/Game/Assets/Characters/XX2/{c}.png'
     attrs=dict(texturePath=tex,defaultRect=[[0,0,32,32]],collisionEnabled=event!='onOverlap',animatable=False,**extras)
-    if c.startswith(('m','h')) or c in DRAGON or c in ('f4','f7','i47','i48'):
+    if c.startswith(('m','h')) or c in ('f4','f7','i47','i48'):
         attrs.update(animatable=True)
-    write('Data/Blueprints/XX2/'+name+'.json',dict(type='blueprint',parent=parent,attrs=attrs,graph=g.graph(event)))
+    data=dict(type='blueprint',parent=parent,attrs=attrs,graph=g.graph(event))
+    if c in LARGE_ENEMIES:
+        attrs['tickable']=True
+        data['components']=[body_component(c)]
+        sync=Graph()
+        sync.chain([node('SyncBody')])
+        for key,value in sync.graph('onLateTick').items():
+            data['graph'][key].update(value)
+    write('Data/Blueprints/XX2/'+name+'.json',data)
 words={}
 gift_notices=set()
 def loc(k,v):
@@ -123,7 +131,8 @@ def read_tower():
     return {screen(l.split(' ')[0]):l.split('"')[1].strip('$').split('$') for l in raw}
 SPLIT={6,7,8,9,21,22,23}
 GOLD_PARTS={f'w{i}' for i in range(37,45)}
-DRAGON={f'w{i}' for i in range(6,14)} | GOLD_PARTS
+BODY_PARTS={f'w{i}' for i in range(6,30)} | GOLD_PARTS
+LARGE_ENEMIES={'m2':'M17','m3':'X5','m4':'R11','m71':None}
 def join_routes():
     # Each pair occupies disjoint 4-connected components of the same physical floor.
     original=read_tower()
@@ -156,9 +165,6 @@ for line in (root/'scripts/frame_90/DoAction.as').read_text().splitlines():
     key=line.split(' ')[0].upper()
     if key in side|hidden|late|challenge:maps[key]=line.split('"')[1].strip('$').split('$')
 assert side|hidden|late|challenge<=maps.keys()
-DRAGON.update(f'w{i}' for i in range(14,22))
-OCTOPUS={f'w{i}' for i in range(22,30)}
-DRAGON.update(OCTOPUS)
 extra={'i15','m86','m87','m88','m89','i13','i40','i45','i46','m21','m22','m67','i23','i43','i44','s4','h14'}
 # The princess and the demon replace the first and top floors in the same save.
 returns={key:re.search(r'_root\.'+key.lower()+r' = "([^"]+)"',script(c))[1].strip('$').split('$')
@@ -418,17 +424,18 @@ def defeat(c):
     if c=='m85':
         return [node('SetFlag','palaceCleared')]+lines(script(c),'palaceFinal','m85')+[node('Ending')]
     if c=='m1':return [node('IceReward')]
-    if c=='m3':return [node('ClearPoisonDragon'),node('Prize','n31')]
+    if c=='m3':return [node('Prize','n31')]
     if c in ('m47','m69'):return [node('Spread','s4' if c=='m47' else 'f4')]
     if c in ('m86','m87','m88','m89'):return [node('Drop','i'+str(int(c[1:])-43))]
     if c in ('m60','m61'):return [node('Drop','i45' if c=='m60' else 'i46')]
-    if c=='m4':return [node('ClearOctopus')]
     if c=='m62':
         return lines(script(c),'magicBoss','m62')+[node('SetFlag','demonDead'),node('Place','Up',5,8),node('Drop','i23')]
     if (change:=re.search(r'^changeme = "(\w+)"',script(c),re.M)):
         if c in ('m8','m23','m22','m36','m37','m68','m70'):return [node('Drop',change[1])]
-    if c=='m2':return [node('SetFlag','dragonDead'),node('ClearDragon')]
-    if c=='m71':return [node('SetFlag','dragonDead'),node('ClearDragon'),node('DragonTiles','loot'),node('Prize','n31')]
+    if c in ('m2','m71'):
+        death=[node('SetFlag','dragonDead'),node('RemoveDragonPath')]
+        if c=='m71':death.extend([node('DragonTiles','loot'),node('Prize','n31')])
+        return death
     if c=='m24':return [node('SetFlag','mageDead'),node('Place','Down',5,3)]
     if c=='m42':return lines(script(c),'returnKing','m42')+[node('SetFlag','kingDead'),node('Place','Up',5,0),node('Rebuild','M25')]
     return []
@@ -479,10 +486,31 @@ def npc(c,f,x,y):
 def dragon_event():
     return script('f5').split('mapkey == "m_17_3_6"')[1].split('else if(mapkey')[0]
 
+def gold_layout():
+    return [(code,int(x)-1,int(y)-1) for code,x,y in re.findall(r'8chgrid-(\w+)-(\d+)-(\d+)',dragon_event())]
+
+def body_component(enemy):
+    # The lower centre is the Enemy's main sprite, including its battle and
+    # damage readout. Each remaining cell has one row of four frames.
+    key=LARGE_ENEMIES[enemy]
+    cells=gold_layout() if key is None else [(c,i%11,i//11) for i,c in enumerate(maps[key])]
+    (anchor,)=((x,y) for c,x,y in cells if c==enemy)
+    parts=sorted(((y-anchor[1],x-anchor[0],c) for c,x,y in cells if c in BODY_PARTS))
+    assert [(y,x) for y,x,c in parts]==[(y,x) for y in (-2,-1,0) for x in (-1,0,1) if x or y]
+    frames=[]
+    instances=[]
+    for row,(dy,dx,code) in enumerate(parts):
+        paths=sorted(spr(code).parent.glob('*.png'),key=lambda p:int(p.stem))
+        frames.extend(paths[i*len(paths)//4] for i in range(4))
+        instances.append(dict(position=[dx*32,dy*32],textureRect=[[0,row*32,32,32]]))
+    path=f'Assets/Characters/XX2/{enemy}_body.png'
+    atlas(frames,4,path)
+    return dict(name='Body',type='Engine.InstancedSpriteComponent',
+                attrs=dict(texture='/Game/'+path,instances=instances))
+
 def dragon_tiles():
-    # Original grid coordinates are one-based. Move the whole 3x3 sprite,
-    # including the battle tile, then use the death script's relative drops.
-    gold=[(code,int(x)-1,int(y)-1) for code,x,y in re.findall(r'8chgrid-(\w+)-(\d+)-(\d+)',dragon_event())]
+    # Only the new enemy is persistent. Its nine drops are separate pickups.
+    gold=gold_layout()
     loot=[(re.search(r'changeme = "(\w+)"',script('m71'))[1],2,4)]
     for code,dx,dy in re.findall(r'chgrid\("(\w+)",idx([ +\-0-9]*),idy([ +\-0-9]*)\)',script('m71')):
         loot.append((code,2+int(dx.replace(' ','') or '0'),4+int(dy.replace(' ','') or '0')))
@@ -491,7 +519,8 @@ def dragon_tiles():
         assert len(items)==9 and {(x,y) for _,x,y in items}=={(x,y) for x in range(1,4) for y in range(2,5)}
         result[phase]=[]
         for code,x,y in items:
-            folder={'i':'Items','m':'Enemies','w':'Events'}[code[0]]
+            if code in BODY_PARTS:continue
+            folder={'i':'Items','m':'Enemies'}[code[0]]
             result[phase].append([x,y,f'{folder}/BP_{code}',f'M17_{x+1}_{y+1}_{code}'])
     return result
 
@@ -634,11 +663,10 @@ def generate():
     generate_doors()
     for c in codes:
         # Pure terrain is already in the tileset. Only passages need an actor.
-        if c.startswith('d') or c in ('f37','w45','w46') or c in late_tiles and c not in passages:continue
+        if c.startswith(('w','d')) or c in ('f3','f6','f9','f37') or c in late_tiles and c not in passages:continue
         dst='Assets/Characters/XX2/'+c+'.png'
-        if c in DRAGON or c in ['f4','f7']:
-            frameset=syms[c] if c in DRAGON else syms[c]-1
-            paths=sorted(spr(c if c in DRAGON else frameset).parent.glob('*.png'),key=lambda p:int(p.stem))
+        if c in ['f4','f7']:
+            paths=sorted(spr(syms[c]-1).parent.glob('*.png'),key=lambda p:int(p.stem))
             atlas([paths[i*len(paths)//4] for i in range(4)],4,dst)
         elif c in ('i47','i48'):
             atlas([spr(syms[c]-1,i) for i in (1,3,5,7)],4,dst)
@@ -656,7 +684,7 @@ def generate():
     ground+=['s3','s5','s6','w36','f9','f10','f11','f12','f13','f8']
     ground+=late_tiles
     ground+=['w45','w46']
-    assert {c for c in ground if c.startswith('w')} | DRAGON == {c for c in codes if c.startswith('w')}
+    assert {c for c in ground if c.startswith('w')} | BODY_PARTS == {c for c in codes if c.startswith('w')}
     # The MOTA template already owns lava. Each water/star frame uses a
     # 3x4 panel with one seamless pattern across all adjacency cases.
     for key,symbol in [('XX2Stars',syms['w3']-1),('XX2Water','w36'),('XX2Silver','w45'),('XX2Gold','w46')]:
@@ -789,7 +817,6 @@ def generate():
                        stairSE=sounds.transfer_sound(script(code)))))
     db['rebuild']={}
     db['dragon']=dragon_tiles()
-    for code in sorted(GOLD_PARTS):bp('Events/BP_'+code,code,[])
     switch=Graph()
     toggle='GlobalFunctions.GameMap.SetLayerVisible'
     def entrance_phase(active):
@@ -890,10 +917,8 @@ def generate():
             tag=f'{key}_{x+1}_{y+1}_{c}'
             path={'i':'Items','m':'Enemies','d':'Doors','s':'Doors'}.get(c[0])
             if c in ('m59','m58'):db['eyes'].setdefault(key,[]).append(tag)
-            if c in DRAGON:
-                bpname='Events/BP_'+c
-                bp(bpname,c,[])
-            elif c=='f4':
+            if c in BODY_PARTS:continue
+            if c=='f4':
                 bpname='Events/BP_Lava'
             elif c=='h12' and key in ('P8','X22'):
                 bpname='Events/BP_'+tag

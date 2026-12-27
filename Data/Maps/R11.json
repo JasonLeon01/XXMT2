@@ -785,30 +785,6 @@
         ]
       },
       {
-        "bp": "Data.Blueprints.XX2.Events.BP_w29",
-        "tag": "R11_4_7_w29",
-        "position": [
-          3,
-          6
-        ]
-      },
-      {
-        "bp": "Data.Blueprints.XX2.Events.BP_w28",
-        "tag": "R11_5_7_w28",
-        "position": [
-          4,
-          6
-        ]
-      },
-      {
-        "bp": "Data.Blueprints.XX2.Events.BP_w27",
-        "tag": "R11_6_7_w27",
-        "position": [
-          5,
-          6
-        ]
-      },
-      {
         "bp": "Data.Blueprints.XX2.Enemies.BP_m15",
         "tag": "R11_8_7_m15",
         "position": [
@@ -821,30 +797,6 @@
         "tag": "R11_2_8_f2",
         "position": [
           1,
-          7
-        ]
-      },
-      {
-        "bp": "Data.Blueprints.XX2.Events.BP_w26",
-        "tag": "R11_4_8_w26",
-        "position": [
-          3,
-          7
-        ]
-      },
-      {
-        "bp": "Data.Blueprints.XX2.Events.BP_w25",
-        "tag": "R11_5_8_w25",
-        "position": [
-          4,
-          7
-        ]
-      },
-      {
-        "bp": "Data.Blueprints.XX2.Events.BP_w24",
-        "tag": "R11_6_8_w24",
-        "position": [
-          5,
           7
         ]
       },
@@ -873,26 +825,10 @@
         ]
       },
       {
-        "bp": "Data.Blueprints.XX2.Events.BP_w23",
-        "tag": "R11_4_9_w23",
-        "position": [
-          3,
-          8
-        ]
-      },
-      {
         "bp": "Data.Blueprints.XX2.Enemies.BP_m4",
         "tag": "R11_5_9_m4",
         "position": [
           4,
-          8
-        ]
-      },
-      {
-        "bp": "Data.Blueprints.XX2.Events.BP_w22",
-        "tag": "R11_6_9_w22",
-        "position": [
-          5,
           8
         ]
       },

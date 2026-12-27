@@ -138,7 +138,7 @@ function Enemy:_executeDropAbility(player, droppedActor)
     )
 end
 
----@param scene Source.Gameplay.GameplayScene
+---@param scene Source.Scenes.SceneMap.SceneMap
 function Enemy:_finaliseDefeat(scene, prepared)
     if self._defeatFinalised then
         return
@@ -151,6 +151,9 @@ function Enemy:_finaliseDefeat(scene, prepared)
         scene:getGameInstance():setVariable(key, variableChanges[key])
     end
     scene:recordDestroyedActor(self)
+    if self:getInstancedSpriteComponent() ~= nil then
+        scene:clearFloorMapPreviewCache()
+    end
     if bool(Enemy.DefeatShatterEffectEnabled) then
         scene:getGameMap():playActorPixelShatterEffect(self)
     end
@@ -172,6 +175,11 @@ function Enemy:onCollision(other)
     ---@cast gameMap GameMap | nil
     local player = Player.MeetPlayer(other, gameMap ~= nil and gameMap:getPlayer() or nil)
     if player == nil or self._defeatFinalising then
+        return
+    end
+    -- Body instances also report their owner as a blocker. Only the main
+    -- sprite's cell starts combat.
+    if self:getInstancedSpriteComponent() ~= nil and player:getCollisionCell() ~= self:getMapCell() then
         return
     end
     assert(gameMap ~= nil, "Enemy combat requires an owning map")

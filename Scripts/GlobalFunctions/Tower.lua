@@ -118,28 +118,31 @@ function Tower.Rebuild(map)
     end
     current:clearFloorMapPreviewCache()
 end
+-- The native Enemy sprite owns the clock. Advance the eight body rows
+-- together only when the main frame changes, including after streaming.
+local bodyColumns = setmetatable({}, { __mode = "k" })
+function Tower.SyncBody()
+    local actor = owner()
+    local column = actor:getTextureRect().position.x
+    if bodyColumns[actor] == column then return end
+    local group = assert(actor:getInstancedSpriteComponent())
+    local parts = group.instances
+    for _, part in ipairs(parts) do
+        local rect = part.textureRect
+        part.textureRect = sf.IntRect.new(column, rect.position.y, rect.size.x, rect.size.y)
+    end
+    assert(group:updateInstances(group:getInstanceIds(), parts))
+    bodyColumns[actor] = column
+end
+
+local dragonTag = "M17_3_5_m2"
 function Tower.DragonReady()
     local v = state()
     if v.dragonTransformed or v.dragonDead then return 1 end
-    local map = scene():getGameMap()
-    for _, dragon in ipairs(map:getActorsAt(2, 4)) do
-        if dragon:getMapTag() == "M17_3_5_m2" and not dragon:isDestroyed() then return 0 end
-    end
-    return 1
+    local dragon = scene():getGameMap():getActorByTag(dragonTag)
+    return dragon and not dragon:isDestroyed() and dragon:getMapCell() == sf.Vector2i.new(2, 4) and 0 or 1
 end
 
-local function clearDragonTiles(transform)
-    local current = scene()
-    local remove = transform and "M17_3_5_m2" or "M17_3_6_f5"
-    for _, actor in ipairs(current:getGameMap():getAllActors()) do
-        local tag = actor:getMapTag() or ""
-        if tag:match("^M17_[234]_[345]_w%d+$") or tag == remove then
-            current:recordDestroyedActor(actor)
-            actor:destroy()
-        end
-    end
-    current:clearFloorMapPreviewCache()
-end
 -- Each successor has a new persistent tag so removing its predecessor
 -- cannot remove the new actor when a save is restored.
 function Tower.Drop(code)
@@ -221,16 +224,6 @@ function Tower.IceReward()
         Tower.Drop("i40")
     end
 end
-function Tower.ClearPoisonDragon()
-    local current = scene()
-    for _, part in ipairs(current:getGameMap():getAllActors()) do
-        if (part:getMapTag() or ""):match("^X5_%d+_%d+_w%d+$") then
-            current:recordDestroyedActor(part)
-            part:destroy()
-        end
-    end
-    current:clearFloorMapPreviewCache()
-end
 function Tower.Spread(code)
     local current = scene()
     local map = current:getGameMap()
@@ -251,16 +244,6 @@ function Tower.Spread(code)
             end
         end
     end
-end
-function Tower.ClearOctopus()
-    local current = scene()
-    for _, part in ipairs(current:getGameMap():getAllActors()) do
-        if (part:getMapTag() or ""):match("^R11_%d+_%d+_w2[2-9]$") then
-            current:recordDestroyedActor(part)
-            part:destroy()
-        end
-    end
-    current:clearFloorMapPreviewCache()
 end
 function Tower.FaceBook(welcome, rescue)
     return scene().tower:openBook(welcome, rescue)
@@ -292,15 +275,18 @@ function Tower.Rescue()
     state().rescues = state().rescues + 1
     scene().player:addAttr("HP", 1000)
 end
-function Tower.ClearDragon()
-    clearDragonTiles(false)
+function Tower.RemoveDragonPath()
+    local path = scene():getGameMap():getActorByTag("M17_3_6_f5")
+    if path then require("GlobalFunctions.Scene").RecordAndDestroyActor(path) end
 end
 
 function Tower.DragonTiles(phase)
     local catalog = require("Source.XX2.Catalog")
     local current = scene()
     local map = current:getGameMap()
-    if phase == "gold" then clearDragonTiles(true) end
+    if phase == "gold" then
+        require("GlobalFunctions.Scene").RecordAndDestroyActor(assert(map:getActorByTag(dragonTag)))
+    end
     map:beginActorBatch()
     for _, entry in ipairs(catalog.dragon[phase]) do
         local actor = newActor(entry[3], entry[4], entry[1], entry[2])

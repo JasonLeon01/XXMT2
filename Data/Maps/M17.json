@@ -705,30 +705,6 @@
         ]
       },
       {
-        "bp": "Data.Blueprints.XX2.Events.BP_w13",
-        "tag": "M17_2_3_w13",
-        "position": [
-          1,
-          2
-        ]
-      },
-      {
-        "bp": "Data.Blueprints.XX2.Events.BP_w12",
-        "tag": "M17_3_3_w12",
-        "position": [
-          2,
-          2
-        ]
-      },
-      {
-        "bp": "Data.Blueprints.XX2.Events.BP_w11",
-        "tag": "M17_4_3_w11",
-        "position": [
-          3,
-          2
-        ]
-      },
-      {
         "bp": "Data.Blueprints.XX2.Events.BP_Stair_f2",
         "tag": "M17_8_3_f2",
         "position": [
@@ -753,50 +729,10 @@
         ]
       },
       {
-        "bp": "Data.Blueprints.XX2.Events.BP_w10",
-        "tag": "M17_2_4_w10",
-        "position": [
-          1,
-          3
-        ]
-      },
-      {
-        "bp": "Data.Blueprints.XX2.Events.BP_w7",
-        "tag": "M17_3_4_w7",
-        "position": [
-          2,
-          3
-        ]
-      },
-      {
-        "bp": "Data.Blueprints.XX2.Events.BP_w9",
-        "tag": "M17_4_4_w9",
-        "position": [
-          3,
-          3
-        ]
-      },
-      {
-        "bp": "Data.Blueprints.XX2.Events.BP_w8",
-        "tag": "M17_2_5_w8",
-        "position": [
-          1,
-          4
-        ]
-      },
-      {
         "bp": "Data.Blueprints.XX2.Enemies.BP_m2",
         "tag": "M17_3_5_m2",
         "position": [
           2,
-          4
-        ]
-      },
-      {
-        "bp": "Data.Blueprints.XX2.Events.BP_w6",
-        "tag": "M17_4_5_w6",
-        "position": [
-          3,
           4
         ]
       },
