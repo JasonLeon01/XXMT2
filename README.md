@@ -127,7 +127,8 @@ Debug 客户端在普通或特殊战斗中按一次 Space 即可保持 10 倍速
 - 第 17 层恶龙下方的触发点由 `BP_DragonPath` 管理。取得宝石锄头的道具蓝图是 `BP_i14`，条件成立后消耗一次，黄金龙击败事件负责掉落与成就。
 - `Data/General/Enemy.json` 管理属性、经验、金币和攻击表现。普通敌人继承 `Source.MapActors.Enemy`，胜利后统一结算。独有事件可使用 `onDefeat`。
 - [怪物特性](Data/General/Special.json)由[导入表](Tools/Import/specials.py)把原作的 `special` 和 `effect` 拆成可复用的条目。心镜列表优先使用图标，详细分析按条目显示名称和说明。二代怪物保留原来的魔攻和连击注册，状态、技能与重生分别由战斗脚本和击败事件结算。
-- 地图上的[伤害提示](Scripts/Source/MapActors/EnemyDamageText.lua)跟随怪物一起休眠和唤醒。除了角色与怪物的属性版本，二代还检查衰弱减值、破防参数和公主状态。[皇宫实机对照](Review/README.md#地图伤害与心镜)记录了两种刷新问题。
+- [敌人元数据](Scripts/Source/MapActors/Enemy_meta.lua)在 `Meta.Components` 中声明了名为 `DamageText` 的子 Actor 组件。所有怪物都继承它。[伤害提示](Scripts/Source/MapActors/EnemyDamageText.lua)跟随怪物一起休眠和唤醒。除了角色与怪物的属性版本，二代还检查衰弱减值、破防参数和公主状态。[皇宫实机对照](Review/README.md#地图伤害与心镜)记录了两种刷新问题。
+- 蓝图在顶层 `components` 数组中声明组件。要调整某个怪物的提示位置，在地图的 Actor 属性中编辑 `DamageText` 的 `relativePosition`。编辑器会将像素偏移保存到该 Actor 的 `BPClassVarChanged` 记录下的 `componentOverrides.DamageText`。组件名也用于子 Actor 的存档路径。二代[勇士蓝图](Data/Blueprints/Players/BP_Bravor.json)保持无光源。
 - `Data/Maps/X21.json` 至 `X24.json` 为白银挑战的起点、休息室和两处奖励室。[SilverMaze.lua](Scripts/Source/XX2/SilverMaze.lua) 在每次进入 [Z.json](Data/Maps/Z.json) 时生成一层，沿用普通敌人、伤药和落穴蓝图。上一层的临时 Actor 记录在离开时清理。
 - `Data/Blueprints/XX2` 管理入口、对白、物品、门和商店事件。两份 `Data/CommonFunctions/XX2*.json` 计算预估与单次交锋。Lua 处理窗口、输入和战斗判定，画布负责帧动画播放。
 - 黄门、蓝门和铁门直接继承模板的 `BP_Door_Y`、`BP_Door_B`、`BP_Door_General`，复用模板的门脚本。守卫门由条件节点调用 `DoorBase.openDoor`。

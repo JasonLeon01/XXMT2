@@ -29,8 +29,9 @@
 ---@field _currentParentRevision              integer | nil
 ---@field _currentPlayerRevision              integer | nil
 ---@field _forecastInputs                     table<string, integer | boolean>
----@field _currentOffsetX                     number | nil
----@field _currentOffsetY                     number | nil
+---@field _attachmentPosition                 sf.Vector2f | nil
+---@field _currentOffsetX                     number
+---@field _currentOffsetY                     number
 ---@field _overlayVisible                     boolean
 ---@field _renderDirty                        boolean
 ---@field _fillColor                          sf.Color

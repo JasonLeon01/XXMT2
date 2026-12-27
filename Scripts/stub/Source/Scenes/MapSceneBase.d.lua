@@ -55,6 +55,10 @@ function Scene:getGameInstance() end
 ---@return Source.MapActors.Player.Player
 function Scene:getPlayer() end
 
+--- Inspect the loaded map without requiring the session to be ready.
+---@return GameMap | nil
+function Scene:peekGameMap() end
+
 ---@return GameMap
 function Scene:getGameMap() end
 
@@ -68,7 +72,7 @@ function Scene:getGameMap() end
 ---@param blockTransition? boolean
 function Scene:gotoMapAndPos(mapPath, pos, blockTransition) end
 
----@brief Record an added actor for persistence.
+---@brief Record an added root Actor for persistence. Attached children are skipped.
 ---
 --- - @param actor The added actor.
 ---@param actor Engine.Actor
@@ -87,9 +91,9 @@ function Scene:recordActorPosition(actor, position) end
 ---@param actor Engine.Actor
 function Scene:recordDestroyedActor(actor) end
 
----@brief Record a destroyed Actor by map-placement tag and remove its resident world instance when present.
+---@brief Record destruction by tag. A player child remains live until explicitly destroyed or the player returns.
 ---
---- The lookup never loads an Unloaded world child. A missing resident Actor still leaves the tag recorded.
+--- Other world tags suppress their resident actor trees without loading an absent region.
 ---@param actorTag string
 function Scene:recordDestroyedActorTag(actorTag) end
 

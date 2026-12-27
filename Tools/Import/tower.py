@@ -600,6 +600,19 @@ def animated_walls(m,ground):
                     auto[x]=keys[tile]
                     row[x]=None
 
+def hero_blueprint(player):
+    # Only strip the stock light when importing into a fresh MOTA project.
+    if player['attrs'].get('texturePath') == '/Game/Assets/Characters/actors/classic-cha-braver01.png':
+        components = [
+            c for c in player.pop('components', [])
+            if (c['name'], c['type']) != ('Light', 'Engine.LightComponent')
+        ]
+        if components:
+            player['components'] = components
+    player['attrs'] = dict(ID='Bravor', texturePath='/Game/Assets/Characters/XX2/hero.png', speed=160, direction=3)
+    player.pop('compiledContent', None)
+    return player
+
 def generate():
     # Package metadata reads the title before the locale engine starts.
     words['XX_TITLE']='新新魔塔2'
@@ -610,7 +623,8 @@ def generate():
     p=read('Data/General/Player.json');p['members']['Bravor'].update(name=loc('XX_HERO','勇者'),MAXHP=99999999,HP=900,ATK=10,DEF=10,particleKey='')
     write('Data/General/Player.json',p)
     atlas([spr(4140,k+i) for k in [1,12,23,34] for i in [0,2,0,7]],4,'Assets/Characters/XX2/hero.png')
-    p=read('Data/Blueprints/Players/BP_Bravor.json');p['attrs']=dict(ID='Bravor',texturePath='/Game/Assets/Characters/XX2/hero.png',speed=160,direction=3);p.pop('compiledContent',None);write('Data/Blueprints/Players/BP_Bravor.json',p)
+    hero_path = 'Data/Blueprints/Players/BP_Bravor.json'
+    write(hero_path, hero_blueprint(read(hero_path)))
     # Sprite 4128 follows the hero, but never changes collision or save records.
     atlas([spr(4128,k+i) for k in [1,12,23,34] for i in [0,2,0,7]],4,'Assets/Characters/XX2/princess.png')
     write('Data/Blueprints/XX2/Events/BP_Princess.json',dict(type='blueprint',
