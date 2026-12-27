@@ -5133,6 +5133,19 @@ local _METADATA = {
         drawAs = {
             type = { enum = "Enums.Engine.ImageDrawAs" },
         },
+        getOrigin = {
+            type = "function",
+            parameters = { "self", self = { "Engine", "Image" } },
+            default = { [1] = "self" },
+            ["return"] = { "return", ["return"] = "sf.Vector2f" },
+            Pure = true,
+        },
+        setOrigin = {
+            type = "function",
+            parameters = { "self", "origin", self = { "Engine", "Image" }, origin = "sf.Vector2f" },
+            default = { [1] = "self" },
+            ["return"] = {},
+        },
         getDrawAs = {
             type = "function",
             parameters = { "self", self = { "Engine", "Image" } },
@@ -6083,6 +6096,19 @@ local _METADATA = {
     SolidRect = {
         bases = { { "Engine", "ControlBase" } },
         attrs = {},
+        getOrigin = {
+            type = "function",
+            parameters = { "self", self = { "Engine", "SolidRect" } },
+            default = { [1] = "self" },
+            ["return"] = { "return", ["return"] = "sf.Vector2f" },
+            Pure = true,
+        },
+        setOrigin = {
+            type = "function",
+            parameters = { "self", "origin", self = { "Engine", "SolidRect" }, origin = "sf.Vector2f" },
+            default = { [1] = "self" },
+            ["return"] = {},
+        },
         getSize = {
             type = "function",
             parameters = { "self", self = { "Engine", "SolidRect" } },

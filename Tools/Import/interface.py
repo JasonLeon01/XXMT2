@@ -325,13 +325,14 @@ def trial_origin(number):
     return combat_x+x,combat_y+y
 
 trials=[]
-# Each of the three lanes instantiates the same independently timed effects.
+# The 81px outline and 41px success flash share the centre of the 100px
+# timing canvas. Half-pixel insets keep the odd widths on the same axis.
 effects=[
     pic('Glow','Trial/BoxGlow',0,0,100,100),pic('Ring','Trial/BoxRing',0,0,100,100),
-    rect('Top',10,10,81,1,white),rect('Right',90,10,1,81,white),
-    rect('Bottom',10,90,81,1,white),rect('Left',10,10,1,81,white),
+    rect('Top',9.5,9.5,81,1,white),rect('Right',89.5,9.5,1,81,white),
+    rect('Bottom',9.5,89.5,81,1,white),rect('Left',9.5,9.5,1,81,white),
     rect('Fill',10,10,80,80,white),pic('Star','Trial/SuccessStar',40,40,20,20),
-    pic('Square','Trial/SuccessFill',30,30,41,41)]
+    pic('Square','Trial/SuccessFill',29.5,29.5,41,41)]
 timing=panel('Root',0,0,100,100,[hidden(control) for control in effects])
 del timing['slot']
 write('Data/UI/Parts/TowerOverlay/TimingBox.json',dict(
@@ -339,11 +340,12 @@ write('Data/UI/Parts/TowerOverlay/TimingBox.json',dict(
     palette=dict(exposed=True,displayName='Timing Box',category='Parts / TowerOverlay'),
     animations=ui_tracks.timing_box()))
 kids=[]
-for i,x in enumerate([59,129,199],1):
+box_centres=[59,129,199]
+for i,x in enumerate(box_centres,1):
     target=hidden(anchored(rect('Target'+str(i),x,52,61,61,white),30.5,30.5))
     outer=hidden(anchored(pic('Box'+str(i),'BoxOuter',x,52,81,81),40.5,40.5))
     kids.extend([target,outer,ui('Timing'+str(i),'Project:Parts/TowerOverlay/TimingBox',x-50,2,100,100)])
-trials.append(window(1,*trial_origin(1),259,131,[0,6,259,131],kids+keys('BoxKey',[59,129,199],2,70,127)))
+trials.append(window(1,*trial_origin(1),259,131,[0,6,259,131],kids+keys('BoxKey',box_centres,2,70,127)))
 buttons=[hidden(pic('WaveCue'+str(i),'Trial/WaveButton',x-30,y-30,60,60))
          for i,(x,y) in enumerate([(33,97),(115,107),(194,97)],1)]
 wave=window(2,0,120,227,131,[0,120,227,131],buttons+keys('WaveKey',[37,113,189],5,74,121))

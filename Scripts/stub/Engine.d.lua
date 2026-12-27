@@ -4154,6 +4154,11 @@ function Image.new(texture, rect) end
 ---@param texture sf.Texture | nil
 ---@param rect?   sf.IntRect | nil
 function Image.init(self, texture, rect) end
+---@return sf.Vector2f
+function Image:getOrigin() end
+---@param origin sf.Vector2f
+---@return nil
+function Image:setOrigin(origin) end
 ---@return Engine.ImageDrawAs
 function Image:getDrawAs() end
 ---@param drawAs Engine.ImageDrawAs
@@ -4611,6 +4616,11 @@ function SolidRect.new(size, fillColor, outlineColor, outlineThickness) end
 ---@param outlineColor?     sf.Color
 ---@param outlineThickness? number
 function SolidRect.init(self, size, fillColor, outlineColor, outlineThickness) end
+---@return sf.Vector2f
+function SolidRect:getOrigin() end
+---@param origin sf.Vector2f
+---@return nil
+function SolidRect:setOrigin(origin) end
 ---@return sf.Vector2f
 function SolidRect:getSize() end
 ---@param size sf.Vector2f
