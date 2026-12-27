@@ -536,11 +536,11 @@
             "controlId": "Engine.PlainText",
             "properties": {
               "text": "",
-              "characterSize": 16,
+              "characterSize": 19,
               "colour": [
                 255,
-                243,
-                83,
+                255,
+                255,
                 255
               ]
             },
@@ -558,13 +558,13 @@
                 ]
               },
               "offsets": {
-                "left": 53,
+                "left": 116,
                 "top": 15,
                 "right": 0,
                 "bottom": 0
               },
               "alignment": [
-                0,
+                0.5,
                 0
               ],
               "autoSize": true,
@@ -765,11 +765,11 @@
             "controlId": "Engine.PlainText",
             "properties": {
               "text": "",
-              "characterSize": 16,
+              "characterSize": 19,
               "colour": [
                 255,
-                243,
-                83,
+                255,
+                255,
                 255
               ]
             },
@@ -787,13 +787,13 @@
                 ]
               },
               "offsets": {
-                "left": 53,
+                "left": 116,
                 "top": 15,
                 "right": 0,
                 "bottom": 0
               },
               "alignment": [
-                0,
+                0.5,
                 0
               ],
               "autoSize": true,
@@ -955,7 +955,7 @@
             "controlId": "Engine.PlainText",
             "properties": {
               "text": "",
-              "characterSize": 15,
+              "characterSize": 14,
               "colour": [
                 255,
                 255,
@@ -978,7 +978,7 @@
               },
               "offsets": {
                 "left": 9,
-                "top": 6,
+                "top": 10,
                 "right": 0,
                 "bottom": 0
               },
@@ -1369,7 +1369,7 @@
             "controlId": "Engine.PlainText",
             "properties": {
               "text": "",
-              "characterSize": 15,
+              "characterSize": 16,
               "colour": [
                 255,
                 255,
@@ -1392,7 +1392,7 @@
               },
               "offsets": {
                 "left": 116,
-                "top": 7,
+                "top": 11,
                 "right": 0,
                 "bottom": 0
               },
@@ -1627,11 +1627,51 @@
             "controlId": "Engine.PlainText",
             "properties": {
               "text": "",
-              "characterSize": 16,
+              "characterSize": 18,
               "colour": [
                 255,
-                243,
-                83,
+                255,
+                255,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0.5,
+                  0
+                ],
+                "max": [
+                  0.5,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 0,
+                "top": 48,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                0.5,
+                0
+              ],
+              "autoSize": true,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "BladeDesc",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "text": "",
+              "characterSize": 12,
+              "colour": [
+                255,
+                255,
+                255,
                 255
               ]
             },
@@ -1649,8 +1689,8 @@
                 ]
               },
               "offsets": {
-                "left": 12,
-                "top": 50,
+                "left": 10,
+                "top": 70,
                 "right": 0,
                 "bottom": 0
               },
@@ -1667,7 +1707,7 @@
             "controlId": "Engine.PlainText",
             "properties": {
               "text": "",
-              "characterSize": 14,
+              "characterSize": 12,
               "colour": [
                 255,
                 255,
@@ -1689,8 +1729,8 @@
                 ]
               },
               "offsets": {
-                "left": 98,
-                "top": 50,
+                "left": 204,
+                "top": 75,
                 "right": 0,
                 "bottom": 0
               },
@@ -1707,7 +1747,7 @@
             "controlId": "Engine.PlainText",
             "properties": {
               "text": "",
-              "characterSize": 14,
+              "characterSize": 12,
               "colour": [
                 255,
                 255,
@@ -1729,8 +1769,48 @@
                 ]
               },
               "offsets": {
-                "left": 12,
-                "top": 73,
+                "left": 204,
+                "top": 107,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": true,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "BladeFatigue",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "text": "",
+              "characterSize": 12,
+              "colour": [
+                255,
+                255,
+                255,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 204,
+                "top": 139,
                 "right": 0,
                 "bottom": 0
               },
@@ -1831,7 +1911,7 @@
                 "left": 238,
                 "top": 32,
                 "right": 85,
-                "bottom": 131
+                "bottom": 32
               },
               "alignment": [
                 0,
@@ -2266,166 +2346,6 @@
               "autoSize": false,
               "zOrder": 0
             }
-          },
-          {
-            "name": "BladeDesc0",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "text": "",
-              "characterSize": 13,
-              "colour": [
-                255,
-                255,
-                255,
-                255
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 12,
-                "top": 95,
-                "right": 0,
-                "bottom": 0
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": true,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "BladeDesc1",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "text": "",
-              "characterSize": 13,
-              "colour": [
-                255,
-                255,
-                255,
-                255
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 12,
-                "top": 110,
-                "right": 0,
-                "bottom": 0
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": true,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "BladeDesc2",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "text": "",
-              "characterSize": 13,
-              "colour": [
-                255,
-                255,
-                255,
-                255
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 12,
-                "top": 125,
-                "right": 0,
-                "bottom": 0
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": true,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "BladeDesc3",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "text": "",
-              "characterSize": 13,
-              "colour": [
-                255,
-                255,
-                255,
-                255
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 12,
-                "top": 140,
-                "right": 0,
-                "bottom": 0
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": true,
-              "zOrder": 0
-            }
           }
         ],
         "slot": {
@@ -2584,11 +2504,51 @@
             "controlId": "Engine.PlainText",
             "properties": {
               "text": "",
-              "characterSize": 16,
+              "characterSize": 18,
               "colour": [
                 255,
-                243,
-                83,
+                255,
+                255,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0.5,
+                  0
+                ],
+                "max": [
+                  0.5,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 0,
+                "top": 48,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                0.5,
+                0
+              ],
+              "autoSize": true,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "GuardDesc",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "text": "",
+              "characterSize": 12,
+              "colour": [
+                255,
+                255,
+                255,
                 255
               ]
             },
@@ -2606,8 +2566,8 @@
                 ]
               },
               "offsets": {
-                "left": 12,
-                "top": 50,
+                "left": 10,
+                "top": 70,
                 "right": 0,
                 "bottom": 0
               },
@@ -2624,7 +2584,7 @@
             "controlId": "Engine.PlainText",
             "properties": {
               "text": "",
-              "characterSize": 14,
+              "characterSize": 12,
               "colour": [
                 255,
                 255,
@@ -2646,8 +2606,8 @@
                 ]
               },
               "offsets": {
-                "left": 98,
-                "top": 50,
+                "left": 199,
+                "top": 72,
                 "right": 0,
                 "bottom": 0
               },
@@ -2664,7 +2624,7 @@
             "controlId": "Engine.PlainText",
             "properties": {
               "text": "",
-              "characterSize": 14,
+              "characterSize": 12,
               "colour": [
                 255,
                 255,
@@ -2686,8 +2646,48 @@
                 ]
               },
               "offsets": {
-                "left": 12,
-                "top": 73,
+                "left": 199,
+                "top": 104,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": true,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "GuardFatigue",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "text": "",
+              "characterSize": 12,
+              "colour": [
+                255,
+                255,
+                255,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 199,
+                "top": 136,
                 "right": 0,
                 "bottom": 0
               },
@@ -2788,7 +2788,7 @@
                 "left": 238,
                 "top": 32,
                 "right": 85,
-                "bottom": 131
+                "bottom": 32
               },
               "alignment": [
                 0,
@@ -3223,166 +3223,6 @@
               "autoSize": false,
               "zOrder": 0
             }
-          },
-          {
-            "name": "GuardDesc0",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "text": "",
-              "characterSize": 13,
-              "colour": [
-                255,
-                255,
-                255,
-                255
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 12,
-                "top": 95,
-                "right": 0,
-                "bottom": 0
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": true,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "GuardDesc1",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "text": "",
-              "characterSize": 13,
-              "colour": [
-                255,
-                255,
-                255,
-                255
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 12,
-                "top": 110,
-                "right": 0,
-                "bottom": 0
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": true,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "GuardDesc2",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "text": "",
-              "characterSize": 13,
-              "colour": [
-                255,
-                255,
-                255,
-                255
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 12,
-                "top": 125,
-                "right": 0,
-                "bottom": 0
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": true,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "GuardDesc3",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "text": "",
-              "characterSize": 13,
-              "colour": [
-                255,
-                255,
-                255,
-                255
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 12,
-                "top": 140,
-                "right": 0,
-                "bottom": 0
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": true,
-              "zOrder": 0
-            }
           }
         ],
         "slot": {
@@ -3565,93 +3405,11 @@
             "controlId": "Engine.PlainText",
             "properties": {
               "text": "",
-              "characterSize": 16,
-              "colour": [
-                255,
-                255,
-                255,
-                255
-              ],
-              "lineAlignment": "right"
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 132,
-                "top": 41,
-                "right": 0,
-                "bottom": 0
-              },
-              "alignment": [
-                1,
-                0
-              ],
-              "autoSize": true,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "TonicCount",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "text": "",
-              "characterSize": 16,
-              "colour": [
-                255,
-                255,
-                255,
-                255
-              ],
-              "lineAlignment": "right"
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 132,
-                "top": 74,
-                "right": 0,
-                "bottom": 0
-              },
-              "alignment": [
-                1,
-                0
-              ],
-              "autoSize": true,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "BagEffect",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "text": "",
               "characterSize": 14,
               "colour": [
                 255,
-                243,
-                83,
+                255,
+                255,
                 255
               ]
             },
@@ -3669,13 +3427,93 @@
                 ]
               },
               "offsets": {
-                "left": 130,
-                "top": 103,
+                "left": 109,
+                "top": 47,
                 "right": 0,
                 "bottom": 0
               },
               "alignment": [
-                0.5,
+                0,
+                0
+              ],
+              "autoSize": true,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "TonicCount",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "text": "",
+              "characterSize": 14,
+              "colour": [
+                255,
+                255,
+                255,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 109,
+                "top": 80,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": true,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "BagEffect",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "text": "",
+              "characterSize": 14,
+              "colour": [
+                255,
+                255,
+                255,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 9,
+                "top": 108,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                0,
                 0
               ],
               "autoSize": true,
@@ -4030,9 +3868,9 @@
               "text": "",
               "characterSize": 14,
               "colour": [
-                117,
                 255,
-                162,
+                255,
+                255,
                 255
               ]
             },
@@ -4050,8 +3888,8 @@
                 ]
               },
               "offsets": {
-                "left": 42,
-                "top": 78,
+                "left": 85,
+                "top": 53,
                 "right": 0,
                 "bottom": 0
               },
@@ -4071,48 +3909,8 @@
               "characterSize": 14,
               "colour": [
                 255,
-                77,
-                65,
-                255
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 220,
-                "top": 78,
-                "right": 0,
-                "bottom": 0
-              },
-              "alignment": [
-                0.5,
-                0
-              ],
-              "autoSize": true,
-              "zOrder": 0
-            }
-          },
-          {
-            "name": "TransferValue",
-            "controlId": "Engine.PlainText",
-            "properties": {
-              "text": "",
-              "characterSize": 14,
-              "colour": [
                 255,
-                243,
-                83,
+                255,
                 255
               ]
             },
@@ -4130,8 +3928,8 @@
                 ]
               },
               "offsets": {
-                "left": 130,
-                "top": 71,
+                "left": 172,
+                "top": 53,
                 "right": 0,
                 "bottom": 0
               },
@@ -4432,22 +4230,22 @@
             "slot": {
               "anchors": {
                 "min": [
-                  0,
+                  0.5,
                   0
                 ],
                 "max": [
-                  0,
+                  0.5,
                   0
                 ]
               },
               "offsets": {
-                "left": 103,
+                "left": 0,
                 "top": 4,
                 "right": 50,
                 "bottom": 50
               },
               "alignment": [
-                0,
+                0.5,
                 0
               ],
               "autoSize": false,
@@ -4455,17 +4253,11 @@
             }
           },
           {
-            "name": "Number",
-            "controlId": "Engine.PlainText",
+            "name": "PrevArrow",
+            "controlId": "Engine.Image",
             "properties": {
-              "text": "",
-              "characterSize": 13,
-              "colour": [
-                255,
-                255,
-                255,
-                255
-              ]
+              "texture": "/Game/Assets/System/XX2/BagArrow.png",
+              "rotation": 180
             },
             "editor": {},
             "children": [],
@@ -4481,21 +4273,54 @@
                 ]
               },
               "offsets": {
-                "left": 9,
-                "top": 10,
-                "right": 0,
-                "bottom": 0
+                "left": 51,
+                "top": 72,
+                "right": 13,
+                "bottom": 14
               },
               "alignment": [
                 0,
                 0
               ],
-              "autoSize": true,
+              "autoSize": false,
               "zOrder": 0
             }
           },
           {
-            "name": "Count",
+            "name": "NextArrow",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/XX2/BagArrow.png"
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 208,
+                "top": 58,
+                "right": 13,
+                "bottom": 14
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "Number",
             "controlId": "Engine.PlainText",
             "properties": {
               "text": "",
@@ -4521,13 +4346,13 @@
                 ]
               },
               "offsets": {
-                "left": 9,
-                "top": 30,
+                "left": 169,
+                "top": 39,
                 "right": 0,
                 "bottom": 0
               },
               "alignment": [
-                0,
+                0.5,
                 0
               ],
               "autoSize": true,
@@ -4535,15 +4360,15 @@
             }
           },
           {
-            "name": "AwardTitle",
+            "name": "AwardTotal",
             "controlId": "Engine.PlainText",
             "properties": {
               "text": "",
-              "characterSize": 16,
+              "characterSize": 12,
               "colour": [
                 255,
-                243,
-                83,
+                255,
+                255,
                 255
               ]
             },
@@ -4561,8 +4386,88 @@
                 ]
               },
               "offsets": {
-                "left": 129,
-                "top": 55,
+                "left": 203,
+                "top": 39,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                0.5,
+                0
+              ],
+              "autoSize": true,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "Count",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "text": "",
+              "characterSize": 12,
+              "colour": [
+                255,
+                255,
+                0,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 231,
+                "top": 37.5,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                0.5,
+                0
+              ],
+              "autoSize": true,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "AwardTitle",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "text": "",
+              "characterSize": 12,
+              "colour": [
+                255,
+                255,
+                255,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0.5,
+                  0
+                ],
+                "max": [
+                  0.5,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 0,
+                "top": 58,
                 "right": 0,
                 "bottom": 0
               },
@@ -4579,7 +4484,7 @@
             "controlId": "Engine.PlainText",
             "properties": {
               "text": "",
-              "characterSize": 13,
+              "characterSize": 12,
               "colour": [
                 255,
                 255,
@@ -4592,17 +4497,17 @@
             "slot": {
               "anchors": {
                 "min": [
-                  0,
+                  0.5,
                   0
                 ],
                 "max": [
-                  0,
+                  0.5,
                   0
                 ]
               },
               "offsets": {
-                "left": 129,
-                "top": 80,
+                "left": 0,
+                "top": 79,
                 "right": 0,
                 "bottom": 0
               },
@@ -4619,7 +4524,7 @@
             "controlId": "Engine.PlainText",
             "properties": {
               "text": "",
-              "characterSize": 13,
+              "characterSize": 12,
               "colour": [
                 255,
                 255,
@@ -4632,17 +4537,17 @@
             "slot": {
               "anchors": {
                 "min": [
-                  0,
+                  0.5,
                   0
                 ],
                 "max": [
-                  0,
+                  0.5,
                   0
                 ]
               },
               "offsets": {
-                "left": 129,
-                "top": 101,
+                "left": 0,
+                "top": 96,
                 "right": 0,
                 "bottom": 0
               },
@@ -7418,17 +7323,57 @@
             "slot": {
               "anchors": {
                 "min": [
-                  0,
+                  0.5,
                   0
                 ],
                 "max": [
-                  0,
+                  0.5,
                   0
                 ]
               },
               "offsets": {
-                "left": 151,
-                "top": 16,
+                "left": 0,
+                "top": 15,
+                "right": 0,
+                "bottom": 0
+              },
+              "alignment": [
+                0.5,
+                0
+              ],
+              "autoSize": true,
+              "zOrder": 0
+            }
+          },
+          {
+            "name": "ChoiceText2",
+            "controlId": "Engine.PlainText",
+            "properties": {
+              "text": "",
+              "characterSize": 16,
+              "colour": [
+                255,
+                255,
+                255,
+                255
+              ]
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0.5,
+                  0
+                ],
+                "max": [
+                  0.5,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 0,
+                "top": 34,
                 "right": 0,
                 "bottom": 0
               },
@@ -7899,7 +7844,7 @@
             "controlId": "Engine.PlainText",
             "properties": {
               "text": "",
-              "characterSize": 15,
+              "characterSize": 18,
               "colour": [
                 255,
                 255,
@@ -7921,13 +7866,13 @@
                 ]
               },
               "offsets": {
-                "left": 12,
-                "top": 7,
+                "left": 75,
+                "top": 8,
                 "right": 0,
                 "bottom": 0
               },
               "alignment": [
-                0,
+                0.5,
                 0
               ],
               "autoSize": true,
@@ -9099,11 +9044,11 @@
                     "controlId": "Engine.PlainText",
                     "properties": {
                       "text": "",
-                      "characterSize": 16,
+                      "characterSize": 20,
                       "colour": [
                         255,
                         255,
-                        255,
+                        0,
                         255
                       ]
                     },
@@ -9113,22 +9058,22 @@
                       "anchors": {
                         "min": [
                           0,
-                          0
+                          0.5
                         ],
                         "max": [
                           0,
-                          0
+                          0.5
                         ]
                       },
                       "offsets": {
                         "left": 124,
-                        "top": 7,
+                        "top": 0,
                         "right": 0,
                         "bottom": 0
                       },
                       "alignment": [
                         0,
-                        0
+                        0.5
                       ],
                       "autoSize": true,
                       "zOrder": 0
@@ -9139,11 +9084,11 @@
                     "controlId": "Engine.PlainText",
                     "properties": {
                       "text": "",
-                      "characterSize": 16,
+                      "characterSize": 20,
                       "colour": [
+                        102,
                         255,
-                        255,
-                        255,
+                        204,
                         255
                       ]
                     },
@@ -9153,22 +9098,22 @@
                       "anchors": {
                         "min": [
                           0,
-                          0
+                          0.5
                         ],
                         "max": [
                           0,
-                          0
+                          0.5
                         ]
                       },
                       "offsets": {
                         "left": 258,
-                        "top": 7,
+                        "top": 0,
                         "right": 0,
                         "bottom": 0
                       },
                       "alignment": [
                         0,
-                        0
+                        0.5
                       ],
                       "autoSize": true,
                       "zOrder": 0
@@ -14704,7 +14649,8 @@
                 255,
                 255
               ],
-              "visible": false
+              "visible": false,
+              "lineAlignment": "center"
             },
             "editor": {},
             "children": [],
@@ -14745,7 +14691,8 @@
                 255,
                 255
               ],
-              "visible": false
+              "visible": false,
+              "lineAlignment": "center"
             },
             "editor": {},
             "children": [],
@@ -14786,7 +14733,8 @@
                 255,
                 255
               ],
-              "visible": false
+              "visible": false,
+              "lineAlignment": "center"
             },
             "editor": {},
             "children": [],
@@ -16364,7 +16312,8 @@
                 255,
                 255
               ],
-              "visible": false
+              "visible": false,
+              "lineAlignment": "center"
             },
             "editor": {},
             "children": [],
@@ -16405,7 +16354,8 @@
                 255,
                 255
               ],
-              "visible": false
+              "visible": false,
+              "lineAlignment": "center"
             },
             "editor": {},
             "children": [],
@@ -16446,7 +16396,8 @@
                 255,
                 255
               ],
-              "visible": false
+              "visible": false,
+              "lineAlignment": "center"
             },
             "editor": {},
             "children": [],
@@ -18457,6 +18408,50 @@
               255,
               255,
               26
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "EndPage",
+      "target": "PrevArrow",
+      "duration": 0.038461538461538464,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "colour": [
+          {
+            "time": 0.0,
+            "value": [
+              255,
+              255,
+              255,
+              128
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "EndPage",
+      "target": "NextArrow",
+      "duration": 0.038461538461538464,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "colour": [
+          {
+            "time": 0.0,
+            "value": [
+              255,
+              255,
+              255,
+              128
             ]
           }
         ]

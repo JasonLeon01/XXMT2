@@ -43,24 +43,6 @@ end
 local function pressed(key)
     return Input.getKeyPressed(key, true)
 end
----@return string[]
-local function wrap(text, width)
-    local lines = { "" }
-    local count = 0
-    for _, code in utf8.codes(text) do
-        local char = utf8.char(code)
-        local w = code < 128 and 1 or 2
-        if char == "\n" or count + w > width then
-            lines[#lines + 1] = ""
-            count = 0
-        end
-        if char ~= "\n" then
-            lines[#lines] = lines[#lines] .. char
-            count = count + w
-        end
-    end
-    return lines
-end
 local shortcuts = { "Book", "Flight", "Shop", "Door" }
 local pad = Engine.JoystickButton
 local shortcutKeys = { pad.getX, pad.getY, pad.getLB, pad.getRB }
@@ -212,6 +194,7 @@ end
 function Controller:showTip(text)
     self:begin("Tip")
     self:setText("TipLabel", text)
+    self.view:reflowControl("Tip", self.c.Tip:getSize())
 end
 function Controller:showVaultNotice(cell)
     self:begin("VaultNotice")
@@ -265,11 +248,20 @@ function Controller:openSilverGuide(rest)
     self:selectGuide(1)
     return self.op
 end
+-- Let each slot centre its own glyph bounds, even when a line ends in punctuation.
+local function setCenteredLines(view, name, text, width)
+    local control = view:requireControl(name)
+    ---@cast control Engine.PlainText
+    local lines = string.split(Engine.TextLayout.wrapPlainText(text, width, control), "\n")
+    view:setText(name, lines[1] or "")
+    view:setText(name .. "2", table.concat(lines, "\n", 2))
+end
+
 function Controller:ask(text, action)
     self:begin("Choice", action)
     self.op = Engine.AsyncOperation.new()
     self.yes = true
-    self:setText("ChoiceText", tr(text))
+    setCenteredLines(self, "ChoiceText", tr(text), 282)
     self:choiceLabels()
     return self.op
 end
@@ -369,13 +361,28 @@ function Controller:renderMedal()
     for j = 1, total do
         if earned[awardKey(j, standalone)] then count=count+1 end
     end
-    self:setText("Count", count .. " / " .. total)
-    self:setText("Number", "#" .. i)
+    self:setText("Count", "(" .. count .. ")")
+    self:setText("Number", tostring(i))
+    self:setText("AwardTotal", tostring(total))
     self:setText("AwardTitle", earned[key] and "「" .. achievement(key, false) .. "」" or loc("UNKNOWN"))
-    local lines = wrap(achievement(key, true), 34)
-    self:setText("AwardDesc", lines[1] or "")
-    self:setText("AwardDesc2", lines[2] or "")
+    local description = "「" .. achievement(key, true) .. "」"
+    setCenteredLines(self, "AwardDesc", description, 234)
+    local colour = earned[key] and sf.Color.Yellow or sf.Color.White
+    self.c.AwardTitle:setColour(colour)
+    self.c.AwardDesc:setColour(colour)
+    self.c.AwardDesc2:setColour(colour)
     self:setProperty("MedalIcon", "texture", "/Game/Assets/System/XX2/Achievement" .. awardIcon(key) .. ".png")
+    self.view:reflowControl("Trophy", self.c.Trophy:getSize())
+    if i == 1 then
+        self:playAnimation("EndPage", "PrevArrow")
+    else
+        self:stopAnimation("EndPage", "PrevArrow")
+    end
+    if i == total then
+        self:playAnimation("EndPage", "NextArrow")
+    else
+        self:stopAnimation("EndPage", "NextArrow")
+    end
     if earned[key] then
         self:stopAnimation("Locked", "MedalIcon")
     else
@@ -435,6 +442,7 @@ function Controller:open(mode, back, slot)
         end)
         self.yes = true
         self:setText("DoorCount", tostring(p:getItemCount(Item.TowerDoorSpell)))
+        self.view:reflowControl("Door", self.c.Door:getSize())
         self:choiceLabels()
         return
     end
@@ -490,7 +498,8 @@ function Controller:renderSkill()
     local entry = Skills.books(m)[self.skill]
     self:setText(m .. "Name", entry and loc(entry.key .. "_NAME") or loc("EMPTY"))
     self:setText(m .. "Need", entry and string.format(loc("SKILL_LEVEL"), entry.level) or "")
-    self:setText(m .. "Cost", entry and string.format(loc("SKILL_COST"), entry.ki, entry.fatigue) or "")
+    self:setText(m .. "Cost", entry and string.format(loc("SKILL_COST"), entry.ki) or "")
+    self:setText(m .. "Fatigue", entry and string.format(loc("SKILL_FATIGUE"), entry.fatigue) or "")
     local lv = self.model.player.attributes.LEVEL
     local content = entry and loc(entry.key .. "_DESC") or ""
     if entry and entry.key=="BLADE" then content=string.format(content,lv,math.floor(lv*1.5+.5),lv) end
@@ -499,10 +508,10 @@ function Controller:renderSkill()
     elseif entry and entry.key == "SPIRIT" then
         content = string.format(content, Skills.spiritBoost(self.model.player))
     end
-    local lines = wrap(content, 42)
-    for j = 0, 3 do
-        self:setText(m .. "Desc" .. j, lines[j + 1] or "")
-    end
+    if entry then content = string.format(loc("SKILL_EFFECT"), content) end
+    local desc = self:requireControl(m .. "Desc")
+    ---@cast desc Engine.PlainText
+    self:setText(m .. "Desc", Engine.TextLayout.wrapPlainText(content, m == "Blade" and 187 or 182, desc))
     for i, book in ipairs(Skills.books(m)) do
         local owned = self.model.player:hasItem(book.item)
         self.c[m .. "Icon" .. (i - 1)]:setVisible(owned)
@@ -632,9 +641,8 @@ function Controller:transfer(step, confirm)
         self.amount = math.max(0, math.min((p.attributes.HP - 1) // 100 * 50, self.amount - step * 50))
         if self.amount ~= previous then Actions.Sound("option") end
     end
-    self:setText("PrincessAmount", "+" .. self.amount)
-    self:setText("HeroAmount", "-" .. (self.amount * 2))
-    self:setText("TransferValue", tostring(v.princessHP))
+    self:setText("PrincessAmount", tostring(self.amount))
+    self:setText("HeroAmount", tostring(self.amount * 2))
     self.view:reflow()
 end
 -- The player runs this once per completed step, after floor effects.

@@ -28,6 +28,7 @@
 ---@field AwardDesc       Engine.PlainText
 ---@field AwardDesc2      Engine.PlainText
 ---@field AwardTitle      Engine.PlainText
+---@field AwardTotal      Engine.PlainText
 ---@field Bag             Engine.Canvas
 ---@field BagArrow        Engine.Image
 ---@field BagBack         Engine.Button
@@ -57,12 +58,10 @@
 ---@field BladeBG         Engine.Image
 ---@field BladeCost       Engine.PlainText
 ---@field BladeCursor     Engine.Image
----@field BladeDesc0      Engine.PlainText
----@field BladeDesc1      Engine.PlainText
----@field BladeDesc2      Engine.PlainText
----@field BladeDesc3      Engine.PlainText
+---@field BladeDesc       Engine.PlainText
 ---@field BladeEnter      Engine.Button
 ---@field BladeEquipped   Engine.Image
+---@field BladeFatigue    Engine.PlainText
 ---@field BladeIcon0      Engine.Image
 ---@field BladeIcon1      Engine.Image
 ---@field BladeIcon2      Engine.Image
@@ -113,6 +112,7 @@
 ---@field ChoiceBG        Engine.Image
 ---@field ChoiceRim       Engine.SolidRect
 ---@field ChoiceText      Engine.PlainText
+---@field ChoiceText2     Engine.PlainText
 ---@field ClockBase       Engine.Image
 ---@field ClockShine      Engine.Image
 ---@field Combat          Engine.Canvas
@@ -171,12 +171,10 @@
 ---@field GuardBG         Engine.Image
 ---@field GuardCost       Engine.PlainText
 ---@field GuardCursor     Engine.Image
----@field GuardDesc0      Engine.PlainText
----@field GuardDesc1      Engine.PlainText
----@field GuardDesc2      Engine.PlainText
----@field GuardDesc3      Engine.PlainText
+---@field GuardDesc       Engine.PlainText
 ---@field GuardEnter      Engine.Button
 ---@field GuardEquipped   Engine.Image
+---@field GuardFatigue    Engine.PlainText
 ---@field GuardIcon0      Engine.Image
 ---@field GuardIcon1      Engine.Image
 ---@field GuardIcon2      Engine.Image
@@ -264,6 +262,7 @@
 ---@field MonsterHeal     Engine.PlainText
 ---@field MonsterTitle    Engine.PlainText
 ---@field Next            Engine.Button
+---@field NextArrow       Engine.Image
 ---@field No              Engine.PlainText
 ---@field Npc             Engine.Canvas
 ---@field NpcBody         Engine.PlainText
@@ -283,6 +282,7 @@
 ---@field P2Delta         Engine.PlainText
 ---@field P3              Engine.PlainText
 ---@field PartyHeal       Engine.PlainText
+---@field PrevArrow       Engine.Image
 ---@field Previous        Engine.Button
 ---@field PrincessAmount  Engine.PlainText
 ---@field Ready0          Engine.Image
@@ -392,7 +392,6 @@
 ---@field TransferFrame   Engine.Image
 ---@field TransferQuit    Engine.Button
 ---@field TransferStone   Engine.Image
----@field TransferValue   Engine.PlainText
 ---@field Trial1          Engine.Canvas
 ---@field Trial2          Engine.Canvas
 ---@field Trial3          Engine.Canvas

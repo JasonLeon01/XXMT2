@@ -173,6 +173,7 @@ def menu_states():
     states = [
         animation('Above', 'VaultNotice', 1, translation=[(0, [0, -262])]),
         animation('Locked', 'MedalIcon', 1, colour=opacity((0, 26))),
+        *(animation('EndPage', name, 1, colour=opacity((0, 128))) for name in ('PrevArrow', 'NextArrow')),
         animation('No', 'ChoiceArrow', 1, translation=[(0, [143, 0])]),
         *(animation('Focus', key, 1, colour=[(0,[255,243,83,255])]) for key in ('Yes','No')),
     ]

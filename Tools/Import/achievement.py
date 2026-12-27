@@ -32,7 +32,8 @@ def export(jar, out):
                                 ('Help',3814,set(range(89))-{72,85}),
                                 ('Cave',3972,{61,63,64,65,66,67}),
                                 ('Advice',3983,{61,63,64,65,66,67}),
-                                ('Bag',3679,set(range(70))-{56,64}),('Battle',3645,set(range(300))-{123,129,135,140})]:
+                                ('Award',3663,{32,35,48}),('Bag',3679,set(range(70))-{56,64}),
+                                ('Battle',3645,set(range(300))-{123,129,135,140})]:
         swf = out/(name+'.swf')
         isolate(sprite, depths, swf)
         subprocess.run(['java','-Djava.awt.headless=true','-jar',jar,'-selectid',str(sprite),
@@ -54,6 +55,9 @@ def pack(out):
     # are independent of the SWF cursor and the seams in the exported panel.
     shutil.copyfile(out/'Cave/DefineSprite_3972_wsilvertalk/1.png',dst/'CaveLabels.png')
     shutil.copyfile(out/'Advice/DefineSprite_3983_wsilvertalk2/1.png',dst/'AdviceLabels.png')
+    # Only the stone, Enter label and frame (including the page separator)
+    # belong on the backing. The badge and both arrows change on each page.
+    shutil.copyfile(out/'Award/DefineSprite_3663_wachievement/1.png',dst/'Award.png')
     shutil.copyfile(out/'Bag/DefineSprite_3679_wbag/1.png',dst/'Bag.png')
     shutil.copyfile(out/'Timer/DefineSprite_3209_gspecial3/2.png',dst/'TrialArt3.png')
     shutil.copyfile(out/'Road/DefineSprite_3301_gspecial6/2.png',dst/'TrialArt6.png')

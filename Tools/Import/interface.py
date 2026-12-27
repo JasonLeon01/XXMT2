@@ -26,13 +26,16 @@ def pic(name,tex,x,y,w,h,src=None,tile=False):
     return ui(name,'Image',x,y,w,h,**p)
 white=[255]*4
 gold=[255,243,83,255]
-green=[117,255,162,255]
-red=[255,77,65,255]
 def text(name,x,y,size=15,colour=white,align=0):
     t=ui(name,'PlainText',x,y,0,0,text='',characterSize=size,colour=colour)
     if align==1:t['properties']['lineAlignment']='right'
     t['slot']['alignment'][0]=align
     return t
+def centered(control,axis=0):
+    slot=control['slot']
+    slot['anchors']['min'][axis]=slot['anchors']['max'][axis]=.5
+    slot['alignment'][axis]=.5
+    return control
 def panel(name,x,y,w,h,kids):return ui(name,'Canvas',x,y,w,h,kids,size=[w,h])
 def view(name,children,animations=None):
     r=panel('Root',0,0,570,460,children);del r['slot']
@@ -57,7 +60,7 @@ def hit(name,x,y,w,h):
     button['slot']['zOrder']=10
     return button
 for key,id in [('Initial',7),('TitleSkin',60),('TitleBase',36)]:asset(key,root/f'frames/{id}.png')
-for key,id,n in [('Talk','talkbox',1),('Msg','msgbox',1),('Sword','wsword',1),('Shield','wshield',1),('Award','wachievement',1),('Victory','battlewin',18),('Dead',3847,1),('Panel',4145,1),('Command','wcommandlist',1),('Door','wop_door',1)]:
+for key,id,n in [('Talk','talkbox',1),('Msg','msgbox',1),('Sword','wsword',1),('Shield','wshield',1),('Victory','battlewin',18),('Dead',3847,1),('Panel',4145,1),('Command','wcommandlist',1),('Door','wop_door',1)]:
     asset(key,spr(id,n))
 asset('Stone',root/'images/79.png')
 asset('DoorNo',spr('wop_door',2))
@@ -155,9 +158,9 @@ view('PlayerAttrHUD',hud)
 layers=[]
 for prefix,y in [('Npc',64),('Self',224)]:
     face=portrait('NpcFace','h2',12,12) if prefix=='Npc' else actor('SelfFace','hero',12,12)
-    layers.append(skin(prefix,256,y,259,131,[face,text(prefix+'Name',53,15,16,gold),
+    layers.append(skin(prefix,256,y,259,131,[face,text(prefix+'Name',116,15,19,white,.5),
         text(prefix+'Body',12,48,14)],'Talk'))
-layers += [skin('Tip',147,189,419,35,[text('TipLabel',9,6,15)],'Msg')]
+layers += [skin('Tip',147,189,419,35,[text('TipLabel',9,10,14)],'Msg')]
 layers.append(skin('VaultNotice',195,310,346,65,[text('VaultMessage',12,10,14),
     pic('VaultContinue','Msg',274,43,65,19,[350,8,65,19])]))
 # The exported wop_door frames include the default 0. Cover it with the
@@ -165,34 +168,44 @@ layers.append(skin('VaultNotice',195,310,346,65,[text('VaultMessage',12,10,14),
 layers.append(skin('Door',292,265,195,99,[
     pic('DoorNo','DoorNo',0,0,195,99),
     pic('DoorDigitBG','Door',115,10,13,17,[147,10,13,17]),
-    text('DoorCount',116,7,15),hit('DoorUse',0,32,195,33),hit('DoorCancel',0,65,195,34)
+    text('DoorCount',116,11,16),hit('DoorUse',0,32,195,33),hit('DoorCancel',0,65,195,34)
 ], 'Door'))
-for k,skinName in [('Blade','Sword'),('Guard','Shield')]:
+# wsword and wshield have a centred heading above a description and three
+# independent fields on the right. Their column origins differ by five pixels.
+for k,skinName,column,top in [('Blade','Sword',204,75),('Guard','Shield',199,72)]:
     items=[pic(k+'Keys',skinName,239,4,81,50,[239,4,81,50]),
-        text(k+'Name',12,50,16,gold),text(k+'Need',98,50,14),text(k+'Cost',12,73,14),
-        hit(k+'Apply',0,48,238,115),hit(k+'Enter',238,0,85,32),hit(k+'Quit',238,32,85,131)]
+        centered(text(k+'Name',0,48,18)),text(k+'Desc',10,70,12),
+        text(k+'Need',column,top,12),text(k+'Cost',column,top+32,12),text(k+'Fatigue',column,top+64,12),
+        hit(k+'Apply',0,48,238,115),hit(k+'Enter',238,0,85,32),hit(k+'Quit',238,32,85,32)]
     for i in range(5):
         x=12+i*40
         book='i'+str((35 if k=='Blade' else 30)+i)
         items.extend([actor(k+'Icon'+str(i),book,x-2,10),hit(k+'Slot'+str(i),x-4,4,40,44)])
     items += [pic(k+'Cursor','SelectSkill',9,9,35,35),pic(k+'Equipped','Equipped',12,13,10,10)]
-    items += [text(k+'Desc'+str(j),12,95+15*j,13) for j in range(4)]
     layers.append(skin(k,210,128,323,163,items))
 asset('BagArrow',root/'buttons/DefineButton2_3619/1_up.png')
 layers.append(skin('Bag',240,160,259,163,[
     pic('BagArrow','BagArrow',12,45,13,14),pic('BagTarget','SelectSkill',217,13,35,35),
-    text('HerbCount',132,41,16,white,1),text('TonicCount',132,74,16,white,1),text('BagEffect',130,103,14,gold,.5),
+    text('HerbCount',109,47,14),text('TonicCount',109,80,14),text('BagEffect',9,108,14),
     hit('BagHerb',4,34,164,32),hit('BagTonic',4,66,164,32),
     hit('BagHero',191,12,66,34),hit('BagPrincess',191,46,66,32),hit('BagBack',191,78,66,32),
     hit('BagQuit',0,124,127,39),hit('BagConfirm',127,124,132,39)],'Bag'))
 layers.append(skin('Transfer',240,176,259,131,[
-    text('PrincessAmount',42,78,14,green,.5),text('HeroAmount',220,78,14,red,.5),
-    text('TransferValue',130,71,14,gold,.5),hit('AddLife',0,32,129,64),hit('LessLife',129,32,130,64),
+    text('PrincessAmount',85,53,14,white,.5),text('HeroAmount',172,53,14,white,.5),
+    hit('AddLife',0,32,129,64),hit('LessLife',129,32,130,64),
     hit('TransferQuit',0,96,129,35),hit('TransferConfirm',129,96,130,35)],'Transfer'))
 layers.append(panel('FieldEffects',0,0,570,460,[]))
-layers.append(skin('Trophy',240,160,259,131,[pic('MedalIcon','Achievement1',103,4,50,50),
-    text('Number',9,10,13),text('Count',9,30,12),text('AwardTitle',129,55,16,gold,0.5),
-    text('AwardDesc',129,80,13,white,0.5),text('AwardDesc2',129,101,13,white,0.5),
+# wachievement, symbol 3663. The count is a separate field to the right
+# of the page fraction. Both arrows reuse the same button as the bag.
+prev=pic('PrevArrow','BagArrow',51,72,13,14)
+prev['properties']['rotation']=180
+layers.append(skin('Trophy',240,160,259,131,[
+    centered(pic('MedalIcon','Achievement1',0,4,50,50)),
+    prev,pic('NextArrow','BagArrow',208,58,13,14),
+    text('Number',169,39,12,white,.5),text('AwardTotal',203,39,12,white,.5),
+    text('Count',231,37.5,12,[255,255,0,255],.5),
+    centered(text('AwardTitle',0,58,12)),
+    centered(text('AwardDesc',0,79,12)),centered(text('AwardDesc2',0,96,12)),
     hit('TrophyClose',0,0,259,38),hit('Previous',0,38,129,93),hit('Next',129,38,130,93)],'Award'))
 helpItems=[pic('HelpArt','Command',0,0,352,352)]+[text('HelpLine'+str(i),18,12+i*20,15) for i in range(14)]
 for i in range(4):
@@ -224,11 +237,13 @@ guide=[rect('GuideRim',0,0,227,259,rim),stone('GuideStone',3,3,221,253),
 for i,(y,end) in enumerate([(131,163),(163,186),(186,208),(208,231),(231,256)],1):
     guide.append(hit('GuideHit'+str(i),3,y,221,end-y))
 layers.append(panel('SilverGuide',256,64,227,259,guide))
-layers.append(skin('Choice',217,159,302,102,[text('ChoiceText',151,16,16,white,.5),text('Yes',79,58,17,white,.5),text('No',222,58,17,white,.5),
+layers.append(skin('Choice',217,159,302,102,[
+    centered(text('ChoiceText',0,15,16)),centered(text('ChoiceText2',0,34,16)),
+    text('Yes',79,58,17,white,.5),text('No',222,58,17,white,.5),
     pic('ChoiceArrow','BookCursor',43,62,13,14),
     hit('ConfirmYes',0,48,151,54),hit('ConfirmNo',151,48,151,54)]))
 battle=[stone('Solo',180,127,88,64),text('BattlePartyHP',183,147,13,white,1),text('BattlePartyDEF',183,169,13,white,1),
-    portrait('EnemyArt','m32',34,34),text('MonsterTitle',12,7,15),
+    portrait('EnemyArt','m32',34,34),text('MonsterTitle',75,8,18,white,.5),
     pic('MonsterEnergy','Charge',47,141,60,5,[0,0,60,3]),pic('HeroEnergy','Charge',318,147,60,2,[0,0,60,3]),
     text('Actions',105,161,13,gold)]
 for i in range(5):battle.append(pic('Fire'+str(i+1),'Lamp1',317+i*12,131,12,14,[85,199,12,14]))
@@ -250,7 +265,8 @@ battle.append(panel('Win',0,0,387,229,[
         stone('WinStone',2,0,383,35),
         pic('WinBg','Victory',0,0,387,37,[0,192,387,37]),
         stone('WinTail',315,3,69,30),
-        text('GainGold',124,7,16),text('GainXP',258,7,16)]),
+        centered(text('GainGold',124,0,20,[255,255,0,255]),axis=1),
+        centered(text('GainXP',258,0,20,[102,255,204,255]),axis=1)]),
 ]))
 # Keep the 195px fight art and allow room for the lower reward strip.
 combat_x,combat_y=175,100
@@ -368,7 +384,7 @@ kids=[panel('RoadFloor',55,12,137,235,[pic('RoadScroll','RoadSurface',-12,-269,1
       anchored(pic('ShieldTime','TrialTime',0,0,3,32),0,32)]
 for i in range(1,4):
     amount=text('RoadHeal'+str(i),124+(i-2)*50,208,20,white,.5)
-    amount['properties']['visible']=False
+    amount['properties'].update(visible=False,lineAlignment='center')
     kids.append(amount)
 kids+=[hit('RoadLane'+str(i+1),49+50*i,6,50,241) for i in range(3)]
 kids+= [hit('RoadKey1',0,202,43,54),hit('RoadKey2',94,259,60,37),hit('RoadKey3',205,202,43,54)]
@@ -430,7 +446,7 @@ readouts=[ui(name,'Project:Parts/TowerOverlay/DamageNumber',x,y,68,30)
           for name,x,y in [('HitLeft',33,67),('HitRight',319,67),('HitParty',201,126)]]
 for name,x,y in [('MonsterHeal',50,39),('HeroHeal',338,39),('PartyHeal',246,145)]:
     amount=text(name,x,y,15,white,.5)
-    amount['properties']['visible']=False
+    amount['properties'].update(visible=False,lineAlignment='center')
     readouts.append(amount)
 layers.append(panel('CombatNumbers',combat_x,combat_y,387,195,readouts))
 # Flash registration points for sword, shield, critical and breath.
