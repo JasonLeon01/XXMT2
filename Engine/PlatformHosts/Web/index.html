@@ -178,6 +178,23 @@
       // A transformed frame gives SFML both a landscape viewport and native pointer coordinates in that viewport.
       const player = document.createElement('iframe');
       player.id = 'player';
+      if ('@LUDORK_ENABLE_VIRTUAL_JOYSTICK@' === 'ON') {
+        // The stick is anchored to the Web surface. Keep its 96px base and
+        // 16px inset in the margin beside the centred 570×460 game.
+        const fitPlayer = () => {
+          const width = Math.max(innerWidth, innerHeight);
+          const height = Math.min(innerWidth, innerHeight);
+          const surfaceWidth = Math.max(width, Math.ceil(height * 570 / 460) + 2 * (96 + 16));
+          const rotation = innerWidth < innerHeight ? 90 : 0;
+          Object.assign(player.style, {
+            inset: '50% auto auto 50%', width: surfaceWidth + 'px', height: height + 'px',
+            transformOrigin: 'center',
+            transform: `translate(-50%, -50%) rotate(${rotation}deg) scale(${width / surfaceWidth})`,
+          });
+        };
+        fitPlayer();
+        window.addEventListener('resize', fitPlayer);
+      }
       player.title = document.title;
       player.allow = 'autoplay; fullscreen; gamepad';
       document.body.replaceChildren(player);

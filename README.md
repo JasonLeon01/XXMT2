@@ -135,6 +135,14 @@ Debug 客户端在普通或特殊战斗中按一次 Space 即可保持 10 倍速
 - `Data/UI` 保存界面。[Locale.xlsx](Data/Locale/Locale.xlsx) 管理运行时文案。设置中的「臸娥语」沿用 XXMT1 对 Big5 字节的错读方式，覆盖地图标题、怪物与特性、状态、道具、技能和成就的动态文字。图片、剧情对白、商店、复刻版教程与新增传送名称保留原貌。
 - 编辑器打开「独立窗口」和「实时调试」后，运行时加载 `LudorkLiveDebug` 原生模块。实时移动勇士会取消自动寻路，修改 Actor 条件后立即刷新条件监听。
 
+## GitHub 打包与发布
+
+[全平台工作流](.github/workflows/package-game.yml)统一选择同一次 Ludork 导出的 Windows 和 macOS BuildTools，并验证下载文件的 SHA-256。也可在 Actions 中单独运行 [Windows x64](.github/workflows/package-windows.yml)、[macOS ARM64](.github/workflows/package-macos.yml) 或 [WebGL](.github/workflows/package-webgl.yml)。手动运行只打包，构建产物保留 7 天。
+
+推送 `v*` 标签才会触发正式发布。三个平台都成功后，GitHub Release 和 WebGL 部署并行执行。Release 含三个 ZIP，使用工作流自带的 `GITHUB_TOKEN`。部署先传带内容哈希的文件，最后替换首页，并保留仍被访问的旧资源。
+
+WebGL 开启虚拟摇杆，在 570 × 460 画面两侧保留操作空间。手机竖屏时旋转游戏视口。无需游戏服务端。首次部署请按[发布配置](Tools/Deploy/README.md)准备 Apple 凭据、`webgl` 环境和 `lcloud`。
+
 ## 构建与运行
 
 在本机已初始化的 Ludork 开发环境中，从本项目根目录运行以下命令。生成的蓝图 Lua 与元数据由完整 Export 管理。
