@@ -2,17 +2,6 @@
 
 ---@enum Enums.GeneralData.Enemy
 local Enemy = {
-    Bat = "Bat",
-    BigWizard = "BigWizard",
-    GhostSoldier = "GhostSoldier",
-    GreatIron = "GreatIron",
-    Knight = "Knight",
-    Mage = "Mage",
-    Rock = "Rock",
-    Skeleton = "Skeleton",
-    Slime = "Slime",
-    WhiteKing = "WhiteKing",
-    Wizard = "Wizard",
     m1 = "m1",
     m10 = "m10",
     m11 = "m11",

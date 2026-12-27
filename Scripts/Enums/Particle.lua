@@ -5,10 +5,7 @@ local Particle = {
     ResidentAura = "ResidentAura",
     Smoke = "Smoke",
     Sparks = "Sparks",
-    SwordSlash = "SwordSlash",
     UiSparkle = "UiSparkle",
-    WaterRing = "WaterRing",
-    WaterSplash = "WaterSplash",
 }
 
 return Particle

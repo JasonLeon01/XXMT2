@@ -3,7 +3,7 @@ import CoreText
 
 // Bake the two localized captions into transparent 1x textures. No system font fallback.
 let root = URL(fileURLWithPath: FileManager.default.currentDirectoryPath)
-let source = root.appendingPathComponent("Assets/Fonts/MaShanZheng-Title.ttf")
+let source = root.appendingPathComponent("Tools/Import/Fonts/MaShanZheng-Title.ttf")
 let font = CTFontCreateWithGraphicsFont(CGFont(CGDataProvider(url: source as CFURL)!)!, 29, nil, nil)
 for (key, label) in [("LoadInk", "读档"), ("SettingsInk", "设置")] {
     let shape = CGMutablePath()

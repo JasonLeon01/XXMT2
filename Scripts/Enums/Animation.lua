@@ -189,8 +189,6 @@ local Animation = {
     SwordJoin = "SwordJoin",
     SwordShoot = "SwordShoot",
     VaultUnlock = "VaultUnlock",
-    watershot = "watershot",
-    waterspread = "waterspread",
 }
 
 return Animation

@@ -4,14 +4,8 @@
 local Item = {
     AdventureBag = "AdventureBag",
     BasicBook = "BasicBook",
-    BreakIce = "BreakIce",
-    BreakLava = "BreakLava",
-    BreakWall = "BreakWall",
-    CentreFly = "CentreFly",
-    ClearWall = "ClearWall",
     CrimsonBook = "CrimsonBook",
     CrystalBook = "CrystalBook",
-    DownFly = "DownFly",
     EnemyBook = "EnemyBook",
     FairySong = "FairySong",
     FireOrb = "FireOrb",
@@ -25,8 +19,6 @@ local Item = {
     MagicIce = "MagicIce",
     MagicSource = "MagicSource",
     MirrorBook = "MirrorBook",
-    PoisonedEase = "PoisonedEase",
-    PoisonedRelease = "PoisonedRelease",
     RainbowCoin = "RainbowCoin",
     ReflectBook = "ReflectBook",
     RoyalBook = "RoyalBook",
@@ -46,9 +38,6 @@ local Item = {
     TowerIceCharm = "TowerIceCharm",
     TowerPickaxe = "TowerPickaxe",
     TreeOrb = "TreeOrb",
-    UpFly = "UpFly",
-    WeakEase = "WeakEase",
-    WeakRelease = "WeakRelease",
     WindWings = "WindWings",
 }
 
