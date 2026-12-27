@@ -45,9 +45,15 @@ function Actions.BindButton(owner, name, click, hover)
     ---@cast button Engine.Button
     button:setCanReceiveFocus(false)
     button:addClickCallback(owner:bindCallback(function (controller, _, event)
-            if event.button == nil or event.button == sf.Mouse.Button.Left then
-                click(controller)
+            if event.button == sf.Mouse.Button.Left then
+                -- A short click can press and release in one update. Consume it
+                -- before the callback reveals another button under the pointer.
+                Input.getMouseButtonPressed(event.button, true)
+                Input.getMouseButtonReleased(event.button, true)
+            elseif event.button ~= nil then
+                return
             end
+            click(controller)
         end))
     if hover then
         local track = owner:bindCallback(function (controller)
