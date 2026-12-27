@@ -8751,6 +8751,41 @@
             }
           },
           {
+            "name": "ResultCorner",
+            "controlId": "Engine.Image",
+            "properties": {
+              "texture": "/Game/Assets/System/XX2/Stone.png",
+              "drawAs": "Tile",
+              "visible": false
+            },
+            "editor": {},
+            "children": [],
+            "slot": {
+              "anchors": {
+                "min": [
+                  0,
+                  0
+                ],
+                "max": [
+                  0,
+                  0
+                ]
+              },
+              "offsets": {
+                "left": 3,
+                "top": 161,
+                "right": 96,
+                "bottom": 31
+              },
+              "alignment": [
+                0,
+                0
+              ],
+              "autoSize": false,
+              "zOrder": 0
+            }
+          },
+          {
             "name": "Win",
             "controlId": "Engine.Canvas",
             "properties": {
@@ -8761,40 +8796,6 @@
             },
             "editor": {},
             "children": [
-              {
-                "name": "WinCorner",
-                "controlId": "Engine.Image",
-                "properties": {
-                  "texture": "/Game/Assets/System/XX2/Stone.png",
-                  "drawAs": "Tile"
-                },
-                "editor": {},
-                "children": [],
-                "slot": {
-                  "anchors": {
-                    "min": [
-                      0,
-                      0
-                    ],
-                    "max": [
-                      0,
-                      0
-                    ]
-                  },
-                  "offsets": {
-                    "left": 3,
-                    "top": 161,
-                    "right": 96,
-                    "bottom": 31
-                  },
-                  "alignment": [
-                    0,
-                    0
-                  ],
-                  "autoSize": false,
-                  "zOrder": 0
-                }
-              },
               {
                 "name": "WinLeft",
                 "controlId": "Engine.SolidRect",
@@ -15806,48 +15807,6 @@
         "editor": {},
         "children": [
           {
-            "name": "Shade",
-            "controlId": "Engine.SolidRect",
-            "properties": {
-              "size": [
-                570,
-                460
-              ],
-              "fillColor": [
-                0,
-                0,
-                0,
-                175
-              ]
-            },
-            "editor": {},
-            "children": [],
-            "slot": {
-              "anchors": {
-                "min": [
-                  0,
-                  0
-                ],
-                "max": [
-                  0,
-                  0
-                ]
-              },
-              "offsets": {
-                "left": 0,
-                "top": 0,
-                "right": 570,
-                "bottom": 460
-              },
-              "alignment": [
-                0,
-                0
-              ],
-              "autoSize": false,
-              "zOrder": 0
-            }
-          },
-          {
             "name": "Over",
             "controlId": "Engine.Image",
             "properties": {
@@ -17304,14 +17263,61 @@
     },
     {
       "name": "Defeat",
+      "target": "Death",
+      "duration": 0.07692307692307693,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "tracks": {
+        "colour": [
+          {
+            "time": 0.0,
+            "value": [
+              255,
+              255,
+              255,
+              0
+            ]
+          },
+          {
+            "time": 0.075,
+            "value": [
+              255,
+              255,
+              255,
+              0
+            ]
+          },
+          {
+            "time": 0.07692307692307693,
+            "value": [
+              255,
+              255,
+              255,
+              255
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Defeat",
       "target": "Over",
-      "duration": 8.153846153846153,
+      "duration": 8.115384615384615,
       "pivot": [
         0.5,
         0.5
       ],
       "tracks": {
         "translation": [
+          {
+            "time": 0.0,
+            "value": [
+              0,
+              27
+            ]
+          },
           {
             "time": 0.07692307692307693,
             "value": [
@@ -17342,6 +17348,15 @@
           }
         ],
         "colour": [
+          {
+            "time": 0.0,
+            "value": [
+              255,
+              255,
+              255,
+              0
+            ]
+          },
           {
             "time": 0.07692307692307693,
             "value": [

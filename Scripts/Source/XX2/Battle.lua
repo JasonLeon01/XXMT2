@@ -90,6 +90,7 @@ function Battle:init(view, actor)
     self.c.StatusEffects:clearAnims()
     self.c.TrialStrikes:clearAnims()
     self.c.Win:setVisible(false)
+    self.c.ResultCorner:setVisible(false)
     self.c.Retreat:setVisible(true)
     self.c.Solo:setVisible(not self.v.princess)
     view:setText("BattlePartyDEF", self.v.princess and tostring(self.v.princessDef) or "")
@@ -665,16 +666,18 @@ function Battle:tick(dt)
         end
     end
     if self.cooldown > 0 then return end
-    if self.life <= 0 or (self.v.princess and self.partyHP <= 0) then
+    local defeated = self.life <= 0 or (self.v.princess and self.partyHP <= 0)
+    if defeated or self.hp <= 0 then
         restoreSpeed(self)
+        self.c.Retreat:setVisible(false)
+        self.c.ResultCorner:setVisible(true)
+    end
+    if defeated then
         self.c.StatusEffects:clearAnims()
         self.state = "death"
         self.view:display("Death")
-        Actions.Sound("defeat")
     elseif self.hp <= 0 then
-        restoreSpeed(self)
         self.state = "win"
-        self.c.Retreat:setVisible(false)
         self.c.Win:setVisible(true)
         self.view:setText("GainGold", tostring(self.actor.attributes.GOLD))
         self.view:setText("GainXP", tostring(self.actor.attributes.EXP))

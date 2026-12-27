@@ -59,8 +59,8 @@ def hit(name,x,y,w,h):
     button=ui(name,'Button',x,y,w,h,texture='/Game/Assets/System/XX2/Hit.png')
     button['slot']['zOrder']=10
     return button
-for key,id in [('Initial',7),('TitleSkin',60),('TitleBase',36)]:asset(key,root/f'frames/{id}.png')
-for key,id,n in [('Talk','talkbox',1),('Msg','msgbox',1),('Sword','wsword',1),('Shield','wshield',1),('Victory','battlewin',18),('Dead',3847,1),('Panel',4145,1),('Command','wcommandlist',1),('Door','wop_door',1)]:
+asset('Initial',root/'frames/7.png')
+for key,id,n in [('Talk','talkbox',1),('Msg','msgbox',1),('Sword','wsword',1),('Shield','wshield',1),('Victory','battlewin',18),('Dead',3847,1),('Command','wcommandlist',1),('Door','wop_door',1)]:
     asset(key,spr(id,n))
 asset('Stone',root/'images/79.png')
 asset('DoorNo',spr('wop_door',2))
@@ -70,8 +70,8 @@ asset('SelectSkill',spr(3678))
 asset('Equipped',spr(3933))
 for n in range(1,51):asset('Achievement'+str(n),spr(3658,n))
 for n in range(1,6):asset('Lamp'+str(n),root/'frames'/f'{132+n}.png')
-# Original three-panel title leaves the first and last labels in their own layers.
-t=[pic('Backdrop','TitleBase',0,0,570,460),pic('Logo','TitleSkin',0,0,570,320,[0,0,570,320]),pic('Footer','TitleSkin',0,410,570,50,[0,410,570,50])]
+# Frame 60 adds the version, footer and menu over the same forest and wordmark.
+t=[pic('Version','Title/Version',227,267,167,32),pic('Footer','Title/Footer',26,414,520,37)]
 for i,x in enumerate([11,151,291,431],1):
 
     if i in [1,4]:
@@ -82,11 +82,7 @@ for i,x in enumerate([11,151,291,431],1):
     else:t.extend([stone('Option'+str(i),x,363,128,32),pic('Label'+str(i),'LoadInk' if i==2 else 'SettingsInk',x,363,128,32)])
     t.append(hit('Select'+str(i),x,363,128,32))
 black=[0,0,0,255]
-t += [panel('Story',0,0,570,460,[
-          pic('StoryFrame','Title/StoryFrame',0,0,576,480),
-          pic('StoryText','Title/StoryText',57,69,460,308),
-          pic('StoryEnter','Title/Enter',465,369,73,27)]),
-      panel('Opening',0,0,570,460,[
+t = [panel('Opening',0,0,570,460,[
           rect('Night',0,0,570,460,black),
           pic('OpeningWall','Title/Brick',0,142,570,320,tile=True),
           pic('Forest','Title/Forest',-18,0,588,296),
@@ -94,11 +90,16 @@ t += [panel('Story',0,0,570,460,[
           rect('Sky',0,0,570,309,black),
           pic('Horizon','Title/Shadow',-15,196,599,160),
           pic('Ink','Title/Ink',24,200,190,100)]),
+      panel('Menu',0,0,570,460,t),
+      panel('Story',0,0,570,460,[
+          pic('StoryFrame','Title/StoryFrame',0,0,576,480),
+          pic('StoryText','Title/StoryText',57,69,460,308),
+          pic('StoryEnter','Title/Enter',465,369,73,27)]),
       panel('Prologue',0,0,570,460,[
           rect('StoryShade',33,32,512,374,black),
           pic('StoryWall','Title/Brick',0,0,570,460,tile=True),
           pic('StoryForest','Title/Forest',-18,0,588,296),
-          pic('StoryShadow','Title/Shadow',-15,196,599,160)]),
+          pic('StoryShadow','Title/StoryShadow',-15,196,599,160)]),
       hit('Continue',0,0,570,460)]
 view('Title',t,ui_tracks.title())
 # In the ending movie depth 8 is a button, independent of the artwork.
@@ -257,8 +258,8 @@ for field,x,delta,align in [('M',137,125,0),('P',258,242,1)]:
 # battlewin extends just the two sides and bottom border before showing the
 # reward text. The existing strip still omits the manual Enter prompt.
 border=[204,0,153,255]
+battle.append(hidden(stone('ResultCorner',3,161,96,31)))
 battle.append(panel('Win',0,0,387,229,[
-    stone('WinCorner',3,161,96,31),
     rect('WinLeft',0,193,3,32,border),rect('WinRight',384,193,3,32,border),
     rect('WinBottom',0,224,387,3,border),
     panel('WinRewards',0,192,387,37,[
@@ -402,7 +403,7 @@ slots.append(hidden(pic('GemSweep','Trial/Sweep',0,0,88,28,[10,23,88,28])))
 kids=[panel('GemField',8,3,230,202,[]),panel('GemSlots',8,218,88,28,slots)]
 trials.append(window(8,*trial_origin(8),387,259,[3,9,387,259],kids+keys('GemKey',[118,175,232],207,52,50)))
 layers.extend(trials)
-layers.append(panel('Death',0,0,570,460,[rect('Shade',0,0,570,460,[0,0,0,175]),pic('Over','Dead',210,170,327,81)]))
+layers.append(panel('Death',0,0,570,460,[pic('Over','Dead',210,170,327,81)]))
 # The Canvas owns the presentation clock. Stretch its static fill to the
 # inside of each trial's frame, including the narrower road viewport.
 fill=rect('Tint',0,0,256,128,white)

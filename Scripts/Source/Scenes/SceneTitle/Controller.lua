@@ -46,7 +46,10 @@ function Controller:refresh()
         end
     end
     local story = self.story or self.sequence ~= nil
-    c.Opening:setVisible(self.sequence == "Opening")
+    c.Opening:setVisible(not self.story)
+    c.Sky:setVisible(self.sequence == "Opening")
+    c.Dusk:setVisible(self.sequence == "Opening")
+    c.Menu:setVisible(not story)
     c.Prologue:setVisible(self.sequence == "Prologue")
     c.Story:setVisible(self.story)
     c.StoryEnter:setVisible(self.story and not self.sequence)

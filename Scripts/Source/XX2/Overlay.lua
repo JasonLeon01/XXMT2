@@ -113,8 +113,9 @@ function Controller:bind()
     self:display(nil)
 end
 function Controller:display(mode)
+    local battleDefeat = mode == "Death" and self.fight ~= nil
     for _, name in ipairs(pages) do
-        self.c[name]:setVisible(name == mode)
+        self.c[name]:setVisible(name == mode or (battleDefeat and name == "Combat"))
     end
     self.c.Continue:setVisible(
         mode == "Npc" or mode == "Self" or mode == "Tip" or mode == "VaultNotice" or mode == "Death"
@@ -122,6 +123,13 @@ function Controller:display(mode)
     self.c.CombatNumbers:setVisible(mode == "Combat")
     self.mode = mode
     if mode == "Death" then
+        self.delay = 0.2
+        Core.AudioManager.stopMusic("BGM")
+        Core.AudioManager.stopMusic("BGS")
+        Core.AudioManager.stopSound()
+        self:playAnimation("Defeat", "Death", function ()
+            if self.mode == "Death" then Actions.Sound("defeat") end
+        end)
         self:playAnimation("Defeat", "Over", function ()
             if self.mode == "Death" then self:finishDefeat() end
         end)
@@ -656,8 +664,6 @@ function Controller:poisonStep()
     self.model._playerHUD:refresh()
     if player.attributes.HP <= 0 then
         self:begin("Death")
-        self.delay = 0.2
-        Actions.Sound("defeat")
     end
 end
 function Controller:burn(cell)
@@ -667,8 +673,6 @@ function Controller:burn(cell)
     )
     if self.model.player.attributes.HP <= 0 then
         self:begin("Death")
-        self.delay = 0.2
-        Actions.Sound("defeat")
     end
 end
 function Controller:shop(actor, kind)

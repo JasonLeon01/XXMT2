@@ -2,7 +2,6 @@
 ---@meta Internal.UI.Title
 
 ---@class Internal.UIBase.GeneratedControls.Title
----@field Backdrop    Engine.Image
 ---@field Continue    Engine.Button
 ---@field Dusk        Engine.Image
 ---@field Focus1      Engine.Image
@@ -13,7 +12,7 @@
 ---@field Ink         Engine.Image
 ---@field Label2      Engine.Image
 ---@field Label3      Engine.Image
----@field Logo        Engine.Image
+---@field Menu        Engine.Canvas
 ---@field Night       Engine.SolidRect
 ---@field Opening     Engine.Canvas
 ---@field OpeningWall Engine.Image
@@ -36,6 +35,7 @@
 ---@field StoryShadow Engine.Image
 ---@field StoryText   Engine.Image
 ---@field StoryWall   Engine.Image
+---@field Version     Engine.Image
 
 ---@class Internal.UIBase.GeneratedAssets.Title
 

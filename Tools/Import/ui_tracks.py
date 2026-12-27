@@ -17,6 +17,7 @@ def export_symbols(jar, xml, temp):
     # variants or numbered strips are needed for native UI animations.
     symbols = {
         'Title/Forest': 3999, 'Title/Dusk': 4001, 'Title/Shadow': 4003, 'Title/Ink': 4004,
+        'Title/Footer': 4022, 'Title/Version': 4024, 'Title/StoryShadow': 4057,
         'Title/StoryFrame': 4059, 'Title/StoryText': 4060,
         'Ending/Palace': 4167, 'Ending/Cracks': 4171, 'Ending/Bolt': 4174,
         'Ending/Tableau': 4180, 'Ending/Credits': 4181,
@@ -70,9 +71,10 @@ def damage_digits():
 
 def combat():
     # wgameover 3–29 rises into view, pauses through 54, then drifts away.
-    tracks = [animation('Defeat', 'Over', 212,
-                        translation=[(2, [0, 27]), (28, [0, 0]), (53, [0, 0]), (210, [0, -41])],
-                        colour=opacity((2, 0), (28, 255), (53, 255), (210, 0)))]
+    tracks = [animation('Defeat', 'Death', 2, colour=opacity((0, 0), (1.95, 0), (2, 255))),
+              animation('Defeat', 'Over', 211,
+                        translation=[(0, [0, 27]), (2, [0, 27]), (28, [0, 0]), (53, [0, 0]), (210, [0, -41])],
+                        colour=opacity((0, 0), (2, 0), (28, 255), (53, 255), (210, 0)))]
     for name in ('MonsterHeal', 'HeroHeal', 'PartyHeal'):
         tracks.append(animation('Recover', name, 25, translation=[(0, [0, 0]), (24, [0, -15])],
                                 colour=[(0, [0, 255, 0, 255]), (24, [0, 153, 153, 255])]))
@@ -149,18 +151,21 @@ def trial_flash():
 def title():
     # The gradient on the lower edge of the forest narrows as the sky clears.
     # Its bottom registration point stays fixed. The wordmark eases to x=24.
-    slide = [(29 + i, (1 - i / 23) ** 2) for i in (*range(0, 23, 2), 23)]
+    # Flash replaces the gradient and shows the wall on frame 36. The
+    # wordmark then eases in over 23 intervals, at 1/20 pixel precision.
+    slide = [(29 + i, (1 - i / 23) ** 2) for i in range(24)]
+    reveal = opacity((0, 0), (28.95, 0), (29, 255))
     return [
         *(animation('Focus', 'Label'+str(i), 1, colour=[(0,[44,255,147,255])]) for i in (2,3)),
         animation('Opening', 'Sky', 28, colour=opacity((0, 255), (28, 0))),
         animation('Opening', 'Dusk', 29, pivot=(.5, 1),
                   scale=[(0, [1, 255 / 65]), (28, [1, 1])],
-                  colour=opacity((28, 255), (29, 0))),
-        animation('Opening', 'OpeningWall', 29, colour=opacity((28, 0), (29, 255))),
-        animation('Opening', 'Horizon', 29, colour=opacity((28, 0), (29, 255))),
+                  colour=opacity((0, 255), (28.95, 255), (29, 0))),
+        animation('Opening', 'OpeningWall', 29, colour=reveal),
+        animation('Opening', 'Horizon', 29, colour=reveal),
         animation('Opening', 'Ink', 53,
-                  translation=[(t, [round(-246 * f, 2), 0]) for t, f in slide],
-                  colour=opacity(*[(t, round(255 * (1 - f))) for t, f in slide])),
+                  translation=[(t, [round(-246 * 20 * f) / 20, 0]) for t, f in slide],
+                  colour=opacity(*[(t, min(255, round(256 * (1 - f)))) for t, f in slide])),
         animation('Prologue', 'StoryForest', 27, translation=[(0, [0, 0]), (27, [0, -354])]),
         animation('Prologue', 'StoryShadow', 27, translation=[(0, [0, 0]), (27, [0, -365])]),
         animation('Prologue', 'StoryWall', 28, colour=opacity((27.95, 255), (28, 0))),

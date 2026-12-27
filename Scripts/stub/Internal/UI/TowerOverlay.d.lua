@@ -305,6 +305,7 @@
 ---@field Reserve6        Engine.Image
 ---@field Reserve7        Engine.Image
 ---@field Reserve8        Engine.Image
+---@field ResultCorner    Engine.Image
 ---@field Retreat         Engine.Button
 ---@field RoadFloor       Engine.Canvas
 ---@field RoadHeal1       Engine.PlainText
@@ -345,7 +346,6 @@
 ---@field SelfFrame       Engine.Image
 ---@field SelfName        Engine.PlainText
 ---@field SelfStone       Engine.Image
----@field Shade           Engine.SolidRect
 ---@field ShareHit1       Engine.Button
 ---@field ShareHit2       Engine.Button
 ---@field ShareOption1    Engine.PlainText
@@ -432,7 +432,6 @@
 ---@field Win             Engine.Canvas
 ---@field WinBg           Engine.Image
 ---@field WinBottom       Engine.SolidRect
----@field WinCorner       Engine.Image
 ---@field WinLeft         Engine.SolidRect
 ---@field WinRewards      Engine.Canvas
 ---@field WinRight        Engine.SolidRect

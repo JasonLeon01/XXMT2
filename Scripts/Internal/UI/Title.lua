@@ -10,7 +10,6 @@ View.designSize = sf.Vector2f.new(570, 460)
 function View:init(instance)
     UiView.init(self, instance)
     local controls = {
-        Backdrop = assert(self.instance:requireControl("Backdrop")),
         Continue = assert(self.instance:requireControl("Continue")),
         Dusk = assert(self.instance:requireControl("Dusk")),
         Focus1 = assert(self.instance:requireControl("Focus1")),
@@ -21,7 +20,7 @@ function View:init(instance)
         Ink = assert(self.instance:requireControl("Ink")),
         Label2 = assert(self.instance:requireControl("Label2")),
         Label3 = assert(self.instance:requireControl("Label3")),
-        Logo = assert(self.instance:requireControl("Logo")),
+        Menu = assert(self.instance:requireControl("Menu")),
         Night = assert(self.instance:requireControl("Night")),
         Opening = assert(self.instance:requireControl("Opening")),
         OpeningWall = assert(self.instance:requireControl("OpeningWall")),
@@ -44,6 +43,7 @@ function View:init(instance)
         StoryShadow = assert(self.instance:requireControl("StoryShadow")),
         StoryText = assert(self.instance:requireControl("StoryText")),
         StoryWall = assert(self.instance:requireControl("StoryWall")),
+        Version = assert(self.instance:requireControl("Version")),
     }
     ---@cast controls Internal.UIBase.GeneratedControls.Title
     self.controls = controls
