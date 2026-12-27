@@ -810,12 +810,11 @@ function Engine.resolveRuntimeTypedValue(value, valueType, declaringModule) end
 ---@return nil
 function Engine.setRuntimeTypedAttribute(owner, name, value) end
 
---- Open an independent native web overlay without pausing the game or caller.
---- HTTP and HTTPS URLs are supported. A later call navigates the existing
---- layer.
+--- Open an HTTP or HTTPS page. WebGL requests a new browser tab on each
+--- call. Supported native platforms reuse an overlay above the game.
 --- - @param url Absolute webpage URL.
---- - @return Whether the host accepted the request, not whether loading
---- succeeded.
+--- - @return True when the request is accepted, before the page loads.
+--- Invalid URLs, unavailable hosts and blocked pop-ups return false.
 ---@param url string
 ---@return boolean accepted
 function Engine.OpenWebView(url) end
