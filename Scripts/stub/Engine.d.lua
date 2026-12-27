@@ -153,6 +153,7 @@
 ---@field Input                        table
 ---@field JoystickAxisEvent            Engine.JoystickAxisEvent
 ---@field JoystickButton               Engine.JoystickButton
+---@field VirtualJoystick              Engine.VirtualJoystick
 ---@field Clock                        Engine.Clock
 ---@field ContextSettings              Engine.ContextSettings
 ---@field RenderStates                 Engine.RenderStates
@@ -2658,7 +2659,7 @@ function Service:injectEvent(event) end
 ---@return nil
 function Service:setUseInjectedMouseOnly(value) end
 --- Bottom-left stick base in logical game coordinates, including portions
---- outside the game viewport.
+--- outside the game viewport. Nil while hidden or without a layout.
 ---@return sf.FloatRect | nil
 function Service:getVirtualJoystickBounds() end
 --- Arm movement for the current scene. A change of state requires a fresh
@@ -2666,8 +2667,8 @@ function Service:getVirtualJoystickBounds() end
 ---@param enabled boolean
 ---@return nil
 function Service:setVirtualJoystickMovementEnabled(enabled) end
---- Active cardinal movement as a unit cell offset, or nil while neutral or
---- blocked.
+--- Active cardinal movement as a unit cell offset, or nil while hidden,
+--- neutral or blocked.
 ---@return sf.Vector2i | nil
 function Service:getVirtualJoystickMoveOffset() end
 ---@return Engine.InputHintDevice
@@ -2965,6 +2966,17 @@ function JoystickButton.getXBox() end
 ---@return Engine.InputNamedValue | nil
 function JoystickButton.getShare() end
 Engine.JoystickButton = JoystickButton
+
+---@class Engine.VirtualJoystick: Engine.RuntimeObject
+local VirtualJoystick = {}
+--- The joystick starts hidden, even on enabled platforms.
+---@return boolean
+function VirtualJoystick:getVisible() end
+--- Hiding releases held pointers without changing the movement setting.
+---@param visible boolean
+---@return nil
+function VirtualJoystick:setVisible(visible) end
+Engine.VirtualJoystick = VirtualJoystick
 
 ---@class Engine.Clock: sf.Clock
 local Clock = {}
@@ -5644,7 +5656,7 @@ function Engine.Input.injectEvent(event) end
 ---@return nil
 function Engine.Input.setUseInjectedMouseOnly(value) end
 --- Bottom-left stick base in logical game coordinates, including portions
---- outside the game viewport.
+--- outside the game viewport. Nil while hidden or without a layout.
 ---@return sf.FloatRect | nil
 function Engine.Input.getVirtualJoystickBounds() end
 --- Arm movement for the current scene. A change of state requires a fresh
@@ -5652,8 +5664,8 @@ function Engine.Input.getVirtualJoystickBounds() end
 ---@param enabled boolean
 ---@return nil
 function Engine.Input.setVirtualJoystickMovementEnabled(enabled) end
---- Active cardinal movement as a unit cell offset, or nil while neutral or
---- blocked.
+--- Active cardinal movement as a unit cell offset, or nil while hidden,
+--- neutral or blocked.
 ---@return sf.Vector2i | nil
 function Engine.Input.getVirtualJoystickMoveOffset() end
 ---@return Engine.InputHintDevice
