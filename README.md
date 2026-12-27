@@ -126,7 +126,8 @@ Debug 客户端在普通或特殊战斗中按一次 Space 即可保持 10 倍速
 - [RegionDict](Scripts/Source/Configs/RegionDict.lua) 把四组拼合密室分别列为 `Vault1`、`Vault5`、`Vault8` 和 `Vault16`。每个区域只包含自己的世界地图。共用的[接缝蓝图](Data/Blueprints/XX2/Events/BP_VaultPoint.json)通过 `Mota.RecordTelepoint` 记录世界坐标及地块标签，传送器按模板规则列出当前区域的点位。
 - [道具表](Data/General/Item.json)管理随意门、冒险袋、能量转换器、技能书、三件神器、剧情道具和兑换物等。可主动使用的道具由 `onUse` 节点图接入现有窗口。地图事件通过 `Player.AddItem`、`Player.HasItem` 和 `Player.RemoveItem` 节点读写库存。商店、快捷键与背包共用这份库存。
 - [道具导入表](Tools/Import/inventory.py)把原作道具映射到 Ludork 物品 ID。存档直接保存物品数量和已装备的技能。
-- 第 17 层恶龙下方的触发点由 `BP_DragonPath` 管理。取得宝石锄头的道具蓝图是 `BP_i14`，条件成立后消耗一次，黄金龙击败事件负责掉落与成就。
+- 恶龙、黄金龙、毒龙和魔界八爪鱼各用一个敌人 Actor。下排中格保留战斗入口和伤害提示，`Body` 组件的八个实例只阻挡移动。各部位使用四列图集，`onLateTick` 在主精灵换帧时同步列号。编辑器预览也沿用宿主的帧列。
+- 主塔 17 层的 `BP_DragonPath` 在条件满足后消耗一把宝石锄头，将恶龙替换为黄金龙。击败黄金龙后生成八枚金币和一件强剑之首饰，各格独立拾取并保存。
 - `Data/General/Enemy.json` 管理属性、经验、金币和攻击表现。普通敌人继承 `Source.MapActors.Enemy`，胜利后统一结算。独有事件可使用 `onDefeat`。
 - [怪物特性](Data/General/Special.json)由[导入表](Tools/Import/specials.py)把原作的 `special` 和 `effect` 拆成可复用的条目。心镜列表优先使用图标，详细分析按条目显示名称和说明。二代怪物保留原来的魔攻和连击注册，状态、技能与重生分别由战斗脚本和击败事件结算。
 - [敌人元数据](Scripts/Source/MapActors/Enemy_meta.lua)在 `Meta.Components` 中声明了名为 `DamageText` 的子 Actor 组件。所有怪物都继承它。[伤害提示](Scripts/Source/MapActors/EnemyDamageText.lua)跟随怪物一起休眠和唤醒。除了角色与怪物的属性版本，二代还检查衰弱减值、破防参数和公主状态。[皇宫实机对照](Review/README.md#地图伤害与心镜)记录了两种刷新问题。
@@ -143,7 +144,7 @@ Debug 客户端在普通或特殊战斗中按一次 Space 即可保持 10 倍速
 
 推送 `v*` 标签才会触发正式发布。三个平台都成功后，GitHub Release 和 WebGL 部署并行执行。Release 含三个 ZIP，使用工作流自带的 `GITHUB_TOKEN`。部署先传带内容哈希的文件，最后替换首页，并保留仍被访问的旧资源。
 
-WebGL 开启虚拟摇杆，在 570 × 460 画面两侧保留操作空间。手机竖屏时旋转游戏视口。无需游戏服务端。首次部署请按[发布配置](Tools/Deploy/README.md)准备 Apple 凭据、`webgl` 环境和 `lcloud`。
+WebGL 开启虚拟摇杆，在 570 × 460 画面两侧保留操作空间。手机竖屏时旋转游戏视口。打包时使用 [系统配置](Data/Configs/System.json) 的图标生成 `favicon.<hash>.png`，CI 会核对文件内容和首页引用。无需游戏服务端。首次部署请按[发布配置](Tools/Deploy/README.md)准备 Apple 凭据、`webgl` 环境和 `lcloud`。
 
 ## 构建与运行
 
@@ -160,9 +161,15 @@ tools="$LUDORK/.tools/Toolchain"
 ./bin/Debug/Main
 ```
 
-`Tools/Import` 中的 Python 脚本用于从参考资料重新生成初始编辑资源，依赖 Pillow、openpyxl 和 opencc-python-reimplemented。它们会重建同名地图、蓝图、界面和语言表，日常构建无需运行。新增标题图片字用 `swift Tools/Import/TitleInk.swift` 从随附的马善政字体子集生成，许可见 `Assets/Fonts/MaShanZheng-OFL.txt`。
+`Tools/Import` 中的 Python 脚本用于从参考资料重新生成初始编辑资源，依赖 Pillow、openpyxl 和 opencc-python-reimplemented。它们会重建同名地图、蓝图、界面和语言表，日常构建无需运行。新增标题图片字用 `swift Tools/Import/TitleInk.swift` 从随附的马善政字体子集生成，许可见 [MaShanZheng-OFL.txt](Tools/Import/Fonts/MaShanZheng-OFL.txt)。
 
 重新生成各区域数据时依次运行 `tower.py`、`graphs.py`、`interface.py`，再用 Ludork 导出项目。`tower.py` 读取 [SilverStats.json](Tools/Import/SilverStats.json)，用补充工程 `project/enemys.js` 中特殊战斗 80～83 的数值覆盖 SWF 对应记录。H5 魔塔版未收录独立挑战的四种专属敌人，m86～m89 仅覆盖[初始体力](#白银之间专属战斗)。重建 HUD、道具袋、计时条等静态底图时，先从项目根目录执行 `python3 Tools/Import/achievement.py /path/to/ffdec.jar`。
+
+### 清理资源
+
+新检出的项目在使用 Ludork 的资源清理插件前，先把[动态引用清单](Tools/Import/ResourceCleanupKeep.list)合并到插件的额外保留路径。插件会将其保存在本机的 `EditorCache/ResourceCleanupKeep.list`。战斗动画、成就图标、部分音效和运行时生成的蓝图依赖这份清单。新增动态资源时请一并更新。
+
+清理在本地完成，CI 打包已检查的资源。插件不会删除通用数据成员，调整 `Data/General` 时需检查脚本中的枚举、蓝图和存档引用，再导出工程。
 
 ## 音效资源
 
@@ -180,7 +187,8 @@ tools="$LUDORK/.tools/Toolchain"
 
 | UI 资产 | 动画与目标 |
 | --- | --- |
-| [Title](Data/UI/Title.json) | `Opening` 控制森林渐显和题字滑入，`Prologue` 控制卷起背景与序章淡入。 |
+| [Title](Data/UI/Title.json) | `Opening` 控制森林渐显和题字滑入。菜单出现时沿用森林和题字，仅加入版本、按钮和页脚。`Prologue` 控制卷起背景与序章淡入。 |
+| [TowerOverlay](Data/UI/TowerOverlay.json) | `Defeat` 保留战斗面板，隐藏撤退提示，在第 3 帧播放战败音效。题字上浮、停留并淡出后回到标题。 |
 | [TowerOverlay](Data/UI/TowerOverlay.json) | `Victory` 展开胜利条，显示金币和经验 0.3 秒后自动结束。`Award` 控制成就的光晕、徽章、标题和名称。 |
 | [DamageNumber](Data/UI/Parts/TowerOverlay/DamageNumber.json) | `Hit` 让各位数字依次放大、变色和收回。怪物、勇者和公主共用该组件，分别播放。 |
 | [TimingBox](Data/UI/Parts/TowerOverlay/TimingBox.json) | `Open`、`Trace` 和 `Success` 控制黄金史莱姆的三个判定框。目标尺寸和收缩判定由战斗逻辑提供。 |
