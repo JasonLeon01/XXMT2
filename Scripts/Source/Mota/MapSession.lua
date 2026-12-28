@@ -1,4 +1,5 @@
 local ConditionalActor = require("Source.MapActors.ConditionalActor")
+local EnemyDamageUpdates = require("Source.MapActors.EnemyDamageUpdates")
 local StairDirection = require("Enums.StairDirection")
 local RegionDict = require("Source.Configs.RegionDict")
 local GameSystem = require("Source.System")
@@ -355,6 +356,7 @@ function MapSession:_isMapPositionPassable(mapPath, actor, position)
 end
 
 function MapSession:releaseMap(gameMap)
+    EnemyDamageUpdates.ReleaseMap(gameMap)
     ConditionalActor.ReleaseMapMonitors(gameMap)
     Base.releaseMap(self, gameMap)
 end

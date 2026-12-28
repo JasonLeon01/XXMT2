@@ -5,6 +5,7 @@ local BattleResultCode = require("Enums.BattleResultCode")
 local DamageHintLevel = require("Enums.DamageHintLevel")
 local Item = require("Enums.GeneralData.Item")
 local Data = require("Global.Data")
+local Updates = require("Source.MapActors.EnemyDamageUpdates")
 local EnemyText = require("Source.Utils.EnemyText")
 local MotaBattleAbility = require("Source.Gameplay.MotaBattleAbility")
 local NumberFormat = require("Source.Utils.NumberFormat")
@@ -32,7 +33,7 @@ local EnemyDamageText = {
 }
 
 EnemyDamageText.EnemyDamageHintLevel = DamageHintLevel.MAP
-EnemyDamageText.tickable = true
+EnemyDamageText.tickable = false
 EnemyDamageText.collisionEnabled = false
 EnemyDamageText.requiredItemID = Item.EnemyBook
 EnemyDamageText.textConfig = "Enemy/DamageReadout"
@@ -42,19 +43,32 @@ local scratchRenderTexture = nil
 local scratchWidth = 0
 local scratchHeight = 0
 
--- The XXMT2 forecast also reads progress that does not change the player's
--- ability-system revision (for example, curing weakness on an item tile).
+-- XXMT2 also forecasts from progress fields outside the ability system.
+-- Share one set of observers across all hints using the same save.
 local forecastFields = { "weakAtk", "weakDef", "criatk", "cridef", "princess", "princessDef", "princessHP" }
+---@type table<Source.XX2.Progress, integer>
+local forecastRevisions = setmetatable({}, { __mode = "k" })
 
----@param cached   table<string, integer | boolean>
 ---@param progress Source.XX2.Progress
-local function sameForecastInputs(cached, progress)
-    for _, key in ipairs(forecastFields) do
-        if cached[key] ~= progress[key] then
-            return false
+local function forecastRevision(progress)
+    if forecastRevisions[progress] == nil then
+        forecastRevisions[progress] = 0
+        local function changed()
+            forecastRevisions[progress] = forecastRevisions[progress] + 1
+            Updates.RequestAll()
+        end
+        for _, field in ipairs(forecastFields) do
+            Class.monitor(progress, field, changed, nil, false, "XX2Forecast")
         end
     end
-    return true
+    return forecastRevisions[progress]
+end
+
+function EnemyDamageText.SetEnemyDamageHintLevel(level)
+    if EnemyDamageText.EnemyDamageHintLevel ~= level then
+        EnemyDamageText.EnemyDamageHintLevel = level
+        Updates.RequestAll()
+    end
 end
 
 function EnemyDamageText:_syncTextDisplayScale()
@@ -88,8 +102,9 @@ function EnemyDamageText:init(_texture, _rect, tag)
     })
     self._currentParentRevision = nil
     self._currentPlayerRevision = nil
-    self._forecastInputs = {}
+    self._forecastRevision = nil
     self._attachmentPosition = nil
+    self._appliedPosition = nil
     self._currentOffsetX = 0
     self._currentOffsetY = 0
     self._overlayVisible = false
@@ -102,22 +117,28 @@ function EnemyDamageText:init(_texture, _rect, tag)
 end
 
 function EnemyDamageText:onCreate()
-    self:_refreshOverlay()
+    Updates.Attach(self)
 end
 
 function EnemyDamageText:onWorldWake(_elapsedSeconds)
-    self:_refreshOverlay()
+    Updates.Attach(self)
 end
 
-function EnemyDamageText:onTick(_deltaTime)
-    self:_refreshOverlay()
+function EnemyDamageText:onWorldSleep()
+    Updates.Detach(self)
+    super(EnemyDamageText, self).onWorldSleep()
+end
+
+function EnemyDamageText:onDestroy()
+    Updates.Detach(self)
+    super(EnemyDamageText, self).onDestroy()
 end
 
 -- A destination may render while simulation is paused for a transfer.
 -- Prime the readout on activation and reuse its normal change checks.
 function EnemyDamageText:_refreshOverlay()
     self:_syncTextDisplayScale()
-    local player = getPlayer()
+    local player = getPlayer(self:getMap())
     if player == nil then
         self:_setOverlayVisible(false)
         return
@@ -130,16 +151,17 @@ function EnemyDamageText:_refreshOverlay()
         return
     end
     ---@cast parent Source.MapActors.Enemy
-    self:_updateOverlayPosition()
+    self:_updateOverlayPosition(parent)
     local width, height = getParentSize(parent)
     ---@cast width integer
     ---@cast height integer
     local parentRevision = parent:getAbilitySystemComponent():getRevision()
     local playerRevision = player:getAbilitySystemComponent():getRevision()
+    local progressRevision = forecastRevision(player.xx)
     if not self._renderDirty and rawequal(parent, self._currentBattlers[1])
         and rawequal(player, self._currentBattlers[2]) and parentRevision == self._currentParentRevision
         and playerRevision == self._currentPlayerRevision and width == self._currentOverlayWidth
-        and height == self._currentOverlayHeight and sameForecastInputs(self._forecastInputs, player.xx) then
+        and height == self._currentOverlayHeight and progressRevision == self._forecastRevision then
         return
     end
     self:_ensureText()
@@ -160,9 +182,10 @@ function EnemyDamageText:_refreshOverlay()
         self._currentBattlers[2] = player
         self._currentParentRevision = parentRevision
         self._currentPlayerRevision = playerRevision
-        for _, key in ipairs(forecastFields) do
-            self._forecastInputs[key] = player.xx[key]
-        end
+        self._forecastRevision = progressRevision
+    else
+        self._renderDirty = true
+        Updates.Request(self)
     end
 end
 
@@ -292,27 +315,40 @@ function EnemyDamageText:_clearRenderedTexture()
     self._currentBattlers[2] = nil
     self._currentParentRevision = nil
     self._currentPlayerRevision = nil
+    self._forecastRevision = nil
     self._renderDirty = true
 end
 
 ---@param visible boolean
 function EnemyDamageText:_setOverlayVisible(visible)
-    if self._overlayVisible == visible then
-        return
-    end
+    local hiding = self._overlayVisible and not visible
     self._overlayVisible = visible
-    self:setVisible(visible, false)
-    if not visible then
+    if self:getVisible() ~= visible then
+        self:setVisible(visible, false)
+    end
+    if hiding then
         self:_clearRenderedTexture()
     end
 end
 
-function EnemyDamageText:_updateOverlayPosition()
-    if self.damageTextOffset.x == self._currentOffsetX and self.damageTextOffset.y == self._currentOffsetY then
+---@param parent Engine.Actor
+function EnemyDamageText:_updateOverlayPosition(parent)
+    if rawequal(parent, self._currentBattlers[1]) and self.damageTextOffset.x == self._currentOffsetX
+        and self.damageTextOffset.y == self._currentOffsetY then
         return
     end
-    self._attachmentPosition = self._attachmentPosition or self:getRelativePosition()
-    self:setRelativePosition(self._attachmentPosition + self.damageTextOffset)
+    -- A new attachment can supply its own position or retain our previous offset.
+    local position = self:getRelativePosition()
+    local attachment = self._appliedPosition == position and self._attachmentPosition or position
+    if self.damageTextOffset.x == 0 and self.damageTextOffset.y == 0 then
+        self:setRelativePosition(attachment)
+        self._attachmentPosition = nil
+        self._appliedPosition = nil
+    else
+        self._attachmentPosition = attachment
+        self:setRelativePosition(attachment + self.damageTextOffset)
+        self._appliedPosition = self:getRelativePosition()
+    end
     self._currentOffsetX = self.damageTextOffset.x
     self._currentOffsetY = self.damageTextOffset.y
 end
@@ -330,8 +366,15 @@ function getParentSize(parent)
     return math.trunc(math.max(1, rect.size.x)), math.trunc(math.max(1, rect.size.y))
 end
 
+---@param gameMap Engine.ActorMapService | nil
 ---@return Source.MapActors.Player.Player | nil
-function getPlayer()
+function getPlayer(gameMap)
+    if gameMap ~= nil then
+        ---@cast gameMap GameMap
+        local player = gameMap:getPlayer()
+        ---@cast player Source.MapActors.Player.Player | nil
+        return player
+    end
     local scene = GlobalCore.SceneManager.getScene()
     if scene == nil then
         return nil
