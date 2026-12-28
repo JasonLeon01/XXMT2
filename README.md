@@ -130,7 +130,7 @@ Debug 客户端在普通或特殊战斗中按一次 Space 即可保持 10 倍速
 - 主塔 17 层的 `BP_DragonPath` 在条件满足后消耗一把宝石锄头，将恶龙替换为黄金龙。击败黄金龙后生成八枚金币和一件强剑之首饰，各格独立拾取并保存。
 - `Data/General/Enemy.json` 管理属性、经验、金币和攻击表现。普通敌人继承 `Source.MapActors.Enemy`，胜利后统一结算。独有事件可使用 `onDefeat`。
 - [怪物特性](Data/General/Special.json)由[导入表](Tools/Import/specials.py)把原作的 `special` 和 `effect` 拆成可复用的条目。心镜列表优先使用图标，详细分析按条目显示名称和说明。二代怪物保留原来的魔攻和连击注册，状态、技能与重生分别由战斗脚本和击败事件结算。
-- [敌人元数据](Scripts/Source/MapActors/Enemy_meta.lua)在 `Meta.Components` 中声明了名为 `DamageText` 的子 Actor 组件。所有怪物都继承它。[伤害提示](Scripts/Source/MapActors/EnemyDamageText.lua)跟随怪物一起休眠和唤醒。除了角色与怪物的属性版本，二代还检查衰弱减值、破防参数和公主状态。[皇宫实机对照](Review/README.md#地图伤害与心镜)记录了两种刷新问题。
+- [敌人元数据](Scripts/Source/MapActors/Enemy_meta.lua)在 `Meta.Components` 中声明了名为 `DamageText` 的子 Actor 组件。所有怪物都继承它。[伤害提示](Scripts/Source/MapActors/EnemyDamageText.lua)跟随怪物一起休眠和唤醒。属性、背包或可见性改变时，模板的[更新队列](Scripts/Source/MapActors/EnemyDamageUpdates.lua)会在绘制前合并刷新请求。二代还监听衰弱减值、攻防临界值和公主状态，继续使用同一次战斗预估返回的伤害与临界值。[皇宫实机对照](Review/README.md#地图伤害与心镜)记录了两种刷新问题。
 - 蓝图在顶层 `components` 数组中声明组件。要调整某个怪物的提示位置，在地图的 Actor 属性中编辑 `DamageText` 的 `relativePosition`。编辑器会将像素偏移保存到该 Actor 的 `BPClassVarChanged` 记录下的 `componentOverrides.DamageText`。组件名也用于子 Actor 的存档路径。二代[勇士蓝图](Data/Blueprints/Players/BP_Bravor.json)保持无光源。
 - `Data/Maps/X21.json` 至 `X24.json` 为白银挑战的起点、休息室和两处奖励室。[SilverMaze.lua](Scripts/Source/XX2/SilverMaze.lua) 在每次进入 [Z.json](Data/Maps/Z.json) 时生成一层，沿用普通敌人、伤药和落穴蓝图。上一层的临时 Actor 记录在离开时清理。
 - `Data/Blueprints/XX2` 管理入口、对白、物品、门和商店事件。两份 `Data/CommonFunctions/XX2*.json` 计算预估与单次交锋。Lua 处理窗口、输入和战斗判定，画布负责帧动画播放。
@@ -140,11 +140,11 @@ Debug 客户端在普通或特殊战斗中按一次 Space 即可保持 10 倍速
 
 ## GitHub 打包与发布
 
-[全平台工作流](.github/workflows/package-game.yml)统一选择同一次 Ludork 导出的 Windows 和 macOS BuildTools，并验证下载文件的 SHA-256。也可在 Actions 中单独运行 [Windows x64](.github/workflows/package-windows.yml)、[macOS ARM64](.github/workflows/package-macos.yml) 或 [WebGL](.github/workflows/package-webgl.yml)。手动运行只打包，构建产物保留 7 天。
+[全平台工作流](.github/workflows/package-game.yml)仅从 Ludork 的 [Export BuildTools](https://github.com/JasonLeon01/Ludork/actions/workflows/export-buildtools.yml) 选择同一次成功运行的 Windows 和 macOS 工具，并验证下载文件的 SHA-256。也可在 Actions 中单独运行 [Windows x64](.github/workflows/package-windows.yml)、[macOS ARM64](.github/workflows/package-macos.yml) 或 [WebGL](.github/workflows/package-webgl.yml)。手动运行只打包，构建产物保留 7 天。
 
 推送 `v*` 标签才会触发正式发布。三个平台都成功后，GitHub Release 和 WebGL 部署并行执行。Release 含三个 ZIP，使用工作流自带的 `GITHUB_TOKEN`。部署先传带内容哈希的文件，最后替换首页，并保留仍被访问的旧资源。
 
-WebGL 开启虚拟摇杆，在 570 × 460 画面两侧保留操作空间。手机竖屏时旋转游戏视口。打包时使用 [系统配置](Data/Configs/System.json) 的图标生成 `favicon.<hash>.png`，CI 会核对文件内容和首页引用。无需游戏服务端。首次部署请按[发布配置](Tools/Deploy/README.md)准备 Apple 凭据、`webgl` 环境和 `lcloud`。
+WebGL 开启虚拟摇杆，沿用 Ludork 原生 CSS 自适应视口。手机竖屏时旋转画面，浏览器可用高度改变时自动调整。窄屏上摇杆可能覆盖部分画面。打包时使用 [系统配置](Data/Configs/System.json) 的图标生成 `favicon.<hash>.png`，CI 会核对文件内容和首页引用。无需游戏服务端。首次部署请按[发布配置](Tools/Deploy/README.md)准备 Apple 凭据、`webgl` 环境和 `lcloud`。
 
 ## 构建与运行
 

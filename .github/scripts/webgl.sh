@@ -12,7 +12,6 @@ for image in VirtualJoystickBase VirtualJoystickThumb; do
 done
 test -s build-web/resources/Scripts/Entry.luac
 test -s "$site/index.html"
-grep -Fq "if ('ON' === 'ON')" "$site/index.html" || { echo 'Missing Web joystick layout.' >&2; exit 1; }
 icon=$(python3 -c 'import json; print(json.load(open("Data/Configs/System.json", encoding="utf-8-sig"))["icon"]["value"])')
 if [[ -n "$icon" ]]; then
     hash=$(shasum -a 256 "${icon#/Game/}" | cut -c1-12)
