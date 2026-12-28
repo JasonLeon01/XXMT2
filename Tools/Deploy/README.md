@@ -15,7 +15,7 @@
 | `APP_STORE_CONNECT_KEY_ID` | 该 API 密钥的 Key ID |
 | `APP_STORE_CONNECT_ISSUER_ID` | 同一团队的 Issuer ID |
 
-在 Mac 上执行 `base64 -i 文件路径 | pbcopy` 可以复制证书或公证密钥的编码结果。Windows 与 WebGL 单独打包不需要 Apple 凭据。仅在读取 `JasonLeon01/Ludork` 的 Actions 构件返回权限错误时，再添加 `LUDORK_ACTIONS_TOKEN`，使用仅对该仓库有 [Actions 读取权限](https://docs.github.com/en/rest/actions/artifacts#download-an-artifact)的细粒度 PAT。若没有未过期且构建成功的工具，请在 Ludork 的 `main` 上运行 Export Editor 或 Export Package。
+在 Mac 上执行 `base64 -i 文件路径 | pbcopy` 可以复制证书或公证密钥的编码结果。Windows 与 WebGL 单独打包不需要 Apple 凭据。仅在读取 `JasonLeon01/Ludork` 的 Actions 构件返回权限错误时，再添加 `LUDORK_ACTIONS_TOKEN`，使用仅对该仓库有 [Actions 读取权限](https://docs.github.com/en/rest/actions/artifacts#download-an-artifact)的细粒度 PAT。若没有未过期且构建成功的工具，请在 Ludork 的 `main` 上运行 [Export BuildTools](https://github.com/JasonLeon01/Ludork/actions/workflows/export-buildtools.yml)。
 
 ## 2. 首次配置 lcloud
 

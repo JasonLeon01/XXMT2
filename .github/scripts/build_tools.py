@@ -19,50 +19,33 @@ def api(endpoint):
     )
 
 
-def verified_run(run_id, sha, platforms):
-    run = api(f"runs/{run_id}")
-    workflows = {".github/workflows/export-editor.yml", ".github/workflows/export-package.yml"}
-    if len(platforms) == 1:
-        system = platforms[0].split("-")[0]
-        workflows.update(f".github/workflows/export-{kind}-{system}.yml" for kind in ("editor", "package"))
-    if (
-        run["conclusion"] == "success"
-        and run["head_repository"]["full_name"] == REPOSITORY
-        and run["event"] in ("push", "schedule", "workflow_dispatch")
-        and run["head_sha"] == sha
-        and run["head_branch"] == "main"
-        and run["path"] in workflows
-    ):
-        print(f"Using {REPOSITORY}@{sha} from {run['html_url']}")
-        return True
-    return False
-
-
 def select(platforms=PLATFORMS):
-    # A scheduled export may finish successfully without producing any tools.
+    workflow = "export-buildtools.yml"
+    expected = {f"Ludork-BuildTools-{platform}.tar.gz": platform for platform in platforms}
     page = 1
-    candidates = {}
     while True:
-        artifacts = api(f"artifacts?per_page=100&page={page}")["artifacts"]
-        for artifact in artifacts:
-            source = artifact.get("workflow_run")
-            if not source or source["head_branch"] != "main" or artifact["expired"]:
+        runs = api(f"workflows/{workflow}/runs?branch=main&status=success&per_page=100&page={page}")["workflow_runs"]
+        for run in runs:
+            if (
+                run["path"] != f".github/workflows/{workflow}"
+                or run["head_repository"]["full_name"] != REPOSITORY
+                or run["head_branch"] != "main"
+                or run["conclusion"] != "success"
+                or run["event"] not in ("push", "workflow_dispatch")
+            ):
                 continue
-            sha = source["head_sha"]
-            match = re.fullmatch(
-                r"Ludork-BuildTools-(macos-arm64|windows-x64)(?:-([0-9a-f]{40}))?\.tar\.gz",
-                artifact["name"],
-            )
-            if not match or match[1] not in platforms or match[2] not in (None, sha):
-                continue
-            run_id = source["id"]
-            archives = candidates.setdefault(run_id, {})
-            archives[match[1]] = {"id": artifact["id"], "digest": artifact["digest"]}
-            if len(archives) == len(platforms) and verified_run(run_id, sha, platforms):
+            archives = {}
+            for artifact in api(f"runs/{run['id']}/artifacts?per_page=100")["artifacts"]:
+                platform = expected.get(artifact["name"])
+                if platform is None or artifact["expired"]:
+                    continue
+                archives[platform] = {"id": artifact["id"], "digest": artifact["digest"]}
+            if len(archives) == len(platforms):
+                print(f"Using {REPOSITORY}@{run['head_sha']} from {run['html_url']}")
                 return archives
-        if len(artifacts) < 100:
+        if len(runs) < 100:
             raise SystemExit(
-                f"No BuildTools for {', '.join(platforms)}. Run Export Editor or Export Package on Ludork main."
+                f"No BuildTools for {', '.join(platforms)}. Run Export BuildTools on Ludork main."
             )
         page += 1
 
