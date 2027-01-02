@@ -1,0 +1,116 @@
+name: Build XXMT2 Standalone Project
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  tools:
+    name: Select matching Ludork BuildTools
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      archives: ${{ steps.select.outputs.archives }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - id: select
+        env:
+          GH_TOKEN: ${{ secrets.LUDORK_ACTIONS_TOKEN || github.token }}
+        run: python3 .github/scripts/build_tools.py select
+
+  standalone:
+    needs: tools
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: windows-x64
+            runner: windows-2022
+          - platform: macos-arm64
+            runner: macos-15
+    name: Standalone (${{ matrix.platform }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 180
+    env:
+      ARCHIVE_NAME: XXMT2-standalone-${{ matrix.platform }}-${{ github.run_id }}-${{ github.run_attempt }}.zip
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+        # Ludork checks the exported UI scripts byte for byte.
+        env:
+          GIT_CONFIG_COUNT: '1'
+          GIT_CONFIG_KEY_0: core.autocrlf
+          GIT_CONFIG_VALUE_0: 'false'
+
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Download and verify Ludork BuildTools
+        env:
+          GH_TOKEN: ${{ secrets.LUDORK_ACTIONS_TOKEN || github.token }}
+          ARCHIVE: ${{ toJSON(fromJSON(needs.tools.outputs.archives)[matrix.platform]) }}
+        run: python .github/scripts/build_tools.py install ${{ matrix.platform }}
+
+      - uses: ilammy/msvc-dev-cmd@0b201ec74fa43914dc39ae48a89fd1d8cb592756 # v1
+        if: runner.os == 'Windows'
+        with:
+          arch: amd64
+
+      - name: Build editable Standalone project
+        shell: python
+        run: |
+          import os
+          import subprocess
+          from pathlib import Path
+
+          temp = Path(os.environ["RUNNER_TEMP"]).resolve()
+          tools = temp / "ludork" / "BuildTools"
+          executable = "ludork-toolchain.exe" if os.name == "nt" else "ludork-toolchain"
+          command = [tools / "Toolchain" / executable, "pack", "standalone-pack"]
+          if os.name != "nt":
+              command.append("--ignore-environment")
+          subprocess.run([*command, Path.cwd(), temp / "XXMT2"], check=True)
+
+      - name: Archive and verify editable project
+        shell: python
+        run: |
+          import json
+          import os
+          import shutil
+          import subprocess
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          temp = Path(os.environ["RUNNER_TEMP"]).resolve()
+          archive = temp / os.environ["ARCHIVE_NAME"]
+          if os.name == "nt":
+              shutil.make_archive(str(archive.with_suffix("")), "zip", temp, "XXMT2")
+          else:
+              subprocess.run(["ditto", "-c", "-k", "--keepParent", temp / "XXMT2", archive], check=True)
+
+          with ZipFile(archive) as package:
+              config = json.loads(package.read("XXMT2/Main.proj"))
+              if config["Cpp"] is not False or config["packaging"]["dev"] is not False:
+                  raise SystemExit("Expected a Standalone project")
+              launcher, module = ("Main.exe", ".dll") if os.name == "nt" else ("Main", ".so")
+              for path in (launcher, "Binaries/LudorkEditorBridge" + module, "Binaries/LudorkLiveDebug" + module,
+                           "Scripts/Entry.lua", "Scripts/Source/XX2/SilverChallenge.lua", "Scripts/stub/Engine.d.lua",
+                           "Data/Maps/M1.json", "Data/Locale/Locale.xlsx"):
+                  if not package.getinfo("XXMT2/" + path).file_size:
+                      raise SystemExit(f"Empty project file: {path}")
+              if package.testzip() is not None:
+                  raise SystemExit("Standalone ZIP failed integrity verification")
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: ${{ env.ARCHIVE_NAME }}
+          path: ${{ runner.temp }}/${{ env.ARCHIVE_NAME }}
+          archive: false
+          if-no-files-found: error
+          retention-days: 7

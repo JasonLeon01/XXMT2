@@ -142,6 +142,8 @@ Debug 客户端在普通或特殊战斗中按一次 Space 即可保持 10 倍速
 
 ## GitHub 打包与发布
 
+在 Actions 中选择 [Build XXMT2 Standalone Project](.github/workflows/package-standalone.yml)，点击 **Run workflow**，即可并行生成 Windows x64 和 macOS ARM64 两份可编辑的 Standalone 工程。两个平台使用同一次 Ludork 构建的工具，各自上传一个 ZIP。下载对应平台的 ZIP 并解压，用 Ludork 打开 `XXMT2/Main.proj`。该工作流仅手动运行，产物保留 7 天，不发布 Release 或部署网站。
+
 [全平台工作流](.github/workflows/package-game.yml)仅从 Ludork 的 [Export BuildTools](https://github.com/JasonLeon01/Ludork/actions/workflows/export-buildtools.yml) 选择同一次成功运行的 Windows 和 macOS 工具，并验证下载文件的 SHA-256。也可在 Actions 中单独运行 [Windows x64](.github/workflows/package-windows.yml)、[macOS ARM64](.github/workflows/package-macos.yml) 或 [WebGL](.github/workflows/package-webgl.yml)。手动运行只打包，构建产物保留 7 天。
 
 推送 `v*` 标签才会触发正式发布。三个平台都成功后，GitHub Release 和 WebGL 部署并行执行。Release 含三个 ZIP，使用工作流自带的 `GITHUB_TOKEN`。部署先传带内容哈希的文件，最后替换首页，并保留仍被访问的旧资源。
