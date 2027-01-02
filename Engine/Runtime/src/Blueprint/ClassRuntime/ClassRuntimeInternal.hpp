@@ -7,6 +7,7 @@
 
 #include <optional>
 #include <string>
+#include <string_view>
 #include <tuple>
 #include <vector>
 
@@ -36,8 +37,7 @@ std::vector<ClassRuntimeState::ClassRecord::ConfigReference> configReferences(
     const RuntimeValue& owner);
 ClassRuntimeState::ClassRecord::InstanceAttributePlan compileAttributePlan(
     const std::string& name, const RuntimeValue& value,
-    const RuntimeValue& parentClass, const RuntimeValue& fieldMetadata,
-    const RuntimeValue& targetType, bool copyOnly);
+    const RuntimeValue& parentClass, const RuntimeValue& fieldMetadata);
 std::string normalizeScriptMixinPath(const std::string& value);
 bool isScriptMixinReservedName(const std::string& name);
 RuntimeValue loadScriptMixin(const std::string& classPath,
@@ -60,7 +60,8 @@ void applyConfigValues(
 void initializeGeneratedInstance(lua_State* state, const std::string& classPath,
                                  const RuntimeValue& self,
                                  const RuntimeValue::Array& arguments);
+std::string normalizeClassPath(std::string_view path);
 std::tuple<RuntimeValue, RuntimeValue> resolveClass(
-    const RuntimeValue& rawPath, const RuntimeValue& rawRoot);
+    const std::string& classPath, const RuntimeValue& rawRoot);
 
 }  // namespace ludork::runtime::class_runtime_detail

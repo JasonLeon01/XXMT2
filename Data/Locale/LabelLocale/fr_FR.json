@@ -18,6 +18,7 @@
   "Configs/Gameplay.enemyDamageHintLevel": "Niveau d'indication des dégâts",
   "Configs/Gameplay.enemyDefeatShatterEffectEnabled": "Effet d'éclatement à la défaite des ennemis",
   "Configs/Gameplay.hideDisconnectedRegions": "Masquer les régions déconnectées",
+  "Configs/Gameplay.instantClickMove": "Déplacement instantané au clic ou au toucher",
   "Configs/Gameplay.maxSaveSlots": "Nombre maximal d'emplacements de sauvegarde",
   "Configs/Gameplay.tutorialShrinkDuration": "Durée de rétrécissement du masque de tutoriel (secondes)",
   "Configs/System.coverOpaqueAlpha": "Alpha si recouvert",

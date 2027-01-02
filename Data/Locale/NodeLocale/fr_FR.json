@@ -14,7 +14,6 @@
   "getInstanceHitsOverlappingActor": "Obtenir les contacts entre un acteur et les instances",
   "getInstanceIds": "Obtenir les identifiants des instances",
   "getInstanceOverlaps": "Obtenir les chevauchements avec des instances",
-  "getInstancedSpriteComponent": "Obtenir le composant de sprites instanciés",
   "getInstancesAtCell": "Obtenir les instances dans une case",
   "getInstancesAtPoint": "Obtenir les instances en un point",
   "getInstancesOverlappingActor": "Obtenir les instances qui chevauchent un acteur",

@@ -1,6 +1,9 @@
 ---@meta Source.Mota.MapSession
 
 ---@class Source.Mota.MapSession.PendingTeleporterTransfer
+---@field arrived?             boolean
+---@field entering?            boolean
+---@field floor?               Source.Mota.FloorPreparation.Floor
 ---@field preparation?         AsyncioTask
 ---@field prepared?            Source.SceneComponents.SceneMapBuilder.PreparedEntry
 ---@field player               Source.MapActors.Player.Player
@@ -14,6 +17,7 @@
 
 ---@class Source.Mota.MapSession: Source.Scenes.SceneMap.MapSession
 ---@field private _cover                     Source.Scenes.SceneMap.RegionTitle.Controller
+---@field private _floors                    Source.Mota.FloorPreparation
 ---@field private _currentRegion             string | nil
 ---@field private _previewPaths              { mapKey: string, currentMap: string, mapPath: string, currentPath: string } | nil
 ---@field private _pendingTeleporterTransfer Source.Mota.MapSession.PendingTeleporterTransfer | nil
@@ -27,6 +31,16 @@ local MapSession = {}
 ---@return Source.Mota.MapSession
 function MapSession.new(scene, environment, cover, preparedEntry) end
 
+---@param mapPath         string
+---@param initialPosition sf.Vector2i | nil
+---@return string, Global.GameMap.MapData | Global.WorldGameMap.WorldMapData
+function MapSession:replaceMap(mapPath, initialPosition) end
+
+---@param mapPath          string
+---@param pos              sf.Vector2i | nil
+---@param blockTransition? boolean
+function MapSession:gotoMapAndPos(mapPath, pos, blockTransition) end
+
 --- Update the instance region and return a newly entered named region for its title.
 ---@return string | nil
 function MapSession:updateRegion() end
@@ -34,6 +48,14 @@ function MapSession:updateRegion() end
 --- Switch maps after the outgoing cover has reached the screen.
 ---@return boolean arrived
 function MapSession:processCoveredTransfer() end
+
+---@private
+---@param pending Source.Mota.MapSession.PendingTeleporterTransfer
+---@return boolean arrived
+function MapSession:_advanceFloor(pending) end
+
+--- Prepare adjacent terrain before drawing.
+function MapSession:updateFloorPreparation() end
 
 ---@param mapKey string
 ---@return string

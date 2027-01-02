@@ -572,7 +572,6 @@
   "getInstanceHitsOverlappingActor": "获取与 Actor 重叠的实例命中结果",
   "getInstanceIds": "获取实例 ID 列表",
   "getInstanceOverlaps": "获取精灵实例重叠",
-  "getInstancedSpriteComponent": "获取精灵实例组件",
   "getInstancesAtCell": "获取指定格内的实例",
   "getInstancesAtPoint": "获取指定点处的实例",
   "getInstancesOverlappingActor": "获取与 Actor 重叠的实例",

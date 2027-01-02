@@ -25,6 +25,7 @@
   "Configs/Gameplay.enemyDamageHintLevel": "Damage hint level",
   "Configs/Gameplay.enemyDefeatShatterEffectEnabled": "Enemy defeat shatter effect",
   "Configs/Gameplay.hideDisconnectedRegions": "Hide disconnected regions",
+  "Configs/Gameplay.instantClickMove": "Instant movement on click or tap",
   "Configs/Gameplay.maxSaveSlots": "Maximum save slots",
   "Configs/Gameplay.tutorialShrinkDuration": "Tutorial shrink duration (seconds)",
   "Configs/System.coverOpaqueAlpha": "Alpha when covered",

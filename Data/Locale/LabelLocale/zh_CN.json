@@ -25,6 +25,7 @@
   "Configs/Gameplay.enemyDamageHintLevel": "伤害提示等级",
   "Configs/Gameplay.enemyDefeatShatterEffectEnabled": "敌人击败碎裂效果",
   "Configs/Gameplay.hideDisconnectedRegions": "隐藏不连通区域",
+  "Configs/Gameplay.instantClickMove": "点击或轻触时瞬移",
   "Configs/Gameplay.maxSaveSlots": "最大存档数量",
   "Configs/Gameplay.tutorialShrinkDuration": "教程遮罩收缩时长（秒）",
   "Configs/System.coverOpaqueAlpha": "遮挡时不透明度",

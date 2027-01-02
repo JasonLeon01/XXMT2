@@ -25,7 +25,7 @@ local Input = Engine.Input
 local function bindSceneShortcut(sceneRef, action)
     return function ()
         local scene = sceneRef[1]
-        if scene ~= nil then
+        if scene ~= nil and scene._maps:canQueueTransfer() then
             return action(scene)
         end
         return false
@@ -50,7 +50,7 @@ function Scene:_createMapServices()
         self.inst,
         function ()
             local scene = sceneRef[1]
-            if scene ~= nil then
+            if scene ~= nil and scene._maps:canQueueTransfer() then
                 scene:openMenu()
             end
         end,
@@ -151,13 +151,14 @@ function Scene:_tickMap(deltaTime)
     end
     if self._maps:isTransferInProgress() then
         self:_updateVirtualJoystickMovement(false)
+        self:blockMapInput(1)
         return
     end
     self._mapClickMoveBlockedUntilLateTick = self:_isMapClickMoveBlocked()
     self:_updateVirtualJoystickMovement(not self._mapClickMoveBlockedUntilLateTick)
     MapSceneBase._tickMap(self, deltaTime)
     self:updatePrincess(deltaTime)
-    if self._windows:canOpenMenu() and Scene.IsMenuOpenTriggered() then
+    if self._maps:canQueueTransfer() and self._windows:canOpenMenu() and Scene.IsMenuOpenTriggered() then
         self:openMenu()
     end
 end
@@ -227,6 +228,9 @@ function Scene:loadMap(mapPath, initialPosition)
     self.companion = nil
     local from = self._maps:getMapFile()
     local mapFile = MapSceneBase.loadMap(self, mapPath, initialPosition)
+    if self._maps:getMapFile() ~= mapFile then
+        return assert(self._maps:getMapFile())
+    end
     local region = self._maps:updateRegion()
     if region ~= nil then self._region=region end
     -- Only commit the one-way flight once the destination has loaded.
@@ -240,6 +244,7 @@ function Scene:loadMap(mapPath, initialPosition)
 end
 
 function Scene:_renderMap(deltaTime)
+    self._maps:updateFloorPreparation()
     self._tutorials:updateUI(deltaTime)
     MapSceneBase._renderMap(self, deltaTime)
 end

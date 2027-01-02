@@ -12,7 +12,9 @@ local walls = { w45 = "XX2Silver", w46 = "XX2Gold" }
 function Challenge.Start(inst)
     local v = inst:getVariables()
     v.silver = { standalone = true, floor = 1, rank = 0 }
-    for _, id in ipairs(Inventory.Relics) do inst:getPlayer():addItem(id) end
+    for _, id in ipairs(Inventory.Relics) do
+        inst:getPlayer():addItem(id)
+    end
     inst:getPlayer():setAttr("HP", 5000)
     inst:applyMapInfo("X21.json", sf.Vector2i.new(5, 10))
 end
@@ -56,7 +58,7 @@ local function prepareFloor(scene, run)
         file = file,
         data = data,
         tilemap = MapBuilder.GenerateTilemap(data.layers, data.layerOrder, data.width, data.height),
-        actors = MapBuilder.GenerateActors(data),
+        actors = assert(MapBuilder.CreateActorBatch(data)()),
     }
     return sf.Vector2i.new(start % 11, start // 11), entry
 end

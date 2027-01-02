@@ -125,7 +125,10 @@ function Tower.SyncBody()
     local actor = owner()
     local column = actor:getTextureRect().position.x
     if bodyColumns[actor] == column then return end
-    local group = assert(actor:getInstancedSpriteComponent())
+    local Engine = require("Engine")
+    local group = actor:findComponentByName("Body")
+    assert(Class.isInstance(group, Engine.InstancedSpriteComponent), "Large enemy requires a Body sprite group")
+    ---@cast group Engine.InstancedSpriteComponent
     local parts = group.instances
     for _, part in ipairs(parts) do
         local rect = part.textureRect

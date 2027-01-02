@@ -20,6 +20,8 @@
 
 Debug 客户端在普通或特殊战斗中按一次 Space 即可保持 10 倍速。再次按下不会切换速度。胜利、战败、撤退或离开战斗会恢复先前速度。特殊战斗仍可用 2 或 Enter 操作中间按键。此功能只看客户端构建配置，与实时调试开关无关。
 
+地图点击和轻触默认按路线行走。在 [Gameplay 配置](Data/Configs/Gameplay.json) 中将 `instantClickMove` 的 `value` 设为 `true` 后，一次点击或轻触即可沿可达路线瞬移。
+
 鼠标和触摸都可直接选择标题选项。点击地图左上角的勇者头像打开菜单，点击右下角的 Press L 查看当前设备的操作说明。指令表下方可直接选择心镜、楼层传送器、快捷商店和随意门。战斗中可点右侧技能图标或左下角的撤退。
 
 按 F 选择楼层，再选择走过的[楼梯点位](Review/Images/StairPoints.png)。同层的不同楼梯可分别选择，往返同一座楼梯不会重复记点。自动记录的楼梯、回程法阵和[随意门揭开的暗道](Review/Images/HiddenPortal.png)统一按点位编号显示。
@@ -153,11 +155,11 @@ WebGL 开启虚拟摇杆，沿用 Ludork 原生 CSS 自适应视口。手机竖�
 ```sh
 export LUDORK="$HOME/Development/Ludork"
 project="$PWD"
-tools="$LUDORK/.tools/Toolchain"
-"$tools/ludork-build" native-build "$project" Debug --tools-directory "$LUDORK/.tools"
+toolchain="$LUDORK/.tools/Toolchain/ludork-toolchain"
+"$toolchain" build native-build "$project" Debug
 (cd "$LUDORK" && dotnet run --project Ludork.csproj -- --export-project "$project")
-"$tools/ludork-pack" content validate-exports "$project"
-"$tools/ludork-assets" ui-assets validate "$project"
+"$toolchain" pack content validate-exports "$project"
+"$toolchain" assets ui-assets validate "$project"
 ./bin/Debug/Main
 ```
 

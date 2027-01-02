@@ -1346,6 +1346,8 @@ function Actor:getTranslation() end
 ---@param translation sf.Vector2f
 ---@return nil
 function Actor:setTranslation(translation) end
+---@return nil
+function Actor:_applyGenerationTransform() end
 ---@param alignment sf.Vector2f
 ---@return nil
 function Actor:setAlignment(alignment) end
@@ -1435,20 +1437,6 @@ function Actor:syncMapCache() end
 ---@param name string
 ---@return Engine.Component | nil component
 function Actor:findComponentByName(name) end
----@return Engine.LightComponent | nil
-function Actor:getLightComponent() end
---- Get the Actor's unique instanced sprite component, or nil if absent.
----@return Engine.InstancedSpriteComponent | nil component
-function Actor:getInstancedSpriteComponent() end
----@param target      sf.RenderTarget
----@param states      sf.RenderStates
----@param beforeActor boolean
----@return nil
-function Actor:drawEmitter(target, states, beforeActor) end
----@param target sf.RenderTarget
----@param states sf.RenderStates
----@return nil
-function Actor:drawBillboard(target, states) end
 ---@return nil
 function Actor:normaliseAutoSoundParams() end
 ---@return nil
@@ -1871,6 +1859,9 @@ Engine.LightComponent = LightComponent
 ---@field blocking   boolean
 ---@field point      sf.Vector2f
 local InstancedSpriteHit = {}
+---@param owner Engine.Actor
+---@return boolean
+function InstancedSpriteHit:_isCurrentFor(owner) end
 Engine.InstancedSpriteHit = InstancedSpriteHit
 
 ---@class Engine.TileLayer: Engine.TileLayerGraphics

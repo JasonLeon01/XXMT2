@@ -1057,6 +1057,8 @@ function AbilitySystemComponent.new(owner, attributeSet) end
 function AbilitySystemComponent.init(self, owner, attributeSet) end
 ---@return any
 function AbilitySystemComponent:getOwner() end
+---@return nil
+function AbilitySystemComponent:_bindOwnerLifetime() end
 ---@return GlobalCore.AttributeSet | nil
 function AbilitySystemComponent:getAttributeSet() end
 ---@param name string
@@ -1856,7 +1858,7 @@ GlobalCore.PanoramaController = PanoramaController
 ---@class GlobalCore.PreviewSprite
 ---@field layer               string
 ---@field texture             sf.Texture | nil
----@field instancedSpriteComp Engine.InstancedSpriteComponent | nil
+---@field instancedSpriteComp Engine.Component | nil
 ---@field rect                sf.IntRect
 ---@field position            sf.Vector2f
 ---@field mapPosition         sf.Vector2i

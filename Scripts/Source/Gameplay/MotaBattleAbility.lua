@@ -63,10 +63,10 @@ function MotaBattleAbility.Snapshot(unit, player, actor)
         guard = unit == "m76" and (v.criatk or 10) or (v.cridef or 40),
     }
 end
----@diagnostic disable-next-line: unused, engine calls this method on an ability instance
-function MotaBattleAbility:calculate(abilitySystem, eventData)
-    local enemy = abilitySystem:getOwner()
-    local player = assert(eventData.target)
+
+---@param enemy  Source.MapActors.Enemy
+---@param player Source.MapActors.Player.Player
+local function forecast(enemy, player)
     local s = MotaBattleAbility.Evaluate("Forecast", MotaBattleAbility.Snapshot(enemy.ID, player, enemy))
     local rules = Catalog.units[enemy.ID] or {}
     ---@type number
@@ -83,12 +83,25 @@ function MotaBattleAbility:calculate(abilitySystem, eventData)
             partyLoss = s.rounds * math.max(1, s.mat - player.xx.princessDef)
         end
     end
-    local lethal = s.loss >= player.attributes.HP or (partyLoss > 0 and partyLoss >= player.xx.princessHP)
-    local code = s.strike == 0 and BattleCode.CANNOT_DAMAGE
-        or (lethal and BattleCode.LETHAL_COUNTER_DAMAGE or BattleCode.WIN)
     -- Slime trials use timing and combinations. More ATK cannot shorten them.
     local critical = (rules.slime or s.critical == 0) and Result.Success(CriticalCode.NOT_NEEDED)
         or Result.Success(CriticalCode.VALUE, { value = s.critical })
+    return s, partyLoss, assert(critical)
+end
+
+function MotaBattleAbility.PreviewDamage(enemy, player)
+    local s, _, critical = forecast(enemy, player)
+    return s.strike > 0 and s.loss or nil, critical
+end
+
+---@diagnostic disable-next-line: unused, engine calls this method on an ability instance
+function MotaBattleAbility:calculate(abilitySystem, eventData)
+    local enemy = abilitySystem:getOwner()
+    local player = assert(eventData.target)
+    local s, partyLoss, critical = forecast(enemy, player)
+    local lethal = s.loss >= player.attributes.HP or (partyLoss > 0 and partyLoss >= player.xx.princessHP)
+    local code = s.strike == 0 and BattleCode.CANNOT_DAMAGE
+        or (lethal and BattleCode.LETHAL_COUNTER_DAMAGE or BattleCode.WIN)
     return assert(Result.Success(code, {
             damage = s.strike > 0 and s.loss or nil,
             critical = critical,
@@ -101,8 +114,8 @@ function MotaBattleAbility:activate(abilitySystem, eventData)
     return self:calculate(abilitySystem, eventData)
 end
 function MotaBattleAbility.CalculateCriticalValue(enemy, player)
-    local a = MotaBattleAbility.new()
-    return a:calculate(enemy:getAbilitySystemComponent(), GlobalCore.GameplayEventData.new(nil, player)).data.critical
+    local _, critical = MotaBattleAbility.PreviewDamage(enemy, player)
+    return critical
 end
 function MotaBattleAbility.CalculateDamagePerRound(attacker, defender)
     if attacker.xx then

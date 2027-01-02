@@ -3,11 +3,11 @@
 set -eu
 cd "$(dirname "$0")/.."
 LUDORK="${LUDORK:-$HOME/Development/Ludork}"
-tools="$LUDORK/.tools/Toolchain"
+toolchain="$LUDORK/.tools/Toolchain/ludork-toolchain"
 target="${1:-$PWD/dist}"
 mkdir -p "$target"
 target=$(cd "$target" && pwd -P)
-"$tools/ludork-pack" content validate-exports "$PWD"
+"$toolchain" pack content validate-exports "$PWD"
 stage=$(mktemp -d "${TMPDIR:-/tmp}/XXMT2-client.XXXXXXXX")
 trap 'rm -rf "$stage"' EXIT
 rsync -a --exclude .DS_Store Application Assets Data Engine Scripts Licenses EditorCache "$stage/"

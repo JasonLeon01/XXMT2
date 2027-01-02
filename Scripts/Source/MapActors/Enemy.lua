@@ -65,6 +65,7 @@ function Enemy:init(texture, rect, tag)
             )
         end
     end
+    abilitySystem:_bindOwnerLifetime()
 end
 
 function Enemy:_getAfterBattleOperation(key)
@@ -151,7 +152,7 @@ function Enemy:_finaliseDefeat(scene, prepared)
         scene:getGameInstance():setVariable(key, variableChanges[key])
     end
     scene:recordDestroyedActor(self)
-    if self:getInstancedSpriteComponent() ~= nil then
+    if self:findComponentByName("Body") ~= nil then
         scene:clearFloorMapPreviewCache()
     end
     if bool(Enemy.DefeatShatterEffectEnabled) then
@@ -179,7 +180,7 @@ function Enemy:onCollision(other)
     end
     -- Body instances also report their owner as a blocker. Only the main
     -- sprite's cell starts combat.
-    if self:getInstancedSpriteComponent() ~= nil and player:getCollisionCell() ~= self:getMapCell() then
+    if self:findComponentByName("Body") ~= nil and player:getCollisionCell() ~= self:getMapCell() then
         return
     end
     assert(gameMap ~= nil, "Enemy combat requires an owning map")

@@ -572,7 +572,6 @@
   "getInstanceHitsOverlappingActor": "Get Instance Hits Overlapping Actor",
   "getInstanceIds": "Get Instance IDs",
   "getInstanceOverlaps": "Get Instance Overlaps",
-  "getInstancedSpriteComponent": "Get Instanced Sprite Component",
   "getInstancesAtCell": "Get Instances at Cell",
   "getInstancesAtPoint": "Get Instances at Point",
   "getInstancesOverlappingActor": "Get Instances Overlapping Actor",
